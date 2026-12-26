@@ -12,83 +12,83 @@ hero: switch
 art: first-use
 ---
 
-# Pay on first use: the design behind material's performance
+# 支付首次使用:材料性能背后的设计
 
-This post is about the choices behind material's work on size, speed and memory. It says what we measure, which kinds of change we make, what we refuse to do, and what went wrong on the way. The method and the figures are in [How we measure performance](/blog/benchmark-method/). This post quotes a figure only where the changelog already carries it.
+本文讲述了材料在大小、速度和记忆方面工作背后的选择。它描述了我们衡量的、我们所做的改变、我们拒绝做什么、以及途中发生的错误。方法和数字都体现在其中。 [我们如何衡量业绩](/blog/benchmark-method/)。此文章只引用一个数据, 仅当更改日志已经包含该数据时。
 
 ## Three measures, one rule
 
-We track three things: the bytes an app downloads, the time a component takes to create and attach, and the memory it keeps while idle.
+我们追踪三件事:一个应用程序下载的字节,一个组件创建和附加的时间,以及闲置时的内存.
 
-The rule is the same for all three. A release reports each against the previous release, and none gets worse without a stated reason.
+规则对三人都是一样的,一次释放报告每人对前一次释放的情况,没有明确的理由,没有任何人会变得更糟.
 
-- **Size:** CI compares every pull request with the previous release. Growth past a threshold fails the pull request until its description carries a `Size:` line that explains it.
-- **Memory:** a check measures the built package in a browser, per instance and per event. Each row has a ceiling.
-- **Speed:** a pull request that claims a gain quotes its figures before and after, and the changelog carries them.
+- **大小 :** CI 将每个拉动请求与上次发布进行比较。超过一个阈值的成长会失败拉动请求,直到其描述带有一个 `Size:` 线条解释它。
+- **内存 :** 检查测量浏览器中每个实例和每个事件中已建的软件包。每行都有上限。
+- **速度 :** 要求拉动,声称收益 引用它的数字前后, 和变化日志 携带它们。
 
-We ask for a stated reason, not a hard limit, because some growth is right: a missing accessibility feature costs bytes. The rule makes the cost visible at the moment it is decided, in the pull request, where a reviewer can refuse it.
+我们要求说明一个理由,而不是硬限制,因为有些增长是正确的:缺失的无障碍功能成本字节。规则使得成本在一经决定,即由审查者拒绝时显现出来。
 
-The thresholds, and how each figure is measured, are in [How we measure performance](/blog/benchmark-method/).
+阈值和每个数字的计量方式为: [我们如何衡量业绩](/blog/benchmark-method/).
 
 ## Pay on first use
 
-A component should cost what the page uses of it. Much of the idle memory we removed was set up at creation for a feature the page never called.
+一个组件应该花费它使用它的成本。我们删除的许多闲置内存是创建时为一个从未被使用过的特性而设置的 。
 
-- **Events:** a component makes its lifecycle emitter on the first subscription. Idle heap fell by 168 to 243 B per instance in the measured components (3.19.0).
-- **Pending values and teardown callbacks:** they are allocated on first use. Idle heap fell by 73 to 103 B per element across five components (3.20.0).
-- **Text field placement:** every field used to install two observers and a window `resize` listener, and schedule a first measure. A plain filled field has nothing to place, so it now waits for the first setter that gives it something. 1,000 filled fields mount with 1,000 fewer listeners (0.10.5).
-- **Date picker:** the calendar is built on first open (3.17.3).
-- **Button group:** the press motion loads lazily, so it stays out of the entry chunk (3.18.0).
+- **事件 :** a 组件在第一次订阅时使其生命周期的出厂量。
+- **待定值和拆卸回调值 :** 离子堆积在五个部件中每分出73至103个B(3.20.0)。
+- **文本字段位置 :** 每个安装两个观察者和窗口的字段 `resize` 输入一个平地字段, 并排出第一个量。 平地字段没有位置,所以它现在等待第一个设置器给出一个值 。 1,000个填充字段, 减少1000个收听者( 0.10.5) 。
+- **取日期者 :** 日历以首次开放(3.17.3)为基础。
+- **按钮组 :** 媒体运动会懒散地进行,所以它不会被进入区块(3.18.0)所覆盖。
 
-The condition is strict: the late path must give the result the early path gave. For the text field, a browser check compares a field that receives its settings late with one created with them.
+条件很严格: 后期路径必须给出给出的早期路径的结果。对于文本字段,浏览器检查可以比较一个延迟接收其设置的字段和与之创建的字段。
 
 ## Do shared work once
 
-Work that gives the same result for every instance is done once.
+给每个案例带来同样结果的工作都做过一次。
 
-- **Switch:** the default thumb graphic is built once per document and cloned for each switch. Creating and attaching 1,000 switches is 13.30 ms shorter with factories and 11.15 ms with elements (3.19.0).
-- **Shadow parts:** an element names its parts in one pass over the class attribute, and caches the result by that text. 1,000 elements create and attach 5.2 to 10.3 ms faster (3.20.0).
-- **Scrolling:** the carousel and the time picker share one scroll engine (3.19.0). In 12 replays, the carousel's motion matched all 1,826 samples with 0 px of difference.
+- **切换 :** 默认缩略图图形每文档一次并克隆每个开关。创建和附加1,000个开关,工厂短13.30ms,元素短11.15ms(3.19.0)。
+- **阴影部件 :** ,在其中一个元素中将其部分命名为“通过类属性”,并用该文本来缓存结果。1,000个元素创建并附加到10.3ms(3.20.0)上的速度更快。
+- **滚动 :** 旋转木马和取时器共用一款卷轴引擎(3.19.0),在12个回放中,旋转木马的运动将所有1,826个样本相匹配,并有0px的相差.
 
 ## Read first, then write
 
-A style read between two writes forces the browser to recalculate. Several changes removed such reads.
+两种写之间的样式迫使浏览器重新计算。若干修改删除了这样的读取。
 
-- **Direction:** a DOM change anywhere in the page used to make every mounted component read its direction again. The library now reads only the components in what was inserted or moved, and those under a `dir` attribute that changed (3.16.12).
-- **Carousel:** a scroll event reads the computed direction once, before it writes anything. It used to read it again after writing each slide's styles (3.16.13).
-- **Ripple:** elements created in one task are checked together at the end of that task, not one by one between writes (3.16.13).
+- **方向 :** a 用于使每个挂载组件再次读取方向的页面中任意位置的 DOM 更改。现在,库只读取插入或移动的组件,以及下方的组件。 `dir` 属性已改变(3.16.12)。
+- **木卫一:** 滚动事件在写出任何内容之前, 读取计算过的向导一次。它在写出每张幻灯片的样式( 3. 16. 13) 之后, 还会读取它 。
+- **连线 :** 一项任务中创建的元素在任务结束时一起检查,而不是在写作(3.16.13)之间逐一检查。
 
 ## A gate has to be able to fail
 
-A check that cannot fail protects nothing, so we test the checks.
+支票不能失败 保护什么,所以我们测试支票。
 
-- **A planted leak:** the memory check has a companion that keeps one compiled function for each mounted button. The companion passes only if the memory check fails on it.
-- **A computed ceiling:** nobody picks a memory ceiling by hand. A script computes it from repeated readings and writes it. A row that gets lower lowers its ceiling in the same edit, and a raise needs a stated reason.
-- **A stated blind spot:** a ceiling misses a loss smaller than its margin plus the swing between runs. The check says so in its own text, so nobody reads a green row as "nothing was lost".
+- **人间出没:** 内存检查有一个同伴,每个挂载按钮都保留一个编译函数。只有当内存检查失败时,同伴才会通过。
+- **计算出的上限:** 没有人用手选择一个内存天花板。一个脚本从反复读取并写出它。一个行在同一个编辑中降低天花板,加薪需要说明理由。
+- **已声明的盲点:** 上限漏掉了比其比值小的亏损和运行之间的相向。支票在自己的文本中是这样写的,所以没有人读出绿行是“什么都没有丢失 ” 。
 
-The memory check runs nightly for now. We are watching how much it varies between runs before it gates pull requests.
+内存检查是夜来进行的。我们正在观察它运行之间有多相去多远, 直至它拉动请求。
 
 ## What we refuse
 
-- **Security comes before speed.** We rejected a cache of the checkbox icon's markup before measuring it, because it would have skipped a page's Trusted Types policy. Speed never goes around the HTML policy, Trusted Types or the content security policy. We removed that parse later another way, by building the icon with DOM calls.
-- **An obvious win is measured first.** A hand-written loop in the composition function looked like an obvious win. Measured, it was slower in 6 of 8 medians, and we dropped it.
-- **Motion is not ours to shorten.** A menu's open and close delays are timers, not script. Shortening them would change how the menu moves, so it is a question for the design specification, not an optimisation.
+- **安全要赶在速度之前** 我们拒绝在测量前缓存一个复选框图标的标记,因为它会跳过页面信任类型政策。速度从不绕过 HTML 政策、信任类型或内容安全政策。我们后来又用DOM 调用图标来删除了此解析。
+- **明显胜负先被衡量.** 组成函数的手写回路看起来是明显的赢。 测量到,它慢了6个中位数,我们把它扔了。
+- **动议不是我们该缩短的** 菜单的开放和近距离延迟是定时器,而不是脚本。 缩短它们会改变菜单的移动方式,因此, 这个问题是设计规格的问题, 而不是优化 。
 
 ## What it cost, and what went wrong
 
-Some changes cost bytes, and we accepted them. In 0.10.5 the text field gained a required asterisk, an announced error and a trailing icon button. The field grew by about 600 B gzip, and we kept the change for the accessibility it brings.
+有些修改成本字节,我们接受了它们。在0.10.5中,文本字段获得了一个所需的星号、一个已宣布的错误和一个后排图标按钮。字段增长了大约600个 B gzip,我们保留了修改,以方便它带来的访问。
 
-One fix shipped a regression. The direction change in 3.16.12 kept its state on the document, where a page's named forms, images and embeds also live. A page with certain names threw when it created a component before attaching it. We fixed it the next day, in 3.16.13, by keeping that state apart from the document.
+一条固定线运出回归。3.16.12中的方向变化使其状态保持在文档上,一个页面的命名表单、图像和嵌入物也存在。一个在附加它之前创建组件时带有某些名称的页面。我们于次日,即3.16.13中将其固定在文档之外。
 
-Since then, before we design a change to shared code, we list its cases and write a test for each.
+此后,在我们设计出对共享代码的修改之前,我们列出其案例,并为每个案例写出测试.
 
-## Resources
+## 相关资源
 
-| Type | Resource |
+| 类型 | 资源 |
 | --- | --- |
-| Post | [How we measure performance](/blog/benchmark-method/) |
-| Changelog | [material 3.20.1](https://github.com/floor/material/blob/v3.20.1/CHANGELOG.md) |
-| Sizes | [Component sizes](https://github.com/floor/material/blob/v3.20.1/SIZES.md) |
-| Component | [Switch](/components/switch/) |
-| Component | [Text field](/components/text-field/) |
-| Component | [Carousel](/components/carousel/) |
+| 员额 | [我们如何衡量业绩](/blog/benchmark-method/) |
+| 更改日志 | [material 3.20.1](https://github.com/floor/material/blob/v3.20.1/CHANGELOG.md) |
+| 大小 | [组件大小](https://github.com/floor/material/blob/v3.20.1/SIZES.md) |
+| 构成部分 | [开关](/components/switch/) |
+| 构成部分 | [文本字段](/components/text-field/) |
+| 构成部分 | [轮播图](/components/carousel/) |

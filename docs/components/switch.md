@@ -4,14 +4,11 @@ updated: 2026-09-30
 status: published
 ---
 
-# Switch
+# 开关
 
-A switch turns one setting on or off, with an immediate effect: Wi-Fi, notifications, dark
-theme. When the choice is saved later with a form, use a [checkbox](checkbox.md).
-Pair every switch with a short label that says what it controls when on. See the
-[M3 switch guidelines](https://m3.material.io/components/switch/overview).
+开关打开或关闭一个设置, 立即生效: Wi- Fi, 通知, 暗主题。当选择用窗体保存后, 使用一个 [复选框](checkbox.md)。每个开关都使用一个短标签,上面写着它控制的东西。请参见 [M3 switch guidelines](https://m3.material.io/components/switch/overview).
 
-## Usage
+## 用法
 
 ```example
 switch:
@@ -20,13 +17,11 @@ switch:
   on change: setWifi(checked)
 ```
 
-## Examples
+## 示例
 
 ### Icons
 
-M3 has three configurations: a check in the handle when on (the default), no icons
-(`icon: 'none'`), and icons in both states, where `unselectedIcon` also grows the off handle to
-24dp. The web component takes `icon`, not `unselectedIcon` yet.
+M3有三个配置: 打开( 默认) 时检查控点,没有图标( Name`icon: 'none'`),以及两个州的图标,其中 `unselectedIcon` 将关闭的控件扩展为 24dp。网络组件需要 `icon`,没有 `unselectedIcon` yet.
 
 ```example
 switch:
@@ -36,8 +31,7 @@ switch:
 
 ### Supporting text
 
-Supporting text sits under the label and describes the switch. `setSupportingText(text, true)`
-shows it as an error, and `error` sets the error state with or without text.
+支持文本坐落在标签下并描述开关. `setSupportingText(text, true)` 显示为错误, `error` 设置有或无文本的错误状态。
 
 ```example
 switch:
@@ -47,64 +41,63 @@ switch:
     set supportingText: Connect to back up
 ```
 
-`labelPosition: 'end'` puts the label after the switch.
+`labelPosition: 'end'` 将标签放在开关后。
 
 ## API
 
 <!-- API: generated from mtrl's types and <m-switch>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `label` | `string \| Node` | `undefined` | The label, which names the switch |
-| `labelPosition` | `'start' \| 'end'` | `'start'` | Which side of the switch the label sits on, in the reading direction |
-| `checked` | `boolean` | `false` | Whether the switch starts on |
-| `disabled` | `boolean` | `false` | Whether the switch starts disabled |
-| `icon` | `string` | a check | Icon in the selected handle, as SVG markup; `'none'` for no icons |
-| `unselectedIcon` | `string` | `undefined` | Icon in the unselected handle, which then grows to 24dp |
-| `supportingText` | `string` | `undefined` | Text under the label, linked to the switch with `aria-describedby` |
-| `error` | `boolean` | `false` | The error state: an error outline and `aria-invalid`, with or without supporting text |
-| `name` | `string` | `undefined` | The input's name, for forms |
-| `value` | `string` | `'on'` | The value submitted when on |
-| `required` | `boolean` | `false` | Whether the form requires it on |
-| `ariaLabel` | `string` | `undefined` | Accessible name when there is no visible label |
-| `controlLabelOnly` | `boolean` | `false` | Puts `ariaLabel` on the input alone, not on the wrapper too |
-| `class` | `string` | `undefined` | Additional CSS classes |
-| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
+| `label` | `string \| Node` | `undefined` | 标签, 给开关取名 |
+| `labelPosition` | `'start' \| 'end'` | `'start'` | 标签的哪一边是 阅读方向 |
+| `checked` | `boolean` | `false` | 开关是否启动 |
+| `disabled` | `boolean` | `false` | 开关是否开始被禁用 |
+| `icon` | `string` | 支票 | 选中的控点中的图标,作为 SVG 标记; `'none'` 没有图标 |
+| `unselectedIcon` | `string` | `undefined` | 未选中的控点中的图标,然后会增长到 24dp |
+| `supportingText` | `string` | `undefined` | 标签下文字,与开关链接 `aria-describedby` |
+| `error` | `boolean` | `false` | 错误状态: 错误大纲和 `aria-invalid`,有或无支持文本 |
+| `name` | `string` | `undefined` | 输入的名称,用于表格 |
+| `value` | `string` | `'on'` | 打开时提交的值 |
+| `required` | `boolean` | `false` | 表格是否需要打开 |
+| `ariaLabel` | `string` | `undefined` | 在没有可见标签时可访问名称 |
+| `controlLabelOnly` | `boolean` | `false` | 点数 `ariaLabel` 单是输入,不是包装 |
+| `class` | `string` | `undefined` | 补充CSS类 |
+| `prefix` | `string` | `'mtrl'` | CSS 类名称的前缀 |
 
-### Methods
+### 方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `check()` / `uncheck()` / `toggle()` | none | `SwitchComponent` | Changes the state, and emits `change` when the state changes |
-| `isChecked()` | none | `boolean` | Whether the switch is on |
-| `getValue()` | none | `boolean` | The on state |
-| `setValue(value)` | `value: boolean \| string` | `SwitchComponent` | Turns it on or off; the strings `'true'` and `'1'` turn it on |
-| `getValueAttribute()` / `setValueAttribute(value)` | `value: string` | `string` / `SwitchComponent` | The input's `value` attribute |
-| `getLabel()` / `setLabel(text)` | `text: string` | `string` / `SwitchComponent` | The label |
-| `setSupportingText(text, isError?)` | `text: string, isError?: boolean` | `SwitchComponent` | The supporting text, and the error state with it |
-| `removeSupportingText()` | none | `SwitchComponent` | Removes the supporting text |
-| `enable()` / `disable()` | none | `SwitchComponent` | The disabled state |
-| `on(event, handler)` / `off(event, handler)` | `event: string, handler: Function` | `SwitchComponent` | Adds or removes a listener |
-| `destroy()` | none | `void` | Removes the switch |
+| `check()` / `uncheck()` / `toggle()` | 无 | `SwitchComponent` | 改变状态,并释放 `change` 当状态发生变化时 |
+| `isChecked()` | 无 | `boolean` | 开关是否打开 |
+| `getValue()` | 无 | `boolean` | 州内 |
+| `setValue(value)` | `value: boolean \| string` | `SwitchComponent` | 打开或关闭; 字符串 `'true'` 和 `'1'` 打开它 |
+| `getValueAttribute()` / `setValueAttribute(value)` | `value: string` | `string` / `SwitchComponent` | 输入的 `value` 属性 |
+| `getLabel()` / `setLabel(text)` | `text: string` | `string` / `SwitchComponent` | 标签 |
+| `setSupportingText(text, isError?)` | `text: string, isError?: boolean` | `SwitchComponent` | 支持文本, 错误为它 |
+| `removeSupportingText()` | 无 | `SwitchComponent` | 删除支持文本 |
+| `enable()` / `disable()` | 无 | `SwitchComponent` | 残疾状态 |
+| `on(event, handler)` / `off(event, handler)` | `event: string, handler: Function` | `SwitchComponent` | 添加或删除一个听众 |
+| `destroy()` | 无 | `void` | 删除开关 |
 
-### Events
+### 事件
 
-| Event | Description | Data |
+| 事件 | 说明 | 数据 |
 |-------|-------------|------|
-| `change` | The state changed | `{ checked, value, valueAttribute, nativeEvent? }` |
-| `focus` / `blur` | The switch gained or lost focus | `FocusEvent` |
+| `change` | 州变了 | `{ checked, value, valueAttribute, nativeEvent? }` |
+| `focus` / `blur` | 开关获得或失去焦点 | `FocusEvent` |
 
-`value` is the boolean, the same as `getValue()`. `valueAttribute` is the input's `value` attribute, submitted with a form. `nativeEvent` is there when the user toggled it, not for the methods. The web component's
-`change` carries `{ checked, value, valueAttribute }`.
+`value` 布尔,与 `getValue()`. `valueAttribute` 是输入的 `value` 属性,随表格提交。 `nativeEvent` 用户切换时是那里, 而不是方法。 web 组件是 `change` 携带 `{ checked, value, valueAttribute }`.
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
 ```css
 .mtrl-switch { }                  /* the root */
@@ -116,18 +109,18 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 .mtrl-switch__thumb-icon, .mtrl-switch__thumb-icon--unselected { }
 ```
 
-## Measurements
+## 尺寸规格
 
-From the m3.material.io switch specs, then Compose's `SwitchTokens`.
+由m3.material.io切换光谱,再由作曲取出 `SwitchTokens`.
 
-| Attribute | Value |
+| 属性 | 值 |
 |-----------|-------|
-| Track | 52 × 32dp, fully rounded, a 2dp outline |
-| Handle | 16dp off, 24dp on or with an icon, 28dp pressed |
-| Icons | 16dp; `on-primary-container` when on, `surface-container-highest` when off |
-| Off | `surface-container-highest` track, `outline` outline and handle |
-| On | `primary` track, `on-primary` handle |
-| Interaction | The handle turns `on-surface-variant` (off) or `primary-container` (on) on hover, focus and press, over a 40dp state layer |
-| Disabled | Track `on-surface` 12%, handle `on-surface` 38%; when on, a `surface` handle |
-| Label | `on-surface` |
-| Motion | The handle moves and resizes on the fast spatial spring |
+| 音轨 | 52 × 32dp, fully rounded, a 2dp outline |
+| 处理 | 关闭16dp, 打开或带有图标的24dp, 28dp按住 |
+| 图标 | 16dp; `on-primary-container` 当在, `surface-container-highest` 关闭时 |
+| 关闭 | `surface-container-highest` 轨道, `outline` 大纲和处理 |
+| On | `primary` 轨道, `on-primary` 手柄 |
+| 互动 | 手柄转了 `on-surface-variant` (关闭)或 `primary-container` (上)悬浮,聚焦和按压,超过40dp状态层 |
+| 已禁用 | 音轨 `on-surface` 12%, handle `on-surface` 38%; when on, a `surface` 手柄 |
+| 标签 | `on-surface` |
+| 动议 | 手柄在快空间弹簧上移动并调整大小 |

@@ -21,11 +21,11 @@
     "word": { "role": "status", "name": "New" }
   },
   "keyboard": {
-    "text": "A badge has no keys. Tab skips it.",
+    "text": "警徽没有钥匙,Tab跳过它。",
     "rows": []
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. A large badge is a status with no name: its label is the text. Above `max`, that text is shortened. A small badge is a status named New notification when its label is a number, or named by its label when that label is not a number. A label of 0 is not in the tree.",
+    "text": "浏览器告诉上面的例子的辅助技术。 屏幕阅读器如何说这是它自己的选择。大的徽章是没有名称的状态:它的标签是文本 。 上面 `max`,该文本被缩短。小徽章是新通知的状态,当其标签为数字时,它的名称是新通知,或者当该标签不是数字时,它以标签命名。0的标签不在树上。",
     "rows": [
       { "part": "Large badge", "role": "status", "name": "None. Its label is the text", "state": "" },
       { "part": "Small badge", "role": "status", "name": "New notification, or its label when that is not a number", "state": "" }
@@ -56,7 +56,7 @@
     ]
   },
   "app": {
-    "text": "Put the badge on the control it describes.",
+    "text": "将徽章放入它描述的控制上.",
     "example": "badge:\n  label: 3",
     "points": [
       "A large badge has no name. Its label is the text, shortened above `max`.",

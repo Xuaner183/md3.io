@@ -37,7 +37,7 @@
         {
           "id": "stop",
           "icon": "add",
-          "text": "Add stop",
+          "text": "添加站点",
           "size": "small"
         }
       ]
@@ -72,7 +72,7 @@
         {
           "id": "compose",
           "icon": "edit",
-          "text": "Compose"
+          "text": "编曲"
         }
       ]
     }
@@ -80,8 +80,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "Its colour style: a container colour, or the colour itself.",
+      "title": "变体",
+      "text": "它的颜色风格:一种容器颜色,或者颜色本身.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -91,7 +91,7 @@
           "content": {
             "template": "element",
             "icon": "edit",
-            "text": "Compose",
+            "text": "编曲",
             "variant": "primary-container"
           }
         },
@@ -101,7 +101,7 @@
           "content": {
             "template": "element",
             "icon": "edit",
-            "text": "Compose",
+            "text": "编曲",
             "variant": "secondary-container"
           }
         },
@@ -111,7 +111,7 @@
           "content": {
             "template": "element",
             "icon": "edit",
-            "text": "Compose",
+            "text": "编曲",
             "variant": "tertiary-container"
           }
         },
@@ -121,7 +121,7 @@
           "content": {
             "template": "element",
             "icon": "edit",
-            "text": "Compose",
+            "text": "编曲",
             "variant": "primary"
           }
         },
@@ -131,7 +131,7 @@
           "content": {
             "template": "element",
             "icon": "edit",
-            "text": "Compose",
+            "text": "编曲",
             "variant": "secondary"
           }
         },
@@ -141,7 +141,7 @@
           "content": {
             "template": "element",
             "icon": "edit",
-            "text": "Compose",
+            "text": "编曲",
             "variant": "tertiary"
           }
         }
@@ -149,8 +149,8 @@
     },
     {
       "key": "size",
-      "title": "Size",
-      "text": "Expressive comes in small, medium and large. Baseline uses its own label style and spacing.",
+      "title": "尺寸",
+      "text": "表达式以中小为主,基线使用自己的标签样式和间隔.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -159,7 +159,7 @@
           "content": {
             "template": "element",
             "icon": "edit",
-            "text": "Compose",
+            "text": "编曲",
             "size": "small"
           }
         },
@@ -168,7 +168,7 @@
           "content": {
             "template": "element",
             "icon": "edit",
-            "text": "Compose",
+            "text": "编曲",
             "size": "medium"
           }
         },
@@ -177,7 +177,7 @@
           "content": {
             "template": "element",
             "icon": "edit",
-            "text": "Compose",
+            "text": "编曲",
             "size": "large"
           }
         },
@@ -187,7 +187,7 @@
           "content": {
             "template": "element",
             "icon": "edit",
-            "text": "Compose",
+            "text": "编曲",
             "size": "baseline"
           }
         }
@@ -195,8 +195,8 @@
     },
     {
       "key": "icon-position",
-      "title": "Icon position",
-      "text": "The icon before the label, or after it.",
+      "title": "图标位置",
+      "text": "标签前的图标,或者在标签后 。",
       "layout": "stage",
       "set": true,
       "values": [
@@ -206,7 +206,7 @@
           "content": {
             "template": "element",
             "icon": "edit",
-            "text": "Compose"
+            "text": "编曲"
           }
         },
         {
@@ -215,7 +215,7 @@
           "content": {
             "template": "element",
             "icon": "arrowForward",
-            "text": "Continue",
+            "text": "继续",
             "iconPosition": "end"
           }
         }

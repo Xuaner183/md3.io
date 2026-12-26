@@ -99,8 +99,8 @@ const coreGroupCrumb = (path: string) => {
   const group = /^\/core\/([a-z-]+)\/[a-z-]+\/$/.exec(path)?.[1];
   return group ? [{ name: componentName(group), path: `/core/${group}/` }] : [];
 };
-const SECTIONS: Record<string, string> = { 'Get started': '/get-started/', Components: '/components/', 'Add-ons': '/addons/', Core: '/core/', Styles: '/styles/' };
-const author = { '@type': 'Organization', name: 'Floor IO', url: 'https://floor.io' };
+const SECTIONS: Record<string, string> = { '快速入门': '/get-started/', Components: '/components/', '扩展组件': '/addons/', Core: '/core/', Styles: '/styles/' };
+const author = { '@type': 'Organization', name: '一层一楼', url: 'https://floor.io' };
 /**
  * A page's structured data: on the home page mtrl itself and the site, with the search
  * that /?q= opens; elsewhere the trail Home → section → page. `name` is the page's own
@@ -123,12 +123,12 @@ export function structuredData(path: string, name: string, description: string, 
   const sectionPath = SECTIONS[section];
   // A page outside the sections (Privacy) is one step from home: Home, then the page.
   const trail = sectionPath
-    ? [{ name: 'Home', path: '/' }, { name: section, path: sectionPath },
-      ...path !== frameworksPath && path.startsWith(frameworksPath) ? [{ name: 'Frameworks', path: frameworksPath }] : [],
+    ? [{ name: '首页', path: '/' }, { name: section, path: sectionPath },
+      ...path !== frameworksPath && path.startsWith(frameworksPath) ? [{ name: '框架', path: frameworksPath }] : [],
       // A Core page in a group: the group's overview between (/core/architecture/factory/: Architecture).
       ...coreGroupCrumb(path),
       ...path === sectionPath ? [] : [{ name, path }]]
-    : [{ name: 'Home', path: '/' }, { name, path }];
+    : [{ name: '首页', path: '/' }, { name, path }];
   const breadcrumbs = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: trail.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: SITE + item.path })),
@@ -138,8 +138,8 @@ export function structuredData(path: string, name: string, description: string, 
   const framework = path !== frameworksPath && path.startsWith(frameworksPath) ? name : null;
   const date = (value?: string) => value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined;
   return [breadcrumbs, {
-    '@context': 'https://schema.org', '@type': 'TechArticle', headline: framework ? `${framework} components for Material Design 3 Expressive` : name,
-    description, url: SITE + path, mainEntityOfPage: SITE + path, inLanguage: 'en',
+    '@context': 'https://schema.org', '@type': 'TechArticle', headline: framework ? `${framework} 组件 – Material Design 3 Expressive` : name,
+    description, url: SITE + path, mainEntityOfPage: SITE + path, inLanguage: 'zh-CN',
     datePublished: date(article.created), dateModified: date(article.updated ?? article.created), author, publisher: author,
     about: [{ '@type': 'Thing', name: 'Material Design 3 Expressive' }, ...framework ? [{ '@type': 'Thing', name: framework }] : []],
     isPartOf: { '@type': 'WebSite', name: 'md3.io', url: SITE },
@@ -158,17 +158,17 @@ export const jsonForScript = (value: unknown): string =>
  */
 export function documentTitle(path: string, name: string): string {
   // No site name in titles (the owner, 2026-12-06): search results show it already, from og:site_name and WebSite.
-  if (path === '/') return 'The Material Component Library';
-  if (path === '/components/') return 'All Material 3 Expressive components for the web';
-  if (path === '/core/') return 'Material Design 3 for the web: core';
+  if (path === '/') return 'Material 组件库';
+  if (path === '/components/') return 'Material 3 Expressive Web 组件一览';
+  if (path === '/core/') return 'Web 版 Material Design 3: core';
   const tab = /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.exec(path)?.[1];
   const component = name.replace(/: (Develop|Accessibility)$/, '');
-  if (tab === 'develop') return `${component} API and examples – Material Design 3`;
-  if (tab === 'accessibility') return `${component} accessibility – Material Design 3`;
-  if (/^\/components\/[a-z-]+\/$/.test(path)) return `${component} – Material 3 Expressive web component`;
+  if (tab === 'develop') return `${component} API 与示例 – Material Design 3`;
+  if (tab === 'accessibility') return `${component} – Material Design 3`;
+  if (/^\/components\/[a-z-]+\/$/.test(path)) return `${component} – Material 3 Expressive Web 组件`;
   // A framework guide ties its framework to Material Design 3 Expressive (the owner, 2026-12-03); the other
-  // guides, under /core/, /styles/ and /get-started/, name Material Design 3 for the web.
-  if (path.startsWith(frameworksPath) && /^[a-z]+\/$/.test(path.slice(frameworksPath.length))) return `${name} components for Material Design 3 Expressive`;
-  if (/^\/(?:core|styles|get-started)\/(?:[a-z0-9-]+\/)+$/.test(path)) return `${name} – Material Design 3 for the web`;
+  // guides, under /core/, /styles/ and /get-started/, name Web 版 Material Design 3.
+  if (path.startsWith(frameworksPath) && /^[a-z]+\/$/.test(path.slice(frameworksPath.length))) return `${name} 组件 – Material Design 3 Expressive`;
+  if (/^\/(?:core|styles|get-started)\/(?:[a-z0-9-]+\/)+$/.test(path)) return `${name} – Web 版 Material Design 3`;
   return name;
 }

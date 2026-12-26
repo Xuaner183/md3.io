@@ -34,14 +34,14 @@ const roleCard = (style: TypeStyle, text: string) => card(
 );
 
 const SECTIONS = [
-  { id: 'display-headline-and-title', title: 'Display, headline and title', lead: 'Large, short text: a hero number, a page or dialog heading, an app bar or card title.', roles: /^(display|headline|title)-/, text: () => 'Aa' },
-  { id: 'body-and-label', title: 'Body and label', lead: 'Running text, and the text of buttons, chips, tabs and navigation.', roles: /^(body|label)-/, text: (role: string) => role.startsWith('body') ? 'The quick brown fox jumps over the lazy dog' : 'Save changes' },
+  { id: 'display-headline-and-title', title: '显示、 标题和标题', lead: 'Large, short text: a hero number, a page or dialog heading, an app bar or card title.', roles: /^(display|headline|title)-/, text: () => 'Aa' },
+  { id: 'body-and-label', title: '体型和标签', lead: 'Running text, and the text of buttons, chips, tabs and navigation.', roles: /^(body|label)-/, text: (role: string) => role.startsWith('body') ? 'The quick brown fox jumps over the lazy dog' : 'Save changes' },
 ];
 
 export function typographyPage(): { html: string; toc: ContentsItem[] } {
   const sections = SECTIONS.map(section => ({ id: section.id, title: section.title,
     html: `<p>${section.lead}</p><div class="docs-grid type-grid">${typescale.filter(style => section.roles.test(style.role)).map(style => roleCard(style, section.text(style.role))).join('')}</div>` }));
-  if (fontWeights.length) sections.push({ id: 'font-weights', title: 'Font weights',
+  if (fontWeights.length) sections.push({ id: 'font-weights', title: '字体权重',
     html: `<p>The scale uses regular (400) and medium (500); the other weights are utility classes for emphasis.</p><div class="docs-grid type-grid">${fontWeights.map(({ name, weight }) => card(label(name),
       `<span class="type-card__sample" style="font-family:Roboto, sans-serif;font-size:45px;line-height:52px;font-weight:${escape(weight)}">Aa</span>`, escape(weight), [], `mtrl-font-${name}`)).join('')}</div>` });
   const intro = `<p>The Material 3 type scale has five roles in three sizes. Each card shows a role as <code>material</code> ${escape(mtrlVersion)} ships it: size / line height in px, weight and tracking, the components that use it, and its utility class. The values are read from <code>material</code>'s compiled CSS.</p>`

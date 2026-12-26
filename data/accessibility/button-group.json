@@ -15,12 +15,12 @@
           "ariaLabel": "Period",
           "buttons": [
             {
-              "text": "Day",
+              "text": "天数",
               "value": "day",
               "selected": true
             },
             {
-              "text": "Week",
+              "text": "周数",
               "value": "week"
             }
           ]
@@ -33,11 +33,11 @@
           "ariaLabel": "Formatting",
           "buttons": [
             {
-              "text": "Bold",
+              "text": "粗体",
               "value": "bold"
             },
             {
-              "text": "Italic",
+              "text": "斜体",
               "value": "italic"
             }
           ]
@@ -104,7 +104,7 @@
     }
   },
   "keyboard": {
-    "text": "Tab reaches every button. Try a single choice and a group where several choices can stay selected.",
+    "text": "Tab 到达每个按钮。 尝试一个选择和一个组合, 多个选择可以保留 。",
     "rows": [
       {
         "on": "Buttons",
@@ -327,7 +327,7 @@
     ]
   },
   "focus": {
-    "text": "Focus follows the buttons' order in both reading directions. Tab does not reach the group itself. The ring is 3px, 2px away from the button.",
+    "text": "焦点遵循按钮在两个读取方向上的顺序。 Tab 无法到达组本身。 环是 3px, 2px 离按钮很远 。",
     "ring": {
       "part": "day",
       "width": "3px",
@@ -348,12 +348,12 @@
               "ariaLabel": "Period",
               "buttons": [
                 {
-                  "text": "Day",
+                  "text": "天数",
                   "value": "day",
                   "selected": true
                 },
                 {
-                  "text": "Week",
+                  "text": "周数",
                   "value": "week"
                 }
               ]
@@ -376,12 +376,12 @@
               "ariaLabel": "Period",
               "buttons": [
                 {
-                  "text": "Day",
+                  "text": "天数",
                   "value": "day",
                   "selected": true
                 },
                 {
-                  "text": "Week",
+                  "text": "周数",
                   "value": "week"
                 }
               ]
@@ -393,7 +393,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "Group",
@@ -434,7 +434,7 @@
     ]
   },
   "targets": {
-    "text": "The extra-small and compact buttons can be pressed over at least 48 by 48px, beyond their 32px visible height. Standard and connected groups keep that target height.",
+    "text": "外小而紧凑的按钮可以被至少48乘以48px,超过其32px可看见的高度. Standard and connect groups keep that target high.",
     "least": 48,
     "figures": [
       {
@@ -450,12 +450,12 @@
               "ariaLabel": "Period",
               "buttons": [
                 {
-                  "text": "Day",
+                  "text": "天数",
                   "value": "day",
                   "selected": true
                 },
                 {
-                  "text": "Week",
+                  "text": "周数",
                   "value": "week"
                 }
               ],
@@ -478,12 +478,12 @@
               "ariaLabel": "Period",
               "buttons": [
                 {
-                  "text": "Day",
+                  "text": "天数",
                   "value": "day",
                   "selected": true
                 },
                 {
-                  "text": "Week",
+                  "text": "周数",
                   "value": "week"
                 }
               ],
@@ -506,12 +506,12 @@
               "ariaLabel": "Period",
               "buttons": [
                 {
-                  "text": "Day",
+                  "text": "天数",
                   "value": "day",
                   "selected": true
                 },
                 {
-                  "text": "Week",
+                  "text": "周数",
                   "value": "week"
                 }
               ],
@@ -609,7 +609,7 @@
     ]
   },
   "app": {
-    "text": "Name the group for the choices it holds, and each button for its action.",
+    "text": "指定小组的选项, 以及每个按钮的动作 。",
     "example": "button-group:\n  kind: connected\n  selection: single\n  required: true\n  variant: tonal\n  ariaLabel: Period\n  buttons:\n    - { text: Day, value: day, selected: true }\n    - { text: Week, value: week }\n    - { text: Month, value: month }",
     "points": [
       "Give icon-only buttons `ariaLabel`. Missing names do not raise a warning.",

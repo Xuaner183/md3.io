@@ -21,16 +21,16 @@ interface TimeSet {
  * "Add title" screen and is not part of the picker.
  */
 const timeSets: Record<string, TimeSet> = {
-  'event-time': { name: 'Event time', title: 'Select time', value: '07:00' },
-  'evening-event': { name: 'Evening event', title: 'Select time', value: '20:00' },
+  'event-time': { name: '活动时间', title: '选择时间', value: '07:00' },
+  'evening-event': { name: '晚间活动', title: '选择时间', value: '20:00' },
   // Hour 9 is ours. The figure's hour field is empty; the minute is 00 and the period is AM.
-  'typed-time': { name: 'Typed time', title: 'Enter time', value: '09:00' },
+  'typed-time': { name: '输入时间', title: '输入时间', value: '09:00' },
 };
 
 const timeSet = (state: ComponentState): TimeSet | undefined => timeSets[string(state, 'timeSet')];
 
 const timeSetControl = {
-  ...choose('timeSet', 'Time picker', ['default', 'event-time', 'evening-event', 'typed-time'], 'default', 'select'),
+  ...choose('timeSet', '时间选择器', ['default', 'event-time', 'evening-event', 'typed-time'], 'default', 'select'),
   labels: { default: 'Default', 'event-time': 'Event time', 'evening-event': 'Evening event', 'typed-time': 'Typed time' },
 };
 
@@ -40,31 +40,31 @@ const source = 'https://m3.material.io/components/time-pickers/guidelines';
 
 const timepickerScenarios: readonly Scenario[] = [
   {
-    id: 'event-time', name: 'Event time', source,
+    id: 'event-time', name: '活动时间', source,
     description: 'Select time, 07:00 AM, on the 12-hour dial.',
     options: { timeSet: 'event-time' },
   },
   {
-    id: 'evening-event', name: 'Evening event', source,
+    id: 'evening-event', name: '晚间活动', source,
     description: 'Select time, 20:00, on the 24-hour dial.',
     options: { timeSet: 'evening-event', format: '24h' },
   },
   {
-    id: 'typed-time', name: 'Typed time', source,
-    description: 'Enter time, with 9:00 AM in the hour and minute fields.',
+    id: 'typed-time', name: '输入时间', source,
+    description: '进入时间,上午9点在小时和分钟的球场。',
     options: { timeSet: 'typed-time', type: 'input' },
   },
 ];
 
 export const timePickerComponent = {
-  group: 'Selection & input', name: 'Time pickers', factory: 'createTimePicker', variable: 'timePicker',
-  description: 'Choose a time on scroll fields, a dial or the keyboard, in the page or in a dialog. Try clock formats, orientation, and precision.',
-  summary: 'Time entry on scroll fields, a dial or the keyboard.', styles: ['progress', 'button', 'timepicker'],
+  group: 'Selection & input', name: '时间选择器', factory: 'createTimePicker', variable: 'timePicker',
+  description: '在滚动字段、拨号或键盘、页面或对话框中选择时间。请尝试时钟格式、方向和精确度。',
+  summary: '滚动字段、拨号或键盘上的时间输入。', styles: ['progress', 'button', 'timepicker'],
   scenarios: timepickerScenarios,
   controls: [
-    ...section('Appearance', [choose('type', 'Variant', ['dial', 'scroll', 'input'], 'dial'), toggle('inline', 'Inline'), choose('format', 'Clock format', ['12h', '24h'], '12h'), choose('orientation', 'Orientation', ['vertical', 'horizontal'], 'vertical')]),
-    ...section('Content', [timeSetControl, { ...text('title', 'Title', 'Select time'), ...gated }, { ...text('value', 'Time', '09:30'), kind: 'time', ...gated }]),
-    ...section('Behavior', [toggle('showSeconds', 'Show seconds'), choose('minuteStep', 'Minute step', ['1', '5', '15'], '1'), toggle('bounded', 'Limit times'), { ...text('minTime', 'Earliest time', '09:00'), kind: 'time', enabledWhen: 'bounded' }, { ...text('maxTime', 'Latest time', '17:30'), kind: 'time', enabledWhen: 'bounded' }]),
+    ...section('外观', [choose('type', '变体', ['dial', 'scroll', 'input'], 'dial'), toggle('inline', '内入'), choose('format', '时钟格式', ['12h', '24h'], '12h'), choose('orientation', '方向', ['vertical', 'horizontal'], 'vertical')]),
+    ...section('内容', [timeSetControl, { ...text('title', '标题', 'Select time'), ...gated }, { ...text('value', '时间', '09:30'), kind: 'time', ...gated }]),
+    ...section('行为', [toggle('showSeconds', '显示秒'), choose('minuteStep', '分钟步骤', ['1', '5', '15'], '1'), toggle('bounded', '限制时间'), { ...text('minTime', '最难熬的时间', '09:00'), kind: 'time', enabledWhen: 'bounded' }, { ...text('maxTime', '最近时间', '17:30'), kind: 'time', enabledWhen: 'bounded' }]),
   ],
   config: (state: ComponentState): TimePickerConfig => {
     const named = timeSet(state);

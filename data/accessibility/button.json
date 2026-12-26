@@ -6,9 +6,9 @@
     "content": {
       "template": "element-row",
       "elements": [
-        { "id": "save", "text": "Save" },
-        { "id": "delete", "text": "Delete", "disabled": true },
-        { "id": "follow", "text": "Follow", "toggle": true }
+        { "id": "save", "text": "保存" },
+        { "id": "delete", "text": "删除", "disabled": true },
+        { "id": "follow", "text": "跟随", "toggle": true }
       ]
     }
   },
@@ -23,7 +23,7 @@
     }
   },
   "keyboard": {
-    "text": "Tab skips disabled buttons. Try an action and a toggle here.",
+    "text": "Tab 跳过已禁用按钮。在此尝试一个动作和切换 。",
     "rows": [
       {
         "on": "Buttons",
@@ -82,7 +82,7 @@
     ]
   },
   "focus": {
-    "text": "Focus follows the buttons' order in both reading directions. The ring is 3px, 2px away from the button.",
+    "text": "焦点遵循按钮在两个读取方向的顺序,环为3px,2px离按钮很远.",
     "ring": { "part": "save", "width": "3px", "offset": "2px" },
     "figures": [
       {
@@ -90,8 +90,8 @@
         "dir": "ltr",
         "set": {
           "elements": [
-            { "id": "save", "text": "Save" },
-            { "id": "follow", "text": "Follow", "toggle": true }
+            { "id": "save", "text": "保存" },
+            { "id": "follow", "text": "跟随", "toggle": true }
           ]
         },
         "stops": 2
@@ -101,8 +101,8 @@
         "dir": "rtl",
         "set": {
           "elements": [
-            { "id": "save", "text": "Save" },
-            { "id": "follow", "text": "Follow", "toggle": true }
+            { "id": "save", "text": "保存" },
+            { "id": "follow", "text": "跟随", "toggle": true }
           ]
         },
         "stops": 2
@@ -110,7 +110,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       { "part": "Button", "role": "button", "name": "Its text, or `ariaLabel`", "state": "" },
       { "part": "Disabled button", "role": "button", "name": "Its text, or `ariaLabel`", "state": "Disabled, with `disabled`" },
@@ -124,7 +124,7 @@
     ]
   },
   "targets": {
-    "text": "The extra-small and small buttons can be pressed over at least 48 by 48px. Their visible heights are 32px and 40px. Round and square have the same target here.",
+    "text": "外小和外小的按钮至少可以被48px按下48个,它们的可见高为32px和40px. 圆和正方在此有相同的目标.",
     "least": 48,
     "figures": [
       {
@@ -163,7 +163,7 @@
     ]
   },
   "app": {
-    "text": "Name the action. Give `ariaLabel` when there is an icon and no visible label.",
+    "text": "行动名称,给 `ariaLabel` 当有图标和没有可见标签时。",
     "example": "button:\n  icon: addIcon\n  ariaLabel: Add to cart\n  on click: addToCart()",
     "points": [
       "Set `disabled` while an action is unavailable. The button leaves the tab order and its handlers are not called.",

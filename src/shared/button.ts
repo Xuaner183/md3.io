@@ -23,7 +23,7 @@ export interface ButtonState {
   mode: 'light' | 'dark';
   contrast?: ThemeContrast;
 }
-export const defaults: ButtonState = { variant: 'filled', size: 's', shape: 'round', text: 'Button', icon: 'none', disabled: false, toggle: false, selected: false, theme: 'baseline', mode: 'light' };
+export const defaults: ButtonState = { variant: 'filled', size: 's', shape: 'round', text: '按钮', icon: 'none', disabled: false, toggle: false, selected: false, theme: 'baseline', mode: 'light' };
 export function normalizeState(value: unknown): ButtonState {
   const raw = value && typeof value === 'object' ? value as Record<string, unknown> : {};
   const toggle = raw.toggle === true;

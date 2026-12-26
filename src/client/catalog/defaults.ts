@@ -13,18 +13,18 @@ import send from '../../../icons/send.svg' with { type: 'text' };
 import download from '../../../icons/download.svg' with { type: 'text' };
 
 export const dialogDefaults: DialogConfig = {
-  title: 'Save your changes?', subtitle: '', content: '<p>Keep your changes before leaving this view.</p>', ariaLabel: 'Save your changes?',
+  title: '保存您的更改吗 ?', subtitle: '', content: '<p>Keep your changes before leaving this view.</p>', ariaLabel: '保存您的更改吗 ?',
   size: 'small', animation: 'scale', divider: false, open: false, closeButton: true, closeOnOverlayClick: true, closeOnEscape: true, footerAlignment: 'right',
-  buttons: [{ text: 'Cancel', variant: 'text', closeDialog: true }, { text: 'Save', variant: 'filled', closeDialog: true }],
+  buttons: [{ text: '取消', variant: 'text', closeDialog: true }, { text: '保存', variant: 'filled', closeDialog: true }],
 };
 
 export const menuDefaults: Omit<MenuConfig, 'opener'> = {
   variant: 'vertical', color: 'standard', position: 'bottom-start', dense: false, closeOnSelect: true,
   items: [
-    { id: 'save', text: 'Save', icon: bookmark.trim() },
-    { id: 'share', text: 'Share', icon: send.trim() },
+    { id: 'save', text: '保存', icon: bookmark.trim() },
+    { id: 'share', text: '份额', icon: send.trim() },
     { type: 'divider' },
-    { id: 'download', text: 'Download', disabled: false, icon: download.trim() },
+    { id: 'download', text: '下载', disabled: false, icon: download.trim() },
   ],
 };
 
@@ -33,10 +33,10 @@ export const snackbarDefaults: SnackbarConfig = {
 };
 
 export const tooltipDefaults: TooltipConfig = {
-  text: 'Save to favorites', variant: 'default', position: 'bottom', visible: false, showDelay: 300, hideDelay: 100, showOnFocus: true, showOnHover: true,
+  text: '保存到最爱', variant: 'default', position: 'bottom', visible: false, showDelay: 300, hideDelay: 100, showOnFocus: true, showOnHover: true,
 };
 
 export const timepickerDefaults: TimePickerConfig = {
   type: 'dial', format: '12h', orientation: 'vertical',
-  title: 'Select time', value: '09:30', showSeconds: false, minuteStep: 1, name: 'time',
+  title: '选择时间', value: '09:30', showSeconds: false, minuteStep: 1, name: 'time',
 };

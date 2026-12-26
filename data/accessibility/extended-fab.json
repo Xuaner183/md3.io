@@ -8,12 +8,12 @@
       "elements": [
         {
           "id": "compose",
-          "text": "Compose",
+          "text": "编曲",
           "icon": "edit"
         },
         {
           "id": "stop",
-          "text": "Add stop",
+          "text": "添加站点",
           "icon": "add",
           "collapseOnScroll": true
         }
@@ -62,7 +62,7 @@
     }
   },
   "keyboard": {
-    "text": "Try an expanded button and one that shrinks as the page scrolls. Both keep their names when the label is hidden.",
+    "text": "尝试一个扩展的按钮, 以及一个缩放为页面滚动的按钮。当标签被隐藏时, 两者都保留自己的名字 。",
     "rows": [
       {
         "on": "Buttons",
@@ -157,7 +157,7 @@
     ]
   },
   "focus": {
-    "text": "Focus follows the buttons’ order in both reading directions. Tab still reaches each button once when one collapses. The ring is 3px, 2px away from the button.",
+    "text": "焦点遵循按钮在读取方向的顺序。当一个按钮崩溃时, Tab 仍然会按下每个按钮。 环是 3px, 2px 离按钮很远 。",
     "ring": {
       "part": "compose",
       "width": "3px",
@@ -179,7 +179,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The hidden label still names a collapsed button.",
+    "text": "浏览器告诉上面示例的辅助技术。 屏幕阅读器如何说这是它自己的选择。 隐藏的标签仍然给一个崩溃的按钮命名 。",
     "rows": [
       {
         "part": "Expanded button",
@@ -215,7 +215,7 @@
     ]
   },
   "targets": {
-    "text": "The small button can be pressed over at least 48 by 48px. Collapsed, it is 56px wide; expanded, it widens with the label.",
+    "text": "小按钮至少可以被48px按下48. 折叠后,宽为56px; 扩展后,随标签而拓宽.",
     "least": 56,
     "figures": [
       {
@@ -224,7 +224,7 @@
           "elements": [
             {
               "id": "compose",
-              "text": "Compose",
+              "text": "编曲",
               "icon": "edit",
               "size": "small"
             }
@@ -288,7 +288,7 @@
     ]
   },
   "app": {
-    "text": "Keep the label to one or two words, and use `ariaLabel` when it needs context.",
+    "text": "标签保留到一到两个字,并使用 `ariaLabel` 当它需要背景。",
     "example": "extended-fab:\n  icon: editIcon\n  text: Compose\n  on click: createItem()",
     "points": [
       "The label stays on one line and is cut off with an ellipsis beyond 280px.",

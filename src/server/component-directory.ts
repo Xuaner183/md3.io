@@ -2,11 +2,11 @@ import type { ComponentSlug } from '../shared/components';
 
 // Family labels follow https://m3.material.io/components (read 2026-11-30). Their members use md3.io slugs.
 const families = [
-  { id: 'buttons', name: 'Buttons', slugs: ['button-group', 'button', 'extended-fab', 'fab-menu', 'fab', 'icon-button', 'segmented-button', 'split-button'] },
-  { id: 'date-time-pickers', name: 'Date & time pickers', slugs: ['datepicker', 'timepicker'] },
-  { id: 'loading-progress', name: 'Loading & progress', slugs: ['loading-indicator', 'progress'] },
-  { id: 'navigation', name: 'Navigation', slugs: ['navigation-drawer', 'navigation-bar', 'navigation-rail'] },
-  { id: 'sheets', name: 'Sheets', slugs: ['bottom-sheet', 'side-sheet'] },
+  { id: 'buttons', name: '按钮', slugs: ['button-group', 'button', 'extended-fab', 'fab-menu', 'fab', 'icon-button', 'segmented-button', 'split-button'] },
+  { id: 'date-time-pickers', name: '时间拾取器( T)', slugs: ['datepicker', 'timepicker'] },
+  { id: 'loading-progress', name: '正在装入进度( P)', slugs: ['loading-indicator', 'progress'] },
+  { id: 'navigation', name: '导航', slugs: ['navigation-drawer', 'navigation-bar', 'navigation-rail'] },
+  { id: 'sheets', name: '工作表', slugs: ['bottom-sheet', 'side-sheet'] },
 ] as const satisfies readonly { id: string; name: string; slugs: readonly ComponentSlug[] }[];
 
 const familyBySlug = new Map<string, (typeof families)[number]>(
@@ -26,6 +26,6 @@ export function componentDirectory<T extends { slug: string; name: string; href:
   const others = sorted.filter(item => !componentFamilyOf(item.slug));
   return {
     entries: [...sections, ...others].sort(byName),
-    sections: [...sections, { id: 'other', name: 'All other components', items: others }],
+    sections: [...sections, { id: 'other', name: '所有其他构成部分', items: others }],
   };
 }

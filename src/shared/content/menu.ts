@@ -21,56 +21,56 @@ interface MenuSet {
  */
 const menuSets: Record<string, MenuSet> = {
   'link-context': {
-    name: 'Link context',
+    name: '链接背景',
     items: [
-      { id: 'new-window', text: 'Open in new window', icon: symbols.openInNew },
-      { id: 'save-link', text: 'Save link as', icon: symbols.save },
-      { id: 'copy-address', text: 'Copy address', icon: symbols.contentCopy },
-      { id: 'inspect', text: 'Inspect', icon: symbols.search },
+      { id: 'new-window', text: '在新窗口中打开', icon: symbols.openInNew },
+      { id: 'save-link', text: '链接另存为', icon: symbols.save },
+      { id: 'copy-address', text: '复制地址', icon: symbols.contentCopy },
+      { id: 'inspect', text: '检查', icon: symbols.search },
     ],
   },
   'text-actions': {
-    name: 'Text actions',
+    name: '文本动作',
     items: [
-      { id: 'undo', text: 'Undo', icon: symbols.undo },
-      { id: 'redo', text: 'Redo', icon: symbols.redo, disabled: true },
+      { id: 'undo', text: '撤销', icon: symbols.undo },
+      { id: 'redo', text: '重做( R)', icon: symbols.redo, disabled: true },
       { type: 'divider' },
-      { id: 'cut', text: 'Cut', icon: symbols.contentCut },
-      { id: 'copy', text: 'Copy', icon: symbols.contentCopy },
-      { id: 'paste', text: 'Paste', icon: symbols.contentPaste },
+      { id: 'cut', text: '剪切( E)', icon: symbols.contentCut },
+      { id: 'copy', text: '复制', icon: symbols.contentCopy },
+      { id: 'paste', text: '粘贴', icon: symbols.contentPaste },
     ],
   },
   'file-actions': {
-    name: 'File actions',
+    name: '文件动作',
     selected: 'offline',
     items: [
-      { id: 'open', text: 'Open', icon: symbols.folderOpen },
-      { id: 'make-copy', text: 'Make a copy', icon: symbols.contentCopy },
-      { id: 'create', text: 'Create', icon: symbols.edit, hasSubmenu: true, submenu: [
-        { id: 'document', text: 'Document' },
-        { id: 'image', text: 'Image' },
-        { id: 'slides', text: 'Slides' },
+      { id: 'open', text: '打开', icon: symbols.folderOpen },
+      { id: 'make-copy', text: '复制一个', icon: symbols.contentCopy },
+      { id: 'create', text: '创建', icon: symbols.edit, hasSubmenu: true, submenu: [
+        { id: 'document', text: '文档' },
+        { id: 'image', text: '图像' },
+        { id: 'slides', text: '幻灯片' },
       ] },
-      { id: 'offline', text: 'Offline mode', icon: symbols.check },
-      { id: 'share', text: 'Share', icon: symbols.share, hasSubmenu: true, submenu: [
-        { id: 'link', text: 'Copy link' },
-        { id: 'email', text: 'Email' },
+      { id: 'offline', text: '离线模式', icon: symbols.check },
+      { id: 'share', text: '份额', icon: symbols.share, hasSubmenu: true, submenu: [
+        { id: 'link', text: '复制链接' },
+        { id: 'email', text: '电子邮件' },
       ] },
-      { id: 'download', text: 'Download', icon: symbols.download, hasSubmenu: true, submenu: [
+      { id: 'download', text: '下载', icon: symbols.download, hasSubmenu: true, submenu: [
         { id: 'pdf', text: 'PDF' },
-        { id: 'plain-text', text: 'Plain text' },
+        { id: 'plain-text', text: '纯文本' },
       ] },
     ],
   },
   'dietary-filter': {
-    name: 'Dietary filter',
+    name: '饮食过滤器',
     selected: 'nut-free',
     items: [
       { id: 'gluten-free', text: 'Gluten-free' },
-      { id: 'kosher', text: 'Kosher' },
+      { id: 'kosher', text: '科舍尔' },
       { id: 'nut-free', text: 'Nut-free', icon: symbols.check },
-      { id: 'vegan', text: 'Vegan' },
-      { id: 'vegetarian', text: 'Vegetarian' },
+      { id: 'vegan', text: '维干' },
+      { id: 'vegetarian', text: '植物学家' },
     ],
   },
 };
@@ -90,14 +90,14 @@ const stripIcon = (item: MenuContent, icons: boolean): MenuContent => {
 };
 
 const defaultItems = (state: ComponentState): MenuContent[] => [
-  { id: 'save', text: 'Save', ...(state.icons ? { icon: iconByName('bookmark') } : {}), ...(state.supportingText ? { supportingText: 'Keep for later' } : {}) },
-  { id: 'share', text: 'Share', ...(state.icons ? { icon: iconByName('send') } : {}), ...(state.submenu ? { hasSubmenu: true, submenu: [{ id: 'link', text: 'Copy link' }, { id: 'email', text: 'Email' }] } : {}) },
+  { id: 'save', text: '保存', ...(state.icons ? { icon: iconByName('bookmark') } : {}), ...(state.supportingText ? { supportingText: '以后再用,你先别走' } : {}) },
+  { id: 'share', text: '份额', ...(state.icons ? { icon: iconByName('send') } : {}), ...(state.submenu ? { hasSubmenu: true, submenu: [{ id: 'link', text: '复制链接' }, { id: 'email', text: '电子邮件' }] } : {}) },
   { type: state.variant === 'gap' ? 'gap' : 'divider' },
-  { id: 'download', text: 'Download', disabled: false, ...(state.icons ? { icon: iconByName('download') } : {}) },
+  { id: 'download', text: '下载', disabled: false, ...(state.icons ? { icon: iconByName('download') } : {}) },
 ];
 
 const menuSetControl: Control = {
-  ...choose('menuSet', 'Menu', ['default', 'link-context', 'text-actions', 'file-actions', 'dietary-filter'], 'default', 'select'),
+  ...choose('menuSet', '菜单', ['default', 'link-context', 'text-actions', 'file-actions', 'dietary-filter'], 'default', 'select'),
   labels: { default: 'Default', ...Object.fromEntries(Object.entries(menuSets).map(([id, set]) => [id, set.name])) },
 };
 
@@ -110,37 +110,37 @@ const menuSetControl: Control = {
  */
 const menuScenarios: readonly Scenario[] = [
   {
-    id: 'link-context', name: 'Link context', source: 'https://m3.material.io/components/menus/guidelines',
-    description: 'Acting on a link: open it, save it, copy its address, or inspect it.',
-    options: { menuSet: 'link-context', text: 'Link', variant: 'standard', icons: true, submenu: false },
+    id: 'link-context', name: '链接背景', source: 'https://m3.material.io/components/menus/guidelines',
+    description: '在一个链接上行事:打开,保存,复制地址,或者检查.',
+    options: { menuSet: 'link-context', text: '链接', variant: 'standard', icons: true, submenu: false },
   },
   {
-    id: 'text-actions', name: 'Text actions', source: 'https://m3.material.io/components/menus/guidelines',
-    description: 'Editing text: undo, a disabled redo, then cut, copy and paste.',
-    options: { menuSet: 'text-actions', text: 'Edit', variant: 'standard', icons: true, submenu: false },
+    id: 'text-actions', name: '文本动作', source: 'https://m3.material.io/components/menus/guidelines',
+    description: '编辑文本:撤消,一个已禁用的重做,然后剪接,复制和粘贴.',
+    options: { menuSet: 'text-actions', text: '编辑', variant: 'standard', icons: true, submenu: false },
   },
   {
-    id: 'file-actions', name: 'File actions', source: 'https://m3.material.io/components/menus/guidelines',
-    description: 'A file menu: Open, Make a copy, Create, Offline mode selected, Share and Download.',
-    options: { menuSet: 'file-actions', text: 'File', variant: 'standard', icons: true, submenu: true },
+    id: 'file-actions', name: '文件动作', source: 'https://m3.material.io/components/menus/guidelines',
+    description: '文件菜单:打开,复制,创建,离线模式选中,共享和下载.',
+    options: { menuSet: 'file-actions', text: '文件', variant: 'standard', icons: true, submenu: true },
   },
   {
-    id: 'dietary-filter', name: 'Dietary filter', source: 'https://m3.material.io/components/menus/guidelines',
-    description: 'Choosing a diet, with Nut-free selected and the menu staying open.',
-    options: { menuSet: 'dietary-filter', text: 'Diet', variant: 'vibrant', icons: true, closeOnSelect: false },
+    id: 'dietary-filter', name: '饮食过滤器', source: 'https://m3.material.io/components/menus/guidelines',
+    description: '选择一种饮食,选择无坚果,菜单保持开放.',
+    options: { menuSet: 'dietary-filter', text: '饮食', variant: 'vibrant', icons: true, closeOnSelect: false },
   },
 ];
 
 export const menuComponent = {
-  group: 'Navigation', name: 'Menus', factory: 'createMenu', variable: 'menu',
-  description: 'Open a menu of actions. Try placement, color, supporting text, and submenus.',
-  summary: 'Actions and nested choices on demand.', styles: ['menu', 'button', 'progress'],
+  group: '导航', name: '菜单', factory: 'createMenu', variable: 'menu',
+  description: '打开动作菜单。 尝试放置、 颜色、 支持文本和子菜单 。',
+  summary: '行动和依需要选择。', styles: ['menu', 'button', 'progress'],
   scenarios: menuScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['standard', 'vibrant', 'gap', 'baseline'], 'standard', 'select'), toggle('dense', 'Dense')]),
-    ...section('Layout', [choose('position', 'Position', ['bottom-start', 'bottom-end', 'top-start', 'top-end', 'right-start', 'left-start'], 'bottom-start', 'select')]),
-    ...section('Content', [menuSetControl, text('text', 'Button label', 'Open menu'), toggle('icons', 'Icons', true), toggle('supportingText', 'Supporting text', false, 'itemsDefault'), toggle('submenu', 'Submenu', false, 'itemsDefault')]),
-    ...section('Behavior', [toggle('closeOnSelect', 'Close on selection', true)]),
+    ...section('外观', [choose('variant', '变体', ['standard', 'vibrant', 'gap', 'baseline'], 'standard', 'select'), toggle('dense', '深色')]),
+    ...section('版式', [choose('position', '职位', ['bottom-start', 'bottom-end', 'top-start', 'top-end', 'right-start', 'left-start'], 'bottom-start', 'select')]),
+    ...section('内容', [menuSetControl, text('text', '按钮标签', 'Open menu'), toggle('icons', '图标', true), toggle('supportingText', '辅助文本', false, 'itemsDefault'), toggle('submenu', '子菜单', false, 'itemsDefault')]),
+    ...section('行为', [toggle('closeOnSelect', '关闭选中内容', true)]),
   ],
   config: (state: ComponentState): MenuConfig => {
     const named = menuSet(state);

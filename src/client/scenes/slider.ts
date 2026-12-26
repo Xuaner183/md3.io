@@ -78,7 +78,7 @@ export function createSliderScene(
     const format = (v: number) => (v <= 0 ? 'Muted' : `${v}%`);
     readout.textContent = format(control.getValue());
 
-    const mute = createIconButton({ icon: symbols.volumeOff, ariaLabel: 'Mute call', variant: 'standard' });
+    const mute = createIconButton({ icon: symbols.volumeOff, ariaLabel: '静音呼叫', variant: 'standard' });
     owned.push(mute);
     mute.on('click', () => message('Mute toggled'));
     row.append(readout, mute.element);
@@ -132,8 +132,8 @@ export function createSliderScene(
 
     const actions = document.createElement('div');
     actions.className = 'scene-card__actions';
-    const reset = createButton({ text: 'Reset', variant: 'text' });
-    const apply = createButton({ text: 'Apply', variant: 'filled' });
+    const reset = createButton({ text: '重置( E)', variant: 'text' });
+    const apply = createButton({ text: '应用', variant: 'filled' });
     owned.push(reset, apply);
     reset.on('click', () => message('Filter reset'));
     apply.on('click', () => message(`Applied ${readout.textContent}`));

@@ -4,16 +4,13 @@ updated: 2026-12-14
 status: published
 ---
 
-# Sliders
+# 滑动条
 
-A slider lets people choose a value, or a range of values, along a track: a volume, a
-brightness, a price range. M3 has three: **standard**, **centered** (from a midpoint, for
-values either side of zero) and **range** (two handles). See the
-[M3 sliders guidelines](https://m3.material.io/components/sliders/overview).
+滑动器让人们沿着一个音轨选择一个值,或者一个数值范围:一个音量,亮度,一个价格范围. M3有: **标准**, **居中** (从中点算起,每方值为零)和 **范围** (两个手柄) [M3 sliders guidelines](https://m3.material.io/components/sliders/overview).
 
-## Usage
+## 用法
 
-`input` fires while the value moves, `change` once the interaction ends.
+`input` 值移动时点火, `change` 一旦互动结束。
 
 ```example
 slider:
@@ -22,11 +19,11 @@ slider:
   on change: setSystemVolume(value)
 ```
 
-## Examples
+## 示例
 
 ### Discrete steps
 
-With `step`, the handle snaps to the steps; `ticks` marks each one on the track.
+与 `step`手柄会按到台阶上; `ticks` 标记赛道上的每个。
 
 ```example
 slider:
@@ -40,7 +37,7 @@ slider:
 
 ### Baseline volume
 
-Choose `variant="baseline"` for the Baseline variant. The Size control applies to Expressive sliders.
+选择 `variant="baseline"` 。大小控制适用于表达式滑动器。
 
 <div class="catalog-visual catalog-visual--slider property-stage">
   <div class="property-slider">
@@ -62,7 +59,7 @@ slider:
 
 ### A range
 
-`range` adds a second handle, whose value is `secondValue`. The handles never cross.
+`range` 添加第二个手柄,其价值为 `secondValue`把手永远不能交叉
 
 ```example
 slider:
@@ -76,9 +73,9 @@ slider:
   on change: setPriceRange(value, secondValue)
 ```
 
-### Setting the value
+### 设置值
 
-An action sets the value; out of bounds, it is clamped to `min` or `max`.
+动作设定值; 超出范围,它被夹入 `min` 或 `max`.
 
 ```example
 slider:
@@ -88,133 +85,128 @@ slider:
     set value: 0
 ```
 
-`centered: true` fills the track from its midpoint. `orientation: 'vertical'` stands it up,
-taking its length from its CSS height; `insetIcon` puts an icon inside the track of a standard
-slider at size `M`, `L` or `XL`.
+`centered: true` 填补轨道的中点。 `orientation: 'vertical'` 把它从CSS高度上拉起 `insetIcon` 在标准滑动器的轨迹中以大小放入图标 `M`, `L` 或 `XL`.
 
 ## API
 
 <!-- API: generated from mtrl's types and <m-slider>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `min` | `number` | `0` | Minimum value of the slider |
-| `max` | `number` | `100` | Maximum value of the slider |
-| `value` | `number` | `0` | Initial value of the slider |
-| `secondValue` | `number` | `undefined` | Secondary value for range sliders |
-| `step` | `number` | `1` | Step size for discrete sliders |
-| `disabled` | `boolean` | `false` | Whether the slider is initially disabled |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error'` | `'primary'` | Color variant of the slider |
-| `size` | `'XS' \| 'S' \| 'M' \| 'L' \| 'XL' \| number` | `'XS'` | Size variant (XS=16px, S=24px, M=40px, L=56px, XL=96px, or custom pixels) |
-| `ticks` | `boolean` | `false` | Whether to show tick marks |
-| `tickLabels` | `string[] \| Record<number, string>` | `undefined` | Custom labels for ticks |
-| `valueFormatter` | `function` | `(value) => value.toString()` | Formats the value shown in the label |
-| `showValue` | `boolean` | `true` | Whether to show the current value while dragging |
-| `snapToSteps` | `boolean` | `true` | Whether to snap to steps while dragging |
-| `range` | `boolean` | `false` | Whether the slider is a range slider (two handles) |
-| `centered` | `boolean` | `false` | Whether the slider is centered (active track from center) |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | A vertical slider takes its length from its CSS height |
-| `topToBottom` | `boolean` | `false` | A vertical slider's minimum at the top instead of the bottom |
-| `insetIcon` | `string` | `undefined` | SVG markup for an icon inside the track: standard sliders at M, L and XL |
-| `insetIconAtMin` | `string` | `undefined` | The inset icon shown at the minimum value, such as mute for volume |
-| `label` | `string` | `undefined` | Label text for the slider |
-| `controlLabelOnly` | `boolean` | `false` | Puts `ariaLabel` on the handle alone, not on the wrapper too |
-| `labelPosition` | `'start' \| 'end'` | `'start'` | Position of the label |
-| `icon` | `string` | `undefined` | Icon to display with the slider |
-| `iconPosition` | `'start' \| 'end'` | `'start'` | Position of the icon |
-| `class` | `string` | `undefined` | Additional CSS classes |
-| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
+| `min` | `number` | `0` | 滑动器最小值 |
+| `max` | `number` | `100` | 滑动的最大值 |
+| `value` | `number` | `0` | 滑动器的初始值 |
+| `secondValue` | `number` | `undefined` | 射程滑动器的二次值 |
+| `step` | `number` | `1` | 离散滑动器的步长 |
+| `disabled` | `boolean` | `false` | 滑动器是否最初被禁用 |
+| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'error'` | `'primary'` | 滑动器的颜色变体 |
+| `size` | `'XS' \| 'S' \| 'M' \| 'L' \| 'XL' \| number` | `'XS'` | 大小变体(XS=16px,S=24px,M=40px,L=56px,XL=96px,或自定义像素) . |
+| `ticks` | `boolean` | `false` | 是否显示勾选标记 |
+| `tickLabels` | `string[] \| Record<number, string>` | `undefined` | 勾选对象的自定义标签 |
+| `valueFormatter` | `function` | `(value) => value.toString()` | 格式化标签中显示的值 |
+| `showValue` | `boolean` | `true` | 是否在拖曳时显示当前值 |
+| `snapToSteps` | `boolean` | `true` | 拖曳时是否按下步骤 |
+| `range` | `boolean` | `false` | 滑动器是否是范围滑动器(两个手柄) |
+| `centered` | `boolean` | `false` | 滑动器是否居中(从中心移动的音轨) |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 垂直滑动器从它的 CSS 高度取出长度 |
+| `topToBottom` | `boolean` | `false` | 垂直滑动器在顶部而不是底部最小值 |
+| `insetIcon` | `string` | `undefined` | 音轨内部图标的 SVG 标记: M、 L 和XL 的标准滑动器 |
+| `insetIconAtMin` | `string` | `undefined` | 最小值显示的套接字图标,如音量的哑声 |
+| `label` | `string` | `undefined` | 滑动器标签文字 |
+| `controlLabelOnly` | `boolean` | `false` | 点数 `ariaLabel` 单靠手柄,不靠包装 |
+| `labelPosition` | `'start' \| 'end'` | `'start'` | 标签的位置 |
+| `icon` | `string` | `undefined` | 以滑动器显示的图标 |
+| `iconPosition` | `'start' \| 'end'` | `'start'` | 图标的位置 |
+| `class` | `string` | `undefined` | 补充CSS类 |
+| `prefix` | `string` | `'mtrl'` | CSS 类名称的前缀 |
 
-### Methods
+### 方法
 
-#### Value Methods
+#### 值相关方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `getValue()` | none | `number` | Gets the current slider value |
-| `setValue(value, triggerEvent?)` | `value: number, triggerEvent?: boolean` | `SliderComponent` | Sets the slider value |
-| `getSecondValue()` | none | `number \| null` | Gets the secondary slider value (range sliders only) |
-| `setSecondValue(value, triggerEvent?)` | `value: number, triggerEvent?: boolean` | `SliderComponent` | Sets the secondary slider value |
+| `getValue()` | 无 | `number` | 获得当前滑动器值 |
+| `setValue(value, triggerEvent?)` | `value: number, triggerEvent?: boolean` | `SliderComponent` | 设置滑动器值 |
+| `getSecondValue()` | 无 | `number \| null` | 获取二次滑动器值( 仅范围滑动器) |
+| `setSecondValue(value, triggerEvent?)` | `value: number, triggerEvent?: boolean` | `SliderComponent` | 设置二次滑动器值 |
 
 #### Range Methods
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `getMin()` | none | `number` | Gets the minimum slider value |
-| `setMin(min)` | `min: number` | `SliderComponent` | Sets the minimum slider value |
-| `getMax()` | none | `number` | Gets the maximum slider value |
-| `setMax(max)` | `max: number` | `SliderComponent` | Sets the maximum slider value |
-| `getStep()` | none | `number` | Gets the slider step size |
-| `setStep(step)` | `step: number` | `SliderComponent` | Sets the slider step size |
+| `getMin()` | 无 | `number` | 获得最小滑动值 |
+| `setMin(min)` | `min: number` | `SliderComponent` | 设置最小滑动值 |
+| `getMax()` | 无 | `number` | 获得最大滑动值 |
+| `setMax(max)` | `max: number` | `SliderComponent` | 设置最大滑动值 |
+| `getStep()` | 无 | `number` | 获取滑动步长 |
+| `setStep(step)` | `step: number` | `SliderComponent` | 设置滑动步长 |
 
-#### State Methods
+#### 状态方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `enable()` | none | `SliderComponent` | Enables the slider |
-| `disable()` | none | `SliderComponent` | Disables the slider |
-| `isDisabled()` | none | `boolean` | Checks if the slider is disabled |
+| `enable()` | 无 | `SliderComponent` | 启用滑动器 |
+| `disable()` | 无 | `SliderComponent` | 禁用滑动器 |
+| `isDisabled()` | 无 | `boolean` | 检查滑动器是否被禁用 |
 
 #### Appearance Methods
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `setColor(color)` | `color: 'primary' \| 'secondary' \| 'tertiary' \| 'error'` | `SliderComponent` | Sets the slider color |
-| `getColor()` | none | `string` | Gets the current slider color |
-| `setSize(size)` | `size: 'XS' \| 'S' \| 'M' \| 'L' \| 'XL' \| number` | `SliderComponent` | Sets the slider size |
-| `getSize()` | none | `SliderSize` | Gets the size as it was set: a size name, or a track height in pixels |
-| `showTicks(show)` | `show: boolean` | `SliderComponent` | Shows or hides tick marks |
-| `showCurrentValue(show)` | `show: boolean` | `SliderComponent` | Shows or hides value bubble during interaction |
+| `setColor(color)` | `color: 'primary' \| 'secondary' \| 'tertiary' \| 'error'` | `SliderComponent` | 设置滑动器颜色 |
+| `getColor()` | 无 | `string` | 获得当前滑动器颜色 |
+| `setSize(size)` | `size: 'XS' \| 'S' \| 'M' \| 'L' \| 'XL' \| number` | `SliderComponent` | 设置滑动器大小 |
+| `getSize()` | 无 | `SliderSize` | 获得设定的大小: 大小名称, 或轨道高度,像素 |
+| `showTicks(show)` | `show: boolean` | `SliderComponent` | 显示或隐藏勾选标记 |
+| `showCurrentValue(show)` | `show: boolean` | `SliderComponent` | 在交互过程中显示或隐藏值泡 |
 
 #### Label and Icon Methods
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `setLabel(text)` | `text: string` | `SliderComponent` | Sets the label text |
-| `getLabel()` | none | `string` | Gets the label text |
-| `setInsetIcon(icon, atMin?)` | `icon: string, atMin?: string` | `SliderComponent` | Sets the inset icon, and optionally the one at the minimum; `''` removes it |
-| `setIcon(iconHtml)` | `iconHtml: string` | `SliderComponent` | Sets the icon HTML |
-| `getIcon()` | none | `string` | Gets the icon HTML |
+| `setLabel(text)` | `text: string` | `SliderComponent` | 设置标签文本 |
+| `getLabel()` | 无 | `string` | 获取标签文本 |
+| `setInsetIcon(icon, atMin?)` | `icon: string, atMin?: string` | `SliderComponent` | 设置设置图标, 并选择最小的图标; `''` 把它取出来 |
+| `setIcon(iconHtml)` | `iconHtml: string` | `SliderComponent` | 设置图标 HTML |
+| `getIcon()` | 无 | `string` | 获取图标 HTML |
 
-#### Event Methods
+#### 事件方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `on(event, handler)` | `event: string, handler: Function` | `SliderComponent` | Adds an event listener |
-| `off(event, handler)` | `event: string, handler: Function` | `SliderComponent` | Removes an event listener |
+| `on(event, handler)` | `event: string, handler: Function` | `SliderComponent` | 添加事件听众 |
+| `off(event, handler)` | `event: string, handler: Function` | `SliderComponent` | 删除事件收听器 |
 
-#### Lifecycle Methods
+#### 生命周期方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `destroy()` | none | `void` | Destroys the slider component and cleans up resources |
+| `destroy()` | 无 | `void` | 销毁滑动组件并清理资源 |
 
-### Events
+### 事件
 
-| Event | Description | Data |
+| 事件 | 说明 | 数据 |
 |-------|-------------|------|
-| `change` | Fires when slider value changes and interaction completes | `{ value: number, secondValue: number \| null }` |
-| `input` | Fires during dragging as value changes | `{ value: number, secondValue: number \| null }` |
-| `focus` | Fires when slider handle receives focus | `{ value: number, secondValue: number \| null }` |
-| `blur` | Fires when slider handle loses focus | `{ value: number, secondValue: number \| null }` |
-| `start` | Fires when interaction starts (mouse down, touch start) | `{ value: number, secondValue: number \| null }` |
-| `end` | Fires when interaction ends (mouse up, touch end) | `{ value: number, secondValue: number \| null }` |
+| `change` | 当滑动器值变化和交互完成时起火 | `{ value: number, secondValue: number \| null }` |
+| `input` | 拖曳时随值变化而起火 | `{ value: number, secondValue: number \| null }` |
+| `focus` | 当滑动手柄收到焦点时起火 | `{ value: number, secondValue: number \| null }` |
+| `blur` | 当滑动手柄失去焦点时起火 | `{ value: number, secondValue: number \| null }` |
+| `start` | 交互开始时起火( 向下移动, 触摸开始) | `{ value: number, secondValue: number \| null }` |
+| `end` | 交互结束时起火( 上下调, 触摸结束) | `{ value: number, secondValue: number \| null }` |
 
-Every slider event carries the same object: `{ slider, value, secondValue, originalEvent,
-preventDefault, defaultPrevented }`. The web component's `input` and `change` carry
-`{ value }`, and `secondValue` on a range.
+每个滑动事件都带有相同的对象: `{ slider, value, secondValue, originalEvent, preventDefault, defaultPrevented }`。网络组件的 `input` 和 `change` 携带 `{ value }`,以及 `secondValue` 在一个范围。
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
-The custom properties set one slider's colors, in the factory and the web component alike; the
-classes are the factory's, inside the web component's shadow root.
+自定义属性设置了一滑轮的颜色,在厂房和网络组件中都是;类是厂房的,在网络组件的阴影根内.
 
 ```css
 .volume {
@@ -231,16 +223,14 @@ classes are the factory's, inside the web component's shadow root.
 .mtrl-slider--dragging, .mtrl-slider--settling { }
 ```
 
-## Measurements
+## 尺寸规格
 
-| Size | Track | Handle | Outer corners |
+| 尺寸 | 音轨 | 处理 | 外角( 外角 ) |
 |------|-------|--------|---------------|
-| `XS` (default) | 16dp | 44dp | 8dp |
+| `XS` (默认) | 16dp | 44dp | 8dp |
 | `S` | 24dp | 44dp | 8dp |
 | `M` | 40dp | 52dp | 12dp |
 | `L` | 56dp | 68dp | 16dp |
 | `XL` | 96dp | 108dp | 28dp |
 
-The handle is 4dp wide, 2dp while pressed or focused, with a 6dp gap to the track; inside
-corners are 2dp. The value indicator is 48×44dp, 12dp beyond the handle. A value change that
-does not follow the pointer settles on the M3 Expressive default spatial spring.
+手柄宽为4dp,按下或聚焦时为2dp,有6dp的缺口通向音轨;内角为2dp. 值指示器为48×44dp,超出手柄的为12dp. 数值变化不跟随指针在M3表达默认空间相位弹簧上落地.

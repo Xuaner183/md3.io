@@ -164,9 +164,9 @@ export function createToolbarScene(
     body.append(step, heading);
 
     const list = createList({
-      ariaLabel: 'Shipping options',
+      ariaLabel: '航运选择',
       items: [
-        { id: 'standard', headline: 'Standard delivery', supportingText: '3–5 business days · Free', leading: { type: 'icon', content: symbols.schedule } },
+        { id: 'standard', headline: '标准交付', supportingText: '3–5 business days · Free', leading: { type: 'icon', content: symbols.schedule } },
       ],
     });
     const divider = createDivider({});

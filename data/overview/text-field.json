@@ -8,7 +8,7 @@
     "content": {
       "template": "in-card",
       "card": {
-        "headline": "Create an account",
+        "headline": "创建账户",
         "subhead": "Two fields, then your inbox",
         "actions": [
           [
@@ -35,7 +35,7 @@
           "type": "email",
           "autocomplete": "email",
           "leadingIcon": "mail",
-          "supportingText": "We send a link to confirm it"
+          "supportingText": "我们发送一个链接来确认它"
         }
       ]
     }
@@ -48,7 +48,7 @@
     "content": {
       "template": "in-card",
       "card": {
-        "headline": "Deliver to",
+        "headline": "交付给",
         "subhead": "Order 2041",
         "actions": [
           [
@@ -75,8 +75,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "Filled, with more emphasis; outlined, lighter, for forms with many fields; or baseline, the filled field with a line under it and squarer top corners.",
+      "title": "变体",
+      "text": "填充,并更强调; 简写,更轻,用于多字段的表格; 或 基线,填充的字段下方有行并平方角.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -111,8 +111,8 @@
     },
     {
       "key": "connected",
-      "title": "Connected",
-      "text": "Related fields can join into one block: the corners between them tighten, with a 2px gap. Stack them, or set two side by side. A field in error stands apart until it is fixed.",
+      "title": "已连接",
+      "text": "相相连接的字段可以合并为一个块: 相相接的角收紧, 并有2px 的空隙 。 堆叠,或者并排两个相接。 错误中的字段会一直站到固定为止 。",
       "layout": "stage",
       "values": [
         {
@@ -173,7 +173,7 @@
                 "label": "Email",
                 "value": "ada@",
                 "error": true,
-                "supportingText": "Enter an email address, such as ada@example.com"
+                "supportingText": "输入电子邮件地址,如 ada@ example.com"
               },
               {
                 "id": "phone",
@@ -187,8 +187,8 @@
     },
     {
       "key": "icons",
-      "title": "Icons",
-      "text": "An icon before the text says what the field is for; one after it can act on it, such as clearing it.",
+      "title": "图标",
+      "text": "文本前的图标表示字段的目的;后一则可以对字段采取行动,如清除字段.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -218,7 +218,7 @@
     {
       "key": "multiline",
       "title": "Multi-line",
-      "text": "A multi-line field starts at one line and grows as the text does. maxRows caps the growth, and rows fixes the height; past either, the text scrolls inside.",
+      "text": "多行字段从一行开始,并随文字的长起。最大Rows会将增长盖住,并排行来修正高度;通过任意一行,文字会向内滚动。",
       "layout": "stage",
       "set": true,
       "values": [
@@ -258,8 +258,8 @@
     },
     {
       "key": "affixes",
-      "title": "Prefix and suffix",
-      "text": "Fixed text before or after the value, such as a currency or a unit.",
+      "title": "前缀和后缀",
+      "text": "价值前后的固定文字,如货币或单位.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -287,8 +287,8 @@
     },
     {
       "key": "supporting",
-      "title": "Supporting text",
-      "text": "A line under the field: a hint, a character count, or what is wrong.",
+      "title": "辅助文本",
+      "text": "字段下行:指向,字符计数,或错.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -299,7 +299,7 @@
           "content": {
             "template": "field",
             "label": "Email",
-            "supportingText": "We only use it for your receipt"
+            "supportingText": "我们只用它来收你的收据"
           }
         },
         {
@@ -320,15 +320,15 @@
             "label": "Email",
             "value": "ada@",
             "error": true,
-            "supportingText": "Enter an email address, such as ada@example.com"
+            "supportingText": "输入电子邮件地址,如 ada@ example.com"
           }
         }
       ]
     },
     {
       "key": "state",
-      "title": "State",
-      "text": "Disabled, it shows its value and takes no input; read only, it can be focused and copied, not changed.",
+      "title": "状态",
+      "text": "已禁用,它显示其值而无需输入;只读,可以被聚焦并复制,不能被更改.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -366,8 +366,8 @@
     },
     {
       "key": "density",
-      "title": "Density",
-      "text": "Compact fields are shorter, for dense forms and pointer use.",
+      "title": "密度",
+      "text": "收缩字段较短,用于密集形式和指针.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -406,7 +406,7 @@
         "template": "account-screen",
         "photo": "https://picsum.photos/id/1011/480/480",
         "shape": "cookie9Sided",
-        "title": "Create your account",
+        "title": "创建您的账户",
         "ariaLabel": "Your account",
         "elements": [
           {

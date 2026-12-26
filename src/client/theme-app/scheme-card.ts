@@ -124,7 +124,7 @@ const withCopyEvent = () => <T extends ElementComponent & EventComponent>(compon
  * hex color", moved to that tile. A click anywhere on the tile, or Enter, copies.
  */
 const withCopyHint = () => <T extends ElementComponent>(component: T) => {
-  const tooltip = createTooltip({ text: 'Copy hex color', position: 'top', showOnHover: false, showOnFocus: false });
+  const tooltip = createTooltip({ text: '复制六进制颜色', position: 'top', showOnHover: false, showOnFocus: false });
   const tileOf = (event: Event) => (event.target as Element).closest<HTMLElement>('[data-role]');
   let current: HTMLElement | null = null;
   const enter = (event: Event) => {

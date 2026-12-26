@@ -36,7 +36,7 @@
     }
   },
   "keyboard": {
-    "text": "Use the keyboard to adjust either handle of the range.",
+    "text": "使用键盘来调整范围中任意一个手柄.",
     "rows": [
       {
         "on": "Handle",
@@ -389,7 +389,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the lower handle first in either reading direction. The ring is 3px, 2px away from the handle.",
+    "text": "Tab在读取方向中先到达下握把,指环为3px,2px远离握把.",
     "ring": {
       "part": "lower",
       "pseudo": "::before",
@@ -419,7 +419,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. Each handle reports its orientation, current value, and limits. The other handle sets one limit in a range.",
+    "text": "浏览器告诉上面示例的辅助技术。 屏幕阅读器如何说这是它自己的选择。每个处理器都报告它的取向、当前值和限制。 另外一个处理器在一个范围内设置了一个限制 。",
     "rows": [
       {
         "part": "Lower handle",
@@ -448,7 +448,7 @@
     ]
   },
   "app": {
-    "text": "Give the slider a label. Use a unit that makes the value useful.",
+    "text": "给滑动器一个标签。使用一个使数值有用的单位。",
     "example": "slider:\n  label: Price\n  range: true\n  showValue: true\n  min: 0\n  max: 100\n  step: 2\n  value: 20\n  secondValue: 70",
     "points": [
       "Use `label` or the web component’s `aria-label` to name the slider. Use `show-value` to show the value while adjusting the web component.",
@@ -456,7 +456,7 @@
     ]
   },
   "targets": {
-    "text": "The horizontal handles are 14px wide. The figures show their height at each size and the vertical range. The track also accepts presses.",
+    "text": "水平手柄宽度为14px;数字显示其高度,每个大小和垂直范围。音轨也接受按键。",
     "least": 14,
     "figures": [
       {

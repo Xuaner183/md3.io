@@ -4,13 +4,13 @@ updated: 2026-11-30
 status: published
 ---
 
-# Navigation bar
+# 导航栏
 
-A navigation bar holds destinations in a row along the bottom of the window. Each destination is a button, or a link when it has an `href`.
+导航栏沿窗口底部一行保存目的地。每个目的地都是按钮,或者在有链接时,它就是链接。 `href`.
 
-## Usage
+## 用法
 
-Each destination has an `id`, a `label` and an `icon`. `active` marks the current one. A badge is a count, a short text, or `true` for a dot with no text. `badgeLabel` names the badge; a dot with none is announced as "New notification", as described in the [M3 badge accessibility guidance](https://m3.material.io/components/badges/accessibility).
+每个目的地都有 `id`, a `label` 和一个 `icon`. `active` 标记当前一个。徽章是计数、短文,或 `true` 对于一个没有文字的点。 `badgeLabel` 将徽章命名;无的点将公布为“新通知”,如 [M3 徽章无障碍指导](https://m3.material.io/components/badges/accessibility).
 
 ```example
 navigation-bar:
@@ -21,13 +21,13 @@ navigation-bar:
     - { id: sent, label: Sent, icon: outboxIcon }
 ```
 
-## Examples
+## 示例
 
 ### Icon beside the label
 
-`itemLayout` is `vertical` (the icon above the label), `horizontal` (the icon beside it), or `auto`. `auto` is vertical, and horizontal while the bar itself is at least 600px wide.
+`itemLayout` 为 `vertical` (标签上方的图标), `horizontal` (旁边的图标),或者 `auto`. `auto` 纵横相接,而横横横相接,则条本身至少有600px宽.
 
-`activeIcon` is the icon shown while that destination is selected. The web component takes it as `selected-icon`.
+`activeIcon` 图标,选择目标时显示。 `selected-icon`.
 
 ```example
 navigation-bar:
@@ -39,7 +39,7 @@ navigation-bar:
 
 ### Hide on scroll
 
-`hideOnScroll` slides the bar out of view after the page scrolls down by 10 pixels, and back when it scrolls up. `true` follows the window; an object `{ target }` follows that element's scroll instead. Focus inside the bar shows it again. `hide()` and `show()` do the same without a scroll.
+`hideOnScroll` 将页面向下滚动10像素后从视图中滑出,并滚动后返回。 `true` 随窗口; 对象 `{ target }` 沿着该元素的滚动来取而代之。聚焦在栏内再次显示它。 `hide()` 和 `show()` 做同样的没有卷轴。
 
 ```example
 navigation-bar:
@@ -49,60 +49,60 @@ navigation-bar:
     - { id: search, label: Search, icon: searchIcon }
 ```
 
-A selection emits `select` with `{ id, value, index, originalEvent }`. `value` is the destination's id, the same field the web component's `change` event carries. Arrow keys move between destinations along the row; Home and End move to the ends.
+选择的输出 `select` 使用 `{ id, value, index, originalEvent }`. `value` 是目的地的ID, 和网页组件的同一字段 `change` 事件随身携带。箭头键在行各目的地之间移动; Home and End 移动到端。
 
 ## API
 
 <!-- API: generated from mtrl's types and <m-navigation-bar>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `items` | `NavigationBarItemConfig[]` | `[]` | Destinations; each needs a unique `id`, a `label` and an `icon` |
-| `itemLayout` | `'auto' \| 'vertical' \| 'horizontal'` | `'auto'` | Icon above the label, beside it, or above until the bar is 600px wide |
-| `hideOnScroll` | `boolean \| { target?: HTMLElement \| Window }` | off | Hide on scroll down, show on scroll up; `true` follows the window |
-| `ariaLabel` | `string` | `'Primary navigation'` | The landmark's accessible name |
-| `ripple` | `boolean` | `true` | `false` is the element's `no-ripple` attribute |
-| `onSelect` | `(event: NavigationBarSelectEvent) => void` | | `select` listener registered at creation |
+| `items` | `NavigationBarItemConfig[]` | `[]` | 目标;每个目标都需要一个独特的目标 `id`, a `label` 和一个 `icon` |
+| `itemLayout` | `'auto' \| 'vertical' \| 'horizontal'` | `'auto'` | 标签上方的图标,旁边,或上面,直到栏杆宽600px |
+| `hideOnScroll` | `boolean \| { target?: HTMLElement \| Window }` | 关 | 将滚动上下藏,将滚动上出; `true` 随行窗口 |
+| `ariaLabel` | `string` | `'Primary navigation'` | 地标的无障碍名称 |
+| `ripple` | `boolean` | `true` | `false` 元素的 。 `no-ripple` 属性 |
+| `onSelect` | `(event: NavigationBarSelectEvent) => void` | | `select` 创建时注册的收听器 |
 
 ### Items
 
-| Option | Type | Description |
+| 选项 | 类型 | 说明 |
 |--------|------|-------------|
-| `id` | `string` | Unique among the bar's destinations |
-| `label` | `string` | The text under or beside the icon |
-| `icon` | `string` | Required: SVG markup. The element takes it as `icon`, and draws no destination for an item without one; the factory throws |
-| `activeIcon` | `string` | SVG markup shown while this destination is active. The element takes it as `selected-icon` |
-| `href` | `string` | Renders the destination as a link and keeps the browser's navigation |
-| `badge` | `string \| number \| boolean` | A count, a short text, or `true` for the dot |
-| `badgeLabel` | `string` | The accessible name of the badge |
-| `active` | `boolean` | Whether this destination starts selected |
-| `disabled` | `boolean` | Whether the destination is inert |
+| `id` | `string` | 酒吧目的地的独特性 |
+| `label` | `string` | 图标下或旁边的文字 |
+| `icon` | `string` | 需要: SVG 标记。 元素将其当作 `icon`,没有物品则不绘制目的地;工厂投掷 |
+| `activeIcon` | `string` | 显示此目标时的 SVG 标记。 元素将其当作 `selected-icon` |
+| `href` | `string` | 将目的地作为链接并保持浏览器的导航 |
+| `badge` | `string \| number \| boolean` | 计数,短文,或 `true` 用于点 |
+| `badgeLabel` | `string` | 警徽的可访问名称 |
+| `active` | `boolean` | 是否选中此目标 |
+| `disabled` | `boolean` | 目的地是否为惰性 |
 
-### Methods
+### 方法
 
-| Method | Returns | Description |
+| 方法 | 返回值 | 说明 |
 |--------|---------|-------------|
-| `getActive()` | `string \| null` | The selected destination's id |
-| `setActive(id)` | `this` | Selects a destination without emitting `select`; `null` clears it |
-| `getItems()` | `NavigationBarItemConfig[]` | The destinations |
-| `setItems(items)` | `this` | Replaces the destinations |
-| `setBadge(id, badge, label?)` | `this` | Sets or clears one destination's badge |
-| `hide()` | `this` | Slides the bar out of view |
-| `show()` | `this` | Slides the bar back |
-| `isHidden()` | `boolean` | Whether `hide()` or a scroll has hidden it |
-| `on(event, handler)` | `this` | Listens for `select` or `visibility` |
-| `off(event, handler)` | `this` | Removes that listener |
-| `destroy()` | `void` | Removes the bar and its listeners |
+| `getActive()` | `string \| null` | 选定目的地的编号 |
+| `setActive(id)` | `this` | 选择一个不排放的目的地 `select`; `null` 已经清空了 |
+| `getItems()` | `NavigationBarItemConfig[]` | 目的地 |
+| `setItems(items)` | `this` | 替换目的地 |
+| `setBadge(id, badge, label?)` | `this` | 设置或清除一个目的地的徽章 |
+| `hide()` | `this` | 将栏从视图中滑出 |
+| `show()` | `this` | 将栏子滑回 |
+| `isHidden()` | `boolean` | 是否为 `hide()` 或者卷轴把它藏起来了 |
+| `on(event, handler)` | `this` | 聆听 `select` 或 `visibility` |
+| `off(event, handler)` | `this` | 删除该收听器 |
+| `destroy()` | `void` | 删除栏和其听众 |
 
-### Element
+### 元素
 
-`<m-navigation-bar>` takes `value` (the selected destination's id), `item-layout`, `hide-on-scroll`, `no-ripple` and `aria-label`. `value` is also the live property. It dispatches `change` with `{ value }` and `visibility` with `{ hidden }`. `hide()` and `show()` are methods.
+`<m-navigation-bar>` 带 `value` (选定目的地的编号) `item-layout`, `hide-on-scroll`, `no-ripple` 和 `aria-label`. `value` 也是活物,它派遣 `change` 使用 `{ value }` 和 `visibility` 使用 `{ hidden }`. `hide()` 和 `show()` 这些都是方法。
 
-`<m-navigation-bar-item>` takes `value`, `icon`, `selected-icon`, `href`, `badge`, `badge-label` and `disabled`. Its text is the label. An empty `badge` attribute is the dot.
+`<m-navigation-bar-item>` 带 `value`, `icon`, `selected-icon`, `href`, `badge`, `badge-label` 和 `disabled`。它的文本是标签。空的 `badge` 属性是点。
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->

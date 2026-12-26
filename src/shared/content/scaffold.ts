@@ -8,11 +8,11 @@ import { type ComponentState, choose, pick, section } from './types';
 const layouts = ['list-detail', 'supporting-pane', 'feed', 'single-pane'] as const;
 
 export const scaffoldComponent = {
-  group: 'Layout', name: 'Scaffold', factory: 'createScaffold', variable: 'scaffold',
-  description: 'A frame for a screen: bars, rails and panes, arranged by the width it is given.',
-  summary: 'Bars, rails and panes, arranged by width.',
+  group: 'Layout', name: '页面框架', factory: 'createScaffold', variable: 'scaffold',
+  description: '屏幕的框:栏杆、栏杆和窗帘,按其宽度排列。',
+  summary: '栏杆,栏杆和平板,按宽度排列.',
   styles: ['scaffold'],
   scenarios: [],
-  controls: [...section('Layout', [choose('layout', 'Layout', layouts, 'list-detail', 'select')])],
+  controls: [...section('版式', [choose('layout', '版式', layouts, 'list-detail', 'select')])],
   config: (state: ComponentState): ScaffoldConfig => ({ layout: pick(state, 'layout', layouts, 'list-detail') }),
 };

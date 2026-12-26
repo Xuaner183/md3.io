@@ -5,25 +5,21 @@ status: draft
 lead: A frame for a screen: layouts by width, panes and regions.
 ---
 
-# Scaffold
+# 页面框架
 
-The scaffold is a frame for a screen, or for any part of one. It always has a pane, the content; everything else is
-optional: a second pane beside the first, bars at the top and bottom, rails at the sides. It arranges them by the space
-it is given, following its own box and not the window, so a whole app's page can be one, and so can a card, a dialog's
-content or a phone-sized preview.
+脚手架是屏幕的框,或者一个部分的框。它总是有一个窗格,内容;其他的都是可选的:第一个旁边的第二个窗格,上下两边的栏杆,边上的栏杆。它按照它所给出的空间来安排,遵循自己的盒子而不是窗口,所以整个应用程序的页面可以是一页,卡片,对话框的内容或者电话大小的预览也可以是一页.
 
-The scaffold ships in `material` from 3.17.0; this page follows 3.23.0. It is opt-in: nothing in `material`,
-`material/styles` or `material/elements` includes it, so each use imports its own entry and its own stylesheet.
+脚手架上的船只 `material` ;本页为 3.23.0。 `material`, `material/styles` 或 `material/elements` 包括它,所以每个使用导入自己的条目和自己的样式表.
 
-| Since | What came |
+| 以来 | 发生什么事了? |
 |-------|-----------|
-| 3.17.0 | The scaffold, its four layouts, server rendering and the framework adapters |
-| 3.18.0 | `split-pane`, the drag handle, `reflow`, the extra pane, pane bars, the top and bottom rails, `margins`, safe areas and rulers, `navigation="auto"` |
-| 3.23.0 | Layouts as data and layouts of your own, nesting, M3's widths for `large` and `extra-large` |
+| 3.17.0 | 脚手架、其四大布局、服务器渲染和框架适配器 |
+| 3.18.0 | `split-pane`拖把,拖把, `reflow`外加的窗帘、窗帘、上下栏杆 `margins`安全地区和统治者, `navigation="auto"` |
+| 3.23.0 | 编织为您自己的数据和布局, 嵌入, M3 宽度 `large` 和 `extra-large` |
 
 ## Use it
 
-A mail app: material's list of messages in one pane, the message chosen in the other.
+一个邮件应用程序:一个平板板块中的材料信息列表,另一个选择的信息.
 
 ```typescript
 import createScaffold from 'material/components/scaffold';
@@ -59,13 +55,11 @@ list.on('select', ({ item }) => {
 });
 ```
 
-The scaffold fills the height of the box it is in, so give that box one: `height: 100dvh` on the page's root, for
-example. Each pane scrolls on its own. Where both panes fit, the message opens beside the list; where one does, it
-takes the list's place, and `scaffold.dismiss()` brings the list back (see [Show a pane](#show-a-pane)).
+脚手架上装满了盒子的高度所以给那个盒子一个: `height: 100dvh` 。在两个相容的相容相间,信件会打开列表的旁边;在其中,它会取代列表的位置,并且 `scaffold.dismiss()` 将列表带回(见 [显示窗格](#show-a-pane)).
 
 ## A small one
 
-A scaffold in a box of 360 by 420px: the bars keep their places and the list between them scrolls.
+由420px所取出360个相框的脚手架: 栏杆保留了位置和相片相间滚动的列表.
 
 ```html
 <div class="preview">
@@ -91,24 +85,21 @@ A scaffold in a box of 360 by 420px: the bars keep their places and the list bet
 }
 ```
 
-A single pane has no role and no name unless `main-label` gives one. For content that goes edge to edge, set
-`--mtrl-scaffold-margin-leading` and `--mtrl-scaffold-margin-trailing` to `0px` on the element.
+单面板没有角色和名字,除非 `main-label` 。对于内容 边缘到边缘,设置 `--mtrl-scaffold-margin-leading` 和 `--mtrl-scaffold-margin-trailing` 到 `0px` 有关元素。
 
 ## Layouts
 
-| Layout | Panes | On a wide frame |
+| 版式 | 窗体 | 宽相框上 |
 |--------|-------|-----------------|
-| `list-detail` (default) | `list`, `detail` | The list is the fixed pane, at the leading side, from 840px |
-| `supporting-pane` | `main`, `supporting` | The supporting pane is the fixed pane, at the trailing side, from 840px |
-| `split-pane` | `primary`, `secondary` | Two flexible panes, from 600px |
-| `feed` | `feed` | One pane at every width, named "Feed" |
-| `single-pane` | `main` | One pane at every width, with no name of its own |
+| `list-detail` (默认) | `list`, `detail` | 列表是840px的正方形的固定相框 |
+| `supporting-pane` | `main`, `supporting` | 支撑的相片是840px后方的固定相片相片相片 |
+| `split-pane` | `primary`, `secondary` | 两块柔软的窗帘,从600px |
+| `feed` | `feed` | 每个宽度都有一个平板,命名为"Feed" |
+| `single-pane` | `main` | 每一宽一面的窗帘,没有自己的名字 |
 
-The default is `list-detail`, which keeps a place for both its panes: for one pane, say `single-pane`. When one pane
-fits, the layout's home pane shows: `list`, `main`, `primary` or `feed`.
+默认值是 `list-detail`,它保留了两个面板的位置: 在一个面板上,说 `single-pane`。当一个相容的平面,布局的家用平面显示: `list`, `main`, `primary` 或 `feed`.
 
-Each layout is also data, exported under its own name: `listDetail`, `supportingPane`, `splitPane`, `feed` and
-`singlePane`. The name and the value do the same in every API:
+每个布局也是数据,以自己的名字导出: `listDetail`, `supportingPane`, `splitPane`, `feed` 和 `singlePane`。名称和值在每个API中都做同样的事情:
 
 ```typescript continued
 import { splitPane } from 'material/components/scaffold';
@@ -119,27 +110,21 @@ const secondary = document.createElement('section');
 createScaffold({ layout: splitPane, panes: { primary, secondary }, container: document.body });
 ```
 
-`supportingPosition: 'leading'` (`supporting-position="leading"` on the element) puts the supporting pane first,
-on screen and in the document. `setSupportingPosition(side)` moves it later, in `supporting-pane` only; the panes keep
-their content, their scroll and the focus inside them.
+`supportingPosition: 'leading'` (`supporting-position="leading"` )将支持面板放在屏幕和文档中。 `setSupportingPosition(side)` 以后移动,在 `supporting-pane` ; 窗帘保留内容, 卷轴和内在的焦点。
 
 ## By width
 
-The scaffold measures its own width, not the window's, so one inside a dialog or a split view follows its box. The
-widths are M3's window size classes, read on [m3.material.io](https://m3.material.io/foundations/layout/breakpoints/overview)
-on 2026-12-22.
+脚手架测量的是自己的宽度,而不是窗口的宽度,所以对话框或分页视图内的一个在框后。宽度是 M3 的窗口大小类,读取在 [m3.material.io](https://m3.material.io/foundations/layout/breakpoints/overview) on 2026-12-22.
 
-| Width | Size class | Margins | Panes |
+| 宽度 | 大小类 | 边距 | 窗体 |
 |-------|------------|---------|-------|
-| under 600px | `compact` | 16px | The selected one; the side regions are hidden |
-| from 600px | `medium` | 24px | The selected one; two in `split-pane` |
-| from 840px | `expanded` | 24px | Two: the fixed one is 360px |
-| from 1200px | `large` | 24px | Two: the fixed one is 412px |
-| from 1600px | `extra-large` | 24px | Two, and the [extra pane](#the-extra-pane) when it is asked for and fits |
+| under 600px | `compact` | 16px | 选中的; 隐藏边区 |
+| from 600px | `medium` | 24px | 选中的 1; 2 英寸 `split-pane` |
+| from 840px | `expanded` | 24px | 二:固定的是一个360px |
+| from 1200px | `large` | 24px | 二:固定的1个是412px |
+| from 1600px | `extra-large` | 24px | 二,还有 [额外窗格](#the-extra-pane) 当它被要求和适合 |
 
-Two options change when and how two panes show in a preset, in whole pixels: `twoPaneMinWidth`
-(`two-pane-min-width`) is the width from which they may, in place of 840px, and `fixedPaneWidth`
-(`fixed-pane-width`) is the fixed pane's. This one has both panes in a box of 600px:
+两个选项在预设中, 整个像素中, 两种相片在何时和如何显示 : `twoPaneMinWidth` (`two-pane-min-width`以840px取代其可能从何而来宽度,以及 `fixedPaneWidth` (`fixed-pane-width`)是固定的平面板。这个平面板在600px的盒子中是两个平面板:
 
 ```html
 <m-scaffold two-pane-min-width="600" fixed-pane-width="200" list-label="Messages" detail-label="Message">
@@ -148,19 +133,13 @@ Two options change when and how two panes show in a preset, in whole pixels: `tw
 </m-scaffold>
 ```
 
-The panes are 24px apart. A second pane shows only when the other keeps at least 320px: a rail that takes too much
-leaves the selected pane alone.
+相隔24px。 只有在另一个至少保存了320px时, 才会显示第二个相隔:一个占用太多的铁轨将选定的相隔的相隔了 。
 
-What the scaffold shows now is yours to read, after it is on the page: `getSize()`, `getVisible()` and `getPane()` on
-the factory, the `size`, `visible` and `pane` properties on the element. `sizechange` tells of a new size class.
-Render the same markup at every width and let the stylesheet choose: a render that branches on the size class
-paints twice.
+脚手架现在显示的是 读取,在页面上写: `getSize()`, `getVisible()` 和 `getPane()` 工厂, `size`, `visible` 和 `pane` 属性。 `sizechange` 告诉一个新的大小类。 在每个宽度上都显示相同的标记,让样式表选择: 大小类上分枝画出两次的折痕 。
 
 ### In your own styles
 
-The frame, its pane area and every pane are named containers: `mtrl-scaffold-frame`, `mtrl-scaffold-panes` and
-`mtrl-scaffold-pane`. The `breakpoint` mixin queries the pane by default, so a card grid two 400px panes share lays out
-as compact in each:
+框架、其窗帘区和每个窗帘都取名容器: `mtrl-scaffold-frame`, `mtrl-scaffold-panes` 和 `mtrl-scaffold-pane`。该词 `breakpoint` 混合质询默认的面板,所以一个卡片网格 2 400px 面板共享在每一个上都显示为紧凑:
 
 ```scss
 @use 'material/src/styles/abstract/mixins' as m;
@@ -181,16 +160,11 @@ as compact in each:
 }
 ```
 
-`$of: frame` queries the whole frame, `$of: panes` the pane area, and `$of: viewport` the window, for a page with no
-scaffold. The container forms take the five size classes only. Since 3.23.0 the responsive utility classes use these
-widths too: `md`, `lg` and `xl` moved from 960, 1280 and 1920px to 840, 1200 and 1600px. material's upgrade notes show
-how to keep the old ones for the utilities only.
+`$of: frame` 问整个框架, `$of: panes` 窗帘区域,和 `$of: viewport` 窗口,用于没有脚手架的页面。容器表格只使用五等号。自3.23.0起,响应的公用分类也使用这些宽度: `md`, `lg` 和 `xl` 从960年,1280年和1920px转移到了840年,1200年和1600px. 材料的升级说明显示如何只为公用事业保留旧的.
 
 ## Show a pane
 
-When one pane fits, the selected one shows. `show(pane)` asks first, through `panerequest`, then selects the pane
-and reports it with `panechange`; it answers whether the pane changed. `dismiss()` shows the layout's home pane
-the same way: a back button calls it. Prevent the request to keep the pane, while a draft is unsaved for instance.
+当一个相容的相容, 选中的相容的相相容 。 `show(pane)` 首先,通过 `panerequest`,然后选择窗格并用 `panechange`;它回答是否窗帘变了。 `dismiss()` 显示布局的家用窗格的方式相同: 后按键调用它。 防止请求保留窗格,例如, 草稿未保存 。
 
 ```typescript continued
 let unsaved = false;
@@ -205,17 +179,13 @@ scaffold.show('detail');
 scaffold.dismiss();
 ```
 
-An empty pane is never shown, nor one the layout does not have. `setPane(pane)` writes the selection with no
-request and no event, for a value the app already decided, such as the address. On the element, the `pane` property
-and attribute do the same, and the events are DOM events: `panerequest` is cancelable with `preventDefault()`, and
-each event's `detail` holds what the factory's handler receives.
+空窗格从未显示, 也没有布局 。 `setPane(pane)` 写入选择, 无需请求, 也不发生事件, 以该应用程序已经决定的值,如地址。关于元素, 元素 `pane` 属性和属性也一样,事件是DOM事件: `panerequest` 可注销为 `preventDefault()`,每个活动 `detail` 持有工厂的操作员得到的。
 
-When the pane that holds focus goes, focus moves to the pane now selected. Nothing else moves it.
+当保持焦点的相片开始时, 焦点移动到现在所选择的相片上。没有其它的相片会移动它 。
 
 ## Your own layout
 
-A layout is data. `defineLayout()` takes two panes in reading order, one fixed and one flexible, and checks them.
-The pane names become the slots, and `show()` takes them:
+版式是数据。 `defineLayout()` 窗帘名称成为了插槽, `show()` 带它们:
 
 ```typescript
 import { createScaffold, defineLayout } from 'material/components/scaffold';
@@ -237,32 +207,25 @@ document.body.append(scaffold.element);
 scaffold.show('message');
 ```
 
-- **`name`**: lowercase, and not a region's or a pane bar's name. It is the pane's slot.
-- **`width`**: the fixed pane's width in whole pixels, or `'fixed'` for M3's 360px, 412px from 1200px. The other pane is
-  `'flex'` and takes the rest.
-- **`label`**: the pane's name for assistive technology, unless `labels` gives another.
-- **`adapt`**: `'hide'` hides the pane when it is not selected; `'reflow'` keeps it above or below the selected one.
-  Without it, the pane follows the scaffold's [`reflow`](#reflow).
-- **`home`**: the pane shown when one fits, and where `dismiss()` returns. The first pane by default.
-- **`shows.two`**: the frame width from which both panes may show, a size class or whole pixels. They show once the
-  flexible pane also keeps 320px beside the fixed one and the 24px between them.
+- **`name`**:小写,而不是区域或窗格的名。它是窗格的槽。
+- **`width`**: 固定窗格以整像素表示的宽度, 或 `'fixed'` M3的360px, 412px 的 1200px。 另一面板是
+  `'flex'` 并取其余相.
+- **`label`**: 辅助技术的窗格名称,除非 `labels` 给另一个。
+- **`adapt`**: `'hide'` 未选中时隐藏窗格; `'reflow'` 保持它高于或低于选中的。
+  没有它, 窗帘跟随脚手架的 [`reflow`](#reflow).
+- **`home`**: 显示一个适合时的窗格, 以及在哪里 `dismiss()` 返回。默认情况下的第一个窗格。
+- **`shows.two`**: 两种相框可能显示的相框宽度,大小类或整像素。它们一次显示
+  柔性相窗还保留了320px在固定相和相相间24px相相相相相.
 
-`defineLayout()` throws on anything else: an unknown key, a third pane, two fixed or two flexible panes (for two
-flexible ones, use `splitPane`), a `home` that is not a pane. On the element, `layout` takes a preset's name or the
-JSON `serializeLayout(layout)` writes; the `layout` property and every framework's `Scaffold` take the definition
-itself. Changing the layout keeps the selected pane when the new one has it, and its home otherwise.
+`defineLayout()` 扔出其它任何物:未知的键,第三个相板,两个固定或两个柔性相板(两个相板,使用) `splitPane`), a `home` 这不是个窗帘,在元素上 `layout` 使用预设名称或 JSON `serializeLayout(layout)` 写; 写 `layout` 财产和每个框架 `Scaffold` 选择定义本身。在新定义拥有时,改变布局会保留所选的窗格,否则则保留其家园。
 
-In TypeScript, `ScaffoldElement<typeof layout.home>` from `material/components/scaffold/element` types an element
-with your panes: its `visible`, its `show()` and its events use their names.
+在类型脚本中, `ScaffoldElement<typeof layout.home>` 从 `material/components/scaffold/element` 键入带有窗格的元素:其 `visible`,其编号为: `show()` 事件用他们的名字。
 
 ## Regions
 
-`top`, `bottom`, `leading` and `trailing` hold bars and rails: options in the factory, slots on the element. An
-app bar in `top` stands above the panes, not over them. `leading` and `trailing` are hidden under 600px, where a
-navigation bar goes in `bottom` instead.
+`top`, `bottom`, `leading` 和 `trailing` 设置栏杆和栏杆:工厂的选项,元素上的插槽。 `top` 站在窗帘上,而不是他们。 `leading` 和 `trailing` 隐藏在600px下,其中一个导航栏进入 `bottom` instead.
 
-`top-rail` and `bottom-rail` (`topRail` and `bottomRail` in the factory) are strips between the bars and the panes,
-for a toolbar, a chat input or a FAB that acts on the content. They are empty unless you fill them.
+`top-rail` 和 `bottom-rail` (`topRail` 和 `bottomRail` )是条条与窗格之间的条,用于工具栏、聊天输入或对内容起作用的FAB。除非填充,否则是空的。
 
 ```typescript continued
 const toolbar = document.createElement('div');
@@ -275,13 +238,11 @@ const composer = document.createElement('form');
 scaffold.setRegion('bottom-rail', composer);
 ```
 
-The scaffold has no drawer: a modal navigation drawer or sheet floats over it. It hosts no snackbar either: place one
-snackbar outside every scaffold.
+脚手架没有抽屉:一个模式导航抽屉或工作表浮出水面。它也没有小吃栏:在每个脚手架外放置一款小吃栏。
 
 ## Pane bars
 
-A pane can have a bar of its own, above or below it: tabs over the message, actions under the list. Its slot is the
-pane's name and the edge, such as `detail-top` or `list-bottom`, for every layout's panes and your own.
+窗格可以有自有的条, 上下有: 标签在信件上, 列表下的行动。它的槽是窗格的名称和边缘,例如 `detail-top` 或 `list-bottom`每一个布局的窗帘和你自己的。
 
 ```html
 <m-scaffold layout="list-detail" pane-bars="detail-top">
@@ -295,10 +256,7 @@ pane's name and the edge, such as `detail-top` or `list-bottom`, for every layou
 </m-scaffold>
 ```
 
-`pane-bars` (`paneBars` in the factory) declares the rows, so the bar has its place before the element upgrades; a
-declared row is kept even while it is empty. `align-pane-bars` (`alignPaneBars`) lines every pane up with the bars,
-even when one pane has a bar and the other has not. In the factory, `setPaneBar(pane, edge, element)` fills a row and
-`null` empties it:
+`pane-bars` (`paneBars` ))宣布行,因此行在元素升级前有其位置;即使空出也保留已宣布行. `align-pane-bars` (`alignPaneBars`将每个窗帘都用栏杆排出,即使一个窗帘有栏杆,另一个没有。 `setPaneBar(pane, edge, element)` 填充一行并 `null` 空出它: 空出它来, 空出它去, 空出它的去,
 
 ```typescript continued
 const tabs = document.createElement('div');
@@ -308,9 +266,7 @@ scaffold.setPaneBar('message', 'top', tabs);
 
 ## Reflow
 
-By default a pane that no longer fits beside the selected one is hidden. With `reflow`, it stacks above or below it
-instead, in reading order, and keeps its scroll and the focus inside it. A pane of your own layout follows its
-`adapt`, whatever `reflow` says.
+默认情况下, 已不匹配到选中的窗格的窗格会被隐藏 。 `reflow`,它依读取顺序堆放在上下,并保持其卷轴和内焦。您自己的布局遵循其 `adapt`随便啦 `reflow` says.
 
 ```html
 <m-scaffold layout="supporting-pane" reflow main-label="Trip" supporting-label="Comments">
@@ -321,8 +277,7 @@ instead, in reading order, and keeps its scroll and the focus inside it. A pane 
 
 ## Resizing panes
 
-`resizable` puts a drag handle in the 24px between two panes. Dragged, it sizes the fixed pane; in `split-pane`, the
-primary pane. The flexible pane keeps at least 320px, and either pane of a split keeps 100px.
+`resizable` 在两个窗格之间的24px中放出拖动柄。 `split-pane`,主窗格。柔性窗格至少保持320px,或者分出窗格保持100px。
 
 <!-- check-docs untriggered 'paneresize': only a drag, a key or a tap on the handle sizes a pane -->
 ```typescript
@@ -345,29 +300,24 @@ scaffold.on('paneresize', ({ width, phase }) => {
 });
 ```
 
-- **Collapse**: a fixed pane dragged under 180px closes, to 0. Enter, or a tap on the handle, closes it and opens it
-  again at the width it had.
-- **`snapAnchors`**: widths the handle settles on when released near one: `true` for 360, 412 and `'center'` (the
-  window's middle), or a list of your own. A tap on the handle goes to the next one.
-- **`resizeToggle`**: what toggles the size on the handle with a pointer: `'tap'` (the default), `'double-tap'` or
+- **折叠**: 固定的窗帘被拖到180px下, 至 0。 输入, 或按住把手, 关闭并打开它
+  也以它宽度的高度出现
+- **`snapAnchors`**: 打开一个附近时, 控点的宽度会稳定 : `true` for 360, 412 and `'center'` (无)
+  窗口中间,或您自己的列表。手柄上的自带将转到下一个。
+- **`resizeToggle`**: 以指针切换指针上大小的是什么 : `'tap'` (默认) `'double-tap'` 或
   `'long-press'`.
-- **`resizeMode`**: `'persistent'` (the default) keeps the width when the frame narrows to one pane and widens again;
-  `'temporary'` forgets it there.
-- **`paneWidth`**: the width to start from, in whole pixels, `0` for a closed fixed pane. `getPaneWidth()` reads it,
-  `null` at the layout's own width, and `setPaneWidth(width)` sets it, or returns to the layout's with `null`.
+- **`resizeMode`**: `'persistent'` (默认)当框架缩小到一个面板并再次拓宽时,保持宽度;
+  `'temporary'` 忘记了那里。
+- **`paneWidth`**: 宽度从整个像素开始, `0` 用来装一个封闭的固定窗帘 `getPaneWidth()` 读它,
+  `null` 以布局本身的宽度表示,以及 `setPaneWidth(width)` 设置, 或返回布局 `null`.
 
-`paneresize` reports each change, at most once a frame while dragging (`phase: 'drag'`) and once when it settles
-(`phase: 'commit'`), with the `width`, whether the pane is `collapsed`, the snap `anchor` it met and the `mode`. The
-scaffold stores nothing: keep the width where your app keeps its settings, and give it back with `paneWidth`.
+`paneresize` 报告每个变化,最多一次是拖放时的框架(`phase: 'drag'`和一次,当它安定的时候(`phase: 'commit'`),与 `width`,无论窗帘是 `collapsed`, 响起 `anchor` 相遇了,而他们却 `mode`。脚手架没有存储任何内容:保留您的应用程序保存其设置的宽度,并用 `paneWidth`.
 
-On the element, the same options are attributes: `resizable`, `snap-anchors` (present for the default anchors, or a
-list such as `"320,480,center"`), `resize-toggle`, `resize-mode`, `pane-width` and `handle-label`.
+元素上,相同的选项是属性: `resizable`, `snap-anchors` (默认主机,或列表,例如 `"320,480,center"`), `resize-toggle`, `resize-mode`, `pane-width` 和 `handle-label`.
 
 ## The extra pane
 
-From 1600px, a third pane can stand at the trailing side for a standard side sheet: details, filters, a chat. It
-shows when it is asked for and when it fits beside the two others, with the 320px the flexible pane keeps; narrower,
-the scaffold goes back to two panes.
+从1600px开始,第三个平面可以站在后方,用于标准平面表:细节,过滤器,聊天。它显示它何时被要求,何时适合其他两个平面,其中320px是弹性平面;更窄的平面,脚手架会回到两个平面上。
 
 ```html
 <m-scaffold layout="list-detail" extra-open extra-width="400" extra-label="Details">
@@ -377,22 +327,18 @@ the scaffold goes back to two panes.
 </m-scaffold>
 ```
 
-`extraOpen` (`extra-open`) asks for it, `extraWidth` (`extra-width`, 400px by default) sizes it and `extraLabel`
-(`extra-label`, "Side sheet" by default) names it. `setExtraOpen(open)` opens or closes it later. When it shows,
-`getVisible()` and `panechange` list it as `extra`.
+`extraOpen` (`extra-open`) 问取取取取取出. `extraWidth` (`extra-width`,默认为400px)大小 `extraLabel` (`extra-label`,"Side set"默认情况下)将其命名. `setExtraOpen(open)` 打开或关闭它。当它显示时, `getVisible()` 和 `panechange` 将其列为 `extra`.
 
 ## Navigation that adapts
 
-M3 puts a navigation bar at the bottom of a compact window and a rail at the side of wider ones. With
-`navigation="auto"` the element swaps a slotted `bottom` navigation bar and a `leading` navigation rail as its width
-crosses the size classes, and keeps the selection, the badges and the focus:
+M3在紧凑的窗口下方放出一个导航栏,在宽度较大的窗口上放出一条铁路。 `navigation="auto"` 元素交换已排定的档期 `bottom` 导航栏和 a `leading` 宽度跨越大小等级的通航铁路,并保留所选取的,徽章和焦点: .
 
-| Size class | Navigation |
+| 大小类 | 导航 |
 |------------|------------|
-| `compact` | The bar |
-| `medium` | The rail, or the bar when two panes show |
-| `expanded` | The rail, collapsed |
-| `large`, `extra-large` | The rail, expanded |
+| `compact` | 酒吧 酒吧 酒吧 |
+| `medium` | 铁道,或者两扇窗帘显示时的酒吧 |
+| `expanded` | 铁轨倒塌了 |
+| `large`, `extra-large` | 铁路,扩建 |
 
 ```html
 <m-scaffold layout="list-detail" navigation="auto">
@@ -409,8 +355,7 @@ crosses the size classes, and keeps the selection, the badges and the focus:
 </m-scaffold>
 ```
 
-With the factory, `createAdaptiveNavigation` builds the bar and the rail from one list of destinations, on its own
-entry so an app that does not use it carries neither:
+和工厂, `createAdaptiveNavigation` 将酒吧和铁路从一个目的地列表中建设起来, 由它自己进入,所以一个不使用它的程序 既不携带:
 
 ```typescript continued
 import { createAdaptiveNavigation } from 'material/components/scaffold/navigation';
@@ -427,35 +372,28 @@ const navigation = createAdaptiveNavigation(scaffold, {
 navigation.setBadge('chat', 3);
 ```
 
-`expandAt` is where the rail expands: `'large'` (the default), `'extra-large'` or `'never'`. `getMode()` answers
-`'bar'`, `'rail-collapsed'` or `'rail-expanded'`, `modechange` tells of a new one, and `select` of a destination
-chosen. Keep the main navigation in the outermost scaffold.
+`expandAt` 铁路的扩张之处是: `'large'` (默认) `'extra-large'` 或 `'never'`. `getMode()` 答案( T) `'bar'`, `'rail-collapsed'` 或 `'rail-expanded'`, `modechange` 说出新的, `select` 选择目的地。将主导航控制在最外侧脚手架上。
 
 ## Margins, safe areas and rulers
 
-`margins` sets the frame's side margins: `'standard'`, M3's 16px compact and 24px wider, or two steps of the library's
-own, `'compact'` (8px and 16px) and `'wide'` (24px and 32px).
+`margins` 设置边框边框 : `'standard'`M3的16px紧凑和24px宽度,或者组件库自己的两步, `'compact'` (8px and 16px) and `'wide'` (24px and 32px).
 
-`safeAreas` (`safe-areas`) pads the frame by the device's safe areas, `env(safe-area-inset-*)`, for an app that draws
-under a notch or a home indicator. `--mtrl-scaffold-safe-area-top`, `-bottom`, `-left` and `-right` override them.
+`safeAreas` (`safe-areas`将框架固定在装置的安全区域, `env(safe-area-inset-*)`,用于一个根据notch或家庭指标提取的应用程序。 `--mtrl-scaffold-safe-area-top`, `-bottom`, `-left` 和 `-right` 控制他们。
 
-The scaffold publishes its measures as CSS custom properties, for content that lines up with it, such as a title over
-the panes that starts where the content does:
+脚手架公布其措施为CSS自定义属性,用于与之相接的内容,例如从内容开始的对相板的标题:
 
-| Property | What it holds |
+| 财产 | 拿着什么 |
 |----------|---------------|
-| `--mtrl-scaffold-margin-start`, `--mtrl-scaffold-margin-end` | The side margins |
-| `--mtrl-scaffold-spacer` | The space between panes, 24px |
+| `--mtrl-scaffold-margin-start`, `--mtrl-scaffold-margin-end` | 边边边 |
+| `--mtrl-scaffold-spacer` | 24px 平面间间距 |
 | `--mtrl-scaffold-columns` | The frame's columns: 4, 8 or 12 |
-| `--mtrl-scaffold-pane-columns` | The pane's columns, in each pane |
-| `--mtrl-scaffold-content-gutter` | The gutter inside a pane, the spacer by default |
-| `--mtrl-scaffold-size` | The size class |
-| `--mtrl-scaffold-safe-top`, `-bottom`, `-left`, `-right` | The safe areas the frame applies |
-| `--mtrl-scaffold-title-ruler` | Where a title lines up: the rail's edge plus the leading margin |
+| `--mtrl-scaffold-pane-columns` | 窗帘的柱子,每扇窗帘 |
+| `--mtrl-scaffold-content-gutter` | 窗帘内有地沟, 默认是空格 |
+| `--mtrl-scaffold-size` | 大小类 |
+| `--mtrl-scaffold-safe-top`, `-bottom`, `-left`, `-right` | 框架适用的安全区域 |
+| `--mtrl-scaffold-title-ruler` | 标题线上方:铁路边线外加前导边线 |
 
-With `measureRulers` (`measure-rulers`), it also measures what CSS cannot know, after its first layout:
-`--mtrl-scaffold-rail-edge`, `--mtrl-scaffold-bar-top`, `--mtrl-scaffold-bar-bottom`, `--mtrl-scaffold-safe-start`,
-`--mtrl-scaffold-safe-end` and each pane's `--mtrl-scaffold-pane-width`. Give them a fallback for the first paint:
+与 `measureRulers` (`measure-rulers`),它也测量了CSS在第一次布局后无法知道的东西: `--mtrl-scaffold-rail-edge`, `--mtrl-scaffold-bar-top`, `--mtrl-scaffold-bar-bottom`, `--mtrl-scaffold-safe-start`, `--mtrl-scaffold-safe-end` 和每个窗帘 `--mtrl-scaffold-pane-width`给他们一个倒背的第一幅画:
 
 ```css
 .page-title {
@@ -463,23 +401,17 @@ With `measureRulers` (`measure-rulers`), it also measures what CSS cannot know, 
 }
 ```
 
-In script, `getRulers()` (the `rulers` property on the element) holds the same measures as numbers, and never makes
-the browser lay out the page to read them.
+脚本 `getRulers()` (无) `rulers` 属性)与数字一样,从来不让浏览器设置页面来读取。
 
 ## Nesting
 
-A pane can hold a scaffold of its own, one level deep. The inner one measures its pane, not the window: a thread's
-details can show from 520px of the mail pane, whatever the frame does around it.
+窗帘可以自持一等脚手架,深一层。内层的可以测量它的窗帘,而不是窗口:线程的细节可以从520px的邮件窗帘上显示,不管其周围的帧是什么.
 
-The container names are the same at every depth, so a `breakpoint` rule inside the inner scaffold queries the inner pane.
-The inner scaffold takes no safe areas or outer margins the outer one already applied, and it fills its pane, so the
-inner panes scroll and the outer pane does not. Keep the main navigation in the outer scaffold, and use tabs in a pane
-bar inside. Give each resizable scaffold its own `handleLabel`. Listen on each scaffold's own element: the framework
-adapters ignore events that come from a nested one.
+容器的名字在每一深度都是一样的,所以 `breakpoint` 规则内脚手架内置询问内窗。内脚手架没有占用安全区域,也没有占用外部已应用的外侧边,而是填充了外侧相板,因此内侧相板卷轴和外侧相板都不填入。将主导航保存在外侧相板内,并在内部的相板内使用标签。给每个可重塑相片的外侧相板自己。 `handleLabel`。听每个脚手架本身的元素:框架适配器忽略了从一个被嵌入的物体中出动的事件.
 
 ## The web component
 
-The web component is `<m-scaffold>`. Its entry registers it, and its stylesheet has an entry of its own:
+网络组件是 `<m-scaffold>`。其条目注册它,其样式表有其自己的条目:
 
 ```typescript
 import 'material/elements/css/scaffold';
@@ -496,15 +428,11 @@ defineScaffold();
 </m-scaffold>
 ```
 
-Every option is an attribute and a property of the same name in camel case (see the [API](#api)). The element writes
-its own `size` attribute, so a page's CSS can follow it: `m-scaffold[size="compact"]`.
+每个选项都是骆驼案的属性和同名财产(见以下表1)。 [API](#api)。元素会写自己的 `size` 属性,所以一个页面的 CSS可以跟随它: `m-scaffold[size="compact"]`.
 
 ## In a framework
 
-Each framework has an entry of its own, which brings the element's stylesheet. Panes and regions are slots;
-`defaultPane` sets the first pane. A ref to the element has `show()` and `dismiss()`. An app that keeps the pane in
-its state binds `pane`, and in `panerequest` prevents the request and sets its state. The events are props named
-after them: `onPanechange`, `onPanerequest`, `onSizechange` and `onPaneresize` in React and Solid.
+每个框架都有自己的条目,它带来元素的样式表。 `defaultPane` 设置第一个窗格。元素的对应值为 `show()` 和 `dismiss()`。一个让窗帘处于其状态的应用程序 `pane`中,并输入 `panerequest` 阻止请求并设定其状态。事件是以它们命名的道具: `onPanechange`, `onPanerequest`, `onSizechange` 和 `onPaneresize` 反应和固态。
 
 ```tsx react
 import { useRef } from 'react';
@@ -562,14 +490,11 @@ export const Mail = () => (
 );
 ```
 
-With a layout of your own, React and Solid take your pane names from `layout={layout}`. To type props apart from the
-JSX, name the panes: `React.ComponentProps<typeof Scaffold<typeof layout.home>>`.
+使用自己的布局,反应和固态从您的面板名取出 `layout={layout}`。要输入除JSX之外的道具,请将道具命名为: `React.ComponentProps<typeof Scaffold<typeof layout.home>>`.
 
 ## On the server
 
-`material/components/scaffold/server` renders the element with its declarative shadow root and its stylesheet
-inline, so it has its layout before any script. The element keeps that tree as it upgrades: the panes' scroll,
-the focus and typed text stay.
+`material/components/scaffold/server` 使元素带有其声明式阴影根和样式表内入,因此在任何脚本之前都有其布局。元素在升级时保留了该树:窗体卷轴、焦点和打出文本。
 
 ```typescript
 import { renderScaffold } from 'material/components/scaffold/server';
@@ -580,29 +505,15 @@ const html = renderScaffold(
 );
 ```
 
-Each scaffold carries its stylesheet, about 30 KB, in its root. For a page with many, pass
-`{ styles: 'link', cssBase: '/assets/material/elements/css' }` as the third argument and serve material's published
-`elements/css` files there: each root links the same two sheets, `hosts/scaffold.css` and `scaffold.css`, and keeps
-only its layout's own rules inline. A browser can paint the root before those sheets arrive, so keep the inline
-default for a custom class prefix, or where the layout must stand with no request at all.
+每个脚手架都带着它的样式表,大约30 KB,在根上。对于一个有多个页面,通过 `{ styles: 'link', cssBase: '/assets/material/elements/css' }` 成为第三个论点,并服务材料的出版 `elements/css` 文件中: 根链接到相同的两个工作表, `hosts/scaffold.css` 和 `scaffold.css`,并仅保留其版式本身的规则。浏览器可以在工作表到达之前将根画出,因此保留自定义类前缀的内置默认值,或者在布局上必须站立而不提出任何请求的地方。
 
-The server does not know the window, so render every region and pane, and let the stylesheet choose what shows at
-first paint. A layout of your own goes in `layout` as its definition. With a framework's server rendering, import
-that entry in the server process as well as the framework's bridge ([Server rendering](server-rendering.md)). The
-second argument goes through your [markup policy](markup.md); without one it is written as it is, so escape what users
-wrote.
+服务器不知道窗口,因此要让每个区域和窗格都显示,让样式表选择首先显示的内容。 自己的版式会进入 `layout` 以框架的服务器渲染方式,导入服务器进程及框架桥接中的条目([服务端渲染](server-rendering.md)第二个论点是经过你 [标记政策](markup.md);没有了它就写成原样,所以逃离用户所写的东西.
 
 ## Custom widths before upgrade
 
-Before a hand-written `<m-scaffold>` upgrades, the stock stylesheet uses its default
-breakpoints. For custom widths on first paint, load the published
-`material/styles/scaffold` and `material/elements/preupgrade.css` stylesheets.
-Place the container rule after both, in the page head or in a linked stylesheet.
+在手写之前 `<m-scaffold>` 升级时, 股票样式表会使用默认的断点。对于首张油漆上的自定义宽度, 装入已公布的 `material/styles/scaffold` 和 `material/elements/preupgrade.css` 样式表。将容器规则放在二者之后,放在页面头或链接的样式表上。
 
-This list-detail layout uses `two-pane-min-width="780"`, `fixed-pane-width="340"`
-and `navigation="auto"`. The list and detail panes sit side by side from 780 px.
-Between 780 and 839 px, the bottom navigation bar stays visible and the leading
-rail stays hidden. The rules change the pane grid and navigation together.
+此列表- 详细布局使用 `two-pane-min-width="780"`, `fixed-pane-width="340"` 和 `navigation="auto"`。列表和细节的相接相接,从 780 px 。在 780 至 839 px 之间,底通航条保持可见,而主轨则保持隐藏。规则将相接的相接网格和通航线都改变。
 
 ```css
 @container mtrl-preupgrade-scaffold (780px <= width < 840px) {
@@ -631,127 +542,112 @@ rail stays hidden. The rules change the pane grid and navigation together.
 }
 ```
 
-The query follows the scaffold's container width. Its margins and grid columns
-respect the inherited CSS direction. Use literal lengths in the query and match
-the attribute values exactly, including their spelling. To adapt this example,
-add rules for each width band where the pane count, pane width or navigation mode
-differs from the stock styles. Use `:not([fixed-pane-width])` to match markup
-that omits that attribute.
+查询遵循了脚手架的容器宽度。它的边距和网格列尊重所继承的 CSS 方向。在查询中使用字面长度, 并精确匹配属性值, 包括它们的拼写。要修改这个例子,请为每个宽带添加规则, 其面板计数、 面板宽度或导航模式与存量样式不同 。 使用 。 `:not([fixed-pane-width])` 以匹配忽略该属性的标记。
 
-These rules stop applying when the element is defined, and the scaffold resumes
-its normal layout. Other layouts need their own rules. The stock pre-upgrade rail
-height and split-pane bottom-bar position can still differ after upgrade. A scaffold that `renderScaffold` wrote
-needs none of this: its root already holds its widths.
+这些规则在元素定义时停止应用, 脚手架恢复了正常布局。其他布局需要自己的规则。 股票升级前的铁路高度和平面平面下栏位置在升级后仍然会有所不同。 脚手架 `renderScaffold` 写入不需要这些: 其根已经保持了宽度 。
 
 ## API
 
-### Options
+### 选项
 
-The factory's option, the element's attribute; the element's property is the option's name.
+工厂的选项,元素的属性;元素的属性是选项的名称.
 
-| Option | Attribute | Type | Default |
+| 选项 | 属性 | 类型 | 默认值 |
 |--------|-----------|------|---------|
-| `layout` | `layout` | A preset's name, or a definition (the attribute: `serializeLayout`'s JSON) | `'list-detail'` |
-| `pane` | `pane` | One of the layout's panes | The layout's home |
-| `labels` | `<pane>-label`, such as `list-label` | The panes' names | Each pane's own; none for `single-pane` |
+| `layout` | `layout` | 预设名称,或定义(属性: `serializeLayout`'s JSON) | `'list-detail'` |
+| `pane` | `pane` | 排版的窗帘之一 | 排版的家来了 |
+| `labels` | `<pane>-label`,例如, `list-label` | 窗格名称 | 每个窗格都是自己的,没有 `single-pane` |
 | `supportingPosition` | `supporting-position` | `'leading'`, `'trailing'` | `'trailing'` |
 | `twoPaneMinWidth` | `two-pane-min-width` | Whole pixels, 1 to 10000 | 840; 600 in `split-pane` |
 | `fixedPaneWidth` | `fixed-pane-width` | Whole pixels, 1 to 10000 | 360; 412 from 1200px |
 | `reflow` | `reflow` | `boolean` | `false` |
 | `resizable` | `resizable` | `boolean` | `false` |
 | `resizeMode` | `resize-mode` | `'persistent'`, `'temporary'` | `'persistent'` |
-| `paneWidth` | `pane-width` | Whole pixels, `0` for closed | The layout's width |
-| `snapAnchors` | `snap-anchors` | `true`, or a list of pixels and `'center'` | None |
+| `paneWidth` | `pane-width` | 整个像素, `0` 已关闭 | 版面宽度 |
+| `snapAnchors` | `snap-anchors` | `true`,或像素和 `'center'` | 无 |
 | `resizeToggle` | `resize-toggle` | `'tap'`, `'double-tap'`, `'long-press'` | `'tap'` |
-| `handleLabel` | `handle-label` | `string` | "Resize List pane", after the pane it sizes |
+| `handleLabel` | `handle-label` | `string` | 复出列表面板,在面板后, 其大小 |
 | `extraOpen` | `extra-open` | `boolean` | `false` |
-| `extraWidth` | `extra-width` | Whole pixels | 400 |
-| `extraLabel` | `extra-label` | `string` | "Side sheet" |
-| `paneBars` | `pane-bars` | Rows such as `'detail-top'` (the attribute: separated by spaces) | None |
+| `extraWidth` | `extra-width` | 整像素 | 400 |
+| `extraLabel` | `extra-label` | `string` | "单子" |
+| `paneBars` | `pane-bars` | 诸如 `'detail-top'` (属性:由空格分隔) | 无 |
 | `alignPaneBars` | `align-pane-bars` | `boolean` | `false` |
 | `margins` | `margins` | `'compact'`, `'standard'`, `'wide'` | `'standard'` |
 | `safeAreas` | `safe-areas` | `boolean` | `false` |
 | `measureRulers` | `measure-rulers` | `boolean` | `false` |
-| | `navigation` | `'auto'` | Off |
-| `panes` | slots of the panes' names | `HTMLElement` each | |
-| `top`, `bottom`, `leading`, `trailing` | slots of the same names | `HTMLElement` | |
-| `topRail`, `bottomRail` | slots `top-rail`, `bottom-rail` | `HTMLElement` | |
-| | slots `<pane>-top`, `<pane>-bottom` | The pane bars | |
-| `container` | | The `HTMLElement` the scaffold goes in | |
+| | `navigation` | `'auto'` | 关闭 |
+| `panes` | 窗格名称的插槽 | `HTMLElement` 每一个 | |
+| `top`, `bottom`, `leading`, `trailing` | 相同名称的插槽 | `HTMLElement` | |
+| `topRail`, `bottomRail` | 插槽 `top-rail`, `bottom-rail` | `HTMLElement` | |
+| | 插槽 `<pane>-top`, `<pane>-bottom` | 窗帘条 | |
+| `container` | | 此 `HTMLElement` 脚手架进去了 | |
 
-### Methods
+### 方法
 
-| Factory | Element | What it does |
+| 工厂 | 元素 | 做什么? |
 |---------|---------|--------------|
-| `show(pane)` | `show(pane)` | Asks, then selects the pane; `true` when it changed |
-| `dismiss()` | `dismiss()` | Asks, then selects the home pane |
-| `setPane(pane)` | `pane = …` | Selects a pane, with no request and no event |
-| `getPane()` | `pane` | The selected pane |
-| `getVisible()` | `visible` | The panes on screen, in their order |
-| `getSize()` | `size` | The size class |
-| `getRulers()` | `rulers` | The measures, as numbers |
-| `getPaneWidth()` | `getPaneWidth()` | The resized width, or `null` |
-| `setPaneWidth(width)` | `setPaneWidth(width)` | Sets the resized width, or `null` for the layout's |
-| `setRegion(region, element)` | slots | Fills a region, or empties it with `null` |
-| `setPaneBar(pane, edge, element)` | slots | Fills a pane bar, or empties it with `null` |
-| `setExtraOpen(open)` | `extraOpen = …` | Asks for the extra pane, or closes it |
-| `setSupportingPosition(side)` | `supportingPosition = …` | Moves the supporting pane |
-| `on(event, handler)`, `off(event, handler)` | `addEventListener` | Events |
-| `destroy()` | removing the element | Stops observing and removes the scaffold |
+| `show(pane)` | `show(pane)` | 问,然后选择窗帘; `true` 当它改变 |
+| `dismiss()` | `dismiss()` | 问,然后选择主窗格 |
+| `setPane(pane)` | `pane = …` | 选择一个窗格,没有请求也没有事件 |
+| `getPane()` | `pane` | 选中的窗格 |
+| `getVisible()` | `visible` | 屏幕上的窗帘,按顺序排列 |
+| `getSize()` | `size` | 大小类 |
+| `getRulers()` | `rulers` | 措施,作为数字 |
+| `getPaneWidth()` | `getPaneWidth()` | 调整宽度,或 `null` |
+| `setPaneWidth(width)` | `setPaneWidth(width)` | 设置调整宽度,或 `null` 用于布局 |
+| `setRegion(region, element)` | 插槽 | 填充一个区域,或者用空地填充 `null` |
+| `setPaneBar(pane, edge, element)` | 插槽 | 填入窗帘条,或用空心来填充 `null` |
+| `setExtraOpen(open)` | `extraOpen = …` | 问取外出,或关上 |
+| `setSupportingPosition(side)` | `supportingPosition = …` | 移动支持的窗格 |
+| `on(event, handler)`, `off(event, handler)` | `addEventListener` | 活动 |
+| `destroy()` | 删除元素 | 停止观察并去除脚手架 |
 
-### Events
+### 事件
 
-| Event | Payload | When |
+| 事件 | 有效载荷 | 何时 |
 |-------|---------|------|
-| `panerequest` | `pane`, `from`; cancelable | Before `show()` or `dismiss()` changes the pane |
-| `panechange` | `pane`, `visible` | After the pane changed, or the panes on screen did |
-| `sizechange` | `size` | After the size class changed |
-| `paneresize` | `width`, `collapsed`, `anchor`, `mode`, `phase` | When the drag handle sizes a pane |
+| `panerequest` | `pane`, `from`;可取消 | 之前,我说, `show()` 或 `dismiss()` 更改窗格 |
+| `panechange` | `pane`, `visible` | 窗帘变了,或者屏幕上的窗帘变了 |
+| `sizechange` | `size` | 大小班换了之后 |
+| `paneresize` | `width`, `collapsed`, `anchor`, `mode`, `phase` | 当拖动处理大小为窗格时 |
 
 ### Entries
 
-| Entry | What it holds |
+| 条目 | 拿着什么 |
 |-------|---------------|
-| `material/components/scaffold` | `createScaffold` (also the default export), `defineLayout`, `serializeLayout`, the five presets, the types |
-| `material/components/scaffold/element` | `defineScaffold`, the `ScaffoldElement` type |
+| `material/components/scaffold` | `createScaffold` (也为默认导出), `defineLayout`, `serializeLayout`,五预设,类型 |
+| `material/components/scaffold/element` | `defineScaffold`,该 `ScaffoldElement` 类型 |
 | `material/components/scaffold/server` | `renderScaffold` |
 | `material/components/scaffold/navigation` | `createAdaptiveNavigation` |
-| `material/styles/scaffold` | The factory's stylesheet |
-| `material/elements/css/scaffold` | The element's stylesheet |
-| `material/react/scaffold`, `material/vue/scaffold`, `material/svelte/scaffold`, `material/solid/scaffold` | The framework components |
+| `material/styles/scaffold` | 工厂的样式表 |
+| `material/elements/css/scaffold` | 元素的样式表 |
+| `material/react/scaffold`, `material/vue/scaffold`, `material/svelte/scaffold`, `material/solid/scaffold` | 框架组成部分 |
 
-## Accessibility
+## 无障碍
 
 ### Landmarks and names
 
-Each pane is a `group` with a name for assistive technology: its own ("List", "Detail") unless `labels` gives one. A
-single pane is neither, unless `labels` names it. A custom layout's panes take the `label` its definition gives.
-Give the names your users know. The document's order is the order on screen, in every layout and at every width.
+每个窗格都是 `group` 并有辅助技术的名称:它自己的(“列表”、“详细”),除非 `labels` 单面板不是,除非 `labels` 名称。自定义布局的窗格将使用 `label` 定义。给用户知道的名字。文档的顺序是屏幕、布局和宽度的顺序。
 
-The scaffold adds no landmarks of its own: the app's bars, rails and content keep the roles they have. Give the page
-one `main` for its content, and its navigation the `navigation` role.
+脚手架没有增加自己的地标: 应用的栏杆、栏杆和内容保留他们的角色。请给第一页 `main` 及其导航 `navigation` role.
 
 ### Focus when a pane hides
 
-When the pane that holds focus is no longer shown, because the width changed or another pane was selected, focus moves
-to the pane now selected. Nothing else moves focus: showing a second pane, or `setPane()`, leaves it where it is.
+当显示焦点的窗格不再显示时,因为宽度改变或选择了另一个窗格, 焦点移动到现在选定的窗格。没有其它的移动焦点: 显示第二个窗格, 或 `setPane()`把它留在原地 离开原地
 
 ### The drag handle
 
-With `resizable`, a handle stands between the two panes. It is a `separator`, reached with Tab, named "Resize List pane"
-(after the pane it sizes) unless `handleLabel` gives a name, and it reports the pane's width as its value, with the
-smallest and largest it can take.
+与 `resizable`,两个窗帘之间有一个把手把。 `separator`,以 Tab 到达,其名称为“恢复列表面板”(在面板之后,其大小),除非 `handleLabel` 给出一个名称,它报告出面板的宽度作为它的值,可以承受的最小和最大.
 
-| Key | Action |
+| 键 | 行动 |
 |-----|--------|
-| Left and Right arrows | Move the handle by 24px |
-| Shift and an arrow | Move it by 48px |
-| Home, End | The smallest or largest width |
-| Enter | Close the fixed pane, and open it again at the width it had; in `split-pane`, go between the centre and the last width |
+| 左右箭头 | 将控点移动到 24px |
+| 移动并箭头 | 移动它48px |
+| 家, 结束 | 最小或最大宽度 |
+| 输入 | 关闭固定的窗帘,再以宽度打开; `split-pane`,在中央和最后宽度之间 |
 
-The flexible pane keeps at least 320px, so its content reflows instead of being cut (WCAG 1.4.10).
+柔性相框至少保持了320px,因此其内容会回流而不会被切取(WCAG 1.4.10).
 
 ### Reduced motion
 
-A pane that comes in after the selected pane changed slides in from the trailing side. With reduced motion asked for,
-panes and their bars change at once, with no slide.
+选择的窗格从后方切换出幻灯片后出现的窗格。由于需要的移动减少,窗格和条会立即改变,没有幻灯片。

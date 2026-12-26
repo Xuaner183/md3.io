@@ -154,11 +154,11 @@ registerPage('playground-material', (content, life) => {
     };
     life.events(group).addEventListener('keydown', event => {
       // Up and Down move the selection too, as they did in the native radio group.
-      if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+      if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', '首页', 'End'].includes(event.key)) return;
       const list = buttons();
       if (!list.length) return;
       const index = list.findIndex(button => button.value === current());
-      const target = event.key === 'Home' ? list[0]!
+      const target = event.key === '首页' ? list[0]!
         : event.key === 'End' ? list.at(-1)!
         : list[(index + (event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length]!;
       event.preventDefault();

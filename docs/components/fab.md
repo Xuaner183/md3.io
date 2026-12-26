@@ -4,16 +4,13 @@ updated: 2026-11-09
 status: published
 ---
 
-# FABs
+# 浮动操作按钮
 
-A floating action button (FAB) carries the one action a screen is for: compose, add, start. It
-floats above the content, holds an icon and no label, and there is at most one in view. When
-the action needs a word, use the [extended FAB](extended-fab.md). See the
-[M3 FAB guidelines](https://m3.material.io/components/floating-action-button/overview).
+浮动动作按钮( FAB) 带有屏幕所显示的动作: 作曲、 添加、 启动。它浮出在内容之上, 持有图标且没有标签, 最多有一个视图。当动作需要单词时,请使用 [扩展的财会局](extended-fab.md)。参见 [M3 FAB guidelines](https://m3.material.io/components/floating-action-button/overview).
 
-## Usage
+## 用法
 
-`ariaLabel` is required: a FAB has no visible text.
+`ariaLabel` 需要:一个财务分析包没有可见文本。
 
 ```example
 fab:
@@ -22,14 +19,11 @@ fab:
   on click: createItem()
 ```
 
-## Examples
+## 示例
 
 ### Color and size
 
-`variant` is one of the container styles `primary-container` (the default),
-`secondary-container` and `tertiary-container`, or the tone styles `primary`, `secondary` and
-`tertiary`; each takes its color and the matching `on-` color from the theme. `size` is
-`default`, `medium` or `large` in Expressive, and the icon grows with the container. `surface` is deprecated.
+`variant` 是容器样式之一 `primary-container` (默认) `secondary-container` 和 `tertiary-container`,或调子样式 `primary`, `secondary` 和 `tertiary`; 每一个取其颜色和相配 `on-` 主题的颜色 。 `size` 为 `default`, `medium` 或 `large` ,图标随容器而生长。 `surface` 被贬低。
 
 ```example
 fab:
@@ -41,7 +35,7 @@ fab:
 
 ### Small baseline FAB
 
-Choose `size: 'small'` for the 40 dp baseline FAB. [Material 3 recommends a larger size in Expressive](https://m3.material.io/components/floating-action-button/specs).
+选择 `size: 'small'` for the 40 dp baseline FAB. [材料3建议在表示式中增加尺寸](https://m3.material.io/components/floating-action-button/specs).
 
 <div class="catalog-visual catalog-visual--fab property-stage">
   <m-fab size="small" variant="primary-container" aria-label="Add" icon="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 -960 960 960&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z&quot;/&gt;&lt;/svg&gt;"></m-fab>
@@ -57,9 +51,7 @@ fab:
 
 ### In a corner
 
-`position` fixes the FAB to a corner of the viewport, 16dp from both edges. Leave it unset to
-place the FAB yourself, as in a card, a sheet or a
-[docked toolbar](toolbar.md).
+`position` 将 FAB 修正到两个边角的取景口一角, 即 16dp 。 将它留作未设置的位置, 将 FAB自置于牌、 工作表或一张 [已停靠的工具栏](toolbar.md).
 
 ```example
 fab:
@@ -68,73 +60,70 @@ fab:
   position: bottom-right
 ```
 
-A FAB rests at elevation level 3 and rises to 4 on hover; `lower()` moves it to the lowered
-levels, 1 and 2, and `raise()` restores them. `animate: true` scales it in when it is added to
-the page.
+财务分析仪位于高地3级,在悬浮时可升至4级; `lower()` 将其移动到更低的一级和二级,以及 `raise()` 恢复他们。 `animate: true` 当它被添加到页面时, 缩放其中。
 
 ## API
 
 <!-- API: generated from mtrl's types and <m-fab>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `icon` | `string` | `undefined` | Icon as an HTML string, usually an SVG |
-| `ariaLabel` | `string` | required | Accessible name |
-| `variant` | `'primary-container' \| 'secondary-container' \| 'tertiary-container' \| 'primary' \| 'secondary' \| 'tertiary'` | `'primary-container'` | Color style |
-| `size` | `'default' \| 'medium' \| 'large' \| 'small'` | `'default'` | Container, icon and corner |
-| `position` | `'top-right' \| 'top-left' \| 'bottom-right' \| 'bottom-left'` | `undefined` | Fixes the FAB to a corner of the viewport |
-| `disabled` | `boolean` | `false` | Creates it disabled |
-| `iconSize` | `string` | `undefined` | Adds an `mtrl-icon--<value>` class to the icon, for your own CSS; the stylesheet has no rules for it |
-| `animate` | `boolean` | `false` | Scales the FAB in when it is added to the page |
-| `ripple` | `boolean` | `true` | Whether a press shows the ripple |
-| `rippleConfig` | `{ duration? }` | `undefined` | How long, in ms, a released wave lingers before it is removed |
-| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | The button's `type` attribute |
-| `value` | `string` | `undefined` | The button's `value` attribute, for forms |
-| `class` | `string` | `undefined` | Extra classes on the element |
-| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
+| `icon` | `string` | `undefined` | 图标为 HTML 字符串, 通常为 SVG |
+| `ariaLabel` | `string` | 所需数额 | 可访问名称 |
+| `variant` | `'primary-container' \| 'secondary-container' \| 'tertiary-container' \| 'primary' \| 'secondary' \| 'tertiary'` | `'primary-container'` | 颜色样式 |
+| `size` | `'default' \| 'medium' \| 'large' \| 'small'` | `'default'` | 容器、图标和相角 |
+| `position` | `'top-right' \| 'top-left' \| 'bottom-right' \| 'bottom-left'` | `undefined` | 将FAB固定在取景口一角 |
+| `disabled` | `boolean` | `false` | 创建它禁用 |
+| `iconSize` | `string` | `undefined` | 添加一个 `mtrl-icon--<value>` 类到图标,用于您自己的 CSS;样式表没有相应的规则 |
+| `animate` | `boolean` | `false` | 将表格加入页面时缩放 |
+| `ripple` | `boolean` | `true` | 是否显示有线条 |
+| `rippleConfig` | `{ duration? }` | `undefined` | 多久,以ms,一个释放出波浪 停留之前,它被移除 |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | 按钮 `type` 属性 |
+| `value` | `string` | `undefined` | 按钮 `value` 属性,用于窗体 |
+| `class` | `string` | `undefined` | 元素的额外类 |
+| `prefix` | `string` | `'mtrl'` | CSS 类名称的前缀 |
 
-### Methods
+### 方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `setIcon(icon)` / `getIcon()` | `icon: string` | `FabComponent` / `string` | The icon HTML |
-| `setPosition(position)` | `position: string` | `FabComponent` | Moves it to another corner |
-| `getPosition()` | none | `string \| null` | The current corner, or `null` when unpositioned |
-| `lower()` / `raise()` | none | `FabComponent` | The lowered or the normal elevation levels |
-| `enable()` / `disable()` | none | `FabComponent` | The disabled state |
-| `setValue(value)` / `getValue()` | `value: string` | `FabComponent` / `string` | The `value` attribute |
-| `addClass(...classes)` | `...classes: string[]` | `FabComponent` | Adds classes to the element |
-| `getClass(name)` | `name: string` | `string` | Prefixes a name: `'fab'` gives `'mtrl-fab'` |
-| `on(event, handler)` / `off(event, handler)` | `event: string, handler: Function` | `FabComponent` | Adds or removes a listener |
-| `destroy()` | none | `void` | Removes the element and its listeners |
+| `setIcon(icon)` / `getIcon()` | `icon: string` | `FabComponent` / `string` | 图标 HTML |
+| `setPosition(position)` | `position: string` | `FabComponent` | 移动到另一个角落 |
+| `getPosition()` | 无 | `string \| null` | 现取一角,或 `null` 当未定位时 |
+| `lower()` / `raise()` | 无 | `FabComponent` | 降低的或正常的海拔水平 |
+| `enable()` / `disable()` | 无 | `FabComponent` | 残疾状态 |
+| `setValue(value)` / `getValue()` | `value: string` | `FabComponent` / `string` | 此 `value` 属性 |
+| `addClass(...classes)` | `...classes: string[]` | `FabComponent` | 添加类到元素中 |
+| `getClass(name)` | `name: string` | `string` | 前缀名称 : `'fab'` 给 `'mtrl-fab'` |
+| `on(event, handler)` / `off(event, handler)` | `event: string, handler: Function` | `FabComponent` | 添加或删除一个听众 |
+| `destroy()` | 无 | `void` | 删除元素及其听众 |
 
-| Property | Type | Description |
+| 财产 | 类型 | 说明 |
 |----------|------|-------------|
-| `element` | `HTMLButtonElement` | The button |
-| `icon` | `{ setIcon, getIcon, getElement }` | The icon manager |
-| `disabled` | `{ enable, disable, isDisabled }` | The disabled-state manager |
-| `lifecycle` | `{ destroy }` | The lifecycle manager |
+| `element` | `HTMLButtonElement` | 按钮 |
+| `icon` | `{ setIcon, getIcon, getElement }` | 图标管理器 |
+| `disabled` | `{ enable, disable, isDisabled }` | 残疾国家管理人员 |
+| `lifecycle` | `{ destroy }` | 生命周期经理 |
 
-### Events
+### 事件
 
-| Event | Description | Data |
+| 事件 | 说明 | 数据 |
 |-------|-------------|------|
-| `click` | Pressed; not fired while disabled | `{ event, element, originalEvent }` |
-| `focus` / `blur` | Took or lost focus | `{ event, element, originalEvent }` |
+| `click` | 按下; 禁用时未开火 | `{ event, element, originalEvent }` |
+| `focus` / `blur` | 被吸引或失去焦点 | `{ event, element, originalEvent }` |
 
-`event` and `originalEvent` are the same DOM event; `element` is the button.
+`event` 和 `originalEvent` 同一 DOM 事件; `element` 按钮。
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
-Colors are the theme's roles: each style is the role it is named after, on its `on-` role, and
-the state layer takes the icon color.
+颜色是主题角色: 每种风格都是它命名的角色, 在其上 `on-` 角色,状态层取图标颜色。
 
 ```css
 .mtrl-fab { }
@@ -146,25 +135,25 @@ the state layer takes the icon color.
 .mtrl-fab__icon { }
 ```
 
-## Measurements
+## 尺寸规格
 
-From the Compose M3 token files named in the last column.
+从上一列命名的 Confose M3 令牌文件取出.
 
-| Attribute | Value | Source |
+| 属性 | 值 | 来源 |
 |-----------|-------|--------|
-| Container, default | 56dp | `FabBaselineTokens` |
-| Container, medium | 80dp | `FabMediumTokens` |
-| Container, large | 96dp | `FabLargeTokens` |
-| Container, small (baseline) | 40dp | `FabSmallTokens` |
-| Corner, default | 16dp (`large`) | `FabBaselineTokens` |
-| Corner, medium | 20dp (`large-increased`) | Android `fab_tokens.xml` |
-| Corner, large | 28dp (`extra-large`) | `FabLargeTokens` |
-| Corner, small | 12dp (`medium`) | `FabSmallTokens` |
-| Icon, default and small | 24dp | `FabBaselineTokens`, `FabSmallTokens` |
-| Icon, medium | 28dp | `FabMediumTokens` |
-| Icon, large | 32dp | `FabLargeTokens`; Android says 36dp |
-| Elevation, rest / hover / focus / pressed | levels 3 / 4 / 3 / 3 | `FabPrimaryContainerTokens` |
-| Lowered, rest / hover / focus / pressed | levels 1 / 2 / 1 / 1 | `ExtendedFabPrimaryTokens` |
-| Disabled | `on-surface` at 12% container and 38% icon, level 0 | library policy; the FAB tokens define no disabled state |
-| Offset from the corner | 16dp | the position rules in `_fab.scss` |
-| Entrance | 0.3s, emphasized decelerate | the `fab-enter` keyframes in `_fab.scss` |
+| 集装箱,默认 | 56dp | `FabBaselineTokens` |
+| 中型集装箱 | 80dp | `FabMediumTokens` |
+| 大型集装箱 | 96dp | `FabLargeTokens` |
+| 小集装箱(基线) | 40dp | `FabSmallTokens` |
+| 角, 默认值 | 16dp (`large`) | `FabBaselineTokens` |
+| 角, 中号 | 20dp (`large-increased`) | 机器人 `fab_tokens.xml` |
+| 大角车 | 28dp (`extra-large`) | `FabLargeTokens` |
+| 角落,小点 | 12dp (`medium`) | `FabSmallTokens` |
+| 图标, 默认和小 | 24dp | `FabBaselineTokens`, `FabSmallTokens` |
+| 图标, 介质 | 28dp | `FabMediumTokens` |
+| 图标,大 | 32dp | `FabLargeTokens`; Android says 36dp |
+| 升起,休息/徘徊/聚焦/按下 | levels 3 / 4 / 3 / 3 | `FabPrimaryContainerTokens` |
+| 降下,休息/徘徊/聚焦/按下 | levels 1 / 2 / 1 / 1 | `ExtendedFabPrimaryTokens` |
+| 已禁用 | `on-surface` at 12% container and 38% icon, level 0 | 库策略; FAB 符号定义没有禁用状态 |
+| 从角落中掉下来 | 16dp | 位置规则在 `_fab.scss` |
+| 入口 | 0.3s, emphasized decelerate | 该 `fab-enter` 键框在 `_fab.scss` |

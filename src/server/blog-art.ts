@@ -28,7 +28,7 @@ const scenes: Record<string, () => string> = {
       .map(([headline, on]) => m('list-item', { headline }, m('switch', { slot: 'trailing', checked: on, 'aria-label': headline }))).join(''))),
   // The teams (the owner, 2026-12-19: roles, not names, and a team for each job): three of the post's teams, each
   // with the roles it runs, every role with its symbol.
-  teams: () => scene('teams', ([['Core', ['orchestrator', 'builder', 'reviewer', 'tester']], ['Conformance', ['orchestrator', 'builder', 'tester']], ['Optimisation', ['architect', 'builder', 'reviewer']]] as const)
+  teams: () => scene('teams', ([['核心', ['orchestrator', 'builder', 'reviewer', 'tester']], ['Conformance', ['orchestrator', 'builder', 'tester']], ['Optimisation', ['architect', 'builder', 'reviewer']]] as const)
     .map(([team, roles]) => `<div class="blog-art__team"><span class="blog-art__team-name">${team}</span>${m('chips', { 'aria-label': `${team}: ${roles.join(', ')}` },
       roles.map(role => m('chip', { variant: 'assist', icon: icon(ROLE_ICONS[role]) }, role[0]!.toUpperCase() + role.slice(1))).join(''))}</div>`).join('')),
   // 3.22.0's connected text fields, for its card on /blog/ (the owner, 2026-12-22): the post header's sign-up screen

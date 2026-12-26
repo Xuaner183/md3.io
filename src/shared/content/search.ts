@@ -20,18 +20,18 @@ interface SearchSet {
 
 const searchSets: Record<string, SearchSet> = {
   messages: {
-    name: 'Messages',
-    placeholder: 'Search your messages',
+    name: '信件',
+    placeholder: '搜索您的邮件',
     value: '',
     suggestions: [],
-    trailing: [{ id: 'mic', type: 'icon', content: symbols.mic, ariaLabel: 'Voice search' }],
+    trailing: [{ id: 'mic', type: 'icon', content: symbols.mic, ariaLabel: '语音搜索' }],
   },
 };
 
 const searchSet = (state: ComponentState): SearchSet | undefined => searchSets[string(state, 'searchSet')];
 
 const searchSetControl = {
-  ...choose('searchSet', 'Search', ['default', 'messages'], 'default', 'select'),
+  ...choose('searchSet', '搜索', ['default', 'messages'], 'default', 'select'),
   labels: { default: 'Default', messages: 'Messages' },
 };
 
@@ -41,22 +41,22 @@ const source = 'https://m3.material.io/components/search/guidelines';
 
 const searchScenarios: readonly Scenario[] = [
   {
-    id: 'messages', name: 'Messages', source,
-    description: 'A search bar reading Search your messages, with a microphone.',
+    id: 'messages', name: '信件', source,
+    description: '搜索栏读取 搜索您的留言, 并带有麦克风。',
     options: { searchSet: 'messages' },
   },
 ];
 
 export const searchComponent = {
-  group: 'Selection & input', name: 'Search', factory: 'createSearch', variable: 'search',
-  description: 'Start with a search bar, then see suggestions docked or fullscreen.',
-  summary: 'Search with suggestions and an expanded view.', styles: ['search'],
+  group: 'Selection & input', name: '搜索', factory: 'createSearch', variable: 'search',
+  description: '从搜索栏开始,然后看到建议停靠或全屏。',
+  summary: '以建议和扩展视图搜索 。', styles: ['search'],
   previewStyles: ['card', 'list', 'divider'],
   scenarios: searchScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Style', ['contained', 'divided'], 'contained'), choose('initialState', 'State', ['bar', 'view'], 'bar'), choose('viewMode', 'View mode', ['docked', 'fullscreen'], 'docked')]),
-    ...section('Content', [searchSetControl, { ...text('placeholder', 'Placeholder', 'Search places'), ...gated }, { ...text('value', 'Query', ''), ...gated }, { ...choose('suggestions', 'Suggestions', ['places', 'none'], 'places'), ...gated }]),
-    ...section('Behavior', [toggle('showClearButton', 'Clear button', true), toggle('expandOnFocus', 'Expand on focus', true), toggle('collapseOnBlur', 'Collapse on blur', true), disabled]),
+    ...section('外观', [choose('variant', '样式', ['contained', 'divided'], 'contained'), choose('initialState', '状态', ['bar', 'view'], 'bar'), choose('viewMode', '查看模式', ['docked', 'fullscreen'], 'docked')]),
+    ...section('内容', [searchSetControl, { ...text('placeholder', '占位符', 'Search places'), ...gated }, { ...text('value', '查询', ''), ...gated }, { ...choose('suggestions', '建议', ['places', 'none'], 'places'), ...gated }]),
+    ...section('行为', [toggle('showClearButton', '清除按钮', true), toggle('expandOnFocus', '扩展焦点', true), toggle('collapseOnBlur', '模糊的折叠', true), disabled]),
   ],
   config: (state: ComponentState): SearchConfig => {
     const named = searchSet(state);

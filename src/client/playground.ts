@@ -162,7 +162,7 @@ registerPage('playground', (content, life) => {
       const index = tabs.indexOf(tab);
       const target = event.key === 'ArrowRight' ? tabs[(index + 1) % tabs.length]
         : event.key === 'ArrowLeft' ? tabs[(index + tabs.length - 1) % tabs.length]
-        : event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1) : undefined;
+        : event.key === '首页' ? tabs[0] : event.key === 'End' ? tabs.at(-1) : undefined;
       if (!target) return;
       event.preventDefault();
       selectTab(target);

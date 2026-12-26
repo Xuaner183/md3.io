@@ -11,23 +11,23 @@
     "content": {
       "template": "places",
       "frame": "tabs",
-      "title": "Lisbon in May",
+      "title": "5月在里斯本",
       "ariaLabel": "Trip",
       "tabs": [
         {
           "value": "flights",
-          "text": "Flights",
+          "text": "飞行",
           "icon": "flight",
           "state": "active"
         },
         {
           "value": "stays",
-          "text": "Stays",
+          "text": "留下来",
           "icon": "bedtime"
         },
         {
           "value": "places",
-          "text": "Places",
+          "text": "地点",
           "icon": "explore"
         }
       ],
@@ -84,22 +84,22 @@
     "content": {
       "template": "places",
       "frame": "tabs",
-      "title": "My library",
+      "title": "我的组件库",
       "ariaLabel": "Music",
       "tabs": [
         {
           "value": "albums",
-          "text": "Albums",
+          "text": "相册",
           "state": "active"
         },
         {
           "value": "songs",
-          "text": "Songs",
+          "text": "歌声",
           "badge": 4
         },
         {
           "value": "artists",
-          "text": "Artists"
+          "text": "艺术家"
         }
       ],
       "lists": {
@@ -171,8 +171,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "Primary tabs, for a page's main destinations, or secondary tabs, within a section.",
+      "title": "变体",
+      "text": "首页标签,用于页面的主要目的地,或辅助标签,在一个节内.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -187,16 +187,16 @@
             "tabs": [
               {
                 "value": "video",
-                "text": "Video",
+                "text": "视频",
                 "state": "active"
               },
               {
                 "value": "photos",
-                "text": "Photos"
+                "text": "照片"
               },
               {
                 "value": "audio",
-                "text": "Audio"
+                "text": "音频"
               }
             ]
           }
@@ -211,16 +211,16 @@
             "tabs": [
               {
                 "value": "video",
-                "text": "Video",
+                "text": "视频",
                 "state": "active"
               },
               {
                 "value": "photos",
-                "text": "Photos"
+                "text": "照片"
               },
               {
                 "value": "audio",
-                "text": "Audio"
+                "text": "音频"
               }
             ]
           }
@@ -229,8 +229,8 @@
     },
     {
       "key": "icons",
-      "title": "Icons",
-      "text": "A label alone, an icon above the label, or an icon alone, with a name for screen readers.",
+      "title": "图标",
+      "text": "单独一个标签,标签上方的图标,或者单独一个图标,上面有屏幕阅读器的名称.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -245,16 +245,16 @@
             "tabs": [
               {
                 "value": "video",
-                "text": "Video",
+                "text": "视频",
                 "state": "active"
               },
               {
                 "value": "photos",
-                "text": "Photos"
+                "text": "照片"
               },
               {
                 "value": "audio",
-                "text": "Audio"
+                "text": "音频"
               }
             ]
           }
@@ -269,18 +269,18 @@
             "tabs": [
               {
                 "value": "video",
-                "text": "Video",
+                "text": "视频",
                 "icon": "playCircle",
                 "state": "active"
               },
               {
                 "value": "photos",
-                "text": "Photos",
+                "text": "照片",
                 "icon": "photoLibrary"
               },
               {
                 "value": "audio",
-                "text": "Audio",
+                "text": "音频",
                 "icon": "libraryMusic"
               }
             ]
@@ -317,8 +317,8 @@
     },
     {
       "key": "badge",
-      "title": "Badge",
-      "text": "A tab can carry a badge: a count or a short text.",
+      "title": "徽章( T)",
+      "text": "标签可以携带徽章:一记或一短文.",
       "layout": "stage",
       "set": true,
       "single": true,
@@ -332,17 +332,17 @@
             "tabs": [
               {
                 "value": "video",
-                "text": "Video",
+                "text": "视频",
                 "state": "active"
               },
               {
                 "value": "photos",
-                "text": "Photos",
+                "text": "照片",
                 "badge": 12
               },
               {
                 "value": "audio",
-                "text": "Audio"
+                "text": "音频"
               }
             ]
           }

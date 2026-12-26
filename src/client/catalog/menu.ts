@@ -270,7 +270,7 @@ export const define = (): void => {
   const styles = ['progress', 'button', 'icon-button', 'split-button', 'fab', 'menu', 'catalog-menu', SETTLE_STYLES];
   surface('md3-catalog-menu', ['progress', 'button', 'menu'], () => {
     const host = document.createElement('div');
-    const trigger = createButton({ text: 'Show menu', variant: 'tonal' });
+    const trigger = createButton({ text: '显示菜单', variant: 'tonal' });
     const menu = createMenu({ ...menuDefaults, opener: trigger.element, layer: "top" });
     host.append(trigger.element, menu.element);
     return { element: host, destroy: () => { menu.destroy(); trigger.destroy(); } };

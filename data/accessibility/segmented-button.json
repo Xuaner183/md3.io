@@ -11,12 +11,12 @@
           "ariaLabel": "Places",
           "segments": [
             {
-              "text": "Restaurants",
+              "text": "餐厅",
               "value": "restaurants",
               "selected": true
             },
             {
-              "text": "Bars",
+              "text": "条",
               "value": "bars"
             }
           ]
@@ -88,7 +88,7 @@
     }
   },
   "keyboard": {
-    "text": "Tab reaches one segment in each group. Use Left and Right to move inside the group. Try a single choice, and a price filter where several can stay selected.",
+    "text": "Tab 到达每个组中的一个区域。 使用左右键在组内移动。 尝试一个选择, 以及一个价格过滤器, 几个可以保留选择 。",
     "rows": [
       {
         "on": "Segments",
@@ -287,7 +287,7 @@
     ]
   },
   "focus": {
-    "text": "The group has one Tab stop in either reading direction. Left and Right follow the visual order of the segments.",
+    "text": "组合在读取方向上都有一个 Tab 站。 左右都遵循各段的视觉顺序 。",
     "ring": {
       "part": "restaurants",
       "width": "3px",
@@ -304,12 +304,12 @@
               "ariaLabel": "Places",
               "segments": [
                 {
-                  "text": "Restaurants",
+                  "text": "餐厅",
                   "value": "restaurants",
                   "selected": true
                 },
                 {
-                  "text": "Bars",
+                  "text": "条",
                   "value": "bars"
                 }
               ]
@@ -328,12 +328,12 @@
               "ariaLabel": "Places",
               "segments": [
                 {
-                  "text": "Restaurants",
+                  "text": "餐厅",
                   "value": "restaurants",
                   "selected": true
                 },
                 {
-                  "text": "Bars",
+                  "text": "条",
                   "value": "bars"
                 }
               ]
@@ -345,7 +345,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "Segmented button",
@@ -386,7 +386,7 @@
     ]
   },
   "targets": {
-    "text": "Each segment can be pressed over its own box only: 40px tall at the default density, 36 and 32px at comfortable and compact, under the 48px M3 asks for.",
+    "text": "每个段只能被按在自己的框上:默认密度高40px,舒适和紧凑的36和32px,在48px M3的要求下.",
     "least": 40,
     "figures": [
       {
@@ -398,12 +398,12 @@
               "ariaLabel": "Places",
               "segments": [
                 {
-                  "text": "Restaurants",
+                  "text": "餐厅",
                   "value": "restaurants",
                   "selected": true
                 },
                 {
-                  "text": "Bars",
+                  "text": "条",
                   "value": "bars"
                 }
               ]
@@ -421,12 +421,12 @@
               "ariaLabel": "Places",
               "segments": [
                 {
-                  "text": "Restaurants",
+                  "text": "餐厅",
                   "value": "restaurants",
                   "selected": true
                 },
                 {
-                  "text": "Bars",
+                  "text": "条",
                   "value": "bars"
                 }
               ],
@@ -446,12 +446,12 @@
               "ariaLabel": "Places",
               "segments": [
                 {
-                  "text": "Restaurants",
+                  "text": "餐厅",
                   "value": "restaurants",
                   "selected": true
                 },
                 {
-                  "text": "Bars",
+                  "text": "条",
                   "value": "bars"
                 }
               ],
@@ -474,7 +474,7 @@
     ]
   },
   "app": {
-    "text": "Name the segmented button for the choice it holds, and keep each segment’s text short.",
+    "text": "指定其选择的分块按钮, 并缩短每个分块的文本 。",
     "example": "segmented-button:\n  ariaLabel: Places\n  segments:\n    - { text: Restaurants, value: restaurants, selected: true }\n    - { text: Bars, value: bars }",
     "points": [
       "Give the segmented button `ariaLabel`: its group is otherwise named Segmented button.",

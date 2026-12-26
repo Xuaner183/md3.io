@@ -116,7 +116,7 @@
     }
   },
   "keyboard": {
-    "text": "Open the calendar, then move among its dates. The example uses October 2, 2026.",
+    "text": "打开日历,然后在日期中移动,示例使用2026年10月2日.",
     "rows": [
       {
         "on": "Opener button",
@@ -348,7 +348,7 @@
     ]
   },
   "focus": {
-    "text": "Opening the modal focuses the chosen day. Tab reaches the cancel and confirm buttons, the input toggle, the combined month and year button, the previous and next month buttons, then the days again. Closing returns focus to the control that opened it. The ring is 3px, 2px away from the day’s 40px circle. Left and Right reverse in right-to-left text; the Tab order stays the same.",
+    "text": "打开模式聚焦所选择的一天。 Tab 到达取消并确认按钮、输入切换、合并月份和年份按钮、上月份和下月份按钮,然后是再次。关闭返回焦点到打开它的控制器。 环是3px, 2px 离当天的40px 圆相去甚远。 右向右文本中左向右倒转; Tab 顺序保持不变 。",
     "ring": {
       "part": "day",
       "pseudo": "::after",
@@ -379,7 +379,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "Date field",
@@ -427,7 +427,7 @@
     ]
   },
   "targets": {
-    "text": "A day draws a 40px circle. A day and the calendar controls shown here can be pressed over at least 48 by 48px. The dashed areas are measured in the figure.",
+    "text": "一天画出一个 40px 圆。 一天和这里显示的日历控件至少可以按48 个乘以 48px。 虚线区域用图来测量 。",
     "least": 48,
     "figures": [
       {
@@ -465,7 +465,7 @@
     ]
   },
   "app": {
-    "text": "Give it a label that says which date is needed.",
+    "text": "给它贴个标签,说明需要哪个日期。",
     "example": "datepicker:\n  label: Departure\n  variant: modal\n  value: 2026-10-02\n  minDate: 2026-10-01\n  on change: search(date)",
     "points": [
       "Use minDate and maxDate for limits; do not rely on color alone to explain them.",

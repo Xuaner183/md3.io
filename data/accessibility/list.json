@@ -9,24 +9,24 @@
       "items": [
         {
           "id": "walk",
-          "headline": "Morning walk",
-          "supportingText": "Thirty minutes outside"
+          "headline": "早间散步",
+          "supportingText": "30分钟外"
         },
         {
           "id": "stretch",
-          "headline": "Stretch",
+          "headline": "伸展",
           "disabled": true
         },
         {
           "id": "read",
-          "headline": "Read a chapter"
+          "headline": "读取一章"
         },
         {
           "kind": "divider"
         },
         {
           "id": "cook",
-          "headline": "Try a new recipe"
+          "headline": "尝试新食谱"
         }
       ]
     }
@@ -64,7 +64,7 @@
     }
   },
   "keyboard": {
-    "text": "Tab reaches each enabled row in turn, and the arrow keys move between rows. Try it here.",
+    "text": "标签依次到达每个已启用行, 箭头键会在各个行之间移动。请在这里尝试 。",
     "rows": [
       {
         "on": "Page",
@@ -220,7 +220,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the enabled rows from top to bottom. The ring is 3px, drawn inside the row.",
+    "text": "Tab从上到下到达了启用的行。 环为 3px, 画在行内 。",
     "ring": {
       "part": "first",
       "width": "3px",
@@ -234,15 +234,15 @@
           "items": [
             {
               "id": "walk",
-              "headline": "Morning walk"
+              "headline": "早间散步"
             },
             {
               "id": "read",
-              "headline": "Read a chapter"
+              "headline": "读取一章"
             },
             {
               "id": "cook",
-              "headline": "Try a new recipe"
+              "headline": "尝试新食谱"
             }
           ]
         },
@@ -255,15 +255,15 @@
           "items": [
             {
               "id": "walk",
-              "headline": "Morning walk"
+              "headline": "早间散步"
             },
             {
               "id": "read",
-              "headline": "Read a chapter"
+              "headline": "读取一章"
             },
             {
               "id": "cook",
-              "headline": "Try a new recipe"
+              "headline": "尝试新食谱"
             }
           ]
         },
@@ -330,7 +330,7 @@
     ]
   },
   "app": {
-    "text": "Name the list with `ariaLabel`, and give each row a clear `headline`.",
+    "text": "列表名称 `ariaLabel`,并给每一行一个清晰的 `headline`.",
     "example": "list:\n  ariaLabel: Ideas for today\n  items:\n    - { id: walk, headline: Morning walk }\n    - { id: read, headline: Read a chapter }\n    - { id: cook, headline: Try a new recipe }",
     "points": [
       "Pass `trackSelection: false` (`selection=\"none\"` on `<m-list>`) when rows are for reading only, so no buttons are added.",
@@ -341,7 +341,7 @@
     "**Row text is repeated in the tree:** the row's button takes the headline as its name and the supporting text as its description, and those text elements also stay in the tree beside the button in the `listitem`."
   ],
   "targets": {
-    "text": "At default density, rows have 56px targets with one line, 72px with two and 88px with three. The segmented row has a 56px target. The full row can be pressed. Opt-in compact densities from −3 to −5 can bring list row and in-page listbox option targets below 48 CSS px, down to 36 CSS px. A target that contains a fully actionable 24 × 24 CSS px square meets the [WCAG 2.5.8 size requirement](https://www.w3.org/TR/WCAG22/#target-size-minimum). Keep an accessible way to return to the default density.",
+    "text": "在默认密度下,行有 56px 目标, 一条行, 72px 目标 2, 88px 目标 3。 分行有 56px有 。 整行可以按下 。 Opt- in 紧凑密度从 − 3到− 5可以将列表行和页内列表框选项目标 放在 48 CSS px 下, 下至 36 CSS px。一个包含完全可操作 24 × 24 CSS px平方形的目标符合 。 [WCAG 2.5.8 size requirement](https://www.w3.org/TR/WCAG22/#target-size-minimum)。保持一个可访问的返回默认密度的方法。",
     "least": 48,
     "figures": [
       {
@@ -350,7 +350,7 @@
           "items": [
             {
               "id": "walk",
-              "headline": "Morning walk"
+              "headline": "早间散步"
             }
           ]
         },
@@ -362,8 +362,8 @@
           "items": [
             {
               "id": "walk",
-              "headline": "Morning walk",
-              "supportingText": "Thirty minutes outside"
+              "headline": "早间散步",
+              "supportingText": "30分钟外"
             }
           ]
         },
@@ -375,8 +375,8 @@
           "items": [
             {
               "id": "walk",
-              "headline": "Morning walk",
-              "supportingText": "Thirty minutes outside",
+              "headline": "早间散步",
+              "supportingText": "30分钟外",
               "overline": "Today",
               "lines": 3
             }
@@ -391,7 +391,7 @@
           "items": [
             {
               "id": "walk",
-              "headline": "Morning walk"
+              "headline": "早间散步"
             }
           ]
         },

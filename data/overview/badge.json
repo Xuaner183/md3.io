@@ -96,8 +96,8 @@
   "groups": [
     {
       "key": "size",
-      "title": "Size",
-      "text": "Small, a dot that says something is new; large, a short label with a count or a status.",
+      "title": "尺寸",
+      "text": "小,一个点,上面说有东西是新;大,有记数或状态的短标签.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -156,8 +156,8 @@
     },
     {
       "key": "label",
-      "title": "Label text",
-      "text": "A large badge holds at most four characters: a longer count shortens to 999+, or to its max and a plus.",
+      "title": "标签文本",
+      "text": "大型徽章最多能有四个字符:较长的计数会缩短到999+,或者达到最大和加.",
       "layout": "stage",
       "set": true,
       "single": true,
@@ -203,8 +203,8 @@
     },
     {
       "key": "color",
-      "title": "Color",
-      "text": "Error by default, as M3 maps it; material adds the theme's other roles for badges that carry another meaning.",
+      "title": "颜色",
+      "text": "默认出错,如M3所映射出;材料为带有其他含义的徽章增加了主题的其他角色.",
       "layout": "stage",
       "set": true,
       "values": [

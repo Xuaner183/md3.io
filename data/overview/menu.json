@@ -23,7 +23,7 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
+      "title": "变体",
       "text": "Vertical menus, M3 Expressive's: rounded, with colour styles, selection and a submenu; their groups set apart by a gap or a divider.",
       "layout": "stage",
       "row": true,
@@ -48,8 +48,8 @@
     },
     {
       "key": "baseline",
-      "title": "Baseline",
-      "text": "The earlier menu, still available: square corners and the standard colours.",
+      "title": "基线",
+      "text": "更早的菜单,仍然可用:平方角和标准的颜色.",
       "layout": "stage",
       "single": true,
       "values": [
@@ -65,8 +65,8 @@
     },
     {
       "key": "layout",
-      "title": "Layout",
-      "text": "Standard, one list; or grouped, its items in groups apart, here opened from a split button.",
+      "title": "版式",
+      "text": "标准,一个列表; 或分组,它的项目分成组,在此打开一个拆分按钮 。",
       "layout": "stage",
       "row": true,
       "values": [
@@ -90,8 +90,8 @@
     },
     {
       "key": "submenu",
-      "title": "Submenus",
-      "text": "An item can open a submenu beside it, without covering it; best on large screens, where there is room.",
+      "title": "子菜单",
+      "text": "一件物品可以打开旁边的子菜单,而不覆盖;最好放在大屏幕上,有空间的地方.",
       "layout": "stage",
       "single": true,
       "values": [
@@ -107,8 +107,8 @@
     },
     {
       "key": "color",
-      "title": "Color",
-      "text": "Standard, on a surface colour; or vibrant, in the tertiary colours, to stand out.",
+      "title": "颜色",
+      "text": "标准,在表面颜色上;或者活泼,在三级颜色上,突出出名.",
       "layout": "stage",
       "row": true,
       "values": [
@@ -132,8 +132,8 @@
     },
     {
       "key": "density",
-      "title": "Density",
-      "text": "Dense items are shorter, for long menus and pointer use.",
+      "title": "密度",
+      "text": "宽度物品较短,用于长菜单和指针.",
       "layout": "stage",
       "row": true,
       "values": [

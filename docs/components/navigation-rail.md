@@ -4,18 +4,13 @@ updated: 2026-11-30
 status: published
 ---
 
-# Navigation rail
+# 侧边导航栏
 
-A navigation rail holds three to seven top-level destinations in a column along the side of a
-medium or expanded window. In M3 Expressive it has two states: **collapsed**, a 96dp column
-with the labels under the icons, and **expanded**, a 220 to 360dp panel with the labels beside
-them, which replaces the navigation drawer. See the
-[M3 navigation rail guidelines](https://m3.material.io/components/navigation-rail/overview).
+一条通航铁路在中窗或扩大窗的一柱内设有三至七个顶级目的地。 **崩溃**,在图标下加标签的96dp一栏,以及 **扩大**,用220至360dp面板并附有标签,取代导航抽屉。 [M3导航铁路准则](https://m3.material.io/components/navigation-rail/overview).
 
-## Usage
+## 用法
 
-Each destination has an `id`, a `label` and an `icon`; `active` marks the current one. A badge
-is a count or a short text, and `badgeLabel` says what it counts.
+每个目的地都有 `id`, a `label` 和一个 `icon`; `active` 标记当前一个。徽章是计数或短文本,并且 `badgeLabel` 说出它的价值。
 
 ```example
 navigation-rail:
@@ -26,13 +21,11 @@ navigation-rail:
     - { id: favorites, label: Favorites, icon: starIcon }
 ```
 
-## Examples
+## 示例
 
 ### Expanded
 
-The menu button at the top expands and collapses the rail; `expanded` sets the state it starts
-in, and `expandedWidth` its expanded width. A destination with `href` is a link, and keeps the
-browser's navigation.
+上方的菜单按钮会拉开并倒塌铁路; `expanded` 设定它开始的状态,以及 `expandedWidth` 宽度。 `href` 是一个链接,并保持浏览器的导航。
 
 ```example
 navigation-rail:
@@ -45,9 +38,7 @@ navigation-rail:
 
 ### Modal
 
-With `layout: 'modal'`, the collapsed rail is hidden and the expanded one opens over the page
-in a native modal dialog; `Escape` and the scrim collapse it. `hideWhenCollapsed` hides a
-standard rail while it is collapsed.
+与 `layout: 'modal'`,倒塌的铁路被隐藏起来,而扩建的铁路在一页上打开,用一种当地模式对话框; `Escape` 和灰烬倒塌。 `hideWhenCollapsed` 倒塌时隐藏出标准铁路.
 
 ```example
 navigation-rail:
@@ -57,80 +48,74 @@ navigation-rail:
     - { id: outbox, label: Outbox, icon: outboxIcon }
 ```
 
-A selection emits `select` with `{ id, index, originalEvent }`; `originalEvent.preventDefault()`
-keeps a link's navigation to the app's router. The web component dispatches `change` with
-`{ value }`, the destination's id. `header` puts an element of the app's, such as a FAB, under
-the menu button; the web component takes it in its `header` slot.
+选择的输出 `select` 使用 `{ id, index, originalEvent }`; `originalEvent.preventDefault()` 保持链接到应用程序路由器的导航。 Web 组件发送 `change` 使用 `{ value }`目的地的身份证 `header` 将应用程序的一个元素,如FAB,放在菜单按钮下;网络组件在其中取用 `header` slot.
 
 ## API
 
 <!-- API: generated from mtrl's types and <m-navigation-rail>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `items` | `NavigationRailItemConfig[]` | `[]` | Destinations; each needs a unique `id`, a `label` and an `icon` |
-| `expanded` | `boolean` | `false` | Whether it starts expanded |
-| `layout` | `'standard' \| 'modal'` | `'standard'` | Standard rails take layout width; modal rails expand over the page in a native dialog |
-| `hideWhenCollapsed` | `boolean` | `false` | Hide the standard rail when collapsed (modal rails always do) |
-| `expandedWidth` | `number` | `280` | Expanded width in pixels, clamped to 220 to 360 |
-| `showToggle` | `boolean` | `true` | Show the menu button that expands and collapses the rail |
-| `expandIcon` | `string` | Material Symbols `menu` | Menu button icon while collapsed |
-| `collapseIcon` | `string` | Material Symbols `menu_open` | Menu button icon while expanded |
-| `expandLabel` | `string` | `'Expand navigation'` | Accessible name of the menu button while collapsed |
-| `collapseLabel` | `string` | `'Collapse navigation'` | Accessible name of the menu button while expanded |
-| `header` | `HTMLElement` | `undefined` | Application-owned element under the menu button, such as a FAB |
-| `ripple` | `boolean` | `true` | Press ripple, clipped to the active indicator |
-| `ariaLabel` | `string` | `'Primary navigation'` | Accessible name of the rail |
-| `class` | `string` | `undefined` | Additional CSS classes |
-| `onSelect` | `(event) => void` | `undefined` | Called with `{ id, index, originalEvent }` when a destination is selected |
-| `onExpand` / `onCollapse` | `({ expanded }) => void` | `undefined` | Called when the rail expands (`expanded: true`) or collapses (`expanded: false`) |
+| `items` | `NavigationRailItemConfig[]` | `[]` | 目标;每个目标都需要一个独特的目标 `id`, a `label` 和一个 `icon` |
+| `expanded` | `boolean` | `false` | 是否开始扩展 |
+| `layout` | `'standard' \| 'modal'` | `'standard'` | 标准铁路取出布局宽度; 模式铁路在本地对话框中扩展到页面 |
+| `hideWhenCollapsed` | `boolean` | `false` | 倒塌时隐藏标准铁路(模式铁路总是如此) |
+| `expandedWidth` | `number` | `280` | 以像素为单位的宽度被扩大, 被夹到220至360 |
+| `showToggle` | `boolean` | `true` | 显示扩展并倒塌铁轨的菜单按钮 |
+| `expandIcon` | `string` | Material Symbols `menu` | 崩溃时菜单按钮图标 |
+| `collapseIcon` | `string` | Material Symbols `menu_open` | 扩展时菜单按钮图标 |
+| `expandLabel` | `string` | `'Expand navigation'` | 崩溃时菜单按钮的可访问名称 |
+| `collapseLabel` | `string` | `'Collapse navigation'` | 扩展时菜单按钮的可访问名称 |
+| `header` | `HTMLElement` | `undefined` | 菜单按钮下的应用程序自有元素,如 FAB |
+| `ripple` | `boolean` | `true` | 按下波纹, 剪切到活动指示器 |
+| `ariaLabel` | `string` | `'Primary navigation'` | 铁路的无障碍名称 |
+| `class` | `string` | `undefined` | 补充CSS类 |
+| `onSelect` | `(event) => void` | `undefined` | 被叫来 `{ id, index, originalEvent }` 当选择了目的地时 |
+| `onExpand` / `onCollapse` | `({ expanded }) => void` | `undefined` | 当铁路拓宽时,`expanded: true`)或倒塌(`expanded: false`) |
 
 #### Items
 
-| Field | Type | Description |
+| 外地 | 类型 | 说明 |
 |-------|------|-------------|
-| `id` | `string` | Unique identifier |
-| `label` | `string` | Label text |
-| `icon` | `string` | Required: icon markup. The element draws no destination for an item without one; the factory throws |
-| `activeIcon` | `string` | Icon markup while active, for a filled variant |
-| `href` | `string` | Renders the destination as a link |
-| `badge` | `string \| number \| boolean` | A large badge with text, or `true` for a dot |
-| `badgeLabel` | `string` | Accessible description of the badge |
-| `active` | `boolean` | Initially active |
-| `disabled` | `boolean` | Not selectable, and out of the tab order |
+| `id` | `string` | 独有的标识符 |
+| `label` | `string` | 标签文本 |
+| `icon` | `string` | 需要: 图标标记。 元素没有绘制一个项目的目的地; 厂家丢 |
+| `activeIcon` | `string` | 活动时图标标记,对于一个已填充的变体 |
+| `href` | `string` | 将目的地作为链接 |
+| `badge` | `string \| number \| boolean` | 带有文字的大徽章,或 `true` 点 |
+| `badgeLabel` | `string` | 警徽的可读描述 |
+| `active` | `boolean` | 初始活动 |
+| `disabled` | `boolean` | 无法选择, 且出自标签顺序 |
 
-### Methods
+### 方法
 
-| Method | Returns | Description |
+| 方法 | 返回值 | 说明 |
 |--------|---------|-------------|
-| `expand()` / `collapse()` / `toggle()` | `NavigationRailComponent` | Expansion state |
-| `isExpanded()` | `boolean` | Whether it is expanded |
-| `setActive(id)` / `getActive()` | `NavigationRailComponent` / `string \| null` | The active destination; `setActive()` emits nothing |
-| `setItems(items)` / `getItems()` | `NavigationRailComponent` / `NavigationRailItemConfig[]` | Replace or read the destinations |
-| `setBadge(id, badge, label?)` | `NavigationRailComponent` | Update a badge |
-| `on(event, handler)` / `off(event, handler)` | `NavigationRailComponent` | Events |
-| `destroy()` | `void` | Remove listeners and the element |
+| `expand()` / `collapse()` / `toggle()` | `NavigationRailComponent` | 扩展状态 |
+| `isExpanded()` | `boolean` | 是否扩大 |
+| `setActive(id)` / `getActive()` | `NavigationRailComponent` / `string \| null` | 活动目的地; `setActive()` 发出什么 |
+| `setItems(items)` / `getItems()` | `NavigationRailComponent` / `NavigationRailItemConfig[]` | 替换或读取目的地 |
+| `setBadge(id, badge, label?)` | `NavigationRailComponent` | 更新徽章 |
+| `on(event, handler)` / `off(event, handler)` | `NavigationRailComponent` | 活动 |
+| `destroy()` | `void` | 删除听众和元素 |
 
-### Events
+### 事件
 
-| Event | Payload | Description |
+| 事件 | 有效载荷 | 说明 |
 |-------|---------|-------------|
-| `select` | `{ id, value, index, originalEvent }` | A destination was clicked or activated from the keyboard |
-| `expand` / `collapse` | `{ expanded }` | The rail expanded or collapsed |
+| `select` | `{ id, value, index, originalEvent }` | 键盘上点击或激活了目的地 |
+| `expand` / `collapse` | `{ expanded }` | 铁路扩建或倒塌 |
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
-Selecting a destination grows the `secondary-container` indicator out of the middle of the
-item on the spatial spring. Expanding glides the width, the items and the indicator on the
-same spring, and the label moves beside the icon at the midpoint behind a fade. None of it
-runs with reduced motion.
+选择目的地时会长到 `secondary-container` 显示空间弹簧的中点。扩展宽度、项目和同一弹簧上的指针,并在一个淡出后中点的图标上标出标签。
 
 ```css
 .mtrl-navigation-rail { }                                   /* the rail */
@@ -141,14 +126,14 @@ runs with reduced motion.
 .mtrl-navigation-rail__badge { }                            /* --dot for the dot */
 ```
 
-## Measurements
+## 尺寸规格
 
-From the M3 Expressive rail tokens (Android `navigationrail`, version 34.0.0):
+发自M3快铁道标志(Android) `navigationrail`, version 34.0.0):
 
-| Attribute | Collapsed | Expanded |
+| 属性 | 折叠 | 已扩展 |
 |-----------|-----------|----------|
-| Width | 96dp | 220–360dp, 280dp by default |
-| Destination | 64dp tall, the label under the icon | 56dp tall, the label beside the icon |
-| Active indicator | A 56 × 32dp pill | 56dp tall, the item's width less 40dp |
-| Icon | 24dp | 24dp |
-| Menu button | 48dp, 40dp above the destinations | 48dp |
+| 宽度 | 96dp | 220-360dp, 280dp 默认 |
+| 目标 | 高64dp, 图标下的标签 | 高56dp,图标旁边的标签 |
+| 积极指标 | A 56 × 32dp pill | 高56分,东西宽度减40分 |
+| 图标 | 24dp | 24dp |
+| 菜单按钮 | 目的地以上48个dp,40个dp | 48dp |

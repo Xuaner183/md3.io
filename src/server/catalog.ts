@@ -34,20 +34,20 @@ const m = (name: string, attrs: Attributes = {}, content = '', prefix = 'm') =>
 const text = escape;
 const div = (className: string, content: string) => `<div class="${className}">${content}</div>`;
 
-const destinations = [{ value: 'inbox', label: 'Inbox', icon: symbols.inbox }, { value: 'favorites', label: 'Favorites', icon: symbols.heart }, { value: 'sent', label: 'Sent', icon: symbols.send }];
-const card = components.card.config({ title: 'A little time outside', subtitle: 'Find your next escape', content: '', media: false, actions: true, variant: 'elevated' });
+const destinations = [{ value: 'inbox', label: '收件箱', icon: symbols.inbox }, { value: 'favorites', label: '喜欢', icon: symbols.heart }, { value: 'sent', label: '发送', icon: symbols.send }];
+const card = components.card.config({ title: '外面一点时间', subtitle: 'Find your next escape', content: '', media: false, actions: true, variant: 'elevated' });
 
 const visuals: Record<ComponentSlug, string> = {
   accordion: m('accordion-list', { 'data-accordion-preset': 'card', variant: 'surface', dividers: 'full' }),
-  avatar: m('avatar', { variant: 'text', text: 'AL', label: 'Ada Lovelace', 'supporting-text': 'Editor' }),
+  avatar: m('avatar', { variant: 'text', text: 'AL', label: '艾达·洛芙蕾丝', 'supporting-text': 'Editor' }),
   colorpicker: '<div class="catalog-addon-fallback">Violet · Ocean · Forest · Rose</div>',
   form: '<div class="catalog-addon-fallback">Event registration</div>',
   skeleton: m('skeleton', { variant: 'text', lines: 3, motion: 'wave' }),
   // No server rendering: a sized host the card's script fills with the live list.
   'virtual-list': '<div class="catalog-virtual-list-host" style="height:168px"></div>',
   stepper: m('stepper', { value: 'store', 'label-placement': 'bottom', 'aria-label': 'Order pickup' },
-    m('step', { value: 'store', label: 'Store' }, 'Choose a shop.') +
-    m('step', { value: 'time', label: 'Pickup' }, 'Choose a time.')),
+    m('step', { value: 'store', label: '存储' }, 'Choose a shop.') +
+    m('step', { value: 'time', label: '接听器' }, 'Choose a time.')),
   // Actions
   button: div('catalog-row', m('button', { variant: 'tonal', size: 's', icon: symbols.arrowBack }, 'Back')
     + m('button', { size: 'm', icon: symbols.edit }, 'Edit')
@@ -58,10 +58,10 @@ const visuals: Record<ComponentSlug, string> = {
   'button-group': div('catalog-column',
     m('button-group', { kind: 'connected', variant: 'tonal', selection: 'single', size: 's', 'equal-width': true, value: '4', 'aria-label': 'Cup size' },
       [['4', '4 oz'], ['8', '8 oz'], ['12', '12 oz']].map(([value, label]) => m('button-group-item', { value, selected: value === '4', 'selected-icon': symbols.check }, label!)).join(''))
-    + div('catalog-row catalog-row--tight', m('icon-button', { variant: 'outlined', size: 'm', width: 'narrow', icon: symbols.accessibilityNew, 'aria-label': 'Accessibility' })
-      + m('button', { size: 'm' }, 'Get started')
+    + div('catalog-row catalog-row--tight', m('icon-button', { variant: 'outlined', size: 'm', width: 'narrow', icon: symbols.accessibilityNew, 'aria-label': '无障碍' })
+      + m('button', { size: 'm' }, '快速入门')
       + m('icon-button', { variant: 'outlined', size: 'm', width: 'narrow', icon: symbols.language, 'aria-label': 'Language' }))),
-  'split-button': m('split-button', { label: 'Add to cart', icon: symbols.shoppingCart, size: 'm', 'trailing-label': 'More cart options' },
+  'split-button': m('split-button', { label: '加入购物车', icon: symbols.shoppingCart, size: 'm', 'trailing-label': 'More cart options' },
     ['Buy now', 'Save for later', 'Add to list'].map(label => m('menu-item', {}, text(label))).join('')),
   // The beverage sizes of m3.material.io/components/segmented-buttons/guidelines (read 2026-12-03).
   'segmented-button': m('segmented-button', { 'aria-label': 'Beverage size' },
@@ -86,26 +86,26 @@ const visuals: Record<ComponentSlug, string> = {
   slider: div('catalog-sound', `<div class="catalog-sound__bar" aria-hidden="true">${symbols.arrowBack}<span>Sound</span></div>`
     + ([[symbols.musicNote, 'Media volume', 60], [symbols.alarm, 'Alarm volume', 25]] as const).map(([icon, label, value]) =>
       `<div class="catalog-sound__row"><span class="catalog-sound__icon" aria-hidden="true">${icon}</span><div class="catalog-sound__control"><span class="catalog-sound__label" aria-hidden="true">${label}</span>${m('slider', { value, min: 0, max: 100, 'aria-label': label, 'show-value': true })}</div></div>`).join('')),
-  'text-field': m('text-field', { variant: 'outlined', label: 'Name', placeholder: 'Enter your name', 'supporting-text': 'As you would like it displayed' }),
-  select: m('select', { variant: 'outlined', label: 'Fruit', value: 'apple', 'supporting-text': 'Choose a favorite' },
+  'text-field': m('text-field', { variant: 'outlined', label: '名称', placeholder: '输入您的名字', 'supporting-text': 'As you would like it displayed' }),
+  select: m('select', { variant: 'outlined', label: '水果', value: 'apple', 'supporting-text': 'Choose a favorite' },
     [['apple', 'Apple'], ['banana', 'Banana'], ['cherry', 'Cherry']].map(([value, label]) => m('select-option', { value }, label!)).join('')),
   // Focus opens the expanded view, with recent places as its suggestions.
-  search: m('search', { placeholder: 'Search places', 'aria-label': 'Search places', 'trailing-icon': symbols.mic, 'trailing-label': 'Search by voice' },
+  search: m('search', { placeholder: '搜索位置', 'aria-label': 'Search places', 'trailing-icon': symbols.mic, 'trailing-label': 'Search by voice' },
     ['Lisbon', 'Kyoto', 'Valparaíso'].map(place => m('search-suggestion', { label: place, icon: symbols.schedule })).join('')),
   datepicker: `<${SURFACES.datepicker}></${SURFACES.datepicker}>`,
   timepicker: `<${SURFACES.timepicker}></${SURFACES.timepicker}>`,
-  'scroll-fields': m('scroll-field', { label: 'Minute', values: JSON.stringify(Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'))), value: '15', size: 'small', loop: true }),
+  'scroll-fields': m('scroll-field', { label: '分钟', values: JSON.stringify(Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'))), value: '15', size: 'small', loop: true }),
   // Navigation
   'navigation-rail': m('navigation-rail', { value: 'inbox', 'no-toggle': true, 'aria-label': 'Mail navigation' },
     destinations.map(item => m('navigation-rail-item', { value: item.value, icon: item.icon, ...(item.value === 'inbox' ? { badge: 8 } : {}) }, item.label)).join('')),
   'navigation-bar': m('navigation-bar', { value: 'inbox', 'aria-label': 'Mail navigation' },
     destinations.map(item => m('navigation-bar-item', { value: item.value, icon: item.icon }, item.label)).join('')),
-  'navigation-drawer': m('drawer', { open: true, dense: true, value: 'inbox', headline: 'Mail', width: 240, 'aria-label': 'Mail' },
+  'navigation-drawer': m('drawer', { open: true, dense: true, value: 'inbox', headline: '邮件', width: 240, 'aria-label': 'Mail' },
     m('drawer-item', { type: 'section' }, 'Your mailbox', 'md3-catalog') + destinations.map(item => m('drawer-item', { value: item.value, icon: item.icon, ...(item.value === 'inbox' ? { badge: 8 } : {}) }, item.label, 'md3-catalog')).join(''), 'md3-catalog'),
   // A surface: M3's fixed tab row, which <m-tabs> has no attribute for.
   tabs: `<${SURFACES.tabs}></${SURFACES.tabs}>`,
   menu: `<${SURFACES.menu}></${SURFACES.menu}>`,
-  'app-bar': m('app-bar', { headline: 'My library', 'no-scroll': true },
+  'app-bar': m('app-bar', { headline: '我的组件库', 'no-scroll': true },
     m('icon-button', { slot: 'leading', icon: symbols.menu, 'aria-label': 'Open navigation' }) + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite' })),
   // A surface: <m-toolbar>'s item hosts take a tabindex, which a card's link must not hold.
   toolbar: `<${SURFACES.toolbar}></${SURFACES.toolbar}>`,
@@ -118,8 +118,8 @@ const visuals: Record<ComponentSlug, string> = {
   carousel: `<${SURFACES.carousel}></${SURFACES.carousel}>`,
   divider: div('catalog-divider', ['Ideas for today', 'Places to explore', 'Saved for later', 'Recently viewed'].map(label => `<p><i aria-hidden="true"></i>${label}</p>`).join(m('divider'))),
   dialog: `<${SURFACES.dialog}></${SURFACES.dialog}>`,
-  'bottom-sheet': m('button', { variant: 'tonal', 'data-catalog-open': 'bottom-sheet' }, 'Show bottom sheet') + m('bottom-sheet', { headline: 'Plan your visit', 'peek-height': 120 }, '<p>Find a new trail, take in the view, and make time for a quiet moment.</p>'),
-  'side-sheet': m('button', { variant: 'tonal', 'data-catalog-open': 'side-sheet' }, 'Show side sheet') + m('side-sheet', { headline: 'Details', width: 240 }, '<p>A place for useful context, related information, and supporting actions.</p>'),
+  'bottom-sheet': m('button', { variant: 'tonal', 'data-catalog-open': 'bottom-sheet' }, 'Show bottom sheet') + m('bottom-sheet', { headline: '计划你的访问', 'peek-height': 120 }, '<p>Find a new trail, take in the view, and make time for a quiet moment.</p>'),
+  'side-sheet': m('button', { variant: 'tonal', 'data-catalog-open': 'side-sheet' }, 'Show side sheet') + m('side-sheet', { headline: '细节', width: 240 }, '<p>A place for useful context, related information, and supporting actions.</p>'),
   // Communication
   badge: m('navigation-bar', { value: 'inbox', 'aria-label': 'Mail navigation' },
     destinations.map((item, index) => m('navigation-bar-item', { value: item.value, icon: item.icon, badge: [3, undefined, 1][index] }, item.label)).join('')),

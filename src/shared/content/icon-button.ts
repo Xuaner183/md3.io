@@ -25,44 +25,44 @@ import { type ComponentState, type Scenario, bool, choose, disabled, icon, iconM
  */
 const iconButtonScenarios: readonly Scenario[] = [
   {
-    id: 'favorite', name: 'Favorite', source: 'https://m3.material.io/components/icon-buttons/guidelines',
-    description: 'A heart for marking a restaurant a favorite: outlined until someone chooses it, and filled once they have.',
-    options: { variant: 'standard', icon: 'heart', toggle: true, selected: false, ariaLabel: 'Favorite' },
+    id: 'favorite', name: '最喜欢', source: 'https://m3.material.io/components/icon-buttons/guidelines',
+    description: '给餐厅打上最爱的标记的心: 概述直到有人选择为止,',
+    options: { variant: 'standard', icon: 'heart', toggle: true, selected: false, ariaLabel: '最喜欢' },
   },
   {
-    id: 'reservation-date', name: 'Reservation date', source: 'https://m3.material.io/components/icon-buttons/guidelines',
-    description: 'A tonal calendar button for choosing the date of a reservation.',
-    options: { variant: 'tonal', icon: 'calendarToday', toggle: false, selected: false, ariaLabel: 'Choose a date' },
+    id: 'reservation-date', name: '保留日期', source: 'https://m3.material.io/components/icon-buttons/guidelines',
+    description: '用于选择预定日期的直线日历按钮。',
+    options: { variant: 'tonal', icon: 'calendarToday', toggle: false, selected: false, ariaLabel: '选择日期' },
   },
   {
-    id: 'browse-albums', name: 'Browse albums', source: 'https://m3.material.io/components/icon-buttons/guidelines',
-    description: 'An outlined chevron for moving on to the next albums.',
-    options: { variant: 'outlined', icon: 'chevronRight', toggle: false, selected: false, ariaLabel: 'More albums' },
+    id: 'browse-albums', name: '浏览相册', source: 'https://m3.material.io/components/icon-buttons/guidelines',
+    description: '一张概述的切夫龙为继续到下一张相册.',
+    options: { variant: 'outlined', icon: 'chevronRight', toggle: false, selected: false, ariaLabel: '更多相册' },
   },
   {
-    id: 'raise-hand', name: 'Raise hand', source: 'https://m3.material.io/components/icon-buttons/guidelines',
+    id: 'raise-hand', name: '举起手来', source: 'https://m3.material.io/components/icon-buttons/guidelines',
     description: 'A tonal raised hand for asking to speak, sized with the call\'s main controls.',
-    options: { variant: 'tonal', size: 'm', icon: 'frontHand', toggle: false, selected: false, ariaLabel: 'Raise hand' },
+    options: { variant: 'tonal', size: 'm', icon: 'frontHand', toggle: false, selected: false, ariaLabel: '举起手来' },
   },
   {
-    id: 'stop-timer', name: 'Stop', source: 'https://m3.material.io/components/icon-buttons/guidelines',
-    description: 'A filled stop for ending a timer, the one large action on that screen.',
-    options: { variant: 'filled', size: 'xl', icon: 'stop', toggle: false, selected: false, ariaLabel: 'Stop' },
+    id: 'stop-timer', name: '停下来', source: 'https://m3.material.io/components/icon-buttons/guidelines',
+    description: '结束计时器的满站, 屏幕上最大的动作。',
+    options: { variant: 'filled', size: 'xl', icon: 'stop', toggle: false, selected: false, ariaLabel: '停下来' },
   },
 ];
 export const iconButtonComponent = {
-  group: 'Actions', name: 'Icon buttons', factory: 'createIconButton', variable: 'iconButton',
-  description: 'A compact, expressive action. Try its shape, width, and toggle state.',
-  summary: 'Compact actions, with a shape for every state.',
+  group: '操作', name: '图标按钮', factory: 'createIconButton', variable: 'iconButton',
+  description: '紧凑的,表现的动作。尝试它的形状,宽度,和切换状态。',
+  summary: '契约行动,每个州都有形状.',
   styles: ['icon-button'],
   // The named scenarios place the live button on a card.
   previewStyles: ['card'],
   scenarios: iconButtonScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['standard', 'filled', 'tonal', 'outlined'], 'standard', 'select'), size, square,
-      choose('width', 'Width', ['narrow', 'default', 'wide'], 'default')]),
-    ...section('Content', [icon(['heart', 'bookmark', 'download', 'send', 'add', 'edit', 'calendarToday', 'chevronRight', 'frontHand', 'stop'], 'heart'), text('ariaLabel', 'Accessible label', 'Add to favorites')]),
-    ...section('Behavior', [toggle('toggle', 'Toggle button'), toggle('selected', 'Selected', false, 'toggle'), disabled]),
+    ...section('外观', [choose('variant', '变体', ['standard', 'filled', 'tonal', 'outlined'], 'standard', 'select'), size, square,
+      choose('width', '宽度', ['narrow', 'default', 'wide'], 'default')]),
+    ...section('内容', [icon(['heart', 'bookmark', 'download', 'send', 'add', 'edit', 'calendarToday', 'chevronRight', 'frontHand', 'stop'], 'heart'), text('ariaLabel', '可访问标签', 'Add to favorites')]),
+    ...section('行为', [toggle('toggle', '切换按钮'), toggle('selected', '已选中', false, 'toggle'), disabled]),
   ],
   config: (state: ComponentState): IconButtonConfig => {
     const toggling = bool(state, 'toggle');

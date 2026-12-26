@@ -5,27 +5,27 @@
     "name": "split button's keyboard",
     "content": {
       "template": "element",
-      "text": "Save",
+      "text": "保存",
       "groupLabel": "Save",
       "trailingLabel": "More save options",
       "items": [
         {
           "id": "copy",
-          "text": "Save a copy"
+          "text": "保存副本"
         },
         {
           "id": "draft",
-          "text": "Save as draft"
+          "text": "另存为草稿"
         },
         {
           "id": "email",
-          "text": "Email it"
+          "text": "发邮件"
         }
       ]
     }
   },
   "keyboard": {
-    "text": "Two stops for Tab, and a menu that keeps the focus while it is open. Try it here.",
+    "text": "标签的两站, 以及一个在打开时保持焦点的菜单。请在这里尝试 。",
     "rows": [
       {
         "on": "Page",
@@ -243,7 +243,7 @@
     ]
   },
   "focus": {
-    "text": "The leading button first, in both reading directions. The ring is 3px, 2px away from the button.",
+    "text": "首键为主键,在两个读取方向上,环为3px,2px离按钮相去甚远.",
     "ring": {
       "part": "leading",
       "width": "3px",
@@ -313,7 +313,7 @@
     }
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "Both halves",
@@ -361,7 +361,7 @@
     ]
   },
   "targets": {
-    "text": "Each half can be pressed over at least 48 by 48px, whatever its size. The dashed areas are measured on these buttons.",
+    "text": "每个半个可以按48乘48px,无论大小。破损区域在这些按钮上进行测量。",
     "least": 48,
     "figures": [
       {
@@ -406,7 +406,7 @@
     ]
   },
   "app": {
-    "text": "Name the trailing button for what it adds to the action, and the two halves together.",
+    "text": "将后面的按钮命名为它添加的动作,两个将相加为一.",
     "example": "split-button:\n  text: Watch later\n  icon: watchIcon\n  groupLabel: Watch later\n  trailingLabel: More watch options\n  items:\n    - { id: queue, text: Add to queue }\n    - { id: playlist, text: Save to playlist }\n  on click: watchLater()",
     "points": [
       "Give `ariaLabel` when the leading button has an icon and no text.",

@@ -1,24 +1,24 @@
 <%/* The guides' layout: their wrapper, inset and text column (the owner, 2026-12-03). */%><div class="page-wrap"><div class="document-layout"><article class="md">
-  <h1>Credits</h1>
-  <p>md3.io and the material library are an independent project by <a href="https://github.com/floor">floor</a>. They are not affiliated with or endorsed by Google. They owe a great deal to the work below.</p>
+  <h1>贷项</h1>
+  <p>md3.io和材料库是一个独立的项目,由Md3.io和Mt.L.A.A.A取用。 <a href="https://github.com/floor">楼层</a>。它们不隶属于谷歌或得到谷歌的认可。它们在很大程度上要归功于以下工作。</p>
   <h2>Material Design</h2>
-  <p>The library implements Material Design 3, Google's design system: its components, tokens, colour, type and motion follow the guidelines on <a href="https://m3.material.io/">m3.material.io</a>. The site itself is deeply inspired by m3.material.io: its component pages, overview cards and type. Material Design is a trademark of Google.</p>
-  <h2>Fonts</h2>
+  <p>库执行Material Design3,Google的设计系统:其组件,符号,颜色,类型和运动遵循了关于"Google"的指南. <a href="https://m3.material.io/">m3.material.io</a>. 站点本身深受m3. Matteral.io:其组件页,概览卡和类型所启发. Matteral Design是Google的商标.</p>
+  <h2>字体</h2>
   <ul>
-    <li><strong>Google Sans</strong>, the site's text and headings. Copyright 2025 The Google Sans Project Authors (<a href="https://github.com/googlefonts/googlesans">googlefonts/googlesans</a>), licensed under the SIL Open Font License 1.1 (<a href="/fonts/GoogleSans-OFL.txt">licence</a>).</li>
-    <li><strong>Ioskeley Mono</strong>, the code and the fixed-width text. Copyright 2015-2026 Renzhi Li (Belleve Invis), 2025 Ahmed Hatem (<a href="https://github.com/ahatem/IoskeleyMono">ahatem/IoskeleyMono</a>), licensed under the SIL Open Font License 1.1 (<a href="/fonts/IoskeleyMono-OFL.txt">licence</a>).</li>
-    <li><strong>Roboto</strong>, the components and their previews. Copyright 2011 The Roboto Project Authors (<a href="https://github.com/googlefonts/roboto-classic">googlefonts/roboto-classic</a>), licensed under the SIL Open Font License 1.1 (<a href="/fonts/Roboto-OFL.txt">licence</a>).</li>
+    <li><strong>谷歌三联赛</strong>,网站的文本和标题. 版权2025 Google Sans项目作者(Google Sans Project Authors (PDF)).<a href="https://github.com/googlefonts/googlesans">googlefonts/googlesans</a>),根据SIL开放字体许可证1.1(S.<a href="/fonts/GoogleSans-OFL.txt">许可证</a>).</li>
+    <li><strong>爱斯克利·莫诺</strong>,代码和固定的width文本. 2015-2026年任志利 (Belleve Invis), 2025 Ahmed Hatem (英语:<a href="https://github.com/ahatem/IoskeleyMono">ahatem/IoskeleyMono</a>),根据SIL开放字体许可证1.1(S.<a href="/fonts/IoskeleyMono-OFL.txt">许可证</a>).</li>
+    <li><strong>Roboto</strong>,组件及其预览. Perciplient 2011 The Roboto Project Authors (PDF).<a href="https://github.com/googlefonts/roboto-classic">googlefonts/roboto-classic</a>),根据SIL开放字体许可证1.1(S.<a href="/fonts/Roboto-OFL.txt">许可证</a>).</li>
   </ul>
   <p>The site serves these fonts itself; your browser doesn't fetch them from Google.</p>
-  <h2>Icons</h2>
-  <p>The icons are <strong>Material Symbols</strong> by Google (<a href="https://github.com/google/material-design-icons">google/material-design-icons</a>), licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
-  <p>The GitHub mark in the footer is from <strong>Octicons</strong> by GitHub (<a href="https://github.com/primer/octicons">primer/octicons</a>), licensed under the MIT License; the npm and Material Design logos are from <strong>Simple Icons</strong> (<a href="https://github.com/simple-icons/simple-icons">simple-icons/simple-icons</a>), released under CC0 1.0. GitHub, npm and Material Design are trademarks of their owners.</p>
-  <h2>Photos</h2>
+  <h2>图标</h2>
+  <p>图标是 <strong>Material Symbols</strong> 由谷歌( 使用)<a href="https://github.com/google/material-design-icons">google/material-design-icons</a>),根据该条例获得许可证。 <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+  <p>脚印中的 GitHub 标记来自 <strong>十二角星</strong> 由 GitHub 编辑(<a href="https://github.com/primer/octicons">primer/octicons</a>), licensed under the MIT License; the npm and Material Design logos are from <strong>简单图标</strong> (<a href="https://github.com/simple-icons/simple-icons">simple-icons/simple-icons</a>),由CC0 1.0. GitHub,npm和Material Design公司发行,是其所有者的商标.</p>
+  <h2>照片</h2>
   <%/* Sources read 8 December 2026: https://picsum.photos ("Images from Unsplash") and https://unsplash.com/license (free commercial and non-commercial use without permission or attribution; no compiling to replicate a competing photo service). */%>
-  <p>The photos in the examples come from <strong>Lorem Picsum</strong> (<a href="https://picsum.photos">picsum.photos</a>), created by David Marby and Nijiko Yonskai (<a href="https://github.com/DMarby/picsum-photos">DMarby/picsum-photos</a>, MIT License). Its images are from <a href="https://unsplash.com">Unsplash</a> under the <a href="https://unsplash.com/license">Unsplash License</a>, each credited to its photographer there. The site serves its own copies of these photos in rendered previews; your browser doesn't fetch them from Lorem Picsum or Unsplash.</p>
-  <h2>Tools</h2>
-  <p>md3.io is built, tested and served with <strong>Bun</strong> (<a href="https://bun.sh">bun.sh</a>, <a href="https://github.com/oven-sh/bun">oven-sh/bun</a>).</p>
-  <h2>The library</h2>
-  <p><a href="https://github.com/floor/material">material</a> is open source under the MIT License.</p>
+  <p>例子中的照片来自 <strong>洛伦皮克苏姆</strong> (<a href="https://picsum.photos">picsum.photos</a>)由大卫·马比和尼吉克·延斯卡伊(英语:Nijiko Yonskai (film))所创建.<a href="https://github.com/DMarby/picsum-photos">DMarby/picsum-photos</a>,MIT许可证。它的图像来自 <a href="https://unsplash.com">取消斜拉线</a> 下划线 <a href="https://unsplash.com/license">取消喷发许可证</a>, each credited to its photographer there. The site serves its own copies of these photos in rendered previews; your browser doesn't fetch them from Lorem Picsum or Unsplash.</p>
+  <h2>工具</h2>
+  <p>md3.io 建造、测试和服役于 <strong>包头</strong> (<a href="https://bun.sh">bun.sh</a>, <a href="https://github.com/oven-sh/bun">oven-sh/bun</a>).</p>
+  <h2>组件库</h2>
+  <p><a href="https://github.com/floor/material">material</a> 采用 MIT 许可证开源。</p>
   <p>Last updated 8 December 2026.</p>
 </article></div></div>

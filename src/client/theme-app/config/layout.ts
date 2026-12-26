@@ -23,7 +23,7 @@ import { CONTRASTS, VARIANTS } from '../features/withVariant';
 
 /** The variant select's options: "Original" is a hand-made theme's own colours, hidden for the others. */
 // The rail's names (the owner, 2026-12-22): Color and Style, and its styles' names (Tonal Spot is Baseline).
-export const VARIANT_OPTIONS = [{ id: 'original', text: 'Original' }, ...VARIANTS.map(([id, text]) => ({ id, text: THEME_STYLES.find(style => style.variant === id || style.id === id)?.label ?? text }))];
+export const VARIANT_OPTIONS = [{ id: 'original', text: '原 号' }, ...VARIANTS.map(([id, text]) => ({ id, text: THEME_STYLES.find(style => style.variant === id || style.id === id)?.label ?? text }))];
 const CONTRAST_ICONS = [standard, medium, high];
 
 /** The bar's tooltips, by part (set up by withSetup). */
@@ -64,26 +64,26 @@ export const layout = ({ themes, roles, selected }: LayoutData): unknown[] => [
   // The scheme's three axes: the color (its seed), the style and the contrast. Dense
   // fields and menus, material's `dense` as in the rail (the owner, 2026-12-22).
   ['controls', { class: 'theme-app__controls' },
-    [createSelect, 'theme', { variant: 'outlined', density: 'compact', menu: { dense: true }, label: 'Color', value: selected, selectedIndicator: 'none', options: themeOptions(themes) }],
-    [createSelect, 'variant', { variant: 'outlined', density: 'compact', menu: { dense: true }, selectedIndicator: 'none', label: 'Style', value: 'tonal-spot', options: VARIANT_OPTIONS }],
+    [createSelect, 'theme', { variant: 'outlined', density: 'compact', menu: { dense: true }, label: '颜色', value: selected, selectedIndicator: 'none', options: themeOptions(themes) }],
+    [createSelect, 'variant', { variant: 'outlined', density: 'compact', menu: { dense: true }, selectedIndicator: 'none', label: '样式', value: 'tonal-spot', options: VARIANT_OPTIONS }],
     [createButtonGroup, 'contrast', {
-      kind: 'connected', selection: 'single', required: true, size: 's', variant: 'outlined', ariaLabel: 'Contrast',
+      kind: 'connected', selection: 'single', required: true, size: 's', variant: 'outlined', ariaLabel: '对比度',
       buttons: CONTRASTS.map(([value, , label], i) => ({ value: String(value), icon: CONTRAST_ICONS[i], ariaLabel: label, selected: value === 0 })),
     }],
     // Light or dark, beside the scheme's axes (the owner, 2026-12-22): the site's mode, as the rail's button sets it.
     [createIconButton, 'mode', { icon: MODE_ICONS.light, ariaLabel: modeLabel('light'), variant: 'standard' }],
     // The actions close the row of controls (the owner, 2026-12-22: no app bar, the page's header names it).
     ['actions', { class: 'theme-app__actions' },
-      [createIconButton, 'image', { icon: image, ariaLabel: 'Make a theme from an image (it stays in your browser)', variant: 'standard' }],
-      [createIconButton, 'download', { icon: download, ariaLabel: 'Download this theme', variant: 'standard' }],
-      [createIconButton, 'share', { icon: share, ariaLabel: 'Copy a link to this theme', variant: 'standard' }],
+      [createIconButton, 'image', { icon: image, ariaLabel: '从图像中制作主题(它留在浏览器中)', variant: 'standard' }],
+      [createIconButton, 'download', { icon: download, ariaLabel: '下载此主题', variant: 'standard' }],
+      [createIconButton, 'share', { icon: share, ariaLabel: '复制链接到此主题', variant: 'standard' }],
       ['file', { tag: 'input', class: 'theme-app__file', attributes: { type: 'file', accept: 'image/*', hidden: '', 'aria-hidden': 'true', tabindex: '-1' } }],
     ],
   ],
   ['content', { tag: 'div', class: 'theme-app__content' },
     [createSchemeCard, 'scheme', { roles }],
     ['palettes', { tag: 'section', class: 'theme-app__palettes' },
-      [{ tag: 'h2', class: 'theme-app__heading', text: 'Tonal palettes' }],
+      [{ tag: 'h2', class: 'theme-app__heading', text: '托纳调色板' }],
       ['paletteNote', { tag: 'p', class: 'theme-app__note' }],
       ['paletteList', { class: 'theme-app__palette-list' },
         ...PALETTES.map(([key, label]) => [createPaletteStrip, `palette-${key}`, { key, label }]),

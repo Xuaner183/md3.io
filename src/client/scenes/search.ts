@@ -52,10 +52,10 @@ export function createSearchScene(
 
   const divider = createDivider({});
   const list = createList({
-    ariaLabel: 'Recent messages',
+    ariaLabel: '最近的消息',
     items: [
-      { id: 'maya', headline: 'Maya Ortega', supportingText: 'Are we still on for Friday?', leading: { type: 'icon', content: symbols.chatBubble } },
-      { id: 'samir', headline: 'Samir Patel', supportingText: 'Shared the updated color tokens', leading: { type: 'icon', content: symbols.chatBubble } },
+      { id: 'maya', headline: '玛雅·奥尔特加(Maya Ortega)', supportingText: '我们还在星期五吗?', leading: { type: 'icon', content: symbols.chatBubble } },
+      { id: 'samir', headline: '萨米尔·帕特尔', supportingText: '共享更新的颜色符号', leading: { type: 'icon', content: symbols.chatBubble } },
     ],
   });
   owned.push(divider, list);

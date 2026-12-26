@@ -61,7 +61,7 @@
     }
   },
   "keyboard": {
-    "text": "Tab reaches the toolbar's active item and then the paired FAB; the arrow keys, Home, and End move between the toolbar's items (inside a text field in the toolbar, those keys leave focus in the field). Try it here.",
+    "text": "Tab 到达工具栏活动项,然后对齐 FAB; 箭头键 Home, 并结束在工具栏项目之间移动(在工具栏的文本字段内,这些密钥会将焦点放在字段内)。请在这里尝试 。",
     "rows": [
       {
         "on": "Page",
@@ -199,7 +199,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the toolbar's current item and the paired FAB; leaving and returning with Tab lands on the item focused last. The ring is 3px, 2px away from the button or FAB. A pointer shows no ring.",
+    "text": "Tab 到达工具栏当前项和对齐的 FAB; 离开并返回该项上的 Tab 区域。 环是 3px , 2px 离按钮或 FAB 较远。 指针显示没有环 。",
     "ring": {
       "part": "first",
       "width": "3px",
@@ -257,7 +257,7 @@
     ]
   },
   "targets": {
-    "text": "Most actions have 44 by 48px targets, or 48 by 44px in a vertical bar. The last action has 48 by 48px and the paired FAB has 56 by 56px.",
+    "text": "大多数动作有44个由48px目标,或者48个由44px垂直条,上个动作有48个由48pX,对接的FAB有56个由56px.",
     "least": 44,
     "figures": [
       {
@@ -311,7 +311,7 @@
     ]
   },
   "app": {
-    "text": "Give the toolbar an `ariaLabel` (`aria-label` on `<m-toolbar>`) when a page has more than one toolbar, and give every icon-only action and paired FAB its own `ariaLabel`.",
+    "text": "给工具栏一个 `ariaLabel` (`aria-label` 在 `<m-toolbar>`当页面有多个工具栏,并给出每个只使用图标的动作,并配对FAB 时, `ariaLabel`.",
     "example": "toolbar:\n  variant: floating\n  ariaLabel: Message actions\n  items:\n    - { icon: archiveIcon, ariaLabel: Archive }\n    - { icon: deleteIcon, ariaLabel: Delete }\n    - { icon: snoozeIcon, ariaLabel: Snooze }\n  fab:\n    icon: replyIcon\n    ariaLabel: Reply",
     "points": [
       "Set `toggle: true` on actions that switch a state on and off so they carry `aria-pressed` in the tree.",

@@ -4,18 +4,13 @@ updated: 2026-11-09
 status: published
 ---
 
-# Button groups
+# 按钮组
 
-A button group is a row, or a column, of buttons that belong together: a formatting toolbar, a
-set of views, a unit picker. **Standard** groups space their buttons apart, each its own
-control; **connected** groups join them into one, and are what M3 Expressive uses in place of
-the segmented button. See the
-[M3 button groups guidelines](https://m3.material.io/components/button-groups/overview).
+按钮组是一组,或一列,属于一起的按钮:格式化工具栏,一组视图,取出单位. **标准** 组合将按钮分开,各自控制; **已连接** 组合将它们组合成一个,是 M3 表达式用来取代分块按钮的。请参见 [M3 按钮组准则](https://m3.material.io/components/button-groups/overview).
 
-## Usage
+## 用法
 
-`selection: 'single'` or `'multi'` turns the buttons into toggle buttons; `required` keeps the
-last selected one from being deselected.
+`selection: 'single'` 或 `'multi'` 将按钮转换为切换按钮; `required` 保留最后一个选中的不被取消 。
 
 ```example
 button-group:
@@ -30,16 +25,13 @@ button-group:
     - { text: Month, value: month }
 ```
 
-`change` reports the selection: the factory's payload has `values`, the selected values in
-button order; the web component's detail has `value`, a string in a single group and an array
-in a multi group.
+`change` 工厂的有效载荷已经 `values`,按按钮顺序选择的数值;网页组件的细节有 `value`,在单个组中设置字符串,在多组中设置数组。
 
-## Examples
+## 示例
 
 ### Multiple selection
 
-A group has no colors of its own: `variant` goes to every button. In a standard group, a
-pressed button widens by `expandedRatio` of its width, taken from its neighbors.
+组没有自己的颜色 : `variant` 按钮。在一个标准组中,按下按钮的宽度由 `expandedRatio` 宽度,取自其邻居。
 
 ```example
 button-group:
@@ -55,8 +47,7 @@ button-group:
 
 ### Labels on the selected button
 
-With `labels: 'selected'`, buttons with an icon and text show only the icon until they are
-selected. A button with an icon and no text is an icon button, and needs its own `ariaLabel`.
+与 `labels: 'selected'`,带有图标的按钮,文本仅显示图标,直到选中。带有图标且没有文字的按钮是图标按钮,需要自己的按钮 `ariaLabel`.
 
 ```example
 button-group:
@@ -74,8 +65,7 @@ button-group:
 
 ### Size, shape and layout
 
-`size` runs from `xs` to `xl` and sets every button's height; `shape` rounds or squares the
-outer ends. `orientation`, `density` and `equalWidth` lay the group out.
+`size` 运行从 `xs` 到 `xl` 设置每个按钮的高度; `shape` 圆或正方形外端. `orientation`, `density` 和 `equalWidth` 将队伍放出。
 
 ```example
 button-group:
@@ -95,113 +85,103 @@ button-group:
 <!-- API: generated from mtrl's types and <m-button-group>'s spec in a later step. Until then
 these tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `buttons` | `ButtonGroupItemConfig[]` | `[]` | The buttons, in order |
-| `kind` | `'standard' \| 'connected'` | `'standard'` | Spaced buttons, or one joined control |
-| `selection` | `'none' \| 'single' \| 'multi'` | `'none'` | Plain actions, or toggle buttons |
-| `required` | `boolean` | `false` | With a selection, the last selected button cannot be deselected |
-| `shape` | `'round' \| 'square'` | `'round'` | Corner style of the outer ends |
-| `size` | `'xs' \| 's' \| 'm' \| 'l' \| 'xl'` | `'s'` | Shared by every button |
-| `labels` | `'always' \| 'selected'` | `'always'` | `'selected'` keeps buttons icon-only until selected |
-| `expandedRatio` | `number` | `0.15` | Standard groups: the share of its width a pressed button gains; `0` turns the motion off |
-| `variant` | `'filled' \| 'tonal' \| 'outlined' \| 'elevated' \| 'text'` | `'outlined'` | Applied to every button |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Row or column |
-| `density` | `'default' \| 'comfortable' \| 'compact'` | `'default'` | Lowers the height by 4dp per step (`comfortable` is step `-1` and `compact` is step `-2` on the `--mtrl-density` scale, floored at 32dp with a 48dp hit target; the outer round radius stays half the scaled height) |
-| `disabled` | `boolean` | `false` | Disables the whole group |
-| `equalWidth` | `boolean` | `false` | Gives every button the same width |
-| `ripple` | `boolean` | `true` | Whether a press shows the ripple |
-| `rippleConfig` | `{ duration? }` | `undefined` | How long, in ms, a released wave lingers before it is removed |
-| `ariaLabel` | `string` | `'Button group'` | Accessible name of the group |
-| `class` | `string` | `undefined` | Extra classes on the container |
-| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
-| `on` | `{ click?, focus?, blur?, change? }` | `undefined` | Listeners registered at creation, ahead of any listener added afterwards |
+| `buttons` | `ButtonGroupItemConfig[]` | `[]` | 按钮,顺序 |
+| `kind` | `'standard' \| 'connected'` | `'standard'` | 间距按钮,或者一个已连接的控件 |
+| `selection` | `'none' \| 'single' \| 'multi'` | `'none'` | 普通动作, 或切换按钮 |
+| `required` | `boolean` | `false` | 选择后, 最后一个选中的按钮不能取消选中 |
+| `shape` | `'round' \| 'square'` | `'round'` | 外端的角样式 |
+| `size` | `'xs' \| 's' \| 'm' \| 'l' \| 'xl'` | `'s'` | 每个按钮共享 |
+| `labels` | `'always' \| 'selected'` | `'always'` | `'selected'` 在选中之前只按下图标 |
+| `expandedRatio` | `number` | `0.15` | 标准组:宽度的比重为按下按钮增益; `0` 关闭运动 |
+| `variant` | `'filled' \| 'tonal' \| 'outlined' \| 'elevated' \| 'text'` | `'outlined'` | 应用到每个按钮 |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 行或列 |
+| `density` | `'default' \| 'comfortable' \| 'compact'` | `'default'` | 将高度降低为每步4dp(`comfortable` 是步骤 `-1` 和 `compact` 是步骤 `-2` 自动调试 `--mtrl-density` 平面平面,平面为32dp并有48dp命中目标;外圆半径保持平面平面高的一半). |
+| `disabled` | `boolean` | `false` | 禁用整个组 |
+| `equalWidth` | `boolean` | `false` | 给每个按钮相同的宽度 |
+| `ripple` | `boolean` | `true` | 是否显示有线条 |
+| `rippleConfig` | `{ duration? }` | `undefined` | 多久,以ms,一个释放出波浪 停留之前,它被移除 |
+| `ariaLabel` | `string` | `'Button group'` | 组的可访问名称 |
+| `class` | `string` | `undefined` | 集装箱上的额外课程 |
+| `prefix` | `string` | `'mtrl'` | CSS 类名称的前缀 |
+| `on` | `{ click?, focus?, blur?, change? }` | `undefined` | 在创建时登记的听众,比任何听众先,在创建后增加 |
 
 #### Each button
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `text` | `string` | `undefined` | Label; a button with an icon and no text is an icon button |
-| `icon` | `string` | `undefined` | Icon as an HTML string |
-| `selectedIcon` | `string` | `undefined` | Icon shown while selected, on icon-only buttons |
-| `value` | `string` | `undefined` | Identifies the button in the selection methods and `change` |
-| `id` | `string` | `undefined` | Another identifier; falls back to the index |
-| `selected` | `boolean` | `false` | Initially selected, in a selection group |
-| `disabled` | `boolean` | `false` | Disables this button only |
-| `ariaLabel` | `string` | `undefined` | The name of an icon-only button; nothing checks that it is there |
-| `class` | `string` | `undefined` | Extra classes on this button |
+| `text` | `string` | `undefined` | 标签; 带有图标且没有文本的按钮是图标按钮 |
+| `icon` | `string` | `undefined` | 作为 HTML 字符串的图标 |
+| `selectedIcon` | `string` | `undefined` | 选中时, 图标在仅图标按钮上显示 |
+| `value` | `string` | `undefined` | 识别选择方法中的按钮,并 `change` |
+| `id` | `string` | `undefined` | 其它标识符; 返回索引 |
+| `selected` | `boolean` | `false` | 最初选择的一组 |
+| `disabled` | `boolean` | `false` | 只禁用此按钮 |
+| `ariaLabel` | `string` | `undefined` | 只使用图标按钮的名称;没有检查它是否在那里 |
+| `class` | `string` | `undefined` | 此按钮的额外类 |
 
-### Methods
+### 方法
 
 #### Selection
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `getSelected()` | none | `string[]` | Values of the selected buttons, in button order |
-| `isSelected(value)` | `value: string` | `boolean` | Whether that button is selected |
-| `select(value)` | `value: string` | `ButtonGroupComponent` | Selects it, deselecting the others in a single group |
-| `deselect(value)` | `value: string` | `ButtonGroupComponent` | Deselects it, unless `required` would leave nothing selected |
-| `toggle(value)` | `value: string` | `ButtonGroupComponent` | Flips it |
-| `getSelection()` | none | `ButtonGroupSelection` | The selection mode |
-| `getKind()` | none | `ButtonGroupKind` | `'standard'` or `'connected'` |
+| `getSelected()` | 无 | `string[]` | 选定按钮的值,按按钮顺序排列 |
+| `isSelected(value)` | `value: string` | `boolean` | 是否选中此按钮 |
+| `select(value)` | `value: string` | `ButtonGroupComponent` | 选择它, 取消对其它的组合 |
+| `deselect(value)` | `value: string` | `ButtonGroupComponent` | 取消选择,除非 `required` 将不留任何选择 |
+| `toggle(value)` | `value: string` | `ButtonGroupComponent` | 翻转它 |
+| `getSelection()` | 无 | `ButtonGroupSelection` | 选择模式 |
+| `getKind()` | 无 | `ButtonGroupKind` | `'standard'` 或 `'connected'` |
 
-`select()`, `deselect()` and `toggle()` emit `change` when they change something, without
-`originalEvent`.
+`select()`, `deselect()` 和 `toggle()` 发射 `change` 当他们改变什么,没有 `originalEvent`.
 
 #### Buttons and appearance
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `getButton(index)` | `index: number` | `ButtonComponent \| undefined` | The button at that position |
-| `getButtonById(id)` | `id: string` | `ButtonComponent \| undefined` | Matched against the button's `id` or its `value` |
-| `getVariant()` / `setVariant(variant)` | `variant: ButtonGroupVariant` | `ButtonGroupVariant` / `ButtonGroupComponent` | Restyles every button |
-| `getOrientation()` / `setOrientation(orientation)` | `orientation: ButtonGroupOrientation` | `ButtonGroupOrientation` / `ButtonGroupComponent` | Row or column |
-| `getDensity()` / `setDensity(density)` | `density: ButtonGroupDensity` | `ButtonGroupDensity` / `ButtonGroupComponent` | Recomputes the height and spacing |
+| `getButton(index)` | `index: number` | `ButtonComponent \| undefined` | 那个位置的按钮 |
+| `getButtonById(id)` | `id: string` | `ButtonComponent \| undefined` | 匹配到按钮的 `id` 或该组 `value` |
+| `getVariant()` / `setVariant(variant)` | `variant: ButtonGroupVariant` | `ButtonGroupVariant` / `ButtonGroupComponent` | 重排每个按钮 |
+| `getOrientation()` / `setOrientation(orientation)` | `orientation: ButtonGroupOrientation` | `ButtonGroupOrientation` / `ButtonGroupComponent` | 行或列 |
+| `getDensity()` / `setDensity(density)` | `density: ButtonGroupDensity` | `ButtonGroupDensity` / `ButtonGroupComponent` | 重算高度和间隔 |
 
 #### State and lifecycle
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `enable()` / `disable()` | none | `ButtonGroupComponent` | Every button; `enable()` leaves the individually disabled ones |
-| `enableButton(index)` / `disableButton(index)` | `index: number` | `ButtonGroupComponent` | One button, by position |
-| `on(event, handler)` / `off(event, handler)` | `event: string, handler: Function` | `ButtonGroupComponent` | Adds or removes a listener |
-| `destroy()` | none | `void` | Destroys every button and releases the container |
+| `enable()` / `disable()` | 无 | `ButtonGroupComponent` | 每个按钮; `enable()` 离开个人残疾者 |
+| `enableButton(index)` / `disableButton(index)` | `index: number` | `ButtonGroupComponent` | 按位置排列一个按钮 |
+| `on(event, handler)` / `off(event, handler)` | `event: string, handler: Function` | `ButtonGroupComponent` | 添加或删除一个听众 |
+| `destroy()` | 无 | `void` | 销毁每个按钮并释放容器 |
 
-| Property | Type | Description |
+| 财产 | 类型 | 说明 |
 |----------|------|-------------|
-| `element` | `HTMLElement` | The `role="group"` container |
-| `buttons` | `ButtonComponent[]` | The button components, in order |
+| `element` | `HTMLElement` | 此 `role="group"` 容器 |
+| `buttons` | `ButtonComponent[]` | 按钮组件, 顺序 |
 
-### Events
+### 事件
 
-| Event | Description | Data |
+| 事件 | 说明 | 数据 |
 |-------|-------------|------|
-| `click` | An enabled button was activated | `{ buttonGroup, button, index, originalEvent }` |
-| `focus` / `blur` | A button took or lost focus | `{ buttonGroup, button, index, originalEvent }` |
-| `change` | The selection changed | `{ buttonGroup, values, selected, button?, originalEvent? }` |
+| `click` | 启用的按钮已激活 | `{ buttonGroup, button, index, originalEvent }` |
+| `focus` / `blur` | 按钮被取出或失去焦点 | `{ buttonGroup, button, index, originalEvent }` |
+| `change` | 选择更改 | `{ buttonGroup, values, selected, button?, originalEvent? }` |
 
-`click` fires before `change`, so a press in a selection group emits both. `selected` holds the
-selected button components. The web component's `change` carries `{ value }`, and every press
-dispatches `action` with `{ value, index }`.
+`click` 火力过前 `change`,所以一个选择组的媒体 都发出两者。 `selected` 按钮组件。 `change` 携带 `{ value }`,以及每份新闻稿 `action` 使用 `{ value, index }`.
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
-The component sets `--mtrl-button-group-height`, `--mtrl-button-group-icon`,
-`--mtrl-button-group-gap`, `--mtrl-button-group-inner-corner` and
-`--mtrl-button-group-pressed-corner` **inline** on `.mtrl-button-group`. It also sets
-`--mtrl-density` inline for `density: 'comfortable'` or `'compact'`. Overriding these from a
-stylesheet takes `!important`, or set them on the element itself.
+构成部分 `--mtrl-button-group-height`, `--mtrl-button-group-icon`, `--mtrl-button-group-gap`, `--mtrl-button-group-inner-corner` 和 `--mtrl-button-group-pressed-corner` **内入** 在 `.mtrl-button-group`。它还设定 `--mtrl-density` 内置线条 `density: 'comfortable'` 或 `'compact'`。从样式表中覆盖这些 `!important`,或设置在元素本身上。
 
-The stylesheet derives `--mtrl-button-group-height-scale` from the density-scaled height,
-floored at 32dp, and `--mtrl-button-group-radius` as
-`calc(var(--mtrl-button-group-height-scale) / 2)` on `.mtrl-button-group`. These are not inline;
-a stylesheet rule can override the radius without `!important`.
+样式表从中获取 `--mtrl-button-group-height-scale` 从密度高度,以32分平方英尺为底, `--mtrl-button-group-radius` 作为 `calc(var(--mtrl-button-group-height-scale) / 2)` 在 `.mtrl-button-group`。这些不是内置的;样式表规则可以覆盖半径,而无需 `!important`.
 
 ```css
 .mtrl-button-group { }
@@ -225,21 +205,16 @@ a stylesheet rule can override the radius without `!important`.
 }
 ```
 
-## Measurements
+## 尺寸规格
 
-From the M3 button group specs, `ButtonGroupSmallTokens` and
-`ConnectedButtonGroupSmallTokens` (`BUTTON_GROUP_SIZE_TOKENS` in `material`).
+从M3按钮组的规格, `ButtonGroupSmallTokens` 和 `ConnectedButtonGroupSmallTokens` (`BUTTON_GROUP_SIZE_TOKENS` 在 `material`).
 
-| Size | Height | Icon | Standard gap | Connected inner corner |
+| 尺寸 | 高度 | 图标 | 标准差距 | 连接到内角 |
 |------|--------|------|--------------|------------------------|
 | `xs` | 32dp | 20dp | 18dp | 4dp |
-| `s` (default) | 40dp | 20dp | 12dp | 8dp |
+| `s` (默认) | 40dp | 20dp | 12dp | 8dp |
 | `m` | 56dp | 24dp | 8dp | 8dp |
 | `l` | 96dp | 32dp | 8dp | 16dp |
 | `xl` | 136dp | 40dp | 8dp | 20dp |
 
-Connected groups have a 2dp gap at every size, a 4dp inner corner while pressed
-(`ConnectedButtonGroupSmallTokens.PressedInnerCornerCornerSize`), and a 48dp minimum button
-width at `xs` and `s`. The container radius is half its height. The pressed expansion,
-`ButtonGroupDefaults.ExpandedRatio`, runs in horizontal standard groups only, and a neighbor
-never gives up more than the padding on its facing side.
+连接组在每块大小上都有2dp的缺口,按下时有4dp内角(`ConnectedButtonGroupSmallTokens.PressedInnerCornerCornerSize`),和48dp最小按钮宽度,以 `xs` 和 `s`容器半径是半高 压力的扩张 `ButtonGroupDefaults.ExpandedRatio`,只用水平标准组,邻居从不放弃比其正侧面的垫子更多的.

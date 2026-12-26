@@ -25,38 +25,38 @@ import { type ComponentState, type Scenario, bool, choose, range, section, strin
  */
 const loadingIndicatorScenarios: readonly Scenario[] = [
   {
-    id: 'getting-ready', name: 'Getting ready', source: 'https://m3.material.io/components/loading-indicator/guidelines',
-    description: 'The device is still getting ready, so a contained indicator sits on a card, with Cancel.',
-    options: { scene: 'getting-ready', contained: true, ariaLabel: 'Getting your device ready' },
+    id: 'getting-ready', name: '准备', source: 'https://m3.material.io/components/loading-indicator/guidelines',
+    description: '设备仍在准备中,所以一个包含的指标坐落在一张卡上,并带有Cancel.',
+    options: { scene: 'getting-ready', contained: true, ariaLabel: '准备设备' },
   },
   {
-    id: 'loading-photos', name: 'Loading photos', source: 'https://m3.material.io/components/loading-indicator/guidelines',
-    description: 'Photos are still on the way, so the indicator waits in the gallery where the grid will appear.',
-    options: { scene: 'loading-photos', ariaLabel: 'Loading photos' },
+    id: 'loading-photos', name: '正在装入相片', source: 'https://m3.material.io/components/loading-indicator/guidelines',
+    description: '照片还在路上,因此指示器在显示电网的画廊中等待.',
+    options: { scene: 'loading-photos', ariaLabel: '正在装入相片' },
   },
   {
-    id: 'loading-the-page', name: 'Loading the page', source: 'https://m3.material.io/components/loading-indicator/guidelines',
-    description: 'A page is loading, so a small indicator sits by the title in the app bar.',
-    options: { scene: 'loading-the-page', size: '24', ariaLabel: 'Loading page' },
+    id: 'loading-the-page', name: '正在装入页面', source: 'https://m3.material.io/components/loading-indicator/guidelines',
+    description: '页面正在加载,所以一个小指标在应用栏的标题旁坐了.',
+    options: { scene: 'loading-the-page', size: '24', ariaLabel: '正在装入页面' },
   },
 ];
 
 const sceneControl = {
-  ...choose('scene', 'Scene', ['none', 'getting-ready', 'loading-photos', 'loading-the-page'], 'none', 'select'),
+  ...choose('scene', '场景', ['none', 'getting-ready', 'loading-photos', 'loading-the-page'], 'none', 'select'),
   labels: { none: 'Indicator only', 'getting-ready': 'Getting ready', 'loading-photos': 'Loading photos', 'loading-the-page': 'Loading the page' },
 };
 
 export const loadingIndicatorComponent = {
-  group: 'Communication', name: 'Loading indicator', factory: 'createLoadingIndicator', variable: 'indicator',
-  description: 'Give short waits a little expression. Explore the morphing shape with or without its container.',
-  summary: 'An expressive shape for short waits.', styles: ['loading-indicator'],
+  group: '信息传达', name: '加载指示器', factory: 'createLoadingIndicator', variable: 'indicator',
+  description: '给短等一个小表达式。 探索其形状形状是否带有容器 。',
+  summary: '一种表达形状,用于短等.', styles: ['loading-indicator'],
   // The named scenarios wrap the indicator in a card, a button, or an app bar.
   previewStyles: ['card', 'button', 'icon-button', 'top-app-bar'],
   scenarios: loadingIndicatorScenarios,
   controls: [
-    ...section('Appearance', [toggle('contained', 'Contained'), { ...range('size', 'Size', '48'), min: 24, max: 240, step: 8 }]),
-    ...section('Content', [sceneControl, { ...range('value', 'Value', '50'), enabledWhen: 'determinate' }, text('ariaLabel', 'Accessible label', 'Loading your content')]),
-    ...section('Behavior', [toggle('indeterminate', 'Indeterminate', true)]),
+    ...section('外观', [toggle('contained', '包含'), { ...range('size', '尺寸', '48'), min: 24, max: 240, step: 8 }]),
+    ...section('内容', [sceneControl, { ...range('value', '值', '50'), enabledWhen: 'determinate' }, text('ariaLabel', '可访问标签', 'Loading your content')]),
+    ...section('行为', [toggle('indeterminate', '不确定', true)]),
   ],
   config: (state: ComponentState): LoadingIndicatorConfig => ({ size: Number(state.size), contained: bool(state, 'contained'), value: state.indeterminate ? null : Number(state.value) / 100, ariaLabel: string(state, 'ariaLabel').trim() || 'Loading your content' }),
 };

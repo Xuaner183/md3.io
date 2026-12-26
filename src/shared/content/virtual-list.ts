@@ -31,36 +31,36 @@ export const virtualListItems = (count: number) => Array.from({ length: count },
 });
 
 export const virtualListComponent: ComponentDefinition<VirtualListOptions> = {
-  group: 'Add-ons', name: 'Virtual list', factory: 'createVirtualList', variable: 'list',
-  description: 'Render only the rows in view from a list of thousands.',
-  summary: 'A Material list that draws only the rows on screen, however long it gets.',
+  group: '扩展组件', name: '虚拟列表', factory: 'createVirtualList', variable: 'list',
+  description: '仅从千人名单中取出行取景.',
+  summary: '一个只画出屏幕上行的材料列表,无论它有多长.',
   styles: ['list'],
   previewLayout: 'fill',
   controls: [
-    ...section('Appearance', [
-      choose('variant', 'Variant', variants, 'standard'),
-      choose('orientation', 'Orientation', orientations, 'vertical'),
-      { ...range('height', 'Item height', '72'), min: 40, max: 96, step: 8 },
-      { ...range('gap', 'Gap', '0'), min: 0, max: 16, step: 2 },
-      toggle('striped', 'Striped rows', false),
+    ...section('外观', [
+      choose('variant', '变体', variants, 'standard'),
+      choose('orientation', '方向', orientations, 'vertical'),
+      { ...range('height', '项目高度', '72'), min: 40, max: 96, step: 8 },
+      { ...range('gap', '差距', '0'), min: 0, max: 16, step: 2 },
+      toggle('striped', '被剥去的行', false),
     ]),
-    ...section('Behavior', [
-      toggle('reverse', 'Reverse', false),
-      choose('count', 'Item count', counts, '1000', 'select'),
+    ...section('行为', [
+      toggle('reverse', '反转', false),
+      choose('count', '项目计数', counts, '1000', 'select'),
     ]),
   ],
   scenarios: [
-    { id: 'long-directory', name: 'A long directory', description: 'Ten thousand contacts; only the rows in view are drawn.', options: { count: '10000' }, source: 'https://github.com/floor/material-addons/blob/b666093eef1b0e2890cf59e5ce1b3c4b3fb2be53/src/components/virtual-list/README.md' },
-    { id: 'segmented-contacts', name: 'Segmented contacts', description: 'The segmented variant: a gap, row corners and selection shapes.', options: { variant: 'segmented', count: '1000' }, source: 'https://github.com/floor/material-addons/blob/b666093eef1b0e2890cf59e5ce1b3c4b3fb2be53/src/components/virtual-list/README.md' },
-    { id: 'horizontal-strip', name: 'Horizontal strip', description: 'The list scrolls along the inline axis.', options: { orientation: 'horizontal', count: '1000' }, source: 'https://github.com/floor/material-addons/blob/b666093eef1b0e2890cf59e5ce1b3c4b3fb2be53/src/components/virtual-list/README.md' },
-    { id: 'striped-rows', name: 'Striped rows', description: 'Alternate rows shaded, for scanning a long list.', options: { striped: true, count: '5000' }, source: 'https://github.com/floor/material-addons/blob/b666093eef1b0e2890cf59e5ce1b3c4b3fb2be53/src/components/virtual-list/README.md' },
+    { id: 'long-directory', name: '长目录', description: '万个接头;只取取取所取取行.', options: { count: '10000' }, source: 'https://github.com/floor/material-addons/blob/b666093eef1b0e2890cf59e5ce1b3c4b3fb2be53/src/components/virtual-list/README.md' },
+    { id: 'segmented-contacts', name: '分块联系人', description: '分出变体:一通相间,行角和选择形状.', options: { variant: 'segmented', count: '1000' }, source: 'https://github.com/floor/material-addons/blob/b666093eef1b0e2890cf59e5ce1b3c4b3fb2be53/src/components/virtual-list/README.md' },
+    { id: 'horizontal-strip', name: '水平条形', description: '列表沿内向轴滚动.', options: { orientation: 'horizontal', count: '1000' }, source: 'https://github.com/floor/material-addons/blob/b666093eef1b0e2890cf59e5ce1b3c4b3fb2be53/src/components/virtual-list/README.md' },
+    { id: 'striped-rows', name: '被剥去的行', description: '替代行被阴影所覆盖,用于扫描长列表.', options: { striped: true, count: '5000' }, source: 'https://github.com/floor/material-addons/blob/b666093eef1b0e2890cf59e5ce1b3c4b3fb2be53/src/components/virtual-list/README.md' },
   ],
   config: state => {
     const orientation = pick(state, 'orientation', orientations, 'vertical');
     const height = Number(state.height) || 72;
     const count = Number(pick(state, 'count', counts, '1000')) || 1000;
     return {
-      ariaLabel: 'Contacts',
+      ariaLabel: '联系人',
       variant: pick(state, 'variant', variants, 'standard'),
       orientation,
       reverse: bool(state, 'reverse'),

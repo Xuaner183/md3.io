@@ -35,7 +35,7 @@ export function createScrollFieldScene(state: ComponentState, message: (text: st
       id: 'numbers',
       title: 'Numbers 0–59',
       config: {
-        label: 'Minutes',
+        label: '分钟',
         values: Array.from({ length: 60 }, (_, i) => i),
         value: 15,
         size: 'small',
@@ -44,9 +44,9 @@ export function createScrollFieldScene(state: ComponentState, message: (text: st
     },
     {
       id: 'loop',
-      title: 'Loop (wraps around)',
+      title: '循环( 环绕)',
       config: {
-        label: 'Hour (loop)',
+        label: '小时( 转动)',
         values: Array.from({ length: 12 }, (_, i) => i + 1),
         value: 12,
         loop: true,
@@ -56,9 +56,9 @@ export function createScrollFieldScene(state: ComponentState, message: (text: st
     },
     {
       id: 'decimals',
-      title: 'Decimals',
+      title: '十进制',
       config: {
-        label: 'Weight (kg)',
+        label: '重量(公斤)',
         values: Array.from({ length: 101 }, (_, i) => Number((i * 0.1).toFixed(1))),
         value: 2.5,
         size: 'medium',
@@ -68,9 +68,9 @@ export function createScrollFieldScene(state: ComponentState, message: (text: st
     },
     {
       id: 'strings',
-      title: 'Strings',
+      title: '字符串',
       config: {
-        label: 'Size',
+        label: '尺寸',
         values: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
         value: 'M',
         size: 'medium',
@@ -90,9 +90,9 @@ export function createScrollFieldScene(state: ComponentState, message: (text: st
     },
     {
       id: 'text-input',
-      title: 'Text-input mode',
+      title: '文本输入模式',
       config: {
-        label: 'Direct input',
+        label: '直接投入',
         values: Array.from({ length: 100 }, (_, i) => i),
         value: 42,
         mode: 'input',

@@ -8,7 +8,7 @@
     "content": {
       "template": "in-card",
       "card": {
-        "headline": "Book a table",
+        "headline": "订一张桌子",
         "subhead": "Ristorante Lumen, Saturday",
         "actions": [
           [
@@ -48,15 +48,15 @@
           "options": [
             {
               "id": "inside",
-              "text": "Inside"
+              "text": "内"
             },
             {
               "id": "terrace",
-              "text": "Terrace"
+              "text": "双层"
             },
             {
               "id": "bar",
-              "text": "At the bar"
+              "text": "在酒吧里,我看见了"
             }
           ]
         }
@@ -71,7 +71,7 @@
     "content": {
       "template": "in-card",
       "card": {
-        "headline": "Geneva to Lisbon",
+        "headline": "日内瓦至里斯本",
         "subhead": "Friday 14 May",
         "actions": [
           [
@@ -107,8 +107,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "Filled or outlined, as a text field; or baseline, the filled field with a line under it and squarer top corners.",
+      "title": "变体",
+      "text": "填入或概括为文本字段;或 基线,填入的字段下方有行并平方角.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -197,8 +197,8 @@
     },
     {
       "key": "options",
-      "title": "Options",
-      "text": "Each option a label, with an icon before it where one helps.",
+      "title": "选项",
+      "text": "每个选项都有一个标签, 上面有一个图标, 在那里有人帮忙 。",
       "layout": "stage",
       "set": true,
       "values": [
@@ -212,15 +212,15 @@
             "options": [
               {
                 "id": "inside",
-                "text": "Inside"
+                "text": "内"
               },
               {
                 "id": "terrace",
-                "text": "Terrace"
+                "text": "双层"
               },
               {
                 "id": "bar",
-                "text": "At the bar"
+                "text": "在酒吧里,我看见了"
               }
             ]
           }
@@ -235,17 +235,17 @@
             "options": [
               {
                 "id": "mail",
-                "text": "Email",
+                "text": "电子邮件",
                 "icon": "mail"
               },
               {
                 "id": "phone",
-                "text": "Phone",
+                "text": "电话",
                 "icon": "callEnd"
               },
               {
                 "id": "none",
-                "text": "No contact",
+                "text": "无联系",
                 "icon": "close"
               }
             ]
@@ -255,8 +255,8 @@
     },
     {
       "key": "supporting",
-      "title": "Supporting text",
-      "text": "A hint under the field, or what is wrong when it is in error.",
+      "title": "辅助文本",
+      "text": "字段下的提示, 或当它出错时有什么错误 。",
       "layout": "stage",
       "set": true,
       "values": [
@@ -285,7 +285,7 @@
                 "text": "8 people"
               }
             ],
-            "supportingText": "Tables seat up to 8"
+            "supportingText": "最多8个桌位"
           }
         },
         {
@@ -314,15 +314,15 @@
             ],
             "error": true,
             "required": true,
-            "supportingText": "Choose a party size"
+            "supportingText": "选择一个政党大小"
           }
         }
       ]
     },
     {
       "key": "state",
-      "title": "State",
-      "text": "Disabled, it shows its choice and cannot be opened.",
+      "title": "状态",
+      "text": "已禁用,它显示它的选择, 无法打开 。",
       "layout": "stage",
       "set": true,
       "values": [
@@ -385,8 +385,8 @@
     },
     {
       "key": "density",
-      "title": "Density",
-      "text": "Compact fields are shorter, for dense forms and pointer use.",
+      "title": "密度",
+      "text": "收缩字段较短,用于密集形式和指针.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -449,8 +449,8 @@
     },
     {
       "key": "popup",
-      "title": "List surface",
-      "text": "Open each one: the baseline list has squarer corners, the Expressive one is rounded. By default the list follows the field's variant; popupSurface sets either one.",
+      "title": "列表表面",
+      "text": "打开每个:基线列表有平方角, 表示式列表是圆形的。 默认情况下, 列表会遵循字段的变体; 弹出Surface 设置任意一个 。",
       "layout": "stage",
       "set": true,
       "values": [

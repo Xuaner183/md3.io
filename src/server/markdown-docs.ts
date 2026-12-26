@@ -50,17 +50,17 @@ export function documentMarkdown(slug: string): string {
   return absoluteLinks(expandExamples(withoutFigures(source), framework)).trim() + '\n';
 }
 
-/** A component's Develop or Accessibility tab: its document split at `## Accessibility`. */
+/** A component's Develop or Accessibility tab: its document split at `## 无障碍`. */
 export function componentTabMarkdown(slug: string, tab: 'develop' | 'accessibility'): string | null {
   if (!isComponentDoc(slug)) return null;
   const whole = documentMarkdown(slug);
-  const start = whole.search(/^## Accessibility\s*$/m);
+  const start = whole.search(/^## 无障碍\s*$/m);
   const name = components[slug as keyof typeof components].name;
   if (tab === 'accessibility') {
     if (start < 0) return null;
     const rest = whole.slice(start);
     const end = rest.slice(1).search(/^## /m);
-    return `# ${name}: accessibility\n\n${(end < 0 ? rest : rest.slice(0, end + 1)).replace(/^## Accessibility\s*\n/, '').trim()}\n`;
+    return `# ${name}：无障碍\n\n${(end < 0 ? rest : rest.slice(0, end + 1)).replace(/^## 无障碍\s*\n/, '').trim()}\n`;
   }
   if (start < 0) return whole;
   const rest = whole.slice(start);
@@ -77,7 +77,7 @@ export function llmsTxt(): string {
   const list = [...componentSlugs].filter(slug => isComponentDoc(slug) && !isHiddenComponent(slug)).sort((a, b) => components[a].name.localeCompare(components[b].name, 'en'));
   // A component's accessibility notes are listed when its document has them.
   const componentLines = list.map(slug => line(`${components[slug].name}`, markdownHref(slug), `${components[slug].description}${componentTabMarkdown(slug, 'accessibility') ? ` Accessibility: ${SITE}${markdownHref(slug, 'accessibility')}` : ''}`));
-  return `# md3.io: material, Material 3 Expressive components for the web\n\n> ${INTRO}\n\n${line('Get started', '/get-started.md', 'Installation, bundle size, performance and upgrading')}\n\n${guides}\n\n## Components\n\nEach component's API, usage and examples (and, after it, its accessibility notes).\n\n${componentLines.join('\n')}\n\n## Optional\n\n${line('Everything at once', '/llms-full.txt', 'every guide and component document in one file')}\n`;
+  return `# md3.io: material, Material 3 Expressive components for the web\n\n> ${INTRO}\n\n${line('快速入门', '/get-started.md', 'Installation, bundle size, performance and upgrading')}\n\n${guides}\n\n## Components\n\nEach component's API, usage and examples (and, after it, its accessibility notes).\n\n${componentLines.join('\n')}\n\n## Optional\n\n${line('Everything at once', '/llms-full.txt', 'every guide and component document in one file')}\n`;
 }
 
 /** /llms-full.txt: every guide, then every component, whole. */

@@ -65,10 +65,10 @@ export function createAppBarScene(
   if (context === 'trail-guide') {
     const divider = createDivider({});
     const list = createList({
-      ariaLabel: 'Hiking trails',
+      ariaLabel: '徒步旅行的踪迹',
       items: [
-        { id: 'mist', headline: '1. Mist Trail · 5.4 mi', supportingText: 'Moderate · Yosemite Valley', leading: { type: 'icon', content: symbols.landscape } },
-        { id: 'angels', headline: '2. Angels Landing · 5.0 mi', supportingText: 'Strenuous · Zion Canyon', leading: { type: 'icon', content: symbols.forest } },
+        { id: 'mist', headline: '1. Mist Trail · 5.4 mi', supportingText: '中度 · 优胜美地谷', leading: { type: 'icon', content: symbols.landscape } },
+        { id: 'angels', headline: '2. Angels Landing · 5.0 mi', supportingText: '· 锡安峡谷', leading: { type: 'icon', content: symbols.forest } },
       ],
     });
     owned.push(divider, list);
@@ -82,9 +82,9 @@ export function createAppBarScene(
     meta.className = 'nav-scene__meta';
     meta.textContent = 'Updated Oct 2026 · 12 omakase & neighborhood counters';
     const list = createList({
-      ariaLabel: 'Featured spots',
+      ariaLabel: '地貌斑点',
       items: [
-        { id: 'sushi-gen', headline: 'Sushi Gen · Little Tokyo', supportingText: '4.8 · Counter seating & lunch specials', leading: { type: 'icon', content: symbols.restaurant } },
+        { id: 'sushi-gen', headline: '(由东京大学教授)', supportingText: '4.8 · Counter seating & lunch specials', leading: { type: 'icon', content: symbols.restaurant } },
       ],
     });
     owned.push(divider, list);

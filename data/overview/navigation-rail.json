@@ -197,8 +197,8 @@
   "groups": [
     {
       "key": "expanded",
-      "title": "Expanded",
-      "text": "Collapsed, its labels under the icons, or expanded, with the labels beside them.",
+      "title": "已扩展",
+      "text": "折叠后,它的标签被放在图标下,或者被扩展,旁边的标签被扩展.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -269,7 +269,7 @@
     {
       "key": "fab",
       "title": "FAB",
-      "text": "An extended FAB at its top holds the main action: its icon while the rail is collapsed, its label too once the menu button expands it.",
+      "text": "顶端的扩展FAB持有主要动作:在铁路倒塌时它的图标,一旦菜单按钮扩展,它的标签也随之被打出.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -282,7 +282,7 @@
             "ariaLabel": "Clock",
             "headerExtended": {
               "icon": "hourglassBottom",
-              "text": "Add timer"
+              "text": "添加计时器"
             },
             "items": [
               {
@@ -314,8 +314,8 @@
     },
     {
       "key": "badges",
-      "title": "Badges",
-      "text": "A destination can carry a badge, a count or a dot.",
+      "title": "徽标",
+      "text": "目的地可以携带徽章,伯爵或点.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -387,8 +387,8 @@
     },
     {
       "key": "toggle",
-      "title": "Menu button",
-      "text": "Its menu button expands and collapses it; a rail can go without.",
+      "title": "菜单按钮",
+      "text": "它的菜单按钮会扩展并倒塌;一条铁路可以没有.",
       "layout": "stage",
       "set": true,
       "values": [

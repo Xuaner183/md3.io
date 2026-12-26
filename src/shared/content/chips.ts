@@ -22,63 +22,63 @@ export interface ChipSetDefinition {
 
 export const chipSets: Record<string, ChipSetDefinition> = {
   'email-recipients': {
-    name: 'Email recipients',
+    name: '电子邮件收件人',
     label: 'To',
     type: 'input',
     chips: [
-      { value: 'ziad', label: 'Ziad Aouad', type: 'input', avatar: symbols.accountCircle },
-      { value: 'mohammad', label: 'Mohammad', type: 'input', avatar: symbols.accountCircle },
+      { value: 'ziad', label: '齐阿德·阿瓦德', type: 'input', avatar: symbols.accountCircle },
+      { value: 'mohammad', label: '穆罕默德', type: 'input', avatar: symbols.accountCircle },
     ],
   },
   'experience-actions': {
-    name: 'Experience actions',
+    name: '二. 经验行动',
     // No group label: the m3.material.io figure shows the chips alone.
     label: '',
     type: 'assist',
     chips: [
-      { value: 'photos', label: 'Add photos', type: 'assist', leadingIcon: symbols.addAPhoto },
-      { value: 'dishes', label: 'Add dishes', type: 'assist', leadingIcon: symbols.restaurant },
-      { value: 'rate', label: 'Rate location', type: 'assist', leadingIcon: symbols.star },
+      { value: 'photos', label: '添加相片( E)', type: 'assist', leadingIcon: symbols.addAPhoto },
+      { value: 'dishes', label: '添加盘子', type: 'assist', leadingIcon: symbols.restaurant },
+      { value: 'rate', label: '费率地点', type: 'assist', leadingIcon: symbols.star },
     ],
   },
   'quick-replies': {
-    name: 'Quick replies',
+    name: '快速回复',
     // No group label: the m3.material.io figure shows the chips alone.
     label: '',
     type: 'suggestion',
     chips: [
-      { value: 'agree', label: 'I agree', type: 'suggestion' },
-      { value: 'looks-good', label: 'Looks good to me', type: 'suggestion' },
-      { value: 'thank-you', label: 'Thank you', type: 'suggestion' },
+      { value: 'agree', label: '我同意,我同意你的话', type: 'suggestion' },
+      { value: 'looks-good', label: '对我来说不错', type: 'suggestion' },
+      { value: 'thank-you', label: '谢谢', type: 'suggestion' },
     ],
   },
   'category-filters': {
-    name: 'Category filters',
-    label: 'Category',
+    name: '类别过滤器',
+    label: '类别',
     type: 'filter',
     chips: [
-      { value: 'apartment', label: 'Apartment', type: 'filter' },
-      { value: 'accessories', label: 'Accessories', type: 'filter' },
-      { value: 'tops', label: 'Tops', type: 'filter', selected: true },
-      { value: 'shoes', label: 'Shoes', type: 'filter' },
+      { value: 'apartment', label: '公寓', type: 'filter' },
+      { value: 'accessories', label: '附属设备', type: 'filter' },
+      { value: 'tops', label: '顶端', type: 'filter', selected: true },
+      { value: 'shoes', label: '鞋类', type: 'filter' },
     ],
   },
 };
 chipSets['catalog-filters'] = chipSets['category-filters'];
 
 const defaultChipSet: ChipSetDefinition = {
-  name: 'Default',
-  label: 'Interests',
+  name: '默认值',
+  label: '权益',
   type: 'filter',
   chips: [
-    { value: 'hiking', label: 'Hiking', type: 'filter', selected: true },
-    { value: 'music', label: 'Music', type: 'filter', selected: false },
-    { value: 'food', label: 'Food', type: 'filter', selected: false },
+    { value: 'hiking', label: '徒步旅行', type: 'filter', selected: true },
+    { value: 'music', label: '音乐', type: 'filter', selected: false },
+    { value: 'food', label: '粮食', type: 'filter', selected: false },
   ],
 };
 
 const chipSetControl: Control = {
-  ...choose('chipSet', 'Chip set', ['default', 'email-recipients', 'experience-actions', 'quick-replies', 'category-filters'], 'default', 'select'),
+  ...choose('chipSet', '芯片集( T)', ['default', 'email-recipients', 'experience-actions', 'quick-replies', 'category-filters'], 'default', 'select'),
   labels: { default: 'Default', ...Object.fromEntries(Object.entries(chipSets).map(([id, set]) => [id, set.name])) },
 };
 
@@ -91,37 +91,37 @@ const chipSetControl: Control = {
  */
 const chipsScenarios: readonly Scenario[] = [
   {
-    id: 'email-recipients', name: 'Email recipients', source: 'https://m3.material.io/components/chips/guidelines',
-    description: 'Addressing an email draft with recipient contact chips showing avatars and remove buttons.',
+    id: 'email-recipients', name: '电子邮件收件人', source: 'https://m3.material.io/components/chips/guidelines',
+    description: '用显示相机的收件人联系芯片对电子邮件草稿进行访问并删除按钮 。',
     options: { chipSet: 'email-recipients', type: 'input', label: 'To' },
   },
   {
-    id: 'experience-actions', name: 'Experience actions', source: 'https://m3.material.io/components/chips/guidelines',
-    description: 'Prompting follow-up actions (Add photos, Add dishes, Rate location) on a restaurant review.',
+    id: 'experience-actions', name: '二. 经验行动', source: 'https://m3.material.io/components/chips/guidelines',
+    description: '推动后续行动(增加照片、增加盘子、收费地点),',
     options: { chipSet: 'experience-actions', type: 'assist', label: '' },
   },
   {
-    id: 'quick-replies', name: 'Quick replies', source: 'https://m3.material.io/components/chips/guidelines',
-    description: 'Prompting one-tap conversational response phrases below an incoming message.',
+    id: 'quick-replies', name: '快速回复', source: 'https://m3.material.io/components/chips/guidelines',
+    description: '提示在信件下面的一塔普对话响应短语 。',
     options: { chipSet: 'quick-replies', type: 'suggestion', label: '' },
   },
   {
-    id: 'catalog-filters', name: 'Category filters', source: 'https://m3.material.io/components/chips/guidelines',
-    description: 'Filtering a catalog by department in a filter results sheet, with Tops selected.',
-    options: { chipSet: 'category-filters', type: 'filter', label: 'Category', multiSelect: true },
+    id: 'catalog-filters', name: '类别过滤器', source: 'https://m3.material.io/components/chips/guidelines',
+    description: '在过滤结果表中过滤部门分类目录,并选择Tops.',
+    options: { chipSet: 'category-filters', type: 'filter', label: '类别', multiSelect: true },
   },
 ];
 export const chipsComponent = {
-  group: 'Selection & input', name: 'Chips', factory: 'createChips', variable: 'chips',
-  description: 'Explore compact choices and actions. Try the four chip types, elevation, icons and avatars, and single or multiple selection.',
-  summary: 'Compact choices, filters, and actions.', styles: ['chips'],
+  group: 'Selection & input', name: '标签块', factory: 'createChips', variable: 'chips',
+  description: '探索紧凑的选择和行动。尝试四个芯片类型、高地、图标和相机,以及单或多选择。',
+  summary: '紧凑的选择,过滤器,和行动。', styles: ['chips'],
   scenarios: chipsScenarios,
   controls: [
     // The four M3 chip types. Elevation is for assist, filter and suggestion chips; an
     // avatar for input chips; selection for filter and input chips.
-    ...section('Appearance', [choose('type', 'Type', ['assist', 'filter', 'input', 'suggestion'], 'filter', 'select'), toggle('elevated', 'Elevated', false, 'elevatedAllowed'), toggle('vertical', 'Vertical layout'), toggle('icons', 'Leading icons'), { ...toggle('avatar', 'Avatar', false, 'inputType'), replaced: 'chipSetDefault' }, toggle('trailingMenu', 'Trailing menu', false, 'filterType'), toggle('draggable', 'Draggable')]),
-    ...section('Content', [chipSetControl, text('label', 'Group label', 'Interests')]),
-    ...section('Behavior', [toggle('multiSelect', 'Multiple selection', true, 'selectable'), toggle('selectionRequired', 'Selection required', false, 'selectable'), disabled]),
+    ...section('外观', [choose('type', '类型', ['assist', 'filter', 'input', 'suggestion'], 'filter', 'select'), toggle('elevated', '升华', false, 'elevatedAllowed'), toggle('vertical', '垂直布局'), toggle('icons', '引导图标'), { ...toggle('avatar', '有远见', false, 'inputType'), replaced: 'chipSetDefault' }, toggle('trailingMenu', '拖曳菜单', false, 'filterType'), toggle('draggable', '可拖动')]),
+    ...section('内容', [chipSetControl, text('label', '组标签', 'Interests')]),
+    ...section('行为', [toggle('multiSelect', '多重选择', true, 'selectable'), toggle('selectionRequired', '需要选择', false, 'selectable'), disabled]),
   ],
   config: (state: ComponentState): ChipsConfig => {
     const set = chipSets[string(state, 'chipSet')] ?? defaultChipSet;

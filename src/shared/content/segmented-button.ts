@@ -9,13 +9,13 @@ type Segment = { text: string; value: string; icon?: string };
 
 /** Named sets of segments, from the examples on m3.material.io/components/segmented-buttons/guidelines (read 2026-12-03). */
 const segmentSets: Record<string, { label: string; segments: Segment[]; selected: string[] }> = {
-  views: { label: 'Calendar view', selected: ['week'], segments: [{ text: 'Day', value: 'day' }, { text: 'Week', value: 'week' }, { text: 'Month', value: 'month' }] },
-  places: { label: 'Places', selected: ['restaurants'], segments: [{ text: 'Restaurants', value: 'restaurants' }, { text: 'Bars', value: 'bars' }] },
-  sizes: { label: 'Beverage size', selected: ['medium'], segments: [{ text: 'Small', value: 'small' }, { text: 'Medium', value: 'medium' }, { text: 'Large', value: 'large' }] },
-  price: { label: 'Price range', selected: ['2', '3'], segments: [{ text: '$', value: '1' }, { text: '$$', value: '2' }, { text: '$$$', value: '3' }, { text: '$$$$', value: '4' }] },
+  views: { label: '日历视图', selected: ['week'], segments: [{ text: '天数', value: 'day' }, { text: '周数', value: 'week' }, { text: '月份', value: 'month' }] },
+  places: { label: '地点', selected: ['restaurants'], segments: [{ text: '餐厅', value: 'restaurants' }, { text: '条', value: 'bars' }] },
+  sizes: { label: '饮料大小', selected: ['medium'], segments: [{ text: '小型', value: 'small' }, { text: '中号', value: 'medium' }, { text: '大块', value: 'large' }] },
+  price: { label: '价格范围', selected: ['2', '3'], segments: [{ text: '$', value: '1' }, { text: '$$', value: '2' }, { text: '$$$', value: '3' }, { text: '$$$$', value: '4' }] },
   media: {
-    label: 'Library', selected: ['music'],
-    segments: [{ text: 'Music', value: 'music', icon: 'musicNote' }, { text: 'Albums', value: 'albums', icon: 'album' }, { text: 'Podcasts', value: 'podcasts', icon: 'podcasts' }],
+    label: '组件库', selected: ['music'],
+    segments: [{ text: '音乐', value: 'music', icon: 'musicNote' }, { text: '相册', value: 'albums', icon: 'album' }, { text: '播客', value: 'podcasts', icon: 'podcasts' }],
   },
 };
 const setNames = ['views', 'places', 'sizes', 'price', 'media'] as const;
@@ -29,23 +29,23 @@ const setNames = ['views', 'places', 'sizes', 'price', 'media'] as const;
  */
 const source = 'https://m3.material.io/components/segmented-buttons/guidelines';
 const segmentedButtonScenarios: readonly Scenario[] = [
-  { id: 'places', name: 'Restaurants or bars', source, description: 'Someone looking for a place to eat switches the results between restaurants and bars.', options: { segments: 'places', selection: 'single' } },
-  { id: 'beverage-size', name: 'Beverage size', source, description: 'Someone ordering a drink chooses one of three sizes.', options: { segments: 'sizes', selection: 'single' } },
-  { id: 'price-filter', name: 'Price filter', source, description: 'Someone searching restaurants filters by any number of price ranges.', options: { segments: 'price', selection: 'multi' } },
+  { id: 'places', name: '餐厅或酒吧', source, description: '有人在找地方吃东西把结果从餐馆和酒吧之间切开', options: { segments: 'places', selection: 'single' } },
+  { id: 'beverage-size', name: '饮料大小', source, description: '有人点了酒 选择了三码的酒', options: { segments: 'sizes', selection: 'single' } },
+  { id: 'price-filter', name: '价格过滤器', source, description: '有人在餐馆里搜索任何价格范围', options: { segments: 'price', selection: 'multi' } },
 ];
 
 export const segmentedButtonComponent = {
-  group: 'Actions', name: 'Segmented buttons', factory: 'createSegmentedButton', variable: 'segmentedButton',
-  description: 'Two to five options side by side: choose one, or several.',
-  summary: 'Two to five options, one or several chosen.',
+  group: '操作', name: '分段按钮', factory: 'createSegmentedButton', variable: 'segmentedButton',
+  description: '二至五种并列选择:选择一,或数.',
+  summary: '2到5个选项,一个或几个选择.',
   styles: ['segmented-button'],
   // The named scenarios place the live control on a card.
   previewStyles: ['card', 'list'],
   scenarios: segmentedButtonScenarios,
   controls: [
-    ...section('Appearance', [choose('selection', 'Selection', ['single', 'multi'], 'single'), choose('density', 'Density', ['default', 'comfortable', 'compact'], 'default')]),
-    ...section('Content', [{ ...choose('segments', 'Segments', setNames, 'views', 'select'), labels: { views: 'Day, week, month', places: 'Restaurants, bars', sizes: 'Beverage sizes', price: 'Price ranges', media: 'Music, albums, podcasts' } }, toggle('icons', 'Icons (music set)')]),
-    ...section('Behavior', [disabled]),
+    ...section('外观', [choose('selection', '选择', ['single', 'multi'], 'single'), choose('density', '密度', ['default', 'comfortable', 'compact'], 'default')]),
+    ...section('内容', [{ ...choose('segments', '分会', setNames, 'views', 'select'), labels: { views: 'Day, week, month', places: 'Restaurants, bars', sizes: 'Beverage sizes', price: 'Price ranges', media: 'Music, albums, podcasts' } }, toggle('icons', '图标( 音乐集)')]),
+    ...section('行为', [disabled]),
   ],
   config: (state: ComponentState): SegmentedButtonConfig => {
     const set = segmentSets[pick(state, 'segments', setNames, 'views')]!;

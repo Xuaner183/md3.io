@@ -27,49 +27,49 @@ export function trailingBehaviour(state: ComponentState): TrailingBehaviour | un
  */
 const textFieldScenarios: readonly Scenario[] = [
   {
-    id: 'amount', name: 'Amount', source: 'https://m3.material.io/components/text-fields/guidelines',
-    description: 'An amount with a dollar prefix and a USD suffix.',
-    options: { scene: 'amount', type: 'number', label: 'Amount', prefixText: '$', suffixText: 'USD', placeholder: '', supportingText: '', value: '45.00', icon: 'none' },
+    id: 'amount', name: '数额', source: 'https://m3.material.io/components/text-fields/guidelines',
+    description: '数额中有一个美元前缀和一个美元后缀。',
+    options: { scene: 'amount', type: 'number', label: '数额', prefixText: '$', suffixText: 'USD', placeholder: '', supportingText: '', value: '45.00', icon: 'none' },
   },
   {
-    id: 'password', name: 'Password', source: 'https://m3.material.io/components/text-fields/accessibility',
+    id: 'password', name: '密码', source: 'https://m3.material.io/components/text-fields/accessibility',
     description: 'A password with a show or hide button. In the element, the button\'s label waits on `trailing-icon-label`, 3.1.0.',
-    options: { scene: 'password', type: 'password', label: 'Password', placeholder: '', supportingText: '', value: '', icon: 'none', trailingIcon: 'visibility', trailingIconLabel: 'Show password' },
+    options: { scene: 'password', type: 'password', label: '密码', placeholder: '', supportingText: '', value: '', icon: 'none', trailingIcon: 'visibility', trailingIconLabel: 'Show password' },
   },
   {
-    id: 'email', name: 'Email', source: 'https://m3.material.io/components/text-fields/guidelines',
-    description: 'An email address in error, with a leading icon.',
-    options: { scene: 'email', type: 'email', label: 'Email', icon: 'mail', trailingIcon: 'error', error: true, supportingText: 'Enter an email address', placeholder: '', value: '' },
+    id: 'email', name: '电子邮件', source: 'https://m3.material.io/components/text-fields/guidelines',
+    description: '错误的电子邮件地址, 并带有一个主要图标 。',
+    options: { scene: 'email', type: 'email', label: '电子邮件', icon: 'mail', trailingIcon: 'error', error: true, supportingText: '输入电子邮件地址', placeholder: '', value: '' },
   },
   {
-    id: 'search', name: 'Search', source: 'https://m3.material.io/components/text-fields/guidelines',
-    description: 'A search field with a clear button.',
-    options: { scene: 'search', type: 'search', label: 'Search', value: 'Trail', placeholder: '', supportingText: '', icon: 'none', trailingIcon: 'close', trailingIconLabel: 'Clear' },
+    id: 'search', name: '搜索', source: 'https://m3.material.io/components/text-fields/guidelines',
+    description: '带有清晰按钮的搜索区域 。',
+    options: { scene: 'search', type: 'search', label: '搜索', value: 'Trail', placeholder: '', supportingText: '', icon: 'none', trailingIcon: 'close', trailingIconLabel: 'Clear' },
   },
   {
-    id: 'message', name: 'Message', source: 'https://m3.material.io/components/text-fields/guidelines',
-    description: 'A multiline message with a character counter.',
-    options: { scene: 'message', type: 'multiline', label: 'Message', value: 'Hello', placeholder: '', supportingText: '', maxLength: '200' },
+    id: 'message', name: '消息', source: 'https://m3.material.io/components/text-fields/guidelines',
+    description: '带有字符计数器的多行消息 。',
+    options: { scene: 'message', type: 'multiline', label: '消息', value: 'Hello', placeholder: '', supportingText: '', maxLength: '200' },
   },
 ];
 
 const sceneControl = {
-  ...choose('scene', 'Scene', ['none', 'amount', 'password', 'email', 'search', 'message'], 'none', 'select'),
-  labels: { none: 'Field only', amount: 'Amount', password: 'Password', email: 'Email', search: 'Search', message: 'Message' },
+  ...choose('scene', '场景', ['none', 'amount', 'password', 'email', 'search', 'message'], 'none', 'select'),
+  labels: { none: 'Field only', amount: 'Amount', password: 'Password', email: 'Email', search: '搜索', message: 'Message' },
 };
 
 export const textFieldComponent = {
-  group: 'Selection & input', name: 'Text fields', factory: 'createTextField', variable: 'textField',
-  description: 'Enter text with helpful context. Explore field styles, input types, icons, and validation states.',
-  summary: 'Text entry with labels and feedback.', styles: ['text-field'],
+  group: 'Selection & input', name: '文本字段', factory: 'createTextField', variable: 'textField',
+  description: '输入有帮助上下文的文本。探索字段样式、输入类型、图标和验证状态。',
+  summary: '带有标签和反馈的文本条目.', styles: ['text-field'],
   previewStyles: ['card', 'button', 'list', 'divider'],
   scenarios: textFieldScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['filled', 'outlined', 'baseline'], 'outlined'), choose('density', 'Density', ['default', 'compact'], 'default'), icon(['none', 'heart', 'edit', 'send', 'mail', 'search'], 'none'),
-      choose('trailingIcon', 'Trailing icon', ['none', 'close', 'error', 'visibility'], 'none', 'icons'), { ...text('trailingIconLabel', 'Trailing icon label', ''), enabledWhen: 'hasTrailingIcon' }]),
-    ...section('Content', [sceneControl, choose('type', 'Input type', ['text', 'password', 'email', 'number', 'tel', 'url', 'search', 'multiline'], 'text', 'select'), text('label', 'Label', 'Name'), text('value', 'Value', ''), text('placeholder', 'Placeholder', 'Enter your name'), text('prefixText', 'Prefix', ''), text('suffixText', 'Suffix', ''), text('supportingText', 'Supporting text', 'As you would like it displayed'),
-      { ...range('maxLength', 'Maximum length', '0'), max: 500, step: 10 }]),
-    ...section('Behavior', [toggle('error', 'Error'), toggle('required', 'Required'), toggle('readonly', 'Read only'), disabled]),
+    ...section('外观', [choose('variant', '变体', ['filled', 'outlined', 'baseline'], 'outlined'), choose('density', '密度', ['default', 'compact'], 'default'), icon(['none', 'heart', 'edit', 'send', 'mail', 'search'], 'none'),
+      choose('trailingIcon', '拖曳图标', ['none', 'close', 'error', 'visibility'], 'none', 'icons'), { ...text('trailingIconLabel', '拖曳图标标签', ''), enabledWhen: 'hasTrailingIcon' }]),
+    ...section('内容', [sceneControl, choose('type', '输入类型', ['text', 'password', 'email', 'number', 'tel', 'url', 'search', 'multiline'], 'text', 'select'), text('label', '标签', 'Name'), text('value', '值', ''), text('placeholder', '占位符', 'Enter your name'), text('prefixText', '前缀', ''), text('suffixText', '后缀', ''), text('supportingText', '辅助文本', 'As you would like it displayed'),
+      { ...range('maxLength', '最大长度', '0'), max: 500, step: 10 }]),
+    ...section('行为', [toggle('error', '错误'), toggle('required', '所需'), toggle('readonly', '仅读'), disabled]),
   ],
   config: (state: ComponentState): TextFieldConfig => ({ variant: string(state, 'variant'), density: string(state, 'density'), type: string(state, 'type'), label: string(state, 'label'),
     value: string(state, 'value'), placeholder: string(state, 'placeholder'), supportingText: string(state, 'supportingText'), name: 'name', ...(iconMarkup(state) ? { leadingIcon: iconMarkup(state) } : {}),

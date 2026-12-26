@@ -8,21 +8,21 @@
       "tabs": [
         {
           "value": "books",
-          "text": "Books",
+          "text": "书籍",
           "state": "active"
         },
         {
           "value": "films",
-          "text": "Films",
+          "text": "电影",
           "disabled": true
         },
         {
           "value": "music",
-          "text": "Music"
+          "text": "音乐"
         },
         {
           "value": "photos",
-          "text": "Photos"
+          "text": "照片"
         }
       ]
     }
@@ -69,7 +69,7 @@
     }
   },
   "keyboard": {
-    "text": "Tab reaches the selected tab. The arrow keys move focus within the row.",
+    "text": "标签到达所选标签。箭头键在行内移动焦点。",
     "rows": [
       {
         "on": "Tab",
@@ -205,7 +205,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the selected tab and then leaves the row. The ring is 3px, drawn inside the tab.",
+    "text": "Tab 到达选定的标签并离开行。 环为 3px, 并被绘制在标签内 。",
     "ring": {
       "part": "selected",
       "width": "3px",
@@ -227,7 +227,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "Row",
@@ -263,7 +263,7 @@
     ]
   },
   "targets": {
-    "text": "A selected text tab can be pressed over 45px of height in the primary figure and 46px in the secondary one. The other enabled tabs have 47px targets.",
+    "text": "选中的文本标签可以在主图的高度超过45px,在第二图的高度超过46px。 其它启用的标签有47px的目标 。",
     "least": 45,
     "figures": [
       {
@@ -304,7 +304,7 @@
     "Pressing the bottom 1px of an unselected tab does not activate it."
   ],
   "app": {
-    "text": "Give the row a name that describes its tabs. Give an icon-only tab a label.",
+    "text": "给行一个描述其标签的名称。 给一个只显示图标的标签 。",
     "example": "tabs:\n  ariaLabel: Library\n  tabs:\n    - { value: books, text: Books, state: active }\n    - { value: music, text: Music }",
     "points": [
       "Give each panel the `tabpanel` role. Link it to the tab by ID and use `aria-labelledby` to name it from the tab.",

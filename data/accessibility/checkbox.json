@@ -16,7 +16,7 @@
     }
   },
   "keyboard": {
-    "text": "One stop for Tab, and Space to change it.",
+    "text": "塔布一站,太空换一站",
     "rows": [
       {
         "on": "Checkbox",
@@ -81,7 +81,7 @@
     ]
   },
   "focus": {
-    "text": "The ring is 3px, 2px away from the box. A pointer shows no ring.",
+    "text": "指环为3px,2px离盒子很远,指针显示没有指环.",
     "ring": {
       "part": "box",
       "on": ".mtrl-checkbox__icon",
@@ -105,7 +105,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "Checkbox",
@@ -123,7 +123,7 @@
     ]
   },
   "targets": {
-    "text": "The label is part of the target, and without one it is still 48 by 48px. The outlines are measured on these checkboxes.",
+    "text": "标签是目标的一部分,没有标签,它仍然是48乘48px,大纲在这些复选框上被测量.",
     "least": 48,
     "figures": [
       {
@@ -155,7 +155,7 @@
     ]
   },
   "app": {
-    "text": "Label each checkbox, and say what it turns on.",
+    "text": "标出每个复选框,并说它打开什么。",
     "example": "checkbox:\n  label: Send me the newsletter\n  on change: setNewsletter(checked)",
     "points": [
       "Give `ariaLabel` where there is no label, such as in a table's row.",

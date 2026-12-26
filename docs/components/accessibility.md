@@ -12,25 +12,19 @@ lead: Accessible by default where a component can be; honest about where it can'
      2026-12-23 (reading the code and its tests, not a new browser or screen reader run) and from material's
      ACCESSIBILITY.md. -->
 
-# Accessibility
+# 无障碍
 
-`material` targets [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) **for its components**. A page conforms or not
-as a whole: its content, its colours, its headings and how it puts the components together are the app's. This page
-says what the components take care of, what they leave to you, how they are checked, and what is still open.
+`material` 目标 [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) **其组成部分**。页面是否与整体一致:内容、颜色、标题和如何将组件组合在一起是应用程序。此页面说明组件的处理、它们留给你的内容、检查方式以及仍然开放的内容。
 
-M3's accessibility guidance is in its [foundations](https://m3.material.io/foundations/designing/overview). The
-library follows it for each component's design and interaction.
+M3的无障碍指导载于 [基金会](https://m3.material.io/foundations/designing/overview)。库用于每个组件的设计和互动。
 
 ## What the components do
 
 ### Names, roles and states
 
-Each control has the role the platform knows, built on a native element where there is one (a radio is a native
-radio input). Checked, selected, expanded, disabled and required states are exposed to assistive technology.
+每个控制都具有平台所知道的角色,它建立在本地元素之上,因为本地元素有一个(无线电是本地的无线电输入 ) 。 检查、选择、扩展、残疾和需要的州都暴露在辅助技术中。
 
-M3 asks for every control to have a label, and for the label not to repeat the role: "Search", not "Search button"
-([Elements](https://m3.material.io/foundations/designing/elements)). A control with a text label is named by it. An
-icon button has no text, so **give it a label**:
+M3要求每个控件都有标签,标签中不要重复角色:"Search",而不是"Search按钮"("Search Butter").[要件](https://m3.material.io/foundations/designing/elements)。带有文本标签的控件由它命名。图标按钮没有文本,所以 **给它贴个标签**:
 
 ```typescript
 import createIconButton from 'material/components/icon-button';
@@ -41,142 +35,115 @@ const search = createIconButton({ icon: '<svg viewBox="0 0 24 24"><path d="M9.5 
 document.body.append(search.element);
 ```
 
-A named control hides its decorative SVG from assistive technology, and exposes its name, role and state
-([WCAG 2.2, 4.1.2](https://www.w3.org/TR/WCAG22/#name-role-value)). A text field ties its supporting text and its error to the input, so both
-are read with it ([1.3.1](https://www.w3.org/TR/WCAG22/#info-and-relationships), [3.3.1](https://www.w3.org/TR/WCAG22/#error-identification),
-[3.3.2](https://www.w3.org/TR/WCAG22/#labels-or-instructions)). The error's words, and saying which field it is about, are yours.
+一个被命名的控制器隐藏了它的装饰性SVG从辅助技术,并暴露出它的名称,角色和状态(英语:[WCAG 2.2, 4.1.2](https://www.w3.org/TR/WCAG22/#name-role-value)。文本字段将其支持文本和错误与输入联系起来,因此两者都与输入一起阅读([1.3.1](https://www.w3.org/TR/WCAG22/#info-and-relationships), [3.3.1](https://www.w3.org/TR/WCAG22/#error-identification), [3.3.2](https://www.w3.org/TR/WCAG22/#labels-or-instructions)错误的言语, 并说它所在的地, 是你的。
 
 ### Focus
 
-Focus shows as a 3px ring in the secondary colour, 2px outside the control; a menu item draws it inside, where the
-menu would clip it. It shows for the keyboard (`:focus-visible`), not for a click.
+焦点显示为二次颜色的3px环, 2px 超出控制范围; 菜单项目将其画入内部, 菜单将剪接它。它显示为键盘( )`:focus-visible`),不为一击.
 
-M3 asks that a dialog take focus when it opens and give it back to what opened it when it closes
-([Flow](https://m3.material.io/foundations/designing/flow)). The dialog, the modal drawer and the bottom and side
-sheets do: focus moves inside, Tab and Shift+Tab stay in the open surface, Escape dismisses, and focus returns to
-the opener. A closed surface leaves the tab order.
+M3要求对话打开时集中注意力,关闭时将打开的内容还给对话([流动](https://m3.material.io/foundations/designing/flow)。对话框、模式抽屉和底页和侧面工作表都这样做:焦点移动在内部,Tab和Shift+Tab留在开阔地表,逃出,焦点返回开阔地表。关闭地表会离开分页顺序。
 
 ### Keyboard
 
-M3 asks that every task can be done without a mouse, with Tab, the arrows and the usual keys
-([Flow](https://m3.material.io/foundations/designing/flow)). Tab moves between components; inside a group, one stop
-and the arrows move between its parts:
+M3要求,每个任务都可以在没有鼠标的情况下完成,有Tab,箭头和常用的密钥([流动](https://m3.material.io/foundations/designing/flow)。标签在组件之间移动;在一个组内,一站和箭头在部分之间移动:
 
-| Component | Keys |
+| 构成部分 | 密钥 |
 |---|---|
-| Toolbar | One stop. The arrows move along the toolbar, Home and End to its ends. A text field in it keeps its own arrows. |
-| Tabs | Left and Right, in the page's direction, wrapping over enabled tabs. Home and End. |
-| Chips | One stop for the set. The arrows move across chips and their remove actions, Home and End; Enter or Space acts. |
-| Segmented button | Left and Right in the page's direction, without wrapping. |
-| Navigation bar, rail, drawer | Each destination is a stop. The arrows wrap, Home and End jump. The drawer opens and closes sections with Left and Right. |
-| Menu | The arrows, typing a name, Home and End. Escape leaves a submenu, Tab closes. |
-| Select | Focus stays on the field. The arrows, Home, End and typing move over enabled options. Enter or Space chooses, Escape closes. |
-| Search and suggestions | The arrows move through suggestions. Enter chooses or searches, Escape clears or closes. |
-| Slider | The arrows in the track's direction, Page Up and Down for big steps, Home and End. |
-| Date picker | The arrows by day and week, Home and End in the week, Enter chooses. |
-| Time picker | The dial's arrows wrap over the values, Enter or Space chooses. |
-| Carousel | The arrows along the strip. Up and Down leave a horizontal strip. |
-| Scaffold handle | The arrows resize the pane, with Shift in bigger steps. Home and End to the limits, Enter collapses and restores. |
-| Dialog, drawer, sheets | Focus stays inside while open. Escape closes, focus returns. |
+| 工具栏 | 一站。箭头沿着工具栏“家园和尽头”移动到它的尽头。其中的文本字段保留了自己的箭头。 |
+| 选项卡 | 左右, 以页面方向, 将已启用的标签包入。 Home and End 。 |
+| 标签块 | 一组的一站。箭头会移动到芯片之间,并会移除动作,“家园和终点;进入或空间”动作。 |
+| 分块按钮 | 左右相接于一页所取取取取取去而不用取取取取相. |
+| 导航栏、铁路和抽屉 | 每个目的地都是一站。箭头会包住, 家和尽头跳出。 抽屉会打开并关闭左右部分 。 |
+| 菜单 | 箭头,打出名字,"家园"和"结束","逃出"留下子菜单,"Tab"关闭. |
+| 下拉选择框 | 焦点留在字段上。 箭头、 家、 结束和打字移动到启用的选项上。 输入或空格选择, 退出关闭 。 |
+| 搜索和建议 | 箭头通过建议移动。输入选择或搜索、逃逸或关闭。 |
+| 滑动器 | 跑道方向的箭头,上下页为大步道,出自"出自"出从"出自"入自"出自出自"出取自"出自:"出自"取自"出从来"出自"从"出自于"出自"去自"出自于出自"出"出自"起自"出自来"出自于来"出自自"出自自来"出取自于"出从"入"出自"自"出自去"出自""出自"来"出自来自"出自所出自"出道"出自"的"出自". |
+| 摘取日期者 | 箭出日出周出,出出周出出出出出家出出出出后出出入入入取. |
+| 时间选择器 | 拨号的箭头将数值相接, Enter 或 Space 选择 。 |
+| 轮播图 | 箭指沿条道出出出出出一横道出出出. |
+| 脚手架手柄 | 箭头会调整相框大小, 移动在更大的步子中。 家和结束到极限, Enter 崩溃并恢复 。 |
+| 对话框、抽屉、床单 | 焦点在打开时留在里面, 越狱结束, 焦点返回 。 |
 
-An actionable snackbar is reached with F8 while it shows; the app can choose another key or none.
+在显示时,可操作的小吃栏会被F8所接通;该应用可以选择另一个密钥或无.
 
 ### Announcements
 
-A snackbar is a status message: it is read without taking focus
-([WCAG 2.2, 4.1.3](https://www.w3.org/TR/WCAG22/#status-messages)). A text field's error is announced when it appears, and is text, not only a
-colour ([1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)). A progress indicator is a labelled range with its value, without a value while indeterminate. Progress is
-not read at every step: announce what matters, such as done or failed, in your own message.
+小吃栏是状态信息:在读时不注意焦点([WCAG 2.2, 4.1.3](https://www.w3.org/TR/WCAG22/#status-messages)。文本字段的错误在出现时被宣布,并且是文本,而不仅仅是颜色([1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)。进度指标是一个带有其值的标签区域,没有数值,而不确定。进度并不是在每一个步骤上都读取:在您自己的信件中宣布什么是重要,例如已经做或失败。
 
 ### Targets
 
-M3 asks for touch targets of at least 48 × 48dp, counting the padding around a small icon
-([Structure](https://m3.material.io/foundations/designing/structure)). A component's target can be bigger than what
-it draws: a small icon button keeps a 48px target. Density changes what is drawn, 4px per step, and keeps the
-targets where it can; [Grids and spacing](grids-spacing.md#density) has the rules.
+M3要求至少48×48dp的触摸目标,计算出围绕一个小图标的被贴([结构](https://m3.material.io/foundations/designing/structure)) 组件的目标可以大于它所绘制的目标:一个小图标按钮保留一个48px目标. 密度改变所绘制的东西,每步4px,并保留它所能绘制的目标; 密度改变一个目标,每步4平x; 密度改变目标,每步1平克; 密度改变所画的,每步4plx,每步4等; 大小变化,每步1分1平克;在目标可以绘制时,每步4分1平克,每步4正; 大小变化 大小变化,每个目标每步4平克; 大小变化。 [网格和间隔](grids-spacing.md#density) 拥有规则。
 
-Under a fine pointer, dense menu and select rows sit 36 to 38px apart, closer than M3's 48dp; on touch, or when the
-pointer is unknown, they keep 48px. That is a trade-off for mouse-driven apps, and an app can choose touch targets
-everywhere ([Grids and spacing](grids-spacing.md#density)).
+在细指针下,密集的菜单和选择行相隔36到38px,相距相近于M3的48dp;在触摸上,或者指针未知时,它们会保留48px.这是鼠标驱动的应用程序的取舍,一个应用程序可以选择出触摸目标到任何地方(鼠标驱动的).[网格和间隔](grids-spacing.md#density)).
 
 ### Contrast and preferences
 
-M3 asks for 4.5:1 for small text, 3:1 for large text and graphics, and 3:1 between a control's container and its
-background when it sits among others ([Color contrast](https://m3.material.io/foundations/designing/color-contrast)).
-The themes' colour pairs are tested at 4.5:1 in light and dark, and at 7:1 in high contrast. What a page puts behind a
-component (an image, a custom colour, a layer) changes the real contrast: check it on the page.
+M3要求4.5:1小文本,3:1大文本和图形,3:1在控件容器与它坐在一起的背景之间(例如:[颜色对比](https://m3.material.io/foundations/designing/color-contrast)),主题的颜色对在光和暗的4.5:1,高对比的7:1测试。一个页面在组件(一幅图像、一幅自定义的颜色、一层)后面放什么,会改变真实对比:在页面上检查它。
 
-- **Higher contrast.** `data-theme-contrast="medium"` or `"high"` on the root chooses a contrast; without it,
-  `prefers-contrast: more` chooses high.
-- **Beyond colour.** The library's rule is that a state pairs its colour with another cue, a checkmark or text, and
-  that controls stay distinguishable ([WCAG 2.2, 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color), [1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)); it is
-  checked in high contrast and forced colours.
-- **Forced colours.** Under Windows' contrast themes (`forced-colors: active`) the components paint with the system's
-  colours, and draw their edges with them where a background no longer shows.
-- **Reduced motion.** Under `prefers-reduced-motion` movement is cut down, and fades can stay; scrolling and the
-  progress indicator's wave follow it too. The result and the control's state stay the same without the animation.
-  This is the library's own rule: WCAG's criterion for it ([2.3.3](https://www.w3.org/TR/WCAG22/#animation-from-interactions)) is AAA, beyond
-  the AA target, so it isn't claimed as conformance.
+- **高对比度。** `data-theme-contrast="medium"` 或 `"high"` 根部选择一个对比;没有它,
+  `prefers-contrast: more` 选择高。
+- **超越色相.** 库的规则是,一个州将其颜色与另一个提示,一个检查标记或文本相配,以及
+  控制保持可区分([WCAG 2.2, 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color), [1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)) ; 已经
+  检查时使用高对比度和强制颜色。
+- **被强迫的颜色。** 在 Windows 对比主题下( Name`forced-colors: active`与系统相配的组件
+  颜色,并画出它们与它们之间的边缘,如果背景不再显示。
+- **减取取取取.** 下 `prefers-reduced-motion` 移动被切下,而淡出可以留下;滚动和
+  进步指示器的波也跟着它,结果和控件的状态没有动画不变.
+  这是组件库自己的规则:WCAG的标准([2.3.3](https://www.w3.org/TR/WCAG22/#animation-from-interactions))是AAA, 超越( )
+  目标AA,所以它不声称符合要求。
 
 ### Right-to-left
 
-The components follow the nearest `dir`, mirror what M3 mirrors and keep what it keeps.
-[Right-to-left](rtl.md) has the details.
+组件跟随最近的 `dir`镜像M3镜像 并保存它保存的 [Right-to-left](rtl.md) 详细情况。
 
 ### Before scripts run
 
-A server-rendered component is drawn and readable before its script runs, with its names and roles in place, and
-keeps focus and what was typed when it upgrades. It is not operable before then: a form, a menu or a dialog needs its
-script. Where a task must work without scripts, give it a native link or form. [Server rendering](server-rendering.md)
-explains what the server sends.
+服务器上配置的组件在脚本运行前被绘制和可读, 并设置其名称和角色, 并保持焦点和升级时的键入。 在此之前它无法操作: 窗体、 菜单或对话框需要其脚本。如果任务必须工作而不使用脚本,请给它一个本地链接或格式 。 [服务端渲染](server-rendering.md) 解释服务器发送什么。
 
 ## What stays the app's
 
-The components can't know the page. These are yours:
+组件不能知道页面,这些是你的:
 
-- **The page's structure.** Landmarks and headings, as M3 asks
-  ([Structure](https://m3.material.io/foundations/designing/structure)): one `main`, a distinct label for each
-  navigation region when there are several, a single `h1` for the page title, and headings in order without skipping
-  a level. The scaffold labels its panes and moves focus out of a pane it hides.
-- **Reading order.** The source order is the order a screen reader reads, whatever the layout shows.
-- **Labels and images.** A label for each icon-only control, `alt` text for an image that carries information, and
-  an empty `alt` for decoration. A card's image without `alt` is treated as decoration.
-- **Words.** Errors that say how to fix them, and messages for what a progress indicator can't say.
-- **Colours you add,** and the contrast of what you place behind components.
-- **Text at 200%.** M3 asks for interfaces to work with text twice as large
-  ([Text resizing](https://m3.material.io/foundations/writing/text-resizing)). The type scale can be resized, but the
-  library has no general check of every component at 200% yet (below).
+- **页面的结构.** 标记和标题,正如M3所问
+  ([结构](https://m3.material.io/foundations/designing/structure):一个 `main`,每个标签的区别
+  导航区域,当有多个,一个 `h1` ,不跳过
+  。脚手架上标出它的窗格,并将焦点从它隐藏的窗格上移出。
+- **读取令.** 源顺序是屏幕阅读器读取的顺序,无论布局显示什么.
+- **标签和图像。** 每个图标控件的标签, `alt` 包含信息的图像的文本,以及
+  空的,一个空的 `alt` 用于装饰。卡片的图像没有 `alt` 被当成装饰
+- **Words.** 错误,说明如何修复, 和消息,什么进步指标不能说。
+- **添加的颜色,** 以及你们所舍弃的物料的对比。
+- **Text at 200%.** M3 请求接口与文本工作两倍大
+  ([文本调整大小](https://m3.material.io/foundations/writing/text-resizing)。类型比例表可以调整,但
+  库中还没有对每个组件进行200%的一般检查(以下)。
 
 ## How it is checked
 
-- **In material:** keyboard navigation, focus containment and return in Chromium, Firefox and WebKit; text field
-  labels, descriptions and errors in unit tests; names and checked states in Chromium's accessibility tree; contrast
-  of the theme pairs; forced colours; reduced motion; right-to-left.
-- **On this site:** each component's Accessibility tab is checked in a browser against its recorded names, roles,
-  keys, states, focus, targets and contrast, in Chromium, and in Firefox and WebKit on demand.
-- **Not yet:** results with screen readers, switch access, magnifiers and speech. We are testing those tools
-  ourselves, task by task, and will publish what we find here with the device, the software and its version; they
-  come from our own testing, not from a study with participants. The work is tracked in
-  [#2146](https://github.com/floor/material/issues/2146). An accessibility tree shows names and roles; it doesn't show
-  that a task works with a screen reader.
+- **材料方面:** 键盘导航、焦点封装和返回,在Chrimium、Firefox和WebKit中;文本字段
+  单位测试中的标签、描述和错误; Chromium 无障碍树中的名称和检查状态; 对比
+  组合; 强制颜色; 减少运动; 右到左。
+- **网站里有:** 每个组件的无障碍标签在浏览器中对照其记录的名称,角色进行检查,
+  键,状态,焦点,目标和对比,在Chrimium,以及Firefox和WebKit中按需.
+- **尚未确定:** 屏幕阅读器、切换访问、放大器和语音等结果。我们正在测试这些工具。
+  自己,按任务来完成,并将发布我们在这里发现的 设备,软件及其版本;
+  工作由我们自己进行测试,而不是与参与者一起进行的一项研究。
+  [#2146](https://github.com/floor/material/issues/2146)。一个无障碍树显示名称和角色;它没有显示
+  任务与屏幕阅读器配合。
 
 ## Known issues
 
-- A card with slotted actions can add extra tab stops ([#1847](https://github.com/floor/material/issues/1847)).
-- An input chip's remove target is narrower than M3's 48dp: the tests ask for at least 48px high but only 34px wide
+- 带有分档动作的卡可以添加额外的分页站( Q)[#1847](https://github.com/floor/material/issues/1847)).
+- 一个输入芯片去除目标比M3的48dp更窄:测试要求至少48px高但只宽34px
   ([#1343](https://github.com/floor/material/issues/1343)).
-- No general check yet of text at 200%, long translated labels, and enlarged labels on touch and hold.
+- 尚未对文本进行200%的常规检查, 长译标签, 以及扩展标签的触控和持有 。
 
-Report an accessibility problem with a **Bug report** in material's
-[issue templates](https://github.com/floor/material/issues/new/choose): the material version, the component, the
-browser and OS, the assistive technology and its version, and the steps. A security problem goes through the private
-route in material's [SECURITY.md](https://github.com/floor/material/blob/main/SECURITY.md).
+报告无障碍问题,包括: **错误报告** 材料中 [问题模板](https://github.com/floor/material/issues/new/choose): 材料版本,组件,浏览器和OS,辅助技术及其版本,以及步骤。一个安全问题通过材料中的私人路线。 [SECURITY.md](https://github.com/floor/material/blob/main/SECURITY.md).
 
 ## Check an app
 
-- Go through each task with the keyboard alone: Tab, Shift+Tab, the arrows, Enter, Space, Escape.
-- Watch focus: always visible, never lost when something closes or disappears.
-- Turn on a screen reader (VoiceOver, NVDA, TalkBack) and do the main tasks: open, choose, fix an error, wait, undo.
-- Zoom the page to 200%, and raise the text size alone to 200%.
-- Switch to high contrast, a Windows contrast theme and reduced motion.
-- Switch to right-to-left.
+- 单用键盘通过每个任务: Tab, Shift+Tab, 箭头, Enter, Space, Escape.
+- 注意焦点:总是可见,当某事关闭或消失时,永不丢失.
+- 打开屏幕阅读器(VoiceOver,NVDA,TalkBack),并完成主要任务:打开,选择,修正出错,等待,撤销.
+- 将页面缩放为200%, 将文本大小单提高至200% 。
+- 切换到高对比度,一个Windows对比度主题并减少运动.
+- 换为右相左相.

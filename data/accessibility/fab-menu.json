@@ -18,17 +18,17 @@
           "items": [
             {
               "id": "note",
-              "text": "Note",
+              "text": "说明",
               "icon": "edit"
             },
             {
               "id": "list",
-              "text": "List",
+              "text": "列表",
               "icon": "check"
             },
             {
               "id": "photo",
-              "text": "Photo",
+              "text": "照片",
               "icon": "image"
             }
           ]
@@ -41,15 +41,15 @@
           "items": [
             {
               "id": "doc",
-              "text": "Document"
+              "text": "文档"
             },
             {
               "id": "sheet",
-              "text": "Spreadsheet"
+              "text": "电子表格"
             },
             {
               "id": "slides",
-              "text": "Slides"
+              "text": "幻灯片"
             }
           ]
         }
@@ -161,7 +161,7 @@
     }
   },
   "keyboard": {
-    "text": "Try the list and the menu presentation. Opening the list keeps focus on the FAB; opening the menu moves it to an item.",
+    "text": "尝试列表和菜单演示文稿。 打开列表时会保持对 FAB 的聚焦; 打开菜单后会将其移动到某个项目 。",
     "rows": [
       {
         "on": "Closed FABs",
@@ -558,7 +558,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches each closed FAB once, in both reading directions. The ring is 3px, 2px away from the FAB. On an item, the ring is 3px, drawn inside the item.",
+    "text": "Tab 一次到达每个关闭的 FAB , 双读方向。 环是 3px , 2px 离 FAB 。在某个项目上, 环是 4px , 被画在项目内 。",
     "ring": {
       "part": "note",
       "width": "3px",
@@ -580,7 +580,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "FAB",
@@ -640,7 +640,7 @@
     ]
   },
   "targets": {
-    "text": "The FAB and list items can be pressed over at least 48 by 48px. Menu items are 44px high. The dashed area shows the closed FAB; opening either presentation lets you try its items.",
+    "text": "分页和列表项至少可以按48 乘以 48px。菜单项高44px。分页区域显示关闭的分页;打开任一演示文稿,您就可以尝试其项目。",
     "least": 44,
     "figures": [
       {
@@ -655,17 +655,17 @@
               "items": [
                 {
                   "id": "note",
-                  "text": "Note",
+                  "text": "说明",
                   "icon": "edit"
                 },
                 {
                   "id": "list",
-                  "text": "List",
+                  "text": "列表",
                   "icon": "check"
                 },
                 {
                   "id": "photo",
-                  "text": "Photo",
+                  "text": "照片",
                   "icon": "image"
                 }
               ]
@@ -715,7 +715,7 @@
     }
   },
   "app": {
-    "text": "Name the menu with `ariaLabel`, and give each item a short label.",
+    "text": "菜单名称 `ariaLabel`,并给每个项目一个简短的标签。",
     "example": "fab-menu:\n  icon: editIcon\n  ariaLabel: Reply options\n  presentation: list\n  items:\n    - { id: reply, text: Reply, icon: backIcon }\n    - { id: forward, text: Forward, icon: forwardIcon }\n    - { id: share, text: Share, icon: shareIcon }",
     "points": [
       "`aria-haspopup`, `aria-expanded` and `aria-controls` connect the FAB to its menu.",

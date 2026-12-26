@@ -4,7 +4,7 @@
     "label": "keyboard",
     "content": {
       "template": "search-bar",
-      "placeholder": "Find recipes",
+      "placeholder": "查找食谱",
       "ariaLabel": "Find recipes",
       "leadingIcon": "search",
       "suggestions": [
@@ -121,7 +121,7 @@
     }
   },
   "keyboard": {
-    "text": "When the view is open, the field keeps focus as you highlight suggestions. Typing updates the query and the list. A click outside closes the docked view. The full-screen view is a modal dialog.",
+    "text": "当视图打开时, 字段会保持突出建议的重点。打字会更新查询和列表。 外部单击会关闭已停靠的视图。全屏视图是模式对话框 。",
     "rows": [
       {
         "on": "Search button",
@@ -478,7 +478,7 @@
     ]
   },
   "focus": {
-    "text": "The search button, then the field, in both reading directions. In the open view, Shift+Tab reaches the back button. A query adds a clear button after the field. The ring is 3px, drawn inside the highlighted suggestion. A pointer shows no ring.",
+    "text": "搜索按钮,然后是字段,在两个读取方向。在打开的视图中,Shift+Tab到达后键。一个查询在字段后添加了一个清晰的按钮。环是3px,在突出显示的建议内被绘制。指针显示没有环。",
     "ring": {
       "part": "first",
       "width": "3px",
@@ -500,7 +500,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The field controls the listbox and uses `aria-activedescendant` for the highlight. A polite status gives the number of suggestions.",
+    "text": "浏览器告诉上面示例的辅助技术。 屏幕阅读器如何说这是它自己的选择。 字段控制列表框并使用 `aria-activedescendant` 以礼貌的方式,给出建议的数量。",
     "rows": [
       {
         "part": "Search",
@@ -578,7 +578,7 @@
     ]
   },
   "targets": {
-    "text": "The search, back, and clear buttons can be pressed over at least 48 by 48px. The dashed areas are measured on the bar. The back and clear buttons are measured in the open view.",
+    "text": "搜索、 后置和清晰按钮至少可以按48px。 虚线区域在栏上测量。 后置和清楚按钮在打开视图中测量 。",
     "least": 48,
     "figures": [
       {
@@ -622,7 +622,7 @@
     ]
   },
   "app": {
-    "text": "Give the field a name that says what it searches.",
+    "text": "给这个田地一个名字,上面写着它搜索的东西.",
     "example": "search:\n  placeholder: Find recipes\n  ariaLabel: Find recipes\n  suggestions: [Apple pie, Bean stew, Corn bread]",
     "points": [
       "Name custom trailing actions with `ariaLabel`, including an avatar that can be pressed.",

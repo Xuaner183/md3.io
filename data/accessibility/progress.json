@@ -17,11 +17,11 @@
     "plain": { "role": "progressbar", "name": "Loading" }
   },
   "keyboard": {
-    "text": "A progress indicator has no keys.",
+    "text": "进度指标没有关键。",
     "rows": []
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The canvas it is drawn on is not in the tree. It sets `aria-valuemin`, `aria-valuemax` and `aria-valuenow`. Indeterminate, it has no `aria-valuenow`. Without `ariaLabel` the name is Loading. With `showLabel`, the percentage is in the tree.",
+    "text": "浏览器告诉上面的例子的辅助技术。 屏幕阅读器如何说这是它自己的选择。它所绘制的画布不在树上。它设置 `aria-valuemin`, `aria-valuemax` 和 `aria-valuenow`。不确定,它没有 `aria-valuenow`。没有 `ariaLabel` 名称为装入。 `showLabel`,百分比在树上。",
     "rows": [
       { "part": "Progress indicator", "role": "progressbar", "name": "Its `ariaLabel`, or Loading", "state": "" },
       { "part": "Indeterminate indicator", "role": "progressbar", "name": "Its `ariaLabel`, or Loading", "state": "" },
@@ -49,7 +49,7 @@
     ]
   },
   "app": {
-    "text": "Name what is in progress.",
+    "text": "说出正在发生的事情",
     "example": "progress:\n  value: 40\n  ariaLabel: Uploading photo",
     "points": [
       "Say what is loading. Without `ariaLabel` the name is Loading.",

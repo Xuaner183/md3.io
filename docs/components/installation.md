@@ -4,80 +4,66 @@ updated: 2026-12-19
 status: published
 ---
 
-# Installation
+# 安装
 
-`material` is a Material Design 3 component library for the web, with no dependencies. The same
-components work as plain JavaScript factories, as web components, and as React, Vue, Svelte and
-Solid components. This page takes you from install to a first component; the chips at the
-top show every step and example in the way you use it.
+`material` 是一个无依赖的 Material Design 3 Web 组件库。你可以用原生 JavaScript 工厂函数创建组件，也可以使用 Web 组件，或在 React、Vue、Svelte 和 Solid 中使用同一套组件。本文将带你完成安装并创建第一个组件。在页面顶部选择开发方式，即可查看对应的步骤和示例。
 
-For coverage, measured sizes, browser support and the current limits, see [Why material](why-material.md).
+有关功能覆盖范围、实测体积、浏览器支持和当前限制，请参阅[为什么选择 material](why-material.md)。
 
-## Install
+## 安装
 
-`material` uses bare module specifiers (`import { createButton } from 'material'`), so it needs a
-bundler such as [Vite](https://vite.dev/). In a new project:
+`material` 使用裸模块说明符（例如 `import { createButton } from 'material'`），因此需要使用 [Vite](https://vite.dev/) 等打包工具。新建项目时，先运行以下命令。
 
 ```bash
 npm create vite@latest my-app
 cd my-app
 ```
 
-Then install `material`:
+然后安装 `material`:
 
 ```install
 material
 ```
 
-React, Vue, Svelte and Solid are optional peer dependencies: `material` uses the one your app already
-has, and installs none of them itself.
+React、Vue、Svelte 和 Solid 都是可选的对等依赖。`material` 会使用应用已有的框架，不会自行安装这些框架。
 
-## Choose how to use it
+## 选择使用方式
 
-| Way | Import from | Good for |
+| 使用方式 | 导入路径 | 适用场景 |
 |-----|-------------|----------|
-| [Vanilla](vanilla.md) | `material` | The smallest bundles, full control, any stack |
-| [Web Components](web-components.md) | `material/elements` | Plain HTML, server templates, any framework |
-| [React](react.md) | `material/react` | React 18 and 19, Next.js |
+| [原生 JavaScript](vanilla.md) | `material` | 追求最小打包体积、完全控制，适用于任意技术栈 |
+| [Web 组件](web-components.md) | `material/elements` | 纯 HTML、服务端模板和各类框架 |
+| [React](react.md) | `material/react` | React 18 和 19, Next.js |
 | [Vue](vue.md) | `material/vue` | Vue 3, Nuxt |
 | [Svelte](svelte.md) | `material/svelte` | Svelte 5, SvelteKit |
 | [Solid](solid.md) | `material/solid` | Solid, SolidStart |
 
-The web components are built on the factories, and the framework components render the web
-components, so they all look and behave alike. Pick yours with the chips at the top: the steps
-below follow it, and [Frameworks](frameworks.md) has its guide.
+Web 组件基于工厂函数构建，框架组件则渲染 Web 组件，因此它们的外观和行为保持一致。选择页面顶部的标签后，下方步骤将随之切换。更多信息请参阅[框架指南](frameworks.md)。
 
-Each web component styles its own shadow root, which costs more on a first render than the same
-component as a factory. A form or a page has far fewer; for hundreds of instances at once, such as
-a long editable table, use the Vanilla factories. See [Web Components](web-components.md#many-instances).
+每个 Web 组件都需要在自己的影子 DOM 内应用样式，首次渲染开销比工厂函数更高。一般表单或页面的组件数量较少。如果要一次渲染数百个实例，例如大型可编辑表格，建议使用原生 JavaScript 工厂函数。详见 [Web 组件](web-components.md#many-instances)。
 
-## Add the styles
+## 添加样式
 
-Every app loads one base stylesheet. For factories, use the full base; add
-`material/styles/typography` for the type scale. [Stylesheets](stylesheets.md) has every stylesheet and how to load
-only what a page uses:
+每个应用都需要加载一份基础样式表。使用工厂函数时，请加载完整版基础样式，并导入 `material/styles/typography` 以使用排版层级。[样式表](stylesheets.md)列出了所有样式表和按需加载的方法。
 
 ```typescript
 import 'material/styles/base';
 import 'material/styles/typography';
 ```
 
-For element and framework applications, choose the base that fits the page:
+使用自定义元素或前端框架时，请根据页面需要选择基础样式表。
 
-| Entry | Includes |
+| 入口 | 包含内容 |
 |-------|----------|
-| `material/styles/base` | Theme, tokens, reset, system contrast and global ripple rules; needed for factories and page-level `data-ripple` |
-| `material/styles/base-elements` | Baseline light/dark theme, colour/shape/typeface tokens, reset, cascade order and system contrast (`prefers-contrast: more`); no global ripple rules |
-| `material/styles/base-lite` | Theme, tokens, body theme and reduced-motion switch; no reset, ripple or contrast modes |
+| `material/styles/base` | 主题、设计令牌、样式重置、系统对比度和全局涟漪规则。工厂函数和页面级 `data-ripple` 需要此入口 |
+| `material/styles/base-elements` | 基准浅色和深色主题、颜色、形状和字体令牌、样式重置、层叠顺序与系统对比度（`prefers-contrast: more`），不含全局涟漪规则 |
+| `material/styles/base-lite` | 主题、设计令牌、页面主体主题和减少动态效果开关，不含样式重置、涟漪或对比度模式 |
 
-Elements carry ripple CSS in their shadow roots, so bundled `base-elements` CSS saves 293 B gzip (970 B raw)
-against `base`. Explicit `data-theme-contrast` still needs `material/styles/contrast`.
-The typography JavaScript entry brings in the full base; [Custom properties](custom-properties.md#the-baseline)
-explains loading typography CSS separately when keeping the smaller base.
+元素的影子 DOM 已包含涟漪样式，因此使用 `base-elements` 比 `base` 节省 293 B（gzip 压缩后，原始大小相差 970 B）。显式设置 `data-theme-contrast` 仍需导入 `material/styles/contrast`。排版模块的 JavaScript 入口会引入完整版基础样式。如需保留精简版，请按[自定义属性](custom-properties.md#the-baseline)中的说明单独加载排版 CSS。
 
 <div data-for-framework="vanilla">
 
-With the **Vanilla** factories, also import each component's stylesheet:
+使用**原生 JavaScript** 工厂函数时，还需导入各组件的样式表。
 
 ```typescript
 import 'material/styles/button';
@@ -86,8 +72,7 @@ import 'material/styles/button';
 </div>
 <div data-for-framework="html">
 
-The **web components** carry their own styles in their shadow roots, so no page-level
-component stylesheets are needed. Register them once:
+**Web 组件**在影子 DOM 中自带样式，无需在页面级别加载组件样式表。只需注册一次。
 
 ```typescript
 import 'material/elements/css';
@@ -99,36 +84,28 @@ defineAll();
 </div>
 <div data-for-framework="react">
 
-The **React** components carry their own styles in their shadow roots, so no page-level
-component stylesheets are needed. Import them from `material/react`; each registers the element
-it renders the first time it mounts.
+**React** 组件在影子 DOM 中自带样式，无需在页面级别加载组件样式表。从 `material/react` 导入组件后，它会在首次挂载时注册所渲染的元素。
 
 </div>
 <div data-for-framework="vue">
 
-The **Vue** components carry their own styles in their shadow roots, so no page-level
-component stylesheets are needed. Import them from `material/vue`; each registers the element it
-renders the first time it mounts.
+**Vue** 组件在影子 DOM 中自带样式，无需在页面级别加载组件样式表。从 `material/vue` 导入组件后，它会在首次挂载时注册所渲染的元素。
 
 </div>
 <div data-for-framework="svelte">
 
-The **Svelte** components carry their own styles in their shadow roots, so no page-level
-component stylesheets are needed. Import them from `material/svelte`; each registers the element
-it renders the first time it mounts.
+**Svelte** 组件在影子 DOM 中自带样式，无需在页面级别加载组件样式表。从 `material/svelte` 导入组件后，它会在首次挂载时注册所渲染的元素。
 
 </div>
 <div data-for-framework="solid">
 
-The **Solid** components carry their own styles in their shadow roots, so no page-level
-component stylesheets are needed. Import them from `material/solid`; each registers the element
-it renders the first time it mounts.
+**Solid** 组件在影子 DOM 中自带样式，无需在页面级别加载组件样式表。从 `material/solid` 导入组件后，它会在首次挂载时注册所渲染的元素。
 
 </div>
 
-## A first component
+## 第一个组件
 
-A filled button that logs `Saved` when it is clicked:
+下面的填充按钮会在点击后向控制台输出 `Saved`。
 
 ```example
 button:
@@ -137,12 +114,11 @@ button:
   on click: console.log('Saved')
 ```
 
-Every component page has the same kind of example, and a playground to try the options.
+每个组件页面都有类似的示例，你可以在交互演示中尝试不同选项。
 
-## Themes and dark mode
+## 主题与深色模式
 
-The base stylesheet has the baseline theme. Another theme is one more import, and it applies to
-the element that names it, usually the whole page:
+基础样式表包含基准主题。要切换主题，只需再导入一份主题样式表，并在目标元素上指定主题名称。通常会将主题应用于整个页面。
 
 ```typescript
 import 'material/themes/vibrant';
@@ -151,13 +127,10 @@ document.documentElement.dataset.theme = 'vibrant';
 document.documentElement.dataset.themeMode = 'dark';
 ```
 
-Browse the themes and every colour role in [Styles › Color](/styles/color/), and see
-[Custom properties](custom-properties.md) to make your own.
+在[样式 › 颜色](/styles/color/)中浏览主题和各个颜色角色，或参阅[自定义属性](custom-properties.md)创建自己的主题。
 
-## Next steps
+## 后续步骤
 
-- [Components](/components/): every component in a playground, with the code for your
-  framework.
-- [Frameworks](frameworks.md): the guide for your framework, for its events, forms and
-  server rendering.
-- [Architecture](architecture.md): how `material` is built.
+- [组件](/components/)：在线试用组件，查看适用于所选框架的代码。
+- [框架](frameworks.md)：了解各框架的事件、表单和服务端渲染。
+- [架构](architecture.md)：了解 `material` 的实现方式。

@@ -57,15 +57,15 @@ interface SideSheetSet {
  * has no list template of its own. See briefs/gaps.md.
  */
 const sideSheetSets: Record<string, SideSheetSet> = {
-  'photo-info': { name: 'Photo info', title: 'Info', content: photoInfo },
-  'search-filters': { name: 'Search filters', title: 'Filters', content: searchFilters },
-  'appearance-settings': { name: 'Appearance settings', title: 'Settings', content: appearanceSettings },
+  'photo-info': { name: '相片信息( E)', title: '信息( I)', content: photoInfo },
+  'search-filters': { name: '搜索过滤器', title: '过滤器', content: searchFilters },
+  'appearance-settings': { name: '外观设置', title: '设置', content: appearanceSettings },
 };
 
 const sheetSet = (state: ComponentState): SideSheetSet | undefined => sideSheetSets[string(state, 'sheetSet')];
 
 const sheetSetControl: Control = {
-  ...choose('sheetSet', 'Sheet', ['default', ...Object.keys(sideSheetSets)], 'default', 'select'),
+  ...choose('sheetSet', '工作表', ['default', ...Object.keys(sideSheetSets)], 'default', 'select'),
   labels: { default: 'Default', ...Object.fromEntries(Object.entries(sideSheetSets).map(([id, set]) => [id, set.name])) },
 };
 
@@ -75,32 +75,32 @@ const sheetSetControl: Control = {
  */
 const sideSheetScenarios: readonly Scenario[] = [
   {
-    id: 'photo-info', name: 'Photo info', source: 'https://m3.material.io/components/side-sheets/guidelines',
-    description: 'Inspecting a photo: its name, Festival concert, and the albums it lives in.',
+    id: 'photo-info', name: '相片信息( E)', source: 'https://m3.material.io/components/side-sheets/guidelines',
+    description: '查相:其名"节会","相会"等所住相会.',
     options: { sheetSet: 'photo-info', variant: 'standard', position: 'end', open: true },
   },
   {
-    id: 'search-filters', name: 'Search filters', source: 'https://m3.material.io/components/side-sheets/guidelines',
-    description: 'Filtering by label: Projects and Reminders checked.',
+    id: 'search-filters', name: '搜索过滤器', source: 'https://m3.material.io/components/side-sheets/guidelines',
+    description: '通过标签过滤: 已检查工程和提醒 。',
     options: { sheetSet: 'search-filters', variant: 'modal', position: 'end', open: true },
   },
   {
-    id: 'appearance-settings', name: 'Appearance settings', source: 'https://m3.material.io/components/side-sheets/guidelines',
-    description: 'Choosing a display density: Compact selected.',
+    id: 'appearance-settings', name: '外观设置', source: 'https://m3.material.io/components/side-sheets/guidelines',
+    description: '选择显示密度: 压缩选中的 。',
     options: { sheetSet: 'appearance-settings', variant: 'standard', position: 'end', open: true },
   },
 ];
 
 export const sideSheetComponent = {
-  group: 'Containment', name: 'Side sheets', factory: 'createSideSheet', variable: 'sheet',
-  description: 'Keep supporting details close by. Try standard and modal side sheets.',
-  summary: 'Supporting details beside the main content.', styles: ['progress', 'button', 'side-sheet'],
+  group: '内容容器', name: '侧边面板', factory: 'createSideSheet', variable: 'sheet',
+  description: '继续靠近支持细节。 尝试标准与模式侧面表 。',
+  summary: '支持主要内容之外的细节。', styles: ['progress', 'button', 'side-sheet'],
   scenarios: sideSheetScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['standard', 'modal'], 'modal')]),
-    ...section('Layout', [choose('position', 'Position', ['start', 'end'], 'end'), { ...range('width', 'Width', '320'), min: 240, max: 400, step: 20 }]),
-    ...section('Content', [sheetSetControl, { ...text('title', 'Title', 'Details'), enabledWhen: 'sheetContentDefault', replaced: 'sheetContentDefault' }, { ...text('content', 'Body', 'A place for useful context, related information, and supporting actions.'), enabledWhen: 'sheetContentDefault', replaced: 'sheetContentDefault' }]),
-    ...section('Behavior', [toggle('open', 'Open'), toggle('closeButton', 'Close button', true), toggle('closeOnScrimClick', 'Dismiss on scrim', true), toggle('closeOnEscape', 'Dismiss with Escape', true)]),
+    ...section('外观', [choose('variant', '变体', ['standard', 'modal'], 'modal')]),
+    ...section('版式', [choose('position', '职位', ['start', 'end'], 'end'), { ...range('width', '宽度', '320'), min: 240, max: 400, step: 20 }]),
+    ...section('内容', [sheetSetControl, { ...text('title', '标题', 'Details'), enabledWhen: 'sheetContentDefault', replaced: 'sheetContentDefault' }, { ...text('content', '体质', 'A place for useful context, related information, and supporting actions.'), enabledWhen: 'sheetContentDefault', replaced: 'sheetContentDefault' }]),
+    ...section('行为', [toggle('open', '打开'), toggle('closeButton', '关闭按钮', true), toggle('closeOnScrimClick', '退职', true), toggle('closeOnEscape', '与逃逸有关的解雇', true)]),
   ],
   config: (state: ComponentState): SideSheetConfig => {
     const named = sheetSet(state);

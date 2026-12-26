@@ -108,8 +108,8 @@
   "groups": [
     {
       "key": "type",
-      "title": "Type",
-      "text": "Assist chips start an action; filter chips narrow content; input chips hold what a person entered; suggestion chips offer what they might want.",
+      "title": "类型",
+      "text": "协助芯片启动动作;过滤芯片缩小内容;输入芯片持有一个人输入的东西;建议芯片提供他们可能想要的东西.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -206,8 +206,8 @@
     },
     {
       "key": "icons",
-      "title": "Icons",
-      "text": "A leading icon names an action; a trailing icon opens more choices; an avatar stands for a person on an input chip.",
+      "title": "图标",
+      "text": "一个领先的图标命名一个动作;一个后导的图标打开更多的选择;一个活像代表一个输入芯片上的人.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -285,8 +285,8 @@
     },
     {
       "key": "elevated",
-      "title": "Elevation",
-      "text": "Flat, with an outline; or elevated, where the chip sits over an image or a busy surface.",
+      "title": "升迁",
+      "text": "平地,有外观;或高地,芯片坐落在一幅图像上或一团忙碌地表上.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -327,8 +327,8 @@
     },
     {
       "key": "selection",
-      "title": "Selection",
-      "text": "Filter chips: one choice at a time, or several.",
+      "title": "选择",
+      "text": "滤镜芯片:一次一个选择,或者几个选择.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -392,8 +392,8 @@
     },
     {
       "key": "disabled",
-      "title": "Disabled",
-      "text": "Disabled, a chip stays visible but takes no input.",
+      "title": "已禁用",
+      "text": "已禁用, 芯片会保持可见,但不需要输入 。",
       "layout": "stage",
       "set": true,
       "values": [

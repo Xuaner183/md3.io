@@ -6,7 +6,7 @@ import { sizes } from '../button';
 
 export type ComponentState = Record<string, string | boolean>;
 export interface Control {
-  section?: 'Appearance' | 'Layout' | 'Content' | 'Behavior';
+  section?: '外观' | '版式' | '内容' | '行为';
   key: string;
   label: string;
   kind: 'choice' | 'icons' | 'select' | 'toggle' | 'text' | 'range' | 'date' | 'time';
@@ -85,18 +85,18 @@ export const toggle = (key: string, label: string, initial = false, enabledWhen?
 export const text = (key: string, label: string, initial: string): Control => ({ key, label, initial, kind: 'text' });
 export const range = (key: string, label: string, initial: string): Control => ({ key, label, initial, kind: 'range', min: 0, max: 100, step: 1 });
 export const date = (key: string, label: string, initial: string): Control => ({ key, label, initial, kind: 'date' });
-export const size = choose('size', 'Size', sizes, 's');
-export const square = toggle('square', 'Square shape');
-export const disabled = toggle('disabled', 'Disabled');
-export const icon = (options: readonly string[], initial: string) => choose('icon', 'Icon', options, initial, 'icons');
+export const size = choose('size', '尺寸', sizes, 's');
+export const square = toggle('square', '平方形状');
+export const disabled = toggle('disabled', '已禁用');
+export const icon = (options: readonly string[], initial: string) => choose('icon', '图标', options, initial, 'icons');
 export const pick = <const T extends readonly string[]>(state: ComponentState, key: string, values: T, fallback: T[number]): T[number] => values.find(value => value === state[key]) ?? fallback;
 export const string = (state: ComponentState, key: string) => typeof state[key] === 'string' ? state[key] as string : '';
 export const bool = (state: ComponentState, key: string) => state[key] === true;
 export const shape = (state: ComponentState) => bool(state, 'square') ? 'square' as const : 'round' as const;
 export const tones = ['primary-container', 'secondary-container', 'tertiary-container', 'primary', 'secondary', 'tertiary'] as const;
 export const positions = ['center', 'bottom-right', 'bottom-left', 'top-right', 'top-left'] as const;
-export const position = choose('position', 'Position', positions, 'center', 'select');
-export const toneControl: Control = choose('variant', 'Color', tones, 'primary-container', 'select');
+export const position = choose('position', '职位', positions, 'center', 'select');
+export const toneControl: Control = choose('variant', '颜色', tones, 'primary-container', 'select');
 /**
  * An icon by the name an icons control stores. Every offered name is a `symbols` key —
  * the same map `componentIcons` reads from, so the value is the one the registry's map

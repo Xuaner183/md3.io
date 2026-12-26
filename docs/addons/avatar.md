@@ -4,11 +4,11 @@ updated: 2026-11-21
 status: published
 ---
 
-# Avatar
+# 有远见
 
-Avatar identifies a person with an image, a monogram, or an icon. Use the name and supporting text when the avatar needs to identify its subject on its own.
+Avatar 识别一个带有图像,单克或图标的人。当 Avatar 需要自己识别其对象时,请使用名称和辅助文本 。
 
-## Install
+## 安装
 
 ```install
 material-addons material
@@ -33,12 +33,12 @@ document.body.append(avatar.element);
 
 ## Configuration
 
-- `variant` accepts `text`, `image` or `icon`. Text avatars display the first two Unicode code points.
-- `size` accepts `small`, `medium` or `large`, which draw a 24, 30 or 40 pixel shape.
-- `shape` accepts `round` or `square`. Pass trusted image or icon markup through factory `content` or use the element's default slot.
-- Set `href` for a link, or use `onClick` when the avatar triggers an action. Interactive avatars have a target of at least 48 by 48 pixels.
+- `variant` 接受 `text`, `image` 或 `icon`。文本化的变形符显示Unicode代码的前两个点。
+- `size` 接受 `small`, `medium` 或 `large`,它画出一个24,30或40像素形状.
+- `shape` 接受 `round` 或 `square`。通过厂房传递信任的图像或图标标记 `content` 或使用元素的默认槽。
+- 设定 `href` 用于链接,或使用 `onClick` 当相机触发动作时。交互式相机的目标值为48比48像素。
 
-Set `ariaLabel` to supply a name for the control. Use `decorative` when surrounding content already names the person.
+设定 `ariaLabel` 以提供控件的名称。 `decorative` 当周围的内容已经给人命名时。
 
 ## Web Component
 

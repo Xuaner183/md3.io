@@ -10,14 +10,14 @@
 %>
 <div class="styles-layout">
 <div class="page-wrap styles-page styles-color" data-styles-page="color">
-  <header class="page-heading"><span class="eyebrow">STYLES / COLOR</span><h1>Color</h1><p>The color roles <code>material</code>'s components are painted with, in each theme and mode.</p></header>
-  <p class="styles-source">Values read from generated theme sheets · <code>material</code> <%= it.mtrlVersion %></p>
-  <div class="styles-toolbar" role="group" aria-label="Color scheme">
-    <label for="color-theme">Theme</label>
+  <header class="page-heading"><span class="eyebrow">STYLES / COLOR</span><h1>颜色</h1><p>颜色角色 <code>material</code>其组件在每一个主题和模式中都被涂上。</p></header>
+  <p class="styles-source">从生成的主题表读取的值 \ <code>material</code> <%= it.mtrlVersion %></p>
+  <div class="styles-toolbar" role="group" aria-label="颜色方案">
+    <label for="color-theme">主题</label>
     <select id="color-theme" class="ui-select"><% it.themes.forEach(name => { %><option value="<%= name %>" <%= name === theme ? 'selected' : '' %>><%= title(name) %></option><% }); %></select>
-    <div class="ui-segmented choice-group choice-group--mode" role="radiogroup" aria-label="Mode">
-      <label class="choice"><input name="color-mode" type="radio" value="light" checked /><span class="ui-segmented__btn">Light</span></label>
-      <label class="choice"><input name="color-mode" type="radio" value="dark" /><span class="ui-segmented__btn">Dark</span></label>
+    <div class="ui-segmented choice-group choice-group--mode" role="radiogroup" aria-label="模式">
+      <label class="choice"><input name="color-mode" type="radio" value="light" checked /><span class="ui-segmented__btn">光线</span></label>
+      <label class="choice"><input name="color-mode" type="radio" value="dark" /><span class="ui-segmented__btn">暗色( 暗色)</span></label>
     </div>
       </div>
   <% it.colorGroups.forEach((group, g) => { %>
@@ -37,16 +37,16 @@
           <span class="swatch__hex"><%= own ? own.value : '' %></span>
         </div>
         <div class="swatch__info">
-          <div class="swatch__var"><code>--mtrl-sys-color-<%= role %></code><button type="button" class="ui-btn swatch__copy" data-copy="var(--mtrl-sys-color-<%= role %>)" aria-label="Copy var(--mtrl-sys-color-<%= role %>)">Copy</button></div>
-          <div class="swatch__contrast" <%= pair ? '' : 'hidden' %>><span class="swatch__ratio"><%= ratio ? ratio.toFixed(2) : '' %>:1</span> <span class="swatch__pair">with <%= pair || '' %></span> <span class="styles-badge <%= ratio >= it.AA_TEXT ? 'styles-badge--pass' : 'styles-badge--fail' %>"><%= ratio >= it.AA_TEXT ? 'AA pass' : 'AA fail' %></span></div>
-          <div class="swatch__inherited" <%= own && own.inherited ? '' : 'hidden' %>>Inherited from <span><%= own && own.from || '' %></span></div>
+          <div class="swatch__var"><code>- 红色的...<%= role %></code><button type="button" class="ui-btn swatch__copy" data-copy="var(--mtrl-sys-color-<%= role %>)" aria-label="Copy var(--mtrl-sys-color-<%= role %>)">复制</button></div>
+          <div class="swatch__contrast" <%= pair ? '' : 'hidden' %>><span class="swatch__ratio"><%= ratio ? ratio.toFixed(2) : '' %>:1</span> <span class="swatch__pair">使用 <%= pair || '' %></span> <span class="styles-badge <%= ratio >= it.AA_TEXT ? 'styles-badge--pass' : 'styles-badge--fail' %>"><%= ratio >= it.AA_TEXT ? 'AA pass' : 'AA fail' %></span></div>
+          <div class="swatch__inherited" <%= own && own.inherited ? '' : 'hidden' %>>继承自 <span><%= own && own.from || '' %></span></div>
         </div>
       </li>
       <% }); %>
     </ul>
   </section>
   <% }); %>
-  <% if (it.missingGroups.length) { %><p class="styles-note">Not in <code>material</code> yet: the M3 <%= it.missingGroups.join(', ').toLowerCase() %> roles. This page shows only the roles its CSS declares.</p><% } %>
+  <% if (it.missingGroups.length) { %><p class="styles-note">不在,没有 <code>material</code> yet: the M3 <%= it.missingGroups.join(', ').toLowerCase() %> 角色。本页面仅显示其 CSS 声明的角色 。</p><% } %>
   <script type="application/json" id="color-tokens"><%~ JSON.stringify({ themes: data, contrasts, aa: it.AA_TEXT }).replaceAll('<', '\\u003c') %></script>
 </div>
 <%~ include('styles-theme', it) %>

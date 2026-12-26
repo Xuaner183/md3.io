@@ -11,85 +11,85 @@ hero: datepicker
 art: conformance
 ---
 
-# Material 3 conformance, token by token
+# 材料3 符合,象征性
 
-Every component page on md3.io carries a conformance figure. For material 3.20.0 it reads 93.4%: 4,234 of the 4,535 Material 3 component tokens that apply to the library conform. This post explains what is measured, how a measured value is compared with the specification, what "conform" counts and what it leaves out.
+md3.io上每个组件页都包含一个符合值数字。对于材料的3.20.0,它读取了93.4%:4,234个适用于库的4,535个组件符号中的4,234。该文章解释了所测量的、所测量的数值如何与规格相比较、“符合”算什么以及它遗漏了什么。
 
 ## What we compare against
 
-The reference is Material 3's own component token tables. We take every `md.comp.*` token key they list, 4,731 keys in all, and remove two kinds:
+参考材料3的自有元件符号表。我们按每张 `md.comp.*` 符号键,它们总共列出4,731个键,并去除两种:
 
-- **Not applicable:** 142 keys for something that does not apply to the web library.
-- **No value:** 54 keys that the tables name without a value to check.
+- **不适用:** 142 个不适用于网络库的密钥 。
+- **无值 :** 表格名称中无值可检查的54个键 。
 
-That leaves 4,535 tokens. This is the denominator for every figure below, and it does not change when we fix or break something: a token we have not built still counts against us.
+留下4,535个符号。这是下面每个数字的分母,当我们修复或打破某事时,它不会改变:我们尚未建立的一个符号仍然对我们不利。
 
-The values come from those same M3 token tables. Jetpack Compose Material 3 1.5.0, released on 18 November 2026, is a second reference beside them: it gives a value for 1,225 of the 4,535 tokens, and we pin it to one commit so that a reading cannot change under us. Where a token table and an m3.material.io page disagree, we say so and state which one a decision follows.
+数值来自同样的M3符号表。 Jetpack Compose Matter 3 1.5.0, 于2026年11月18日发布,是旁边的第二个参考:它给出了4,535个符号中的1,225个的值,我们把它归为一个承诺,这样我们下面的读数就不会改变。如果一个符号表和一个m3.material.io页有分歧,我们就这样说,并表明接下来将作出什么样的决定。
 
 ## How a value is measured
 
-The checker has one fixture per component, 38 in all, from badge to tooltip. A fixture mounts the component in a headless browser, in each variant, size and state the tokens describe, and returns the values it reads as JSON:
+检查器每个组件有一个固定图案,从徽章到工具提示共38个。固定图案在无头浏览器中挂载组件,在每个变体中,大小和说明符号,并返回它读取的JSON值:
 
-- computed CSS: colours, typography, corner radii, elevation;
-- geometry: boxes, offsets and gaps, to 0.01 px;
-- paint evidence where a computed value is not enough.
+- 计算出的中央支助系统:颜色、打字、角光度、高地;
+- 几何:框、相冲和相隔,至0.01px;
+- 油漆证据,如果计算数值不够。
 
-Every row is measured twice, in Chromium and in WebKit. Colours are read in three themes: the baseline light and dark themes, and a light theme from the seed colour `#006C4C`. A colour row names the theme role it resolves to only when one role matches in all three. Typography, corners and elevation are also measured at density −2.
+每行都用Chrimium和WebKit两种方法测量。颜色分为三个主题:基线光和暗主题,以及种子颜色的光主题 `#006C4C`。彩行只指定一个角色在所有三个角色中匹配时它决定的主题角色。在密度−2时,还测量了打字、角和高地。
 
-The result is a committed matrix: 5,185 property rows across the 38 components. Two checks keep it honest. The first proves that each record was measured on the source that carries it: if the code under a component changes, its stored input hash no longer matches and the check fails until the component is measured again. The second regenerates selected records and compares them with the committed ones.
+结果是一个承诺矩阵: 5 185 个属性行横跨 38 个组件。有两次检查要诚实地保存它。第一次检查证明每个记录都是在包含该内容的源头上测量的:如果一个组件下的代码发生变化,其存储的输入散列不再匹配, 检查失败,直到再次测量该组件。第二次检查会重新生成选定的记录, 并将其与承诺的记录进行比较 。
 
 ## How a row is judged
 
-A row compares the measured value with the token's value:
+一行将测量值与符值进行比较:
 
-- **Match:** both engines agree with the reference.
-- **Differs:** a confirmed difference.
-- **Candidate:** a difference not yet confirmed. It might be a real drift, or a fixture that does not reach the right state.
-- **Accepted deviation:** a difference we keep on purpose, for a stated reason.
+- **匹配 :** 两种引擎都同意这个参考.
+- **差异 :** 已经确认的区别
+- **候选人:** 差异尚未确认。它可能是真正的漂移,或者没有达到正确状态的固定。
+- **接受偏差 :** 我们故意要改变的, 原因已经明了。
 
-If the two engines disagree with each other, the row keeps both results, so an engine difference is never hidden behind one number.
+如果两台发动机彼此意见不一,则行会保留两种结果,因此一号发动机的差数永远不能隐藏在一号后.
 
-Some tokens are counted but not measured: 90 cannot be measured from the rendered page, 130 belong to variants we have not built yet, and 1 is waiting for its fixture.
+一些符被计算出来但没有得到测量:90个无法从已提供页面中测量,130个属于我们尚未构建的变体,1个正在等待它的固定.
 
 ## What the figure counts
 
-The headline counts the tokens that conform:
+标题会计算符合下列条件的符号:
 
-| | Tokens |
+| | 脚指 |
 | --- | ---: |
-| Match | 4,200 |
-| Accepted deviation | 34 |
-| **Conform** | **4,234** |
-| Differs | 12 |
-| Candidate | 68 |
-| Not measurable | 90 |
-| Not implemented | 130 |
-| Not yet measured | 1 |
-| **Total** | **4,535** |
+| 匹配 | 4,200 |
+| 接受偏差 | 34 |
+| **格式** | **4,234** |
+| 差异 | 12 |
+| 候选人 | 68 |
+| 无法衡量 | 90 |
+| 未执行 | 130 |
+| 尚未测量 | 1 |
+| **共计** | **4,535** |
 
-4,234 ÷ 4,535 = 93.4%. The component pages round it to 93%.
+4,234  ⁇  4,535 = 93.4%,组件页绕到93%.
 
-A second figure, measured coverage, counts every token we measured, whatever the result: 4,280 of 4,535, or 94.4%. We lead with conformance because a measured token that differs is not a success.
+第二个数字,即测量的覆盖度,计算了我们所测量的每个标志,不管结果如何:4,535个标志中的4,280个,即94.4%。我们的领先是符合要求的,因为一个测量的标志不同,并不成功。
 
 ## Accepted deviations
 
-An accepted deviation stays in the denominator and is never counted as measured; it counts as conforming only because its reason is written down beside it. There are 34 on 3.20.0, from four rules:
+公认的偏差留在分母中,从未被计算为测量结果;它仅仅因为其理由被记在分母旁边而算为符合。
 
-- **Surface tint (30 tokens):** M3 replaced the tinted overlay on raised surfaces with the surface-container colour roles. We paint those roles directly, so the separate tint-layer colour tokens have nothing to apply to.
-- **Date picker height:** the modal date picker's container token reads 524 dp, but M3 also asks for 48 dp day targets, and six weeks of 48 dp rows do not fit in 524 dp. We keep 568 dp, as Compose does.
-- **Date picker range band:** the token gives the selected range a fully rounded shape, while M3's range diagrams draw a continuous band. We draw the band.
-- **Switch handle (2 tokens):** the catalogue gives one 20 dp handle. The Switch page sizes the handle by state: 16 dp off, 24 dp on or with an icon, 28 dp pressed. We follow the page.
+- **Surface tint (30 tokens):** M3 将升起的表面上被涂上彩色的上层涂料替换为表面容器的颜色角色。我们直接描绘这些角色,因此单独的锡层彩色标志没有应用。
+- **取日期高 :** 模式取日期的容器符号读取为524 dp,但M3也要求48 dp日目标,而6周48 dp行不符合524 dp.我们保留了568 dp,就像"Confose"一样.
+- **取日期范围带 :** 符号给选定的区域一个完全圆形的形状,而M3的射程图绘制出连续的波段。我们绘制波段。
+- **Switch handle (2 tokens):** 目录给出了一个 20 dp 手柄。切换页面按状态大小显示手柄: 16 dp 关闭, 24 dp 打开或带有图标, 28 dp 被按下。我们跟着页面。
 
 ## When a value differs
 
-A difference becomes a bug report with the measured value, the token or page it differs from, the date that page was read and the command that shows it. The row stays in the matrix until the fix lands, and the fix comes with a browser check that fails without it and passes with it, in Chromium and in WebKit.
+差异会变成一个有测量值的bug 报表, 符号或页面的不同, 读取页面的日期和显示它的命令。行会留在矩阵中直到固定着陆, 固定会有一个浏览器检查失败, 并随它一起通过,在克罗姆和WebKit中。
 
-The figures in this post come from the conformance export published for material 3.20.0. Each component page shows its own rows, including the ones that do not yet match.
+本文中的数字来自为3.2.0材料发布的符合导出,每个组件页都显示自己的行,包括尚未匹配的行.
 
-## Resources
+## 相关资源
 
-| Type | Resource |
+| 类型 | 资源 |
 | --- | --- |
-| Specification | [Material 3 components](https://m3.material.io/components) |
-| Example page | [Date picker](/components/datepicker/) |
-| Example page | [Switch](/components/switch/) |
+| 规格 | [Material 3 components](https://m3.material.io/components) |
+| 示例页面 | [摘取日期者](/components/datepicker/) |
+| 示例页面 | [开关](/components/switch/) |

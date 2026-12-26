@@ -9,20 +9,20 @@ export const LAB_VARIANTS = [
   ['content', 'Content', 'content'], ['neutral', 'Neutral', 'neutral'], ['monochrome', 'Monochrome', 'monochrome'],
 ] as const;
 export const LAB_SAMPLES = [
-  { name: 'Alpine', src: '/assets/playground/landscape-1.svg' },
-  { name: 'Lagoon', src: '/assets/playground/landscape-2.svg' },
-  { name: 'Canyon', src: '/assets/playground/landscape-3.svg' },
+  { name: '阿尔卑斯山', src: '/assets/playground/landscape-1.svg' },
+  { name: '湖边', src: '/assets/playground/landscape-2.svg' },
+  { name: '峡谷', src: '/assets/playground/landscape-3.svg' },
 ] as const;
 
 // The roles applyScheme emits in material 3.18.0.
 export const LAB_ROLE_GROUPS = [
-  { name: 'Primary', roles: ['primary', 'on-primary', 'primary-container', 'on-primary-container'] },
-  { name: 'Secondary', roles: ['secondary', 'on-secondary', 'secondary-container', 'on-secondary-container'] },
-  { name: 'Tertiary', roles: ['tertiary', 'on-tertiary', 'tertiary-container', 'on-tertiary-container'] },
-  { name: 'Neutral / surface', roles: ['surface', 'surface-dim', 'surface-bright', 'surface-container-lowest', 'surface-container-low', 'surface-container', 'surface-container-high', 'surface-container-highest', 'surface-variant', 'surface-tint', 'on-surface', 'on-surface-variant'] },
-  { name: 'Outline / utility', roles: ['outline', 'outline-variant', 'shadow', 'scrim', 'inverse-surface', 'inverse-on-surface', 'inverse-primary'] },
-  { name: 'Error', roles: ['error', 'on-error', 'error-container', 'on-error-container'] },
-  { name: 'Status', roles: ['success', 'on-success', 'warning', 'on-warning', 'info', 'on-info'] },
+  { name: '小学', roles: ['primary', 'on-primary', 'primary-container', 'on-primary-container'] },
+  { name: '中学', roles: ['secondary', 'on-secondary', 'secondary-container', 'on-secondary-container'] },
+  { name: '高等教育', roles: ['tertiary', 'on-tertiary', 'tertiary-container', 'on-tertiary-container'] },
+  { name: '中立/ 表面', roles: ['surface', 'surface-dim', 'surface-bright', 'surface-container-lowest', 'surface-container-low', 'surface-container', 'surface-container-high', 'surface-container-highest', 'surface-variant', 'surface-tint', 'on-surface', 'on-surface-variant'] },
+  { name: '大纲/ 工具', roles: ['outline', 'outline-variant', 'shadow', 'scrim', 'inverse-surface', 'inverse-on-surface', 'inverse-primary'] },
+  { name: '错误', roles: ['error', 'on-error', 'error-container', 'on-error-container'] },
+  { name: '状态', roles: ['success', 'on-success', 'warning', 'on-warning', 'info', 'on-info'] },
 ] as const;
 export const LAB_ROLES = LAB_ROLE_GROUPS.flatMap(group => [...group.roles]);
 export interface LabState { seed: string; variant: ThemeVariant; mode: SchemeMode; contrast: number }

@@ -68,16 +68,16 @@ interface BottomSheetSet {
  * `content`, built from material's own elements (src/shared/embedded-elements.ts).
  */
 const bottomSheetSets: Record<string, BottomSheetSet> = {
-  'photo-sharing': { name: 'Photo sharing', title: 'Share photo', content: photoSharing },
-  'song-options': { name: 'Song options', title: '', content: songOptions },
-  'music-player': { name: 'Music player', title: '', content: musicPlayer },
-  'file-filters': { name: 'File filters', title: 'Filter files', content: fileFilters },
+  'photo-sharing': { name: '相片共享', title: '分享相片( E)', content: photoSharing },
+  'song-options': { name: '歌曲选项', title: '', content: songOptions },
+  'music-player': { name: '音乐播放器', title: '', content: musicPlayer },
+  'file-filters': { name: '文件过滤器', title: '过滤文件', content: fileFilters },
 };
 
 const sheetSet = (state: ComponentState): BottomSheetSet | undefined => bottomSheetSets[string(state, 'sheetSet')];
 
 const sheetSetControl: Control = {
-  ...choose('sheetSet', 'Sheet', ['default', ...Object.keys(bottomSheetSets)], 'default', 'select'),
+  ...choose('sheetSet', '工作表', ['default', ...Object.keys(bottomSheetSets)], 'default', 'select'),
   labels: { default: 'Default', ...Object.fromEntries(Object.entries(bottomSheetSets).map(([id, set]) => [id, set.name])) },
 };
 
@@ -87,37 +87,37 @@ const sheetSetControl: Control = {
  */
 const bottomSheetScenarios: readonly Scenario[] = [
   {
-    id: 'photo-sharing', name: 'Photo sharing', source: 'https://m3.material.io/components/bottom-sheets/guidelines',
-    description: 'Share a photo: quick actions, then the people you share with most.',
+    id: 'photo-sharing', name: '相片共享', source: 'https://m3.material.io/components/bottom-sheets/guidelines',
+    description: '分享一张照片:快速行动,然后是和大多数你分享的人。',
     options: { sheetSet: 'photo-sharing', variant: 'modal', dragHandle: true, initialState: 'expanded' },
   },
   {
-    id: 'song-options', name: 'Song options', source: 'https://m3.material.io/components/bottom-sheets/guidelines',
+    id: 'song-options', name: '歌曲选项', source: 'https://m3.material.io/components/bottom-sheets/guidelines',
     description: "A track's actions: play it next, add it to a playlist, or go to its album or artist.",
     options: { sheetSet: 'song-options', variant: 'modal', dragHandle: false, initialState: 'expanded' },
   },
   {
-    id: 'music-player', name: 'Music player', source: 'https://m3.material.io/components/bottom-sheets/guidelines',
-    description: 'A docked player: pause or skip from the peek, drag up to seek and see what is next.',
+    id: 'music-player', name: '音乐播放器', source: 'https://m3.material.io/components/bottom-sheets/guidelines',
+    description: '被停靠的玩家:暂停或从偷看中跳出,拖起去寻找并看到接下来的会是什么.',
     options: { sheetSet: 'music-player', variant: 'standard', dragHandle: true, initialState: 'partial', peekHeight: '112' },
   },
   {
-    id: 'file-filters', name: 'File filters', source: 'https://m3.material.io/components/bottom-sheets/guidelines',
-    description: 'Narrow a file list by type and category, then apply or clear.',
+    id: 'file-filters', name: '文件过滤器', source: 'https://m3.material.io/components/bottom-sheets/guidelines',
+    description: '按类型和类别缩小文件列表,然后应用或清除。',
     options: { sheetSet: 'file-filters', variant: 'modal', dragHandle: true, initialState: 'expanded' },
   },
 ];
 
 export const bottomSheetComponent = {
-  group: 'Containment', name: 'Bottom sheets', factory: 'createBottomSheet', variable: 'sheet',
-  description: 'Reveal more from the bottom edge. Try partial and expanded states, or drag the handle.',
-  summary: 'Supporting content from the bottom edge.', styles: ['progress', 'button', 'bottom-sheet'],
+  group: '内容容器', name: '底部面板', factory: 'createBottomSheet', variable: 'sheet',
+  description: '从下边再揭示更多。 尝试部分状态和扩展状态, 或拖动控点 。',
+  summary: '从下边缘支持内容.', styles: ['progress', 'button', 'bottom-sheet'],
   scenarios: bottomSheetScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['standard', 'modal'], 'modal'), toggle('dragHandle', 'Drag handle', true)]),
-    ...section('Layout', [{ ...range('peekHeight', 'Peek height', '120'), min: 56, max: 240, step: 8 }, { ...range('maxWidth', 'Maximum width', '640'), min: 280, max: 640, step: 20 }]),
-    ...section('Content', [sheetSetControl, { ...text('title', 'Title', 'Plan your visit'), enabledWhen: 'sheetContentDefault', replaced: 'sheetContentDefault' }, { ...text('content', 'Body', 'Find a new trail, take in the view, and make time for a quiet moment.'), enabledWhen: 'sheetContentDefault', replaced: 'sheetContentDefault' }]),
-    ...section('Behavior', [choose('initialState', 'State', ['hidden', 'partial', 'expanded'], 'hidden', 'select'), toggle('closeOnScrimClick', 'Dismiss on scrim', true), toggle('closeOnEscape', 'Dismiss with Escape', true)]),
+    ...section('外观', [choose('variant', '变体', ['standard', 'modal'], 'modal'), toggle('dragHandle', '拖动手柄', true)]),
+    ...section('版式', [{ ...range('peekHeight', '皮克高地', '120'), min: 56, max: 240, step: 8 }, { ...range('maxWidth', '最大宽度', '640'), min: 280, max: 640, step: 20 }]),
+    ...section('内容', [sheetSetControl, { ...text('title', '标题', 'Plan your visit'), enabledWhen: 'sheetContentDefault', replaced: 'sheetContentDefault' }, { ...text('content', '体质', 'Find a new trail, take in the view, and make time for a quiet moment.'), enabledWhen: 'sheetContentDefault', replaced: 'sheetContentDefault' }]),
+    ...section('行为', [choose('initialState', '状态', ['hidden', 'partial', 'expanded'], 'hidden', 'select'), toggle('closeOnScrimClick', '退职', true), toggle('closeOnEscape', '与逃逸有关的解雇', true)]),
   ],
   config: (state: ComponentState): BottomSheetConfig => {
     const named = sheetSet(state);

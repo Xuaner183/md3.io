@@ -6,15 +6,15 @@
     "content": {
       "template": "opener",
       "opener": "Delete album",
-      "title": "Delete the album?",
+      "title": "删除相册吗 ?",
       "content": "Its 24 photos stay in your library.",
       "buttons": [
         {
-          "text": "Keep",
+          "text": "保留",
           "variant": "text"
         },
         {
-          "text": "Delete",
+          "text": "删除",
           "variant": "text"
         }
       ]
@@ -61,7 +61,7 @@
     }
   },
   "keyboard": {
-    "text": "The focus goes into the dialog, stays in it, and comes back. Open it here.",
+    "text": "焦点进入对话框, 留在对话框中,然后回来。在这里打开它 。",
     "rows": [
       {
         "on": "Page",
@@ -123,7 +123,7 @@
     ]
   },
   "focus": {
-    "text": "Opening the dialog focuses its first button. Tab reaches the second and returns to the first. The ring is 3px, 2px away from the button.",
+    "text": "打开对话框将焦点放在第一个按钮上。 Tab 到达第二个并返回到第一个按钮上。 环是 3px, 2px 离按钮很远 。",
     "ring": {
       "part": "first",
       "width": "3px",
@@ -151,7 +151,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "Dialog",
@@ -189,7 +189,7 @@
     }
   },
   "app": {
-    "text": "Give the dialog a title that says what is asked, and buttons that say what they do.",
+    "text": "给对话框一个标题,上面写着要问的问题,然后按下要说他们要做什么的按钮。",
     "example": "dialog:\n  title: Delete the album?\n  content: Its 24 photos stay in your library.\n  buttons:\n    - { text: Keep, variant: text }\n    - { text: Delete, variant: text }",
     "points": [
       "Give `ariaLabel` when there is no title.",
@@ -198,7 +198,7 @@
     ]
   },
   "targets": {
-    "text": "Its buttons are 40px tall and can be pressed over at least 48 by 48px. The dashed areas are measured in the figure.",
+    "text": "它的按钮高40px,至少可以按48px。虚线区域用图来测量。",
     "least": 48,
     "figures": [
       {

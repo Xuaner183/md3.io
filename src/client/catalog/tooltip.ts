@@ -33,8 +33,8 @@ registerStyles({
 });
 
 const items = [
-  { icon: symbols.playlistAdd, label: 'Add to playlist', text: 'Add to playlist', variant: 'plain' },
-  { icon: symbols.settings, label: 'Upload settings', text: 'Photos upload in full quality. Change it any time in Settings.', variant: 'rich' },
+  { icon: symbols.playlistAdd, label: '添加到播放列表', text: '添加到播放列表', variant: 'plain' },
+  { icon: symbols.settings, label: '上传设置', text: '照片上传到完整质量, 随时在设置中更改 。', variant: 'rich' },
 ] as const;
 
 // The Overview's figures (component-properties.ts), from their code's options: each real tooltip shown in place
@@ -53,14 +53,14 @@ const tooltipFigure = (options: TooltipOptions, scene: boolean) => {
     // As M3's figure: the screen's top corner, Settings, Notifications and the account, each named by its
     // own plain tooltip, shown on hover and keyboard focus; Notifications' shows at rest, as in the figure. The
     // figure holds it: material keeps one tooltip open in a page, so the page's other figures would close it.
-    const settings = createIconButton({ icon: symbols.settings, ariaLabel: 'Settings', variant: 'standard' } as never);
-    const settingsTip = createTooltip({ text: 'Settings', variant: 'plain', target: settings.element, position: 'bottom' });
+    const settings = createIconButton({ icon: symbols.settings, ariaLabel: '设置', variant: 'standard' } as never);
+    const settingsTip = createTooltip({ text: '设置', variant: 'plain', target: settings.element, position: 'bottom' });
     const account = document.createElement('button');
     account.type = 'button';
     account.className = 'catalog-tooltips__account';
     account.setAttribute('aria-label', 'Your account');
     account.innerHTML = localCatalogPicture('https://picsum.photos/id/338/96/96', { width: 40, height: 40, alt: '', className: 'catalog-tooltips__avatar' });
-    const accountTip = createTooltip({ text: 'Your account', variant: 'plain', target: account, position: 'bottom' });
+    const accountTip = createTooltip({ text: '蝗《', variant: 'plain', target: account, position: 'bottom' });
     const row = document.createElement('div');
     row.className = 'catalog-tooltips__row';
     const slot = (button: HTMLElement, tip: { element: HTMLElement }) => { const cell = document.createElement('div'); cell.className = 'catalog-tooltips__item catalog-tooltips__cell'; cell.append(button, tip.element); return cell; };

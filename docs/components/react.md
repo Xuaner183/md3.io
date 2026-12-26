@@ -8,15 +8,11 @@ description: Material Design 3 Expressive components for React 18 and 19: props,
 
 # React
 
-`material/react` has a React component for every element: `Switch` renders `<m-switch>`, `Tabs`
-renders `<m-tabs>`. The element does the work, so everything in the [Web Components
-guide](web-components.md) holds here: the forms, the styling, the top layer. [Installation](installation.md) covers the install and the base stylesheet; this page covers what
-the React components add.
+`material/react` 每个元素都有反应组件: `Switch` 使为 `<m-switch>`, `Tabs` 使为 `<m-tabs>`元素能起作用,所以所有的东西都 [Web 组件指南](web-components.md) 这里持有: 形式,造型,上层. [安装](installation.md) 覆盖安装和基底样式表;此页面覆盖 React 组件添加的内容。
 
 ## Components and props
 
-Import the components by name. `material/react` loads the elements' CSS, and each component
-registers its element the first time it mounts, so there is no `defineAll()` to call.
+以名称导入组件 。 `material/react` 加载元素的 CSS,每个组件在首次装入时会登记其元素,所以没有 `defineAll()` 打电话
 
 ```tsx
 import { Switch, TextField } from 'material/react';
@@ -31,12 +27,9 @@ export function Settings() {
 }
 ```
 
-The props are the element's attributes and properties in camelCase, typed from the element:
-`supportingText` is the `supporting-text` attribute. Form controls take `name`. Any other prop,
-such as `id`, `style`, `aria-*`, `data-*` or a React event like `onClick`, goes to the host
-element. `className` works on React 18 and 19 alike: the component passes it on as `class`.
+道具是从元素中键入的"骆驼Case"中的元素属性和属性: `supportingText` 是那个 `supporting-text` 属性。格式控件 `name`。任何其他道具,例如: `id`, `style`, `aria-*`, `data-*` 或反应事件,如 `onClick`,转到主机元素。 `className` 18和19的反射:组件以 `class`.
 
-To render another tag prefix, call `configure` once, before the first render:
+要制作另一个标记前缀, 调用 `configure` 第一次,在第一次审判之前:
 
 ```tsx
 import { configure } from 'material/react';
@@ -44,21 +37,13 @@ import { configure } from 'material/react';
 configure({ prefix: 'md' });
 ```
 
-## Events
+## 事件
 
-Each element event is an `on` prop: `change` is `onChange`, `select` is `onSelect`. The handler
-receives the element's `CustomEvent`, with the payload in `event.detail`, typed for each
-component. They replace React's own handlers of the same name, and keep the element's meaning:
-a `TextField`'s `onChange` follows the native `change`, when the edit is committed, not React's
-per-keystroke `onChange`. Use `onInput` for every keystroke; both carry `{ value }`.
+每个元素事件都是 `on` 道具 : `change` 为 `onChange`, `select` 为 `onSelect`。处理器接收元素的 `CustomEvent`,有效载荷在 `event.detail`,为每个组件打出。它们取代 React 的同名处理器,并保留元素的含义: a `TextField`'s `onChange` 跟着本地人走 `change`,当编辑被执行时,不是 React 的每键 `onChange`使用时 `onInput` 每一次键盘键盘; 双键键 `{ value }`.
 
-The component attaches its listeners once and always calls your latest handler, so an inline
-arrow function costs nothing.
+组件会一次性地给听众附加一个并总是给您最新的处理器打电话,所以内置箭头函数不会花费什么.
 
-A component owns the `on…` props of its element's events (`onChange`, `onInput`, `onSelect`,
-…) and its `default…` props, typed with the element's own payloads. Any other HTML attribute
-passes to the host. To spread a whole set of HTML attributes into a component, omit the props
-it owns:
+拥有此组件的组件 `on…` 其元素事件道具( :`onChange`, `onInput`, `onSelect`及其定义 `default…` 与元素自身有效载荷键入的道具。 任何其他 HTML 属性都会传递到主机。要将一组 HTML 特性分散到一个组件中,请省去它所拥有的道具 :
 
 ```tsx fragment
 type Rest = Omit<React.HTMLAttributes<HTMLElement>, 'onChange'>;
@@ -66,9 +51,8 @@ type Rest = Omit<React.HTMLAttributes<HTMLElement>, 'onChange'>;
 
 ## Controlled and uncontrolled
 
-The components follow React's inputs. Give the value prop (`checked`, `value`) and it is
-**controlled**: the component writes it to the element after every render, and if your handler
-doesn't change it, puts it back, as React does for `<input checked>`.
+组件遵循 React 输入。 给出正方形值( $`checked`, `value`并且它确实
+**控制**:组件在每次渲染后写入元素,如果操作者不改变,就放回,就像React为 `<input checked>`.
 
 ```tsx
 import { useState } from 'react';
@@ -84,19 +68,13 @@ export function WifiSetting() {
 }
 ```
 
-Give `defaultChecked` or `defaultValue` instead, or nothing, and it is **uncontrolled**: that
-prop is the element's default attribute, the element keeps its own state, and a form reset
-returns to the default. Read the value from `onChange`, from a ref, or from the form.
+给 `defaultChecked` 或 `defaultValue` 而不是,或者什么都没有,它就是 **不受控制**: 道具是元素的默认属性, 元素保持自己的状态, 并重置表格返回默认值。 读取 `onChange`或从表格上
 
-The props that work this way are the element's live state: `checked` on a switch or a checkbox,
-`value` on a text field, select, slider, tabs or radio group, and a few more. The other props are
-settings, which the element follows on every render.
+使用这种方法的道具是元素活态: `checked` 开关或复选箱, `value` 。其他的道具是设置,元素在每个渲染时都遵循。
 
 ## Forms
 
-The form controls are form-associated elements, so a plain `<form>` sees them: they submit under
-their `name`, and `new FormData(form)` reads them. That makes uncontrolled components a good fit
-for React 19's form actions, which receive the `FormData`:
+形式控制是形式相关要素,所以是简单的 `<form>` 你应当看见他们,他们只归顺, `name`,以及 `new FormData(form)` 这使得不受控制的组件很适合反应19的形式动作,它接收了 `FormData`:
 
 ```tsx
 import { Button, Switch, TextField } from 'material/react';
@@ -112,13 +90,11 @@ export function Booking() {
 }
 ```
 
-A `required` field that is empty blocks the submit, as a native input does, and the form's reset
-after an action returns each control to its default.
+A `required` 字段是空块,它如同本地输入一样,在动作后,窗体重置,将每个控件返回到默认状态。
 
 ## Refs
 
-`ref` gives you the element, with its properties and methods typed. The element types come from
-`material/elements`:
+`ref` 给您以元素,其属性和输入方法。元素类型来自 `material/elements`:
 
 ```tsx
 import { useRef } from 'react';
@@ -136,16 +112,11 @@ export function Rename() {
 }
 ```
 
-Methods such as `select()`, `toggle()`, `show()` and `close()` are the element's, as the
-component pages list them. `focus()` is the host's, and moves focus to the control inside.
+方法,例如: `select()`, `toggle()`, `show()` 和 `close()` ,是元素的,如组件页列出它们。 `focus()` 是主机的,并将焦点移动到内部的控制上。
 
 ## Children and slots
 
-Children go into the element, as in HTML. Text is the label of a button, switch or checkbox.
-A composite's items are declaration components, named as their tags: `Tab` for `<m-tab>`,
-`MenuItem`, `SelectOption`, `Radio`. A named slot is a prop of its name that takes JSX, such as
-a dialog's `actions` or a card's `headerAction`; `headline` takes text for the attribute or JSX
-for the slot. Each component's page lists its slots.
+子进入元素,如 HTML 中。 文本是按钮、 切换或复选框的标签。 复合件的项目是声明组件, 以标记命名 : `Tab` 备忘 `<m-tab>`, `MenuItem`, `SelectOption`, `Radio`。一个命名的插槽是它名称的道具,它占用了JSX,比如一个对话框的道具. `actions` 或者一张卡片 `headerAction`; `headline` 将属性的文本取出,或 JSX 取出槽。每个组件的页面列出其槽。
 
 ```tsx
 import { useState } from 'react';
@@ -175,8 +146,7 @@ export function Library() {
 
 ## Bare tags in JSX
 
-The components are the usual way. To write the elements themselves (`<m-switch checked>`),
-import the tag types once, in any file TypeScript sees:
+组件是通常的方式。要自己写( Name`<m-switch checked>`),在任意文件类型脚本中导入标记类型一次:
 
 ```tsx
 import type {} from 'material/react/jsx';
@@ -186,32 +156,17 @@ export const Wifi = () => (
 );
 ```
 
-It is types only, so nothing reaches the bundle; the element still needs `defineAll()` or its
-`define` function, as in [Web Components](web-components.md). On a bare tag, listen with the
-lowercase `onchange`: React 19 hands `onChange` its own synthetic event, without `detail`, and
-React 18 sets no event props on custom elements at all. The components (`<Switch onChange>`)
-have none of these differences.
+仅是类型,所以没有到达捆绑;元素仍然需要 `defineAll()` 或该组 `define` 函数,例如 [Web 组件](web-components.md)。在赤色标签上,用小写听 `onchange`: React 19 hands `onChange` 其合成事件,不包含 `detail`,而 React 18 则完全没有自定义元素上的事件道具。`<Switch onChange>`)这些差异无一例外。
 
 ## React 18 and 19
 
-The components behave the same on both, and the adapter is checked on both. They set
-properties and attach listeners themselves, rather than relying on React 19's support for custom
-elements, and they use `forwardRef`, so refs work on 18 too. There is nothing to change when you
-upgrade.
+组件在两者上都表现相同,适配器在两者上都检查。它们自己设置属性并附加听众,而不是依赖React 19对自定义元素的支持,它们使用 `forwardRef`,所以也重新调整18号工作。升级时没有什么可改变的。
 
 ## Next.js and server rendering
 
-`material/react` starts with `"use client"`, so you can import the components from Server
-Components: they are client components, which Next.js still renders on the server. Event
-handlers and refs need a client component of your own, as with any client component. The server
-HTML is the element's tag with its attributes: the string, number and boolean props, a
-controlled value as its default attribute, and the children. Objects, functions and listeners
-wait for hydration. The element is registered in the browser on first mount, never at import.
+`material/react` 开始于 `"use client"`,这样您就可以从服务器组件导入组件:它们是客户端组件,Next.js仍然在服务器上制作。事件处理器和参考器需要您自己的客户端组件,就像任何客户端组件一样。服务器 HTML是元素的标记,其属性是:字符串、数字和布尔道具,一个控制值作为其默认属性,以及子。对象、函数和听众等待水合。元素在第一个挂载时在浏览器中注册,从不导入。
 
-Until then, the server's `<m-switch>` has no shadow root. Import the pre-upgrade stylesheet
-once, in the root layout, so each element has its final box from the first paint and nothing
-shifts when it upgrades. To send the shadow roots themselves, import `material/ssr/react` there
-too ([Server rendering](server-rendering.md#the-shadow-root-from-the-server)):
+在此之前,服务器的 `<m-switch>` 。在根版式中导入一次预升级样式表,因此每个元素都有其从第一个涂料中运出的最后一个框,升级时没有变化。要将阴影根本身发送,导入 `material/ssr/react` 也在这里( E)[服务端渲染](server-rendering.md#the-shadow-root-from-the-server)):
 
 ```tsx
 import type { ReactNode } from 'react';
@@ -229,7 +184,4 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
 ## Bundle size
 
-Each component is its own module: importing `Switch` brings the switch element and its CSS, and
-nothing else. A component costs about 1 KB gzip more than its web component, and each component
-page shows its size. For the smallest bundles, the [factories](vanilla.md) skip the
-element layer altogether.
+每个组件都是自己的模块:导入 `Switch` 将开关元素及其 CSS 带入, 其它则不。 组件的成本比其网页组件多出1 KB gzip ,每个组件页面都显示其大小。对于最小的捆绑, 则使用 [工厂](vanilla.md) 跳过元素层 。

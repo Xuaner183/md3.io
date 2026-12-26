@@ -9,7 +9,7 @@
       "template": "field",
       "variant": "elevated",
       "header": {
-        "title": "Raspberry jam",
+        "title": "倒浆果酱",
         "subtitle": "40 min · 4 jars"
       },
       "media": {
@@ -17,15 +17,15 @@
         "alt": "A bowl of fresh raspberries"
       },
       "content": {
-        "text": "Equal fruit and sugar, a squeeze of lemon, and a rolling boil."
+        "text": "等分水果和糖,挤出柠檬来,并滚入沸腾."
       },
       "buttons": [
         {
-          "text": "Save",
+          "text": "保存",
           "variant": "text"
         },
         {
-          "text": "Start cooking",
+          "text": "开始做饭吧",
           "variant": "filled"
         }
       ]
@@ -40,7 +40,7 @@
       "template": "field",
       "variant": "elevated",
       "header": {
-        "title": "Himalayan Peaks",
+        "title": "喜马拉雅峰",
         "subtitle": "From your saved places"
       },
       "media": {
@@ -49,7 +49,7 @@
       },
       "buttons": [
         {
-          "text": "Plan a trip",
+          "text": "计划出行",
           "variant": "filled"
         }
       ]
@@ -58,8 +58,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "Elevated, with a shadow; filled, on a container colour; or outlined, with a border.",
+      "title": "变体",
+      "text": "高而有影;填入,取出容器颜色;或出图,取出边框.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -69,16 +69,16 @@
             "template": "field",
             "variant": "elevated",
             "header": {
-              "title": "A day on the coast",
+              "title": "一天在海岸上,我爱他",
               "subtitle": "Cliffs, coves and a lighthouse"
             },
             "buttons": [
               {
-                "text": "Explore",
+                "text": "探索",
                 "variant": "text"
               },
               {
-                "text": "Save",
+                "text": "保存",
                 "variant": "tonal"
               }
             ]
@@ -90,16 +90,16 @@
             "template": "field",
             "variant": "filled",
             "header": {
-              "title": "A day on the coast",
+              "title": "一天在海岸上,我爱他",
               "subtitle": "Cliffs, coves and a lighthouse"
             },
             "buttons": [
               {
-                "text": "Explore",
+                "text": "探索",
                 "variant": "text"
               },
               {
-                "text": "Save",
+                "text": "保存",
                 "variant": "tonal"
               }
             ]
@@ -111,16 +111,16 @@
             "template": "field",
             "variant": "outlined",
             "header": {
-              "title": "A day on the coast",
+              "title": "一天在海岸上,我爱他",
               "subtitle": "Cliffs, coves and a lighthouse"
             },
             "buttons": [
               {
-                "text": "Explore",
+                "text": "探索",
                 "variant": "text"
               },
               {
-                "text": "Save",
+                "text": "保存",
                 "variant": "tonal"
               }
             ]
@@ -130,8 +130,8 @@
     },
     {
       "key": "link",
-      "title": "Link",
-      "text": "With href, the card's main region is a native link, with its ripple; its buttons still act on their own.",
+      "title": "链接",
+      "text": "与href相通,卡片的主要区域是本土连接,有其波纹;其按钮仍然独立出行.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -143,16 +143,16 @@
             "variant": "filled",
             "href": "/components/card/",
             "header": {
-              "title": "A day on the coast",
+              "title": "一天在海岸上,我爱他",
               "subtitle": "Cliffs, coves and a lighthouse"
             },
             "buttons": [
               {
-                "text": "Explore",
+                "text": "探索",
                 "variant": "text"
               },
               {
-                "text": "Save",
+                "text": "保存",
                 "variant": "tonal"
               }
             ]
@@ -162,8 +162,8 @@
     },
     {
       "key": "media",
-      "title": "Media",
-      "text": "Media at the top of the card, clipped to its shape: a photo here.",
+      "title": "媒体",
+      "text": "媒体在卡片上方,剪接到它的形状:这里的照片.",
       "layout": "stage",
       "set": true,
       "single": true,
@@ -175,7 +175,7 @@
             "template": "field",
             "variant": "elevated",
             "header": {
-              "title": "Himalayan Peaks",
+              "title": "喜马拉雅峰",
               "subtitle": "Nepal"
             },
             "media": {
@@ -184,11 +184,11 @@
             },
             "buttons": [
               {
-                "text": "Explore",
+                "text": "探索",
                 "variant": "text"
               },
               {
-                "text": "Save",
+                "text": "保存",
                 "variant": "tonal"
               }
             ]
@@ -198,8 +198,8 @@
     },
     {
       "key": "actions",
-      "title": "Actions",
-      "text": "A card can end with its actions, or hold content alone.",
+      "title": "操作",
+      "text": "一张卡可以以其动作结束,也可以单独持有内容.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -210,16 +210,16 @@
             "template": "field",
             "variant": "outlined",
             "header": {
-              "title": "A day on the coast",
+              "title": "一天在海岸上,我爱他",
               "subtitle": "Cliffs, coves and a lighthouse"
             },
             "buttons": [
               {
-                "text": "Explore",
+                "text": "探索",
                 "variant": "text"
               },
               {
-                "text": "Save",
+                "text": "保存",
                 "variant": "tonal"
               }
             ]
@@ -232,11 +232,11 @@
             "template": "field",
             "variant": "outlined",
             "header": {
-              "title": "A day on the coast",
+              "title": "一天在海岸上,我爱他",
               "subtitle": "Cliffs, coves and a lighthouse"
             },
             "content": {
-              "text": "Open every day from nine until sunset."
+              "text": "从九点一直到日出每天开放."
             }
           }
         }
@@ -244,8 +244,8 @@
     },
     {
       "key": "ripple",
-      "title": "Press",
-      "text": "Press each card: a ripple from the pointer, or a still pressed state.",
+      "title": "新闻",
+      "text": "按下每张牌:从指针取出一波纹,或仍按下状态.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -256,7 +256,7 @@
             "template": "field",
             "variant": "filled",
             "header": {
-              "title": "A day on the coast",
+              "title": "一天在海岸上,我爱他",
               "subtitle": "Cliffs, coves and a lighthouse"
             },
             "clickable": true,
@@ -270,7 +270,7 @@
             "template": "field",
             "variant": "filled",
             "header": {
-              "title": "A day on the coast",
+              "title": "一天在海岸上,我爱他",
               "subtitle": "Cliffs, coves and a lighthouse"
             },
             "clickable": true,

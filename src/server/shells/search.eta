@@ -1,4 +1,4 @@
-<dialog class="search-overlay" id="search-dialog" aria-label="Search the site" data-styles="/dist/material/styles/search.css">
+<dialog class="search-overlay" id="search-dialog" aria-label="搜索网站" data-styles="/dist/material/styles/search.css">
   <div class="search-overlay__place" id="search-place"></div>
   <p class="search-overlay__status" id="search-status" role="status"></p>
 </dialog>

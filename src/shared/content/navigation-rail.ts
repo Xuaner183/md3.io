@@ -4,7 +4,7 @@ import type { NavigationRailConfig } from 'material/components/navigation-rail';
 import { symbols } from '../icons';
 import { type ComponentState, type Control, type Scenario, bool, choose, iconByName, pick, range, section, string, toggle } from './types';
 
-export const destinations = [{ id: 'inbox', label: 'Inbox', icon: iconByName('inbox') }, { id: 'favorites', label: 'Favorites', icon: iconByName('heart') }, { id: 'sent', label: 'Sent', icon: iconByName('send') }];
+export const destinations = [{ id: 'inbox', label: '收件箱', icon: iconByName('inbox') }, { id: 'favorites', label: '喜欢', icon: iconByName('heart') }, { id: 'sent', label: '发送', icon: iconByName('send') }];
 
 /** One destination on a named rail. */
 interface RailItem {
@@ -37,32 +37,32 @@ interface RailSet {
  */
 const railSets: Record<string, RailSet> = {
   timer: {
-    name: 'Timer',
-    ariaLabel: 'Clock navigation',
+    name: '计时器',
+    ariaLabel: '时钟导航',
     active: 'timer',
     // The collapsed half of the figure is an hourglass button with no words.
     // The expanded half writes "Add timer", which the expanded-clock header shows.
-    header: { icon: symbols.hourglassBottom, ariaLabel: 'Add timer' },
+    header: { icon: symbols.hourglassBottom, ariaLabel: '添加计时器' },
     items: [
-      { id: 'alarm', label: 'Alarm', icon: symbols.alarm },
-      { id: 'clock', label: 'Clock', icon: symbols.schedule },
-      { id: 'timer', label: 'Timer', icon: symbols.hourglassBottom },
-      { id: 'stopwatch', label: 'Stopwatch', icon: symbols.timer },
+      { id: 'alarm', label: '警报', icon: symbols.alarm },
+      { id: 'clock', label: '时钟', icon: symbols.schedule },
+      { id: 'timer', label: '计时器', icon: symbols.hourglassBottom },
+      { id: 'stopwatch', label: '停止监视', icon: symbols.timer },
     ],
   },
   'expanded-clock': {
-    name: 'Expanded clock',
-    ariaLabel: 'Clock navigation',
+    name: '扩展时钟',
+    ariaLabel: '时钟导航',
     active: 'timer',
-    header: { icon: symbols.hourglassBottom, text: 'Add timer', ariaLabel: 'Add timer' },
+    header: { icon: symbols.hourglassBottom, text: '添加计时器', ariaLabel: '添加计时器' },
     items: [
-      { id: 'alarm', label: 'Alarm', icon: symbols.alarm },
-      { id: 'clock', label: 'Clock', icon: symbols.schedule },
-      { id: 'timer', label: 'Timer', icon: symbols.hourglassBottom },
-      { id: 'stopwatch', label: 'Stopwatch', icon: symbols.timer },
-      { id: 'schedule', label: 'Schedule', icon: symbols.bedtime },
-      { id: 'stats', label: 'Stats', icon: symbols.barChart },
-      { id: 'sleep-sounds', label: 'Sleep sounds', icon: symbols.musicNote },
+      { id: 'alarm', label: '警报', icon: symbols.alarm },
+      { id: 'clock', label: '时钟', icon: symbols.schedule },
+      { id: 'timer', label: '计时器', icon: symbols.hourglassBottom },
+      { id: 'stopwatch', label: '停止监视', icon: symbols.timer },
+      { id: 'schedule', label: '时间表', icon: symbols.bedtime },
+      { id: 'stats', label: '状态', icon: symbols.barChart },
+      { id: 'sleep-sounds', label: '睡觉的声音', icon: symbols.musicNote },
     ],
   },
 };
@@ -100,12 +100,12 @@ const activeIds = [...destinations.map(item => item.id), ...Object.values(railSe
 const activeLabels = Object.fromEntries([...destinations, ...Object.values(railSets).flatMap(set => set.items)].map(item => [item.id, item.label]));
 
 const destinationControl: Control = {
-  ...choose('destinations', 'Destinations', ['default', 'timer', 'expanded-clock'], 'default', 'select'),
+  ...choose('destinations', '目标', ['default', 'timer', 'expanded-clock'], 'default', 'select'),
   labels: { default: 'Default', timer: 'Timer', 'expanded-clock': 'Expanded clock' },
 };
 
 const activeControl: Control = {
-  ...choose('active', 'Selected', [...new Set(activeIds)], 'inbox', 'select'),
+  ...choose('active', '已选中', [...new Set(activeIds)], 'inbox', 'select'),
   labels: activeLabels,
 };
 
@@ -116,28 +116,28 @@ const activeControl: Control = {
  */
 const navigationRailScenarios: readonly Scenario[] = [
   {
-    id: 'timer', name: 'Timer', source: 'https://m3.material.io/components/navigation-rail/guidelines',
-    description: 'Switching clock tools on a tablet: Alarm, Clock, Timer and Stopwatch.',
+    id: 'timer', name: '计时器', source: 'https://m3.material.io/components/navigation-rail/guidelines',
+    description: '平板电脑上切换时钟工具:警报,时钟,计时器和Stopwatch.',
     options: { destinations: 'timer', layout: 'standard', expanded: false, active: 'timer', badges: false, showToggle: true },
   },
   {
-    id: 'expanded-clock', name: 'Expanded clock', source: 'https://m3.material.io/components/navigation-rail/guidelines',
-    description: 'The clock rail expanded so the tool names show, and the sleep destinations beside them.',
+    id: 'expanded-clock', name: '扩展时钟', source: 'https://m3.material.io/components/navigation-rail/guidelines',
+    description: '钟表栏杆扩大了所以工具名称显示 和睡觉目的地旁边。',
     options: { destinations: 'expanded-clock', layout: 'standard', expanded: true, expandedWidth: '280', active: 'timer', badges: false, showToggle: true },
   },
 ];
 
 export const navigationRailComponent = {
-  group: 'Navigation', name: 'Navigation rail', factory: 'createNavigationRail', variable: 'rail',
-  description: 'Move between destinations. Explore collapsed, expanded, and modal rails.',
-  summary: 'Primary destinations in an expressive rail.', styles: ['navigation-rail', 'button', 'progress'],
+  group: '导航', name: '侧边导航栏', factory: 'createNavigationRail', variable: 'rail',
+  description: '移动到目的地之间 探索一下坍塌、扩建和模式铁路',
+  summary: '一条快递铁路的主要目的地。', styles: ['navigation-rail', 'button', 'progress'],
   // The header FAB's styles: the preview only. Vanilla imports them when a set has a header.
   previewStyles: ['fab', 'extended-fab'],
   scenarios: navigationRailScenarios,
   controls: [
-    ...section('Layout', [choose('layout', 'Layout', ['standard', 'modal'], 'standard'), toggle('expanded', 'Expanded'), { ...range('expandedWidth', 'Expanded width', '280'), min: 220, max: 360, step: 20 }, toggle('hideWhenCollapsed', 'Hide collapsed')]),
-    ...section('Content', [destinationControl, activeControl, toggle('badges', 'Badges', true), toggle('showToggle', 'Menu button', true)]),
-    ...section('Behavior', [toggle('ripple', 'Ripple', true)]),
+    ...section('版式', [choose('layout', '版式', ['standard', 'modal'], 'standard'), toggle('expanded', '已扩展'), { ...range('expandedWidth', '扩展宽度', '280'), min: 220, max: 360, step: 20 }, toggle('hideWhenCollapsed', '隐藏已崩溃')]),
+    ...section('内容', [destinationControl, activeControl, toggle('badges', '徽标', true), toggle('showToggle', '菜单按钮', true)]),
+    ...section('行为', [toggle('ripple', '连线', true)]),
   ],
   config: (state: ComponentState): NavigationRailConfig => {
     const set = railSet(state);

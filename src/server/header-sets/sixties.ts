@@ -5,7 +5,7 @@ import type { HeaderSet } from '../header-sets';
 
 export const sixties: HeaderSet = {
   id: 'sixties',
-  name: 'Sixties',
+  name: '六十年代',
   base: 'layers',
   look: { palette: 'pastel', scale: '0.33' },
   paths: {

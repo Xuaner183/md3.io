@@ -13,7 +13,7 @@
       "template": "places",
       "frame": "side",
       "open": true,
-      "headline": "Files",
+      "headline": "文件",
       "width": 240,
       "items": [
         {
@@ -128,7 +128,7 @@
       "template": "places",
       "frame": "side",
       "open": true,
-      "headline": "Mail",
+      "headline": "邮件",
       "width": 240,
       "items": [
         {
@@ -246,8 +246,8 @@
   "groups": [
     {
       "key": "dense",
-      "title": "Density",
-      "text": "Dense items are 36dp high, with a 48dp hit target; the type and the icons stay the same.",
+      "title": "密度",
+      "text": "分数物品高36dp,有48dp命中目标;类型和图标不变.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -258,7 +258,7 @@
             "template": "in-screen",
             "screen": "drawer",
             "open": true,
-            "headline": "Mail",
+            "headline": "邮件",
             "width": 240,
             "items": [
               {
@@ -312,7 +312,7 @@
             "template": "in-screen",
             "screen": "drawer",
             "open": true,
-            "headline": "Mail",
+            "headline": "邮件",
             "width": 240,
             "dense": true,
             "items": [
@@ -364,8 +364,8 @@
     },
     {
       "key": "icons",
-      "title": "Icons",
-      "text": "A destination can show an icon before its label.",
+      "title": "图标",
+      "text": "目的地可以在标签前显示图标.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -376,7 +376,7 @@
             "template": "in-screen",
             "screen": "drawer",
             "open": true,
-            "headline": "Mail",
+            "headline": "邮件",
             "width": 240,
             "items": [
               {
@@ -430,7 +430,7 @@
             "template": "in-screen",
             "screen": "drawer",
             "open": true,
-            "headline": "Mail",
+            "headline": "邮件",
             "width": 240,
             "items": [
               {
@@ -473,8 +473,8 @@
     },
     {
       "key": "sections",
-      "title": "Sections",
-      "text": "A destination with destinations of its own is a section that opens and closes.",
+      "title": "节",
+      "text": "拥有自己目的地的目的地是开通和关闭的路段.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -485,7 +485,7 @@
             "template": "in-screen",
             "screen": "drawer",
             "open": true,
-            "headline": "Workspace",
+            "headline": "工作空间",
             "width": 240,
             "items": [
               {
@@ -525,7 +525,7 @@
             "template": "in-screen",
             "screen": "drawer",
             "open": true,
-            "headline": "Workspace",
+            "headline": "工作空间",
             "width": 240,
             "items": [
               {

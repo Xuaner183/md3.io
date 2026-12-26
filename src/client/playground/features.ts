@@ -421,7 +421,7 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     statusEl.className = 'playground__status-message playground__status-message--error';
     statusEl.setAttribute('role', 'alert');
     statusEl.append('Could not load code. ');
-    retryBtn = createButton({ text: 'Retry', variant: 'text', size: 'xs' });
+    retryBtn = createButton({ text: '重试', variant: 'text', size: 'xs' });
     retryBtn.element.classList.add('playground__retry');
     retryBtn.on('click', () => { void loadCode(true); });
     statusEl.append(retryBtn.element);
@@ -570,7 +570,7 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
  * a moment with a check in the success colour (--playground-success), or a cross in the error colour.
  */
 function createCopy(config: ResolvedPlaygroundConfig, text: () => string) {
-  const button = createIconButton({ icon: config.icons.copy, ariaLabel: 'Copy code', variant: 'standard', size: config.buttonSize, class: `${C.COPY} ${C.REVEAL}` });
+  const button = createIconButton({ icon: config.icons.copy, ariaLabel: '复制代码', variant: 'standard', size: config.buttonSize, class: `${C.COPY} ${C.REVEAL}` });
   const element = button.element;
   let reset: ReturnType<typeof setTimeout> | undefined;
   const settle = () => { button.icon.setIcon(config.icons.copy); delete element.dataset.state; element.setAttribute('aria-label', 'Copy code'); };
@@ -600,7 +600,7 @@ export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extend
     .map(logo => [logo.dataset.framework!, { label: logo.dataset.label!, svg: logo.innerHTML
       || document.querySelector(`.${C.FRAMEWORKS} > [data-framework="${logo.dataset.framework}"]:not(:empty)`)?.innerHTML || '' }]));
   const current = () => (logos.has(framework.get()) ? framework.get() : [...logos.keys()][0] ?? '');
-  const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', size: config.buttonSize, class: placeholder.className });
+  const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: '框架', variant: 'standard', size: config.buttonSize, class: placeholder.className });
   button.element.setAttribute('aria-haspopup', 'menu');
   placeholder.replaceWith(button.element);
   const menu = createMenu({ opener: button.element, class: 'playground__framework-menu', items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-start', dense: true } as never);

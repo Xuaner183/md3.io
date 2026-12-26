@@ -75,8 +75,8 @@
   "groups": [
     {
       "key": "state",
-      "title": "State",
-      "text": "Unchecked, checked, or indeterminate: some of the options it stands for are chosen, not all.",
+      "title": "状态",
+      "text": "未检查,检查,或不确定:它所代表的一些选项被选中,而不是全部.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -111,8 +111,8 @@
     },
     {
       "key": "error",
-      "title": "Error",
-      "text": "An error shows that a required choice is missing or wrong, in every state.",
+      "title": "错误",
+      "text": "错误显示,在每个州,缺少或错误需要的选择。",
       "layout": "stage",
       "set": true,
       "values": [
@@ -150,8 +150,8 @@
     },
     {
       "key": "disabled",
-      "title": "Disabled",
-      "text": "Disabled, it keeps its state but takes no input.",
+      "title": "已禁用",
+      "text": "已禁用,它保持状态,但不需要输入 。",
       "layout": "stage",
       "set": true,
       "values": [
@@ -189,8 +189,8 @@
     },
     {
       "key": "label",
-      "title": "Label position",
-      "text": "The label after the box, or before it.",
+      "title": "标签位置",
+      "text": "盒子后或盒子前的标签",
       "layout": "stage",
       "set": true,
       "values": [

@@ -41,15 +41,15 @@ export function createIconButtonScene(state: ComponentState, clicked: () => void
   };
 
   if (scene === 'raise-hand') {
-    const card = createCard({ variant: 'outlined', header: { title: 'Voice call', subtitle: 'Alex' } });
+    const card = createCard({ variant: 'outlined', header: { title: '语音呼叫', subtitle: 'Alex' } });
     owned.push(card);
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:12px';
     row.append(
-      extra({ icon: symbols.mic, ariaLabel: 'Mute', variant: 'standard' }).element,
-      extra({ icon: symbols.videocam, ariaLabel: 'Camera', variant: 'standard' }).element,
+      extra({ icon: symbols.mic, ariaLabel: '静音', variant: 'standard' }).element,
+      extra({ icon: symbols.videocam, ariaLabel: '相机', variant: 'standard' }).element,
       button.element,
-      extra({ icon: symbols.callEnd, ariaLabel: 'Leave call', variant: 'filled' }).element,
+      extra({ icon: symbols.callEnd, ariaLabel: '休假电话', variant: 'filled' }).element,
     );
     card.element.append(row);
     return { element: fit(card).element, destroy };
@@ -58,7 +58,7 @@ export function createIconButtonScene(state: ComponentState, clicked: () => void
   if (scene === 'stop-timer') {
     const card = createCard({
       variant: 'outlined',
-      header: { title: 'Focus', subtitle: '12:48 remaining' },
+      header: { title: '焦点', subtitle: '12:48 remaining' },
       actions: { actions: [button.element], align: 'center' },
     });
     owned.push(card);
@@ -66,10 +66,10 @@ export function createIconButtonScene(state: ComponentState, clicked: () => void
   }
 
   const header = scene === 'favorite'
-    ? { title: 'Riverside', subtitle: 'Italian · Open now', action: button.element }
+    ? { title: '河边', subtitle: 'Italian · Open now', action: button.element }
     : scene === 'reservation-date'
-      ? { title: 'Reservation', subtitle: 'Sat, 12 December', action: button.element }
-      : { title: 'Albums', subtitle: 'Summer trip', action: button.element };
+      ? { title: '保留', subtitle: 'Sat, 12 December', action: button.element }
+      : { title: '相册', subtitle: 'Summer trip', action: button.element };
   const card = createCard({ variant: 'outlined', header });
   owned.push(card);
   return { element: fit(card).element, destroy };

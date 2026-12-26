@@ -30,34 +30,34 @@ import { type ComponentState, type Scenario, bool, choose, disabled, pick, range
  */
 const progressScenarios: readonly Scenario[] = [
   {
-    id: 'loading-episodes', name: 'Loading episodes', source: 'https://m3.material.io/components/progress-indicators/guidelines',
-    description: 'My episodes are still loading, and there is no amount to show yet, so the bar slides along its track above the list.',
-    options: { scene: 'loading-episodes', indeterminate: true, ariaLabel: 'Loading my episodes' },
+    id: 'loading-episodes', name: '正在装入插件', source: 'https://m3.material.io/components/progress-indicators/guidelines',
+    description: '我的故事还在装入,还没有显示数量,所以栏沿它的轨道滑出列表之上.',
+    options: { scene: 'loading-episodes', indeterminate: true, ariaLabel: '装入我的相片' },
   },
   {
-    id: 'loading-article', name: 'Loading the article', source: 'https://m3.material.io/components/progress-indicators/guidelines',
-    description: 'A news article is opening, and the bar under its header shows how far it has come.',
-    options: { scene: 'loading-article', ariaLabel: 'Loading news article', buffer: '0' },
+    id: 'loading-article', name: '装入文章', source: 'https://m3.material.io/components/progress-indicators/guidelines',
+    description: '新闻文章正在开通,标题下的酒吧显示它已经走了多远.',
+    options: { scene: 'loading-article', ariaLabel: '正在装入新闻文章', buffer: '0' },
   },
   {
-    id: 'copying-files', name: 'Copying files', source: 'https://m3.material.io/components/progress-indicators/guidelines',
-    description: 'Files are copying, 76.8 GB of 128 GB, so the bar is past halfway and ends in a stop.',
-    options: { scene: 'copying-files', value: '60', buffer: '0', ariaLabel: 'Copying files' },
+    id: 'copying-files', name: '复制文件', source: 'https://m3.material.io/components/progress-indicators/guidelines',
+    description: '档案被复制,为一二八GB的76.8GB,因此栏已经过半,一站即行结束.',
+    options: { scene: 'copying-files', value: '60', buffer: '0', ariaLabel: '复制文件' },
   },
   {
-    id: 'more-photos', name: 'More photos', source: 'https://m3.material.io/components/progress-indicators/guidelines',
-    description: 'More photos are on the way, and a wavy circle waits below the album where they will appear.',
-    options: { scene: 'more-photos', variant: 'circular', shape: 'wavy', indeterminate: true, ariaLabel: 'Loading photos' },
+    id: 'more-photos', name: '更多照片( E)', source: 'https://m3.material.io/components/progress-indicators/guidelines',
+    description: '更多相片即将上路, 一张专辑下面的花花圈等待着它们会出现。',
+    options: { scene: 'more-photos', variant: 'circular', shape: 'wavy', indeterminate: true, ariaLabel: '正在装入相片' },
   },
   {
-    id: 'download', name: 'Download', source: 'https://m3.material.io/components/progress-indicators/guidelines',
-    description: 'Downloading an episode is a short wait, so a flat circle stands in for the Download action.',
-    options: { scene: 'download', variant: 'circular', indeterminate: true, ariaLabel: 'Downloading episode' },
+    id: 'download', name: '下载', source: 'https://m3.material.io/components/progress-indicators/guidelines',
+    description: '下载一集是短暂的等,所以一个平平圆就站入了"下载"动作.',
+    options: { scene: 'download', variant: 'circular', indeterminate: true, ariaLabel: '下载插曲' },
   },
 ];
 
 const sceneControl = {
-  ...choose('scene', 'Scene', ['none', 'loading-episodes', 'loading-article', 'copying-files', 'more-photos', 'download'], 'none', 'select'),
+  ...choose('scene', '场景', ['none', 'loading-episodes', 'loading-article', 'copying-files', 'more-photos', 'download'], 'none', 'select'),
   labels: {
     none: 'Indicator only',
     'loading-episodes': 'Loading episodes',
@@ -69,16 +69,16 @@ const sceneControl = {
 };
 
 export const progressComponent = {
-  group: 'Communication', name: 'Progress indicators', factory: 'createProgress', variable: 'progress',
-  description: 'Show how a task is progressing. Compare linear and circular indicators, with flat or wavy shapes.',
-  summary: 'Linear and circular progress, flat or wavy.', styles: ['progress'],
+  group: '信息传达', name: '进度指示器', factory: 'createProgress', variable: 'progress',
+  description: '显示任务的进展。 比较线性指标和圆性指标, 并带有平面或花纹形状 。',
+  summary: '线性与循环性进步,平平或花花.', styles: ['progress'],
   // The named scenarios wrap the indicator in material cards, lists, buttons and dividers.
   previewStyles: ['card', 'list', 'button', 'icon-button', 'divider'],
   scenarios: progressScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['linear', 'circular'], 'linear'), choose('shape', 'Shape', ['flat', 'wavy'], 'flat'), choose('thickness', 'Thickness', ['thin', 'thick'], 'thin'), { ...range('size', 'Circular size', '48'), min: 24, max: 240, step: 8, enabledWhen: 'circular' }, toggle('showStopIndicator', 'Stop indicator', true, 'linear')]),
-    ...section('Content', [sceneControl, { ...range('value', 'Value', '45'), enabledWhen: 'determinate' }, { ...range('buffer', 'Buffer', '70'), enabledWhen: 'linearDeterminate' }, toggle('showLabel', 'Show percentage', false, 'determinate'), text('ariaLabel', 'Accessible label', 'Uploading files')]),
-    ...section('Behavior', [toggle('indeterminate', 'Indeterminate'), disabled]),
+    ...section('外观', [choose('variant', '变体', ['linear', 'circular'], 'linear'), choose('shape', '形状', ['flat', 'wavy'], 'flat'), choose('thickness', '高处', ['thin', 'thick'], 'thin'), { ...range('size', '圆形大小', '48'), min: 24, max: 240, step: 8, enabledWhen: 'circular' }, toggle('showStopIndicator', '停止指示器', true, 'linear')]),
+    ...section('内容', [sceneControl, { ...range('value', '值', '45'), enabledWhen: 'determinate' }, { ...range('buffer', '缓冲', '70'), enabledWhen: 'linearDeterminate' }, toggle('showLabel', '显示百分比', false, 'determinate'), text('ariaLabel', '可访问标签', 'Uploading files')]),
+    ...section('行为', [toggle('indeterminate', '不确定'), disabled]),
   ],
   config: (state: ComponentState): ProgressConfig => ({ variant: pick(state, 'variant', ['linear', 'circular'], 'linear'), shape: pick(state, 'shape', ['flat', 'wavy'], 'flat'), thickness: pick(state, 'thickness', ['thin', 'thick'], 'thin'), ...(state.variant === 'circular' ? { size: Number(state.size) } : {}), value: Number(state.value), max: 100, buffer: state.variant === 'linear' ? Number(state.buffer) : 0, showStopIndicator: bool(state, 'showStopIndicator'), showLabel: !state.indeterminate && bool(state, 'showLabel'), indeterminate: bool(state, 'indeterminate'), disabled: bool(state, 'disabled'), ariaLabel: string(state, 'ariaLabel').trim() || 'Uploading files' }),
 };

@@ -11,6 +11,6 @@ const fromToday = (days: number): Date => { const today = new Date(); return new
 
 export const define = (): void => {
   surface('md3-catalog-datepicker', ['progress', 'button', 'icon-button', 'datepicker'], () =>
-    inPlace(() => createDatePicker({ variant: 'modal', selectionMode: 'range', value: [fromToday(7), fromToday(13)], label: 'Select dates', animate: false }) as never));
+    inPlace(() => createDatePicker({ variant: 'modal', selectionMode: 'range', value: [fromToday(7), fromToday(13)], label: '选择日期', animate: false }) as never));
   figure('md3-catalog-datepicker-figure', ['progress', 'button', 'icon-button', 'datepicker'], options => inPlace(() => createDatePicker({ animate: false, ...options } as never) as never));
 };

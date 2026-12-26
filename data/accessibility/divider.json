@@ -15,7 +15,7 @@
     "across": { "role": "separator", "name": "" }
   },
   "keyboard": {
-    "text": "A divider has no keys. Tab skips it.",
+    "text": "分隔符没有密钥。 Tab 跳过它 。",
     "rows": []
   },
   "readers": {
@@ -34,7 +34,7 @@
     ]
   },
   "app": {
-    "text": "Keep the spacing or the headings that show the groups, so the line is not the only cue.",
+    "text": "保留显示组的间隔或标题,所以行并非唯一的提示.",
     "example": "divider:",
     "points": [
       "A divider has no name and no keys.",

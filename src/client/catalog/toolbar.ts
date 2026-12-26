@@ -18,12 +18,12 @@ registerStyles({ 'catalog-toolbar': '.catalog-toolbar__menu{top:auto!important;l
 const card = (): void => surface('md3-catalog-toolbar', ['button', 'icon-button', 'toolbar', 'fab', 'menu', 'catalog-toolbar'], () => createToolbar({
   variant: 'floating',
   color: 'vibrant',
-  ariaLabel: 'Message actions',
+  ariaLabel: '信件动作',
   items: [
-    { icon: symbols.archive, ariaLabel: 'Archive' },
-    { icon: symbols.delete, ariaLabel: 'Delete' },
-    { icon: symbols.markEmailUnread, ariaLabel: 'Mark as unread' },
-    { icon: symbols.snooze, ariaLabel: 'Snooze' },
+    { icon: symbols.archive, ariaLabel: '存档' },
+    { icon: symbols.delete, ariaLabel: '删除' },
+    { icon: symbols.markEmailUnread, ariaLabel: '标记为未读' },
+    { icon: symbols.snooze, ariaLabel: '斯努兹语Name' },
   ],
   // The overflow menu opens inside the card's phone, above its button, as on a phone's screen (the owner,
   // 2026-11-28): not in the top layer, where it would spill over the page. It stays in this shadow root with its
@@ -31,7 +31,7 @@ const card = (): void => surface('md3-catalog-toolbar', ['button', 'icon-button'
   overflow: opener => {
     // Its container is the bar: the menu leaves the page when it closes, and each opening puts it back there,
     // not in the document's body (which the second opening did, outside the card's scale and styles).
-    const menu = createMenu({ opener, container: opener.parentElement, position: 'top-end', items: [{ id: 'move', text: 'Move to' }, { id: 'label', text: 'Add label' }, { id: 'mute', text: 'Mute' }] });
+    const menu = createMenu({ opener, container: opener.parentElement, position: 'top-end', items: [{ id: 'move', text: '移动到' }, { id: 'label', text: '添加标签' }, { id: 'mute', text: '静音' }] });
     opener.after(menu.element);
     // Above its button, its end edge on the button's: placed here, as the card is scaled and material's own
     // placement reads the window's pixels, not the card's.
@@ -47,7 +47,7 @@ const card = (): void => surface('md3-catalog-toolbar', ['button', 'icon-button'
     menu.on?.('open', () => requestAnimationFrame(place));
     return menu;
   },
-  fab: createFab({ icon: symbols.reply, ariaLabel: 'Reply', variant: 'tertiary-container' }),
+  fab: createFab({ icon: symbols.reply, ariaLabel: '答复', variant: 'tertiary-container' }),
 }));
 
 export const define = (visual?: Element): void => {

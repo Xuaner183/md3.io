@@ -5,22 +5,20 @@ status: published
 lead: Icons and content options as HTML, and the policy that sanitizes them.
 ---
 
-# Markup and sanitizing
+# 标记和消毒
 
-Icons and `content` options are markup: the library writes them as HTML. Text options, such as a button's `text`, are
-never HTML. Most apps have nothing to do:
+图标和 `content` 选项是标记: 库将它们写为 HTML。 文本选项,如按钮 `text`,从不是 HTML。大多数应用程序都没有做:
 
-| Where the markup comes from | What to do |
+| 标记来自哪里 | 怎么办 |
 |-----------------------------|------------|
-| Your own code: icons you import, templates you wrote | Nothing |
-| A choice a user or a content system makes | [Name your icons](#name-your-icons) |
-| Markup a user or a content system writes | [Set a policy](#set-a-policy) |
-| Any, on a page that enforces Trusted Types | [Set a policy](#set-a-policy) |
+| 自己的代码: 导入图标, 模板 | 没什么 |
+| 用户或内容系统的选择 | [命名图标](#name-your-icons) |
+| 标记用户或内容系统写入 | [设置策略](#set-a-policy) |
+| 任意, 在一个强制信任类型的页面上 | [设置策略](#set-a-policy) |
 
 ## Name your icons
 
-Store a name, not the markup, and look it up among your own icons. No one else's markup reaches the page, so there is
-nothing to sanitize:
+保存一个名字,而不是标记,在自己的图标中查找。没有人的标记到达页面,所以没有什么可以消毒的:
 
 ```typescript
 import { createButton } from 'material';
@@ -39,8 +37,7 @@ document.body.append(button.element);
 
 ## Set a policy
 
-When the markup itself comes from someone else, clean it before it is written. `configureHTML` takes a function from
-markup to markup. material does not include a sanitizer: use one that is kept up to date, such as DOMPurify.
+当标记本身来自别人时,在被写出之前先去清理. `configureHTML` 将标记到标记的函数。材料不包括消毒剂:使用一个不断更新的,例如DOMPurify。
 
 ```typescript fragment
 import DOMPurify from 'dompurify';
@@ -49,11 +46,9 @@ import { configureHTML } from 'material';
 configureHTML({ sanitize: (html) => DOMPurify.sanitize(html) });
 ```
 
-The browser's own [`setHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTML) does not fit here: it
-is safe where it writes, but a policy returns a string that is parsed again, and it is not in every browser.
+浏览器的自有 [`setHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTML) 不适合这里:它写到的地方很安全,但是一个策略返回了被重新解析的字符串,它并不在每个浏览器中 。
 
-Under `require-trusted-types-for 'script'` a plain string throws, so return a `TrustedHTML` from a policy your content
-security policy allows:
+下 `require-trusted-types-for 'script'` 平板字符串抛出,所以返回 a `TrustedHTML` 您的内装安全政策允许:
 
 ```typescript fragment
 const policy = window.trustedTypes.createPolicy('app', {
@@ -62,56 +57,52 @@ const policy = window.trustedTypes.createPolicy('app', {
 configureHTML({ sanitize: (html) => policy.createHTML(html) });
 ```
 
-Set it before the first component. It applies to factories, web components and [server rendering](server-rendering.md)
-alike. Without one, markup is written as it is.
+放在第一个组件之前。它适用于工厂、网络组件和 [服务器渲染](server-rendering.md) 一样,没有了,就照原样写
 
 ## What reaches it
 
-- **Every string that is not empty**, the library's own icons included.
-- **Any other value** given where markup is expected is turned into text once, then passed through it.
-- **`null`, `undefined` and `''`** clear the element and do not reach it.
-- **A `TrustedHTML`** that the page's `trustedTypes.isHTML` recognises, and whatever the policy returns, is written as it
-  is. An object that only looks like one is not trusted.
+- **每个不是空的字符串**,包括了组件库自己的图标.
+- **任何其他价值** ,然后通过它。
+- **`null`, `undefined` 和 `''`** 清除元素,不要到达它。
+- **A `TrustedHTML`** 页面的 `trustedTypes.isHTML` 承认,无论政策回报如何,都是按原样写成的
+  。一个只看起来像一个的物体是不可信的。
 
-The policy covers markup that arrives as data, not scripts already running in the page or in its frames.
+政策涵盖作为数据抵达的标记,而不是已经运行在页面或其框架的脚本。
 
 ## Attributes that are markup
 
-Never put a user's text in one of these without a policy. An `avatar` is markup too: not a person's name, nor an
-image's address.
+绝不在其中之一中放入用户的文本,没有策略。 an `avatar` 标记:不是一个人的名字,也不是一个图像的地址。
 
-| Element | Attributes that are markup |
+| 元素 | 标记属性 |
 |---------|----------------------------|
 | `<m-button>` | `icon` |
 | `<m-extended-fab>` | `icon` |
 | `<m-fab>` | `icon` |
-| `<m-icon-button>` | `icon`, `selected-icon` (while `toggle` and `selected`) |
-| `<m-navigation-rail>` | `expand-icon` (while the rail is collapsed), `collapse-icon` (while the rail is expanded) |
-| `<m-search>` | `leading-icon`, `trailing-icon`, `avatar` (not a person's name or an image URL) |
-| `<m-slider>` | `icon`, `inset-icon` (size M, L or XL, not a range or centred slider, when the track can hold it), `inset-icon-at-min` (the same, while the value is at the minimum) |
+| `<m-icon-button>` | `icon`, `selected-icon` (同时 `toggle` 和 `selected`) |
+| `<m-navigation-rail>` | `expand-icon` (当铁路倒塌时) `collapse-icon` (铁路扩建时) |
+| `<m-search>` | `leading-icon`, `trailing-icon`, `avatar` (不是一个人的名字或图像 URL) |
+| `<m-slider>` | `icon`, `inset-icon` (尺寸为M、L或XL,而不是一个范围或中心滑动器,当赛道能够保持它时), `inset-icon-at-min` (相同,而数值为最低) |
 | `<m-split-button>` | `icon` |
 | `<m-switch>` | `icon` |
 | `<m-text-field>` | `leading-icon`, `trailing-icon` |
 
-On the items inside a component:
+在组件内的项目上:
 
-| Element | Attributes that are markup |
+| 元素 | 标记属性 |
 |---------|----------------------------|
-| `<m-button-group-item>` | `icon`, `selected-icon` (an icon-only item, while selected) |
-| `<m-chip>` | `icon`, `trailing-icon`, `avatar` (input chips only, and it takes precedence over `icon`; not a person's name or an image URL) |
-| `<m-navigation-drawer-item>` | `icon`, `selected-icon` (while that destination is active) |
-| `<m-list-item>` | `leading-icon`, `leading-avatar` (not a person's name or an image URL), `trailing-icon` |
+| `<m-button-group-item>` | `icon`, `selected-icon` (仅限图标的项目,同时选中) |
+| `<m-chip>` | `icon`, `trailing-icon`, `avatar` (只输入芯片,而且它优先于 `icon`; 不是一个人的名字或图像 URL) 。 |
+| `<m-navigation-drawer-item>` | `icon`, `selected-icon` (当目的地为活动) |
+| `<m-list-item>` | `leading-icon`, `leading-avatar` (不是一个人的名字或图像 URL), `trailing-icon` |
 | `<m-menu-item>` | `icon` |
-| `<m-navigation-bar-item>` | `icon`, `selected-icon` (while that destination is active) |
-| `<m-navigation-rail-item>` | `icon`, `selected-icon` (while that destination is active) |
+| `<m-navigation-bar-item>` | `icon`, `selected-icon` (当目的地为活动) |
+| `<m-navigation-rail-item>` | `icon`, `selected-icon` (当目的地为活动) |
 | `<m-search-suggestion>` | `icon` |
-| `<m-select-option>` | `icon` (written into the menu) |
+| `<m-select-option>` | `icon` (写入菜单) |
 | `<m-tab>` | `icon` |
 
-The FAB menu's `icon`, and its items', is markup as well. That menu is not rendered on the server, where the attribute
-stays escaped; the policy applies when it upgrades.
+联邦银行的菜单 `icon`, and its items', is markup as well. That menu is not rendered on the server, where the attribute stays escaped; the policy applies when it upgrades.
 
 ## The scaffold on the server
 
-`renderScaffold`'s children go through the policy. Its `trustedChildren` option does not: it is written as given, so it
-is only for markup your app wrote. See [Scaffold](scaffold.md#on-the-server).
+`renderScaffold`孩子们通过政策, `trustedChildren` 选项不:它被写成给定,所以它只用于标记您所写的应用程序。见 [页面框架](scaffold.md#on-the-server).

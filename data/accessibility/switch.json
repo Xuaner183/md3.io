@@ -17,7 +17,7 @@
           "label": "Terms of service",
           "error": true,
           "required": true,
-          "supportingText": "Accept to continue"
+          "supportingText": "接受继续"
         },
         {
           "id": "mobile",
@@ -52,7 +52,7 @@
     }
   },
   "keyboard": {
-    "text": "Try two switches and one disabled switch. The value changes as soon as you press a key.",
+    "text": "尝试两个开关和一个已禁用开关。 值一旦按下密钥就会改变 。",
     "rows": [
       {
         "on": "Switches",
@@ -161,7 +161,7 @@
     ]
   },
   "focus": {
-    "text": "Tab follows the switches’ order and skips the disabled one, in both reading directions. The ring is 3px, 2px away from the track. A pointer shows no ring.",
+    "text": "Tab 遵循开关的顺序, 并跳过两个读取方向的已禁用开关。 环是 3px, 2px 离音轨很远。 指针显示没有环 。",
     "ring": {
       "part": "photos",
       "on": ".mtrl-switch__track",
@@ -184,7 +184,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. Supporting text is its description.",
+    "text": "浏览器告诉上面的例子的辅助技术。 屏幕阅读器如何说这是它自己的选择。 支持文本是它的描述 。",
     "rows": [
       {
         "part": "Switch",
@@ -230,7 +230,7 @@
     ]
   },
   "targets": {
-    "text": "The switch can be pressed over at least 48 by 48px, with or without a visible label. Its label is part of that area.",
+    "text": "开关至少可以按48乘48px, 是否有可见的标签。它的标签是该区域的一部分 。",
     "least": 48,
     "figures": [
       {
@@ -305,7 +305,7 @@
     }
   },
   "app": {
-    "text": "Use a label that says what turns on, and add supporting text when the consequence needs explaining.",
+    "text": "使用标签来说明打开什么,当后果需要解释时, 添加支持文本 。",
     "example": "switch:\n  label: Back up photos\n  supportingText: Uses about 2 GB\n  checked: false",
     "points": [
       "When a visible label needs context, give `ariaLabel`, such as “Photo album access”.",

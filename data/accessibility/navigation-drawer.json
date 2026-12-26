@@ -7,7 +7,7 @@
       "template": "in-screen",
       "screen": "drawer",
       "open": true,
-      "headline": "Workspace",
+      "headline": "工作空间",
       "width": 240,
       "items": [
         {
@@ -77,7 +77,7 @@
     }
   },
   "keyboard": {
-    "text": "Tab reaches each visible destination and section chevron in turn, and the arrow keys move along the list and into sections. Try it here.",
+    "text": "Tab 依次到达每个可见的目的地和段chevron,箭头键会沿着列表移动并切入段。请在这里尝试。",
     "rows": [
       {
         "on": "Page",
@@ -316,7 +316,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches each visible destination and section chevron from top to bottom; a closed section's children are inert and skipped. A modal drawer keeps focus inside until it closes. The ring is 3px, drawn inside the pill or chevron button. A pointer shows no ring.",
+    "text": "Tab从上到下到达每个可见的目的地和段切夫龙; 关闭的段子是惰性的并跳过。 模式抽屉会一直聚焦于其中,直到关闭。 环是 3px, 被绘制在药丸或切夫龙按钮中。 指针显示没有环 。",
     "ring": {
       "part": "first",
       "width": "3px",
@@ -380,7 +380,7 @@
     ]
   },
   "targets": {
-    "text": "Standard rows are 56px tall and can be pressed over at least 48 by 48px. Dense rows (`dense: true`) are 36px tall to the eye and extend a 48px centered target; where dense rows stack without a gap, the next row's 48px target extends 6px into the row above it, leaving 36px of pressable height on an upper row.",
+    "text": "标准行高56px,可被48px至少按48. Dense行(＂活塞＂).`dense: true`)高36px至眼睛并延伸出48px中心目标;在密行堆放没有缺口的地方,下行48px目标将6px延伸入上行行,使上行有可压高的36px.",
     "least": 36,
     "figures": [
       {
@@ -452,7 +452,7 @@
     ]
   },
   "app": {
-    "text": "Give the drawer a `headline` or `ariaLabel` when the page has more than one navigation landmark, and give each destination a clear `label`.",
+    "text": "给抽屉里一个 `headline` 或 `ariaLabel` 当页面有一个以上的导航地标,并给每个目的地一个明确的坐标时, `label`.",
     "example": "navigation-drawer:\n  headline: Mail\n  open: true\n  items:\n    - { id: inbox, label: Inbox, icon: inboxIcon, badge: '24', active: true }\n    - { id: outbox, label: Outbox, icon: outboxIcon }\n    - { type: divider }\n    - { type: section, label: Labels }\n    - { id: family, label: Family, icon: labelIcon }",
     "points": [
       "Use `href` on destinations that navigate between pages so they render as native `<a>` links.",

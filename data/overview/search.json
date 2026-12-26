@@ -46,24 +46,24 @@
     "content": {
       "template": "search-app",
       "leadingIcon": "search",
-      "placeholder": "Search recipes",
+      "placeholder": "搜索食谱",
       "ariaLabel": "Search recipes",
       "trailingIcon": "mic",
       "trailingLabel": "Search by voice",
       "fullWidth": true,
       "suggestions": [
         {
-          "text": "Raspberry jam",
+          "text": "倒浆果酱",
           "icon": "schedule",
           "group": "Recent"
         },
         {
-          "text": "Lemon pasta",
+          "text": "柠檬面",
           "icon": "schedule",
           "group": "Recent"
         },
         {
-          "text": "Flat bread",
+          "text": "平面面包",
           "icon": "schedule",
           "group": "Recent"
         }
@@ -85,8 +85,8 @@
   "groups": [
     {
       "key": "bar",
-      "title": "Bar configurations",
-      "text": "A search bar starts with a leading icon and hinted search text, and takes up to two trailing icons or an avatar.",
+      "title": "条形结构",
+      "text": "搜索栏以主图标为起首并提示了搜索文本,取取出最多两个后继图标或相机.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -97,7 +97,7 @@
           "content": {
             "template": "search-bar",
             "leadingIcon": "menu",
-            "placeholder": "Hinted search text",
+            "placeholder": "提示搜索文本",
             "ariaLabel": "Hinted search text",
             "avatar": true
           }
@@ -108,7 +108,7 @@
           "content": {
             "template": "search-bar",
             "leadingIcon": "menu",
-            "placeholder": "Hinted search text",
+            "placeholder": "提示搜索文本",
             "ariaLabel": "Hinted search text",
             "trailingIcon": "search",
             "trailingLabel": "Search"
@@ -120,7 +120,7 @@
           "content": {
             "template": "search-bar",
             "leadingIcon": "menu",
-            "placeholder": "Hinted search text",
+            "placeholder": "提示搜索文本",
             "ariaLabel": "Hinted search text",
             "trailingIcon": "moreVert",
             "trailingLabel": "More options"
@@ -132,7 +132,7 @@
           "content": {
             "template": "search-bar",
             "leadingIcon": "menu",
-            "placeholder": "Hinted search text",
+            "placeholder": "提示搜索文本",
             "ariaLabel": "Hinted search text",
             "trailingIcon": "search",
             "trailingLabel": "Search",
@@ -143,8 +143,8 @@
     },
     {
       "key": "style",
-      "title": "Style",
-      "text": "Search comes in two styles: contained (recommended, M3 Expressive) and divided (baseline).",
+      "title": "样式",
+      "text": "搜索分为两种风格:包含(建议,M3 Expressive)和分(基线).",
       "layout": {
         "name": "phone-top",
         "width": 340,
@@ -161,7 +161,7 @@
             "variant": "contained",
             "viewMode": "fullscreen",
             "value": "Lisbon",
-            "placeholder": "Search mail",
+            "placeholder": "搜索邮件",
             "ariaLabel": "Search mail",
             "fullWidth": true,
             "results": [
@@ -197,7 +197,7 @@
             "variant": "divided",
             "viewMode": "fullscreen",
             "value": "Lisbon",
-            "placeholder": "Search mail",
+            "placeholder": "搜索邮件",
             "ariaLabel": "Search mail",
             "fullWidth": true,
             "results": [
@@ -229,8 +229,8 @@
     },
     {
       "key": "layout",
-      "title": "Layout",
-      "text": "Search suggestions and results appear in customizable lists, with two layout options: full-screen (expands to fill the screen) and docked (opens a list below the search bar, with a scrim covering main content).",
+      "title": "版式",
+      "text": "搜索建议和结果出现在自定义列表中,有两个布局选项:全屏(扩展后可以填充屏幕)和对接(打开搜索栏下方的列表,并有覆盖主要内容的scrim).",
       "layout": {
         "name": "phone-top",
         "width": 340,
@@ -247,7 +247,7 @@
             "variant": "contained",
             "viewMode": "fullscreen",
             "value": "Lisbon",
-            "placeholder": "Search mail",
+            "placeholder": "搜索邮件",
             "ariaLabel": "Search mail",
             "fullWidth": true,
             "results": [
@@ -283,7 +283,7 @@
             "variant": "contained",
             "viewMode": "docked",
             "value": "Lisbon",
-            "placeholder": "Search mail",
+            "placeholder": "搜索邮件",
             "ariaLabel": "Search mail",
             "fullWidth": true,
             "results": [
@@ -319,7 +319,7 @@
             "variant": "divided",
             "viewMode": "fullscreen",
             "value": "Lisbon",
-            "placeholder": "Search mail",
+            "placeholder": "搜索邮件",
             "ariaLabel": "Search mail",
             "fullWidth": true,
             "results": [
@@ -355,7 +355,7 @@
             "variant": "divided",
             "viewMode": "docked",
             "value": "Lisbon",
-            "placeholder": "Search mail",
+            "placeholder": "搜索邮件",
             "ariaLabel": "Search mail",
             "fullWidth": true,
             "results": [
@@ -387,8 +387,8 @@
     },
     {
       "key": "disabled",
-      "title": "Disabled",
-      "text": "Disabled, the bar shows and takes no input.",
+      "title": "已禁用",
+      "text": "已禁用, 栏显示, 无需输入 。",
       "layout": "stage",
       "set": true,
       "stack": true,

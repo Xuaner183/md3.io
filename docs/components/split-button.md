@@ -4,19 +4,13 @@ updated: 2026-11-30
 status: published
 ---
 
-# Split buttons
+# 拆分按钮
 
-A split button pairs one action with a button that opens more choices: Save, with "Save a
-copy" behind the chevron; Send, with "Schedule send". Use it when one action is the obvious
-default and the rest are variations of it; for unrelated choices use a
-[menu](menu.md), for alternatives of equal weight a
-[button group](button-group.md). See the
-[M3 split button guidelines](https://m3.material.io/components/split-button/overview).
+拆分按钮将一个动作配以打开更多选择的按钮: 保存, 将“ 保存副本 ” 放在chevron 后面; 发送, 将“按下表发送 ” 。当一个动作是明显的默认,而其他是其变式时使用它;对于不相关的选择则使用一个 [菜单](menu.md),用于同等重量的替代品a [按钮组](button-group.md)。参见 [M3 拆分按钮准则](https://m3.material.io/components/split-button/overview).
 
-## Usage
+## 用法
 
-The leading button does the common thing; the trailing one opens a menu of `items`, and its
-chevron turns over while the menu is open.
+首键是常见的;后键打开菜单 `items`,其切夫龙在菜单打开时会翻转。
 
 ```example
 split-button:
@@ -29,16 +23,13 @@ split-button:
   on click: watchLater()
 ```
 
-A chosen item emits `select`: the factory's payload has the `item`, the web component's detail
-its `value`, the item's `id`.
+选中的项目输出 `select`工厂的有效载荷有: `item`,网络组件的细节 `value`,项目 `id`.
 
-## Examples
+## 示例
 
 ### Variant and size
 
-`variant` is `filled`, `tonal`, `outlined` or `elevated`, shared by both halves, and `size` runs
-from `xs` to `xl` like the button's. Opening the menu changes a state layer and the shape,
-never the color.
+`variant` 为 `filled`, `tonal`, `outlined` 或 `elevated`,由两个半部分共同分享,以及 `size` 运行从 `xs` 到 `xl` 打开菜单会改变状态层和形状, 绝不改变颜色。
 
 ```example
 split-button:
@@ -50,75 +41,72 @@ split-button:
     - { id: save-copy, text: Save a copy }
 ```
 
-`setText()` and `setIcon()` change the leading button. Without `items`, the factory only
-reports that the trailing button was activated, with `expand`, `collapse` and `change`, and the
-app opens whatever it likes. `layer: 'top'` shows the menu in the browser's top layer.
+`setText()` 和 `setIcon()` 更改主按钮。没有 `items`,工厂只报告 启动后导按钮, `expand`, `collapse` 和 `change`,而应用程序打开任何它喜欢的。 `layer: 'top'` 在浏览器的上层显示菜单。
 
 ## API
 
 <!-- API: generated from mtrl's types and <m-split-button>'s spec in a later step. Until then
 these tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `text` | `string` | `undefined` | Label of the leading button |
-| `icon` | `string` | `undefined` | Icon of the leading button, as an HTML string |
-| `variant` | `'filled' \| 'tonal' \| 'outlined' \| 'elevated'` | `'filled'` | Visual style, shared by both halves |
-| `size` | `'xs' \| 's' \| 'm' \| 'l' \| 'xl'` | `'s'` | Size of both halves |
-| `chevronAlignment` | `'optical' \| 'center'` | `'optical'` | Where the closed chevron sits in its half; `center` as in 3.16. `chevron-alignment` on the web component. From 3.17 |
-| `disabled` | `boolean` | `false` | Whether both halves are disabled |
-| `trailingLabel` | `string` | `'More options'` | Accessible name of the trailing button |
-| `ariaLabel` | `string` | `undefined` | Accessible name of the leading button, when its label is not enough |
-| `groupLabel` | `string` | `undefined` | Accessible name of the pair |
-| `items` | `MenuContent[]` | `undefined` | Menu items for the trailing button to open |
-| `layer` | `'top'` | `undefined` | Renders the menu beside the trailing button and shows it in the top layer |
-| `onClick` | `(event: SplitButtonEvent) => void` | `undefined` | What the leading button does |
-| `onSelect` | `(event: SplitButtonEvent) => void` | `undefined` | Called with the chosen item |
-| `on` | `{ [event]: handler }` | `undefined` | Handlers for any of the events |
-| `class` | `string` | `undefined` | Additional CSS classes |
-| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
+| `text` | `string` | `undefined` | 标出主按钮的标签 |
+| `icon` | `string` | `undefined` | 首键图标,作为 HTML 字符串 |
+| `variant` | `'filled' \| 'tonal' \| 'outlined' \| 'elevated'` | `'filled'` | 视觉风格, 由两个半部分共享 |
+| `size` | `'xs' \| 's' \| 'm' \| 'l' \| 'xl'` | `'s'` | 两者的大小 |
+| `chevronAlignment` | `'optical' \| 'center'` | `'optical'` | 闭合的切夫龙坐落于它的半身; `center` as in 3.16. `chevron-alignment` 网络组件。 |
+| `disabled` | `boolean` | `false` | 是否两半都禁用 |
+| `trailingLabel` | `string` | `'More options'` | 后缀按钮的可访问名称 |
+| `ariaLabel` | `string` | `undefined` | 当主按钮的标签不够时, 其名称可以访问 |
+| `groupLabel` | `string` | `undefined` | 双人可访问名称 |
+| `items` | `MenuContent[]` | `undefined` | 用于打开后缀按钮的菜单项 |
+| `layer` | `'top'` | `undefined` | 将菜单放在后缀按钮旁, 并显示在上层 |
+| `onClick` | `(event: SplitButtonEvent) => void` | `undefined` | 键头的功能 |
+| `onSelect` | `(event: SplitButtonEvent) => void` | `undefined` | 随所选项目一起调用 |
+| `on` | `{ [event]: handler }` | `undefined` | 任何事件的处理者 |
+| `class` | `string` | `undefined` | 补充CSS类 |
+| `prefix` | `string` | `'mtrl'` | CSS 类名称的前缀 |
 
-### Methods
+### 方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `setText(text)` / `getText()` | `text: string` | `SplitButtonComponent` / `string` | The leading button's label |
-| `setIcon(icon)` | `icon: string` | `SplitButtonComponent` | The leading button's icon |
-| `setItems(items)` / `getItems()` | `items: MenuContent[]` | `SplitButtonComponent` / `MenuContent[]` | Replaces or reads the choices the trailing button opens |
-| `expand()` / `collapse()` | none | `SplitButtonComponent` | Opens or closes what the trailing button opens |
-| `isExpanded()` | none | `boolean` | Whether it is open |
-| `enable()` / `disable()` | none | `SplitButtonComponent` | Both halves together |
-| `isDisabled()` | none | `boolean` | Whether the pair is disabled |
-| `on(event, handler)` / `off(event, handler)` | `event: string, handler: Function` | `SplitButtonComponent` | Adds or removes a listener |
-| `destroy()` | none | `void` | Takes it off the page and releases the menu |
+| `setText(text)` / `getText()` | `text: string` | `SplitButtonComponent` / `string` | 首键的标签 |
+| `setIcon(icon)` | `icon: string` | `SplitButtonComponent` | 按钮的图标 |
+| `setItems(items)` / `getItems()` | `items: MenuContent[]` | `SplitButtonComponent` / `MenuContent[]` | 替换或读取后缀按钮打开的选项 |
+| `expand()` / `collapse()` | 无 | `SplitButtonComponent` | 打开或关闭后缀按钮打开的内容 |
+| `isExpanded()` | 无 | `boolean` | 是否打开 |
+| `enable()` / `disable()` | 无 | `SplitButtonComponent` | 两者都在一起 |
+| `isDisabled()` | 无 | `boolean` | 是否禁用对 |
+| `on(event, handler)` / `off(event, handler)` | `event: string, handler: Function` | `SplitButtonComponent` | 添加或删除一个听众 |
+| `destroy()` | 无 | `void` | 把它从页面上取出,并发布菜单 |
 
-| Property | Type | Description |
+| 财产 | 类型 | 说明 |
 |----------|------|-------------|
-| `element` | `HTMLElement` | The group holding both halves |
-| `leadingElement` | `HTMLButtonElement` | The leading button |
-| `trailingElement` | `HTMLButtonElement` | The trailing button |
+| `element` | `HTMLElement` | 持有两半的组 |
+| `leadingElement` | `HTMLButtonElement` | 首键 |
+| `trailingElement` | `HTMLButtonElement` | 后缀按钮 |
 
-### Events
+### 事件
 
-| Event | Description | Data |
+| 事件 | 说明 | 数据 |
 |-------|-------------|------|
-| `click` | The leading button was activated | `{ splitButton, expanded, originalEvent }` |
-| `expand` / `collapse` | The trailing button opened or closed its choices | `{ splitButton, expanded, originalEvent }` |
-| `change` | Either of the two, with the new state | `{ splitButton, expanded, originalEvent }` |
-| `select` | A menu item was chosen | `{ splitButton, expanded, originalEvent, item }` |
+| `click` | 启动主按钮 | `{ splitButton, expanded, originalEvent }` |
+| `expand` / `collapse` | 后缀按钮打开或关闭其选择 | `{ splitButton, expanded, originalEvent }` |
+| `change` | 两者之一,与新州相接 | `{ splitButton, expanded, originalEvent }` |
+| `select` | 选择了菜单项 | `{ splitButton, expanded, originalEvent, item }` |
 
-The web component's `select` carries `{ value }`; its `click` is the leading button's.
+网络组件的 `select` 携带 `{ value }`; 其编号 `click` 是个主要按钮。
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
-Colors come from the button. Filled and tonal halves stay flat on hover, as in a connected
-button group, so the pair reads as one control; an elevated split button keeps its elevation.
+拆分按钮沿用普通按钮的配色。悬停时，填充和色调按钮的两部分保持平齐，形成一个整体。浮起按钮则保留阴影。
 
 ```css
 .mtrl-split-button { }
@@ -131,11 +119,11 @@ button group, so the pair reads as one control; an elevated split button keeps i
 }
 ```
 
-## Measurements
+## 尺寸规格
 
-From the M3 split button tokens, in dp.
+从M3分拆按钮符,以 Dp为单位.
 
-| Size | Height | Leading padding | Trailing padding | Chevron | Inner corner | Inner corner, active |
+| 尺寸 | 高度 | 铅接接接 | 跟踪粘贴 | 雪佛龙 | 内角 | 内角, 活动 |
 |------|--------|-----------------|------------------|---------|--------------|----------------------|
 | `xs` | 32 | 12 / 10 | 13 | 22 | 4 | 8 |
 | `s` | 40 | 16 / 12 | 13 | 22 | 4 | 12 |
@@ -143,8 +131,4 @@ From the M3 split button tokens, in dp.
 | `l` | 96 | 48 / 48 | 29 | 38 | 12 | 20 |
 | `xl` | 136 | 64 / 64 | 43 | 50 | 16 | 20 |
 
-The halves are 2dp apart, the outer corners are a full pill, and the leading button is at least
-48dp wide. The resting inner corner departs from the tokens at `m`, `l` and `xl` (4, 8 and
-12dp), which read as square beside a full pill; set `--mtrl-split-button-inner-shape` to go
-back to them. While the menu is closed, the chevron sits 1 to 6dp off center, so it looks
-centered between two differently shaped ends; open, it centers and turns 180 degrees.
+半角相隔2dp,外角为一通通药,主按钮至少宽48dp. 休养的内角从"活"字去去去去去相去相去相相去相去去相去而相去相去. `m`, `l` 和 `xl` 4,8和12dp),在一整粒药丸外读作正方; `--mtrl-split-button-inner-shape` 菜单关闭时, 切夫龙坐落在中间1到6dp,因此它看起来在两个形状不同的端之间; 打开,它中心并转出180度。

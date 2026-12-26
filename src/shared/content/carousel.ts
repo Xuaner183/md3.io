@@ -36,16 +36,16 @@ interface CarouselSet {
 const carouselSets: Record<string, CarouselSet> = {
   // The figure: one large plant photo, a narrow second, and no captions of any kind.
   'featured-collection': {
-    name: 'Featured collection',
-    ariaLabel: 'Featured collection',
+    name: '特色收藏',
+    ariaLabel: '特色收藏',
     size: 'hero',
     photos: [[958], [530], [106], [803], [55]],
   },
   // The figure: three items, widest first, "79 Events" and "12 Cities" on the
   // first two and nothing visible on the third.
   'curated-lists': {
-    name: 'Curated lists',
-    ariaLabel: 'Curated lists',
+    name: '被解析的列表',
+    ariaLabel: '被解析的列表',
     size: 'multi-browse',
     photos: [[453, '79 Events'], [348, '12 Cities'], [832]],
   },
@@ -59,7 +59,7 @@ const setSlides = (set: CarouselSet): CarouselSlide[] => set.photos.map(([id, ti
 });
 
 const carouselSetControl: Control = {
-  ...choose('carouselSet', 'Collection', ['default', 'featured-collection', 'curated-lists'], 'default', 'select'),
+  ...choose('carouselSet', '收藏', ['default', 'featured-collection', 'curated-lists'], 'default', 'select'),
   labels: { default: 'Default', ...Object.fromEntries(Object.entries(carouselSets).map(([id, set]) => [id, set.name])) },
 };
 
@@ -72,30 +72,30 @@ const carouselSetControl: Control = {
  */
 const carouselScenarios: readonly Scenario[] = [
   {
-    id: 'featured-collection', name: 'Featured collection', source: 'https://m3.material.io/components/carousel/guidelines',
-    description: 'A garden features its plants: one large photo, narrow previews of more of the same kind.',
+    id: 'featured-collection', name: '特色收藏', source: 'https://m3.material.io/components/carousel/guidelines',
+    description: '一个花园的特色是它的植物:一幅大相片,更窄的预览片,更是同类.',
     options: { carouselSet: 'featured-collection', variant: 'hero', itemWidth: '460' },
   },
   {
-    id: 'curated-lists', name: 'Curated lists', source: 'https://m3.material.io/components/carousel/guidelines',
-    description: 'Browsing saved lists: 79 Events, 12 Cities, and a third with no label of its own.',
+    id: 'curated-lists', name: '被解析的列表', source: 'https://m3.material.io/components/carousel/guidelines',
+    description: '浏览所保存列表:79个事件,12个城市,以及第三个没有自己标签的.',
     options: { carouselSet: 'curated-lists', variant: 'multi-browse', itemWidth: '240' },
   },
 ];
 
 export const carouselComponent = {
-  group: 'Containment', name: 'Carousel', factory: 'createCarousel', variable: 'carousel',
-  description: 'Browse a collection with carousel layouts. Swipe, scroll, or use the arrow keys.',
-  summary: 'Five ways to browse a visual collection.', styles: ['carousel'],
+  group: '内容容器', name: '轮播图', factory: 'createCarousel', variable: 'carousel',
+  description: '浏览带有旋转木马布局的收藏。刷新、滚动或使用箭头键。',
+  summary: '五道出一一一一观相藏.', styles: ['carousel'],
   // The preview's remote (icon buttons and a slider), which the copied code does not build.
   previewStyles: ['icon-button', 'slider'],
   previewOnly: ['.carousel-remote'],
   scenarios: carouselScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['multi-browse', 'uncontained', 'hero', 'hero-center', 'full-screen'], 'multi-browse', 'select'), { ...range('cornerRadius', 'Corner radius', '28'), max: 48 }]),
-    ...section('Layout', [{ ...range('itemWidth', 'Item width', '280'), min: 120, max: 480, step: 20 }, { ...range('gap', 'Gap', '8'), max: 32 }, { ...range('padding', 'Padding', '16'), max: 48 }]),
-    ...section('Content', [carouselSetControl, { ...toggle('captions', 'Captions', true, 'slidesDefault'), replaced: 'slidesDefault' }, { ...choose('initialSlide', 'Current slide', Array.from({ length: carouselPhotos('multi-browse').length }, (_, index) => String(index)), '0', 'select'), enabledWhen: 'slidesDefault' }]),
-    ...section('Behavior', [toggle('snap', 'Snap to items', false)]),
+    ...section('外观', [choose('variant', '变体', ['multi-browse', 'uncontained', 'hero', 'hero-center', 'full-screen'], 'multi-browse', 'select'), { ...range('cornerRadius', '角半径', '28'), max: 48 }]),
+    ...section('版式', [{ ...range('itemWidth', '项目宽度', '280'), min: 120, max: 480, step: 20 }, { ...range('gap', '差距', '8'), max: 32 }, { ...range('padding', '铺垫', '16'), max: 48 }]),
+    ...section('内容', [carouselSetControl, { ...toggle('captions', '说明', true, 'slidesDefault'), replaced: 'slidesDefault' }, { ...choose('initialSlide', '当前幻灯片', Array.from({ length: carouselPhotos('multi-browse').length }, (_, index) => String(index)), '0', 'select'), enabledWhen: 'slidesDefault' }]),
+    ...section('行为', [toggle('snap', '与项目对齐', false)]),
   ],
   config: (state: ComponentState): CarouselConfig => {
     const set = carouselSet(state);

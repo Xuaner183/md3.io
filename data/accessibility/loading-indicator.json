@@ -20,11 +20,11 @@
     "contained": { "role": "progressbar", "name": "Loading map" }
   },
   "keyboard": {
-    "text": "A loading indicator has no keys. Tab skips it.",
+    "text": "装入指示器没有键。 Tab 跳过它 。",
     "rows": []
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The canvas it is drawn on is not in the tree. It is a progressbar named by `ariaLabel`, or Loading. With a value from 0 to 1 it sets `aria-valuemin`, `aria-valuemax` and `aria-valuenow`. Looping, it sets none of them.",
+    "text": "浏览器告诉上面示例的辅助技术。 屏幕阅读器如何说这是它自己的选择。它所绘制的画布不在树上。它是由命名的进度栏 。 `ariaLabel`,或装入。其值从 0到 1 设定 `aria-valuemin`, `aria-valuemax` 和 `aria-valuenow`循环,它没有设置它们。",
     "rows": [
       { "part": "Loading indicator", "role": "progressbar", "name": "Its `ariaLabel`, or Loading", "state": "" },
       { "part": "Determinate indicator", "role": "progressbar", "name": "Its `ariaLabel`, or Loading", "state": "" }
@@ -43,7 +43,7 @@
     ]
   },
   "app": {
-    "text": "Name what is loading.",
+    "text": "说出装入的东西",
     "example": "loading-indicator:\n  ariaLabel: Loading articles",
     "points": [
       "Say what is loading. Without `ariaLabel` the name is Loading.",

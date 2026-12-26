@@ -6,37 +6,29 @@ description: Build a whole app with the material library. The scaffold frames ea
 lead: One frame for a whole app: the scaffold and its layouts.
 ---
 
-# Layout
+# 版式
 
-With `material`, a whole app has one frame: the [scaffold](scaffold.md). It holds the panes, the bars at the top
-and bottom and the rails at the sides. It lays them out by the width of its own box, not the window's. So one
-scaffold can be a whole app's page, and another can sit inside a card, a dialog's content or a phone-sized preview.
+与 `material`,整个应用程序有一个框架: [脚手架](scaffold.md)。它把窗帘、上下栏杆和栏杆放在两侧。它用自己的盒子而不是窗户的宽度来铺出。所以一个脚手架可以是整个应用程序的页面,另一个可以坐在卡片、对话框的内容或电话大小的预览中。
 
 ## Layouts
 
-A scaffold's layout names its panes and says where each one goes:
+一个脚手架的布局名称是它的花相,并说每个都去的地方:
 
-- `list-detail`, the default: a list and its detail.
-- `supporting-pane`: a main pane and a supporting one.
-- `feed`: one pane at every width, named "Feed".
-- `single-pane`: one pane at every width.
+- `list-detail`,默认:列表及其细节.
+- `supporting-pane`:主窗帘和支撑相接相接相接.
+- `feed`:每宽一平一平,取名"Feed".
+- `single-pane`:每个宽度都有一个平板.
 
-The [scaffold's layouts](scaffold.md#layouts) show each one.
+此 [脚手架的布局](scaffold.md#layouts) 显示每个。
 
 ## By width
 
-The scaffold measures its own width. From that width it picks a size class, and with it the margins and the number of
-panes. A phone-sized scaffold shows one pane, and a wide one shows two. [By width](scaffold.md#by-width) gives the
-widths.
+脚手架测量自己的宽度。从宽度中它选择一个大小等级, 并带有边框和相片数。一个电话大小的脚手架显示一个相片,一个宽的相片显示两个相片。 [按宽度](scaffold.md#by-width) 给宽度。
 
 ## Breakpoints, grids and spacing
 
-The widths at which a layout changes are M3's five [breakpoints](breakpoints.md), the same in the stylesheets, in
-plain CSS and in script. The scaffold's columns, its rulers, the spacing scale and density are in
-[grids and spacing](grids-spacing.md). How the layout mirrors in Arabic, Hebrew, Persian and Urdu is in
-[right-to-left](rtl.md).
+改变布局的宽度为 M3 的 5 [断点](breakpoints.md),样式表、平面 CSS 和脚本中都一样。脚手架的列、其统治者、间隔尺度和密度均在 [网格和间距](grids-spacing.md)。在阿拉伯语、希伯来语、波斯语和乌尔都语中,布局如何反映 [right-to-left](rtl.md).
 
 ## On the server
 
-A scaffold is drawn on the server like every other component. Its panes are in place on the first paint, before
-any script runs ([server rendering](server-rendering.md)).
+服务器上画出一个脚手架,与其他组件一样。它的窗帘在第一个漆上,在脚本运行之前([服务器渲染](server-rendering.md)).

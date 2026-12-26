@@ -6,27 +6,19 @@ description: How the material library is built in layers, from features and comp
 lead: Composition, lifecycle and the component APIs.
 ---
 
-# Architecture
+# 架构
 
-The `material` library is built in layers: small features compose into component factories, web components wrap
-the factories, and the React, Vue, Svelte and Solid components are generated from the web
-components. Each layer adds one thing and keeps the one below it intact, so a component looks and
-behaves the same whichever layer you use. The library has no runtime dependencies.
+此 `material` 库是分层构建的:小特性组成组件工厂,网络组件包接工厂,而React、Vue、Svelte和Solid组件则由网络组件生成。每层都添加一个东西,并保持下层的完整,因此,一个组件的外观和行为都与您使用的图层相同。库没有运行时的依赖性。
 
 <!-- figure: layers -->
 
 ## Factories: features in a pipe
 
-A factory takes a config and returns a component: an object with its `element` and an API. It
-is built by piping a base through features, each a function that takes the component and
-returns it with one more capability: events, an element, a ripple, a label, a lifecycle. The
-switch, for example, composes events, its element, the native input, a label, a track,
-supporting text, checked and disabled states, a lifecycle, and finally its public API.
+工厂会使用配置并返回组件:带有其对象 `element` 和 API。它通过特性管道构建一个基数,每个函数都取出组件,并用一个能力返回:事件、元素、波纹、标签、生命周期。例如,切换会编曲事件、其元素、本地输入、标签、音轨、支持文本、检查和禁用状态、生命周期,最后是其公共API。
 
-A feature is only included when a factory uses it, which is what keeps bundles small: md3.io's
-component pages show each component's size, measured from the build.
+只有当工厂使用时才会包含一个特性,这就是保持捆绑小:md3.io的组件页显示每个组件的大小,从构建中测量出.
 
-The same pattern extends a component. A feature that adds a title to any button:
+相同的图案扩展了一个组件。 添加标题到任意按钮的特性 :
 
 ```typescript
 import { createButton } from 'material';
@@ -45,7 +37,7 @@ const createCustomButton = (config: ButtonConfig) => pipe(
 )(config);
 ```
 
-Or builds a new component from the core features:
+或从核心特征中构建出一个新的组件:
 
 ```typescript
 import { pipe, createBase, withEvents, withElement, withLifecycle } from 'material/core/compose';
@@ -65,96 +57,69 @@ const createCustomComponent = (config: { label: string }) => pipe(
 )({ prefix: 'mtrl', componentName: 'custom', ...config });
 ```
 
-Every factory follows the same contract: `on()` and `off()` for events, setters and getters
-for its state, and `destroy()` to remove its element and every listener it added.
+每个工厂都遵守同样的合同: `on()` 和 `off()` 用于事件、设置和获取其状态,以及 `destroy()` 以删除其元素和它添加的每个听众。
 
 ## Styles and tokens
 
-Styles are plain CSS, written in Sass and compiled. Classes follow BEM, prefixed `mtrl-`:
-`.mtrl-button`, `.mtrl-button--filled`, `.mtrl-button__label`. Every value that M3 names is a
-token, a CSS custom property: colour roles (`--mtrl-sys-color-primary`), the type scale
-(`--mtrl-sys-typescale-body-large-font-size`), shapes and state layers.
+样式为平版 CSS, 以 Sass 写并编译。 类跟随 BEM,前缀 `mtrl-`: `.mtrl-button`, `.mtrl-button--filled`, `.mtrl-button__label`。每个 M3 名称是符号的值,一个 CSS自定义属性: 颜色角色( )`--mtrl-sys-color-primary`),类型比例(`--mtrl-sys-typescale-body-large-font-size`),形状和状态分层.
 
-- `material/styles/base` is the base for factories and page-level `data-ripple`, including global ripple rules.
-- `material/styles/base-elements` keeps the baseline light/dark theme, colour/shape/typeface tokens,
-  reset, cascade order and system contrast (`prefers-contrast: more`) for element and framework
-  apps. It omits global ripple CSS already carried in each element's shadow root: bundled CSS
+- `material/styles/base` 是一个工厂和页面的基数 `data-ripple`包括全球连锁规则
+- `material/styles/base-elements` 保持基线光/暗主题、颜色/形状/相片,
+  重置、级联顺序和系统对比(`prefers-contrast: more`用于要素和框架
+  应用程序。它省略了每个元素阴影根中已经携带的全球连带 CSS: 捆绑 CSS
   is 293 B gzip (970 B raw) less than `base`.
-- `material/styles/base-lite` is for element pages omitting the reset and contrast modes;
-  it keeps the theme, tokens, body theme and reduced-motion switch. Choose one base entry.
-- `material/styles/typography` holds the type scale.
-- `material/styles/contrast` and `material/themes/<name>-contrast` supply explicit `data-theme-contrast` attributes. Both `base` and `base-elements`, and each theme, already follow `prefers-contrast`.
-- `material/styles/<component>` is one component's stylesheet, for the factories.
-- `material/themes/<name>` sets the colour roles for another theme, applied with `data-theme` and
-  `data-theme-mode` on any element. Most themes are generated from a seed colour with Google's
-  colour library, so their roles follow M3's schemes.
+- `material/styles/base-lite` 用于元素页省去重置和对比模式;
+  它保留主题、符号、体质主题和减动开关。选择一个基项。
+- `material/styles/typography` 保持类型比例。
+- `material/styles/contrast` 和 `material/themes/<name>-contrast` 供应明确 `data-theme-contrast` 属性。 `base` 和 `base-elements`,每个主题,已经遵循 `prefers-contrast`.
+- `material/styles/<component>` 是一个部件的样式表,对于工厂。
+- `material/themes/<name>` 设置另一个主题的颜色角色, 应用时使用 `data-theme` 和
+  `data-theme-mode` 。大多数主题都是用谷歌的种子颜色生成的。
+  彩色库,所以他们的角色遵循了M3的计画.
 
-The rules sit in CSS cascade layers (`mtrl.base`, `mtrl.button` …), so an app's own styles win
-without fighting specificity. [Styles](/styles/) shows every token as `material` ships it.
-The typography JavaScript entry imports the full base; see [Custom properties](custom-properties.md#the-baseline)
-for keeping the smaller base while loading typography CSS separately.
+规则位于CSS级联层(`mtrl.base`, `mtrl.button` ),所以一个应用自己的风格在不与特异性相争的情况下获胜. [样式](/styles/) 显示每个符号为 `material` 输入 JavaScript 条目导入完整基数; 参见 [自定义属性](custom-properties.md#the-baseline) 用于在装入 CSS 打印时保持较小的基数。
 
-For token provenance and Sass builds, `material/core/theme` exports frozen `THEME_ORIGINS` records
-and `BASELINE_SEED` for all 20 built-in themes, `material/src/styles/config` provides a
-configure-once Sass gateway (including opt-in `$typescale-tokens: true` role fallbacks), and
-`material/tokens/catalogue.json` (`material/tokens/catalogue.schema.json`) ships a build-tool
-token catalogue with verification states and reason codes; see [Custom properties](custom-properties.md).
+对于象征出处和萨斯建筑, `material/core/theme` 冻结的出口 `THEME_ORIGINS` 记录和记录 `BASELINE_SEED` for all 20 built-in themes, `material/src/styles/config` 提供配置即时 Sass 网关(包括选择进入) `$typescale-tokens: true` 角色倒置),以及 `material/tokens/catalogue.json` (`material/tokens/catalogue.schema.json`(a) 船舶的建造工具符号目录,并附有核查状态和理由代码;见 [自定义属性](custom-properties.md).
 
 ## Application icons
 
-Four glyphs are drawn by the library itself, under semantic names: the navigation rail's `menu`
-and `menu-open`, the `close` cross used by the side sheet and dialog close buttons, FAB-menu
-close controls, input-chip remove controls and filter-chip non-menu trailing actions, and the
-`expand-more` triangle of the select field's dropdown and a filter chip's trailing menu.
-`setIcons` replaces any of them by name and `getIcon(name, fallback)` resolves a registered
-value against a fallback; both are exported from `material`, `material/core` and
-`material/core/icons`.
+四格由库自取出,以语义名:通航道所取. `menu` 和 `menu-open`,该 `close` 边工作表和对话框关闭按钮所使用的十字、 FAB 菜单的近距离控制、 输入芯片去除控制以及过滤芯片的非菜单跟踪动作,以及 `expand-more` 三角形 选定字段的下拉和过滤芯片的后排菜单。 `setIcons` 以名称取代其中的任何一项, `getIcon(name, fallback)` 以倒数计算出已登记值; `material`, `material/core` 和 `material/core/icons`.
 
-- Set icons before creating components or hydrating: components read the registry at creation,
-  and existing components do not update when it changes.
-- Calls merge the supplied names; `null`, `undefined` or an empty string clears that name and
-  restores its built-in glyph.
-- A component's own icon options win: the rail's per-instance icons take precedence over
-  component defaults, then the registry, then the built-ins, and a chip's own `trailingIcon`
-  beats the registry as the other slots do.
-- Without overrides, browser and server markup keep the existing glyphs; the snackbar and split
-  button keep their built-ins whatever the registry says.
+- 在创建组件或水分之前设置图标:组件在创建时读取注册,
+  ,而现有组件在变化时不会更新。
+- 要求合并所提供的名称; `null`, `undefined` 或空字符串清除名称和
+  恢复其内置的格律.
+- 组件自己的图标选项胜出: 铁路的每层图标优先
+  组件默认,然后是注册,然后是内置的,以及芯片本身 `trailingIcon`
+  与其他槽一样,击败注册。
+- 不覆盖, 浏览器和服务器标记将保留现有的格言;小吃栏和分拆
+  按钮保持他们的内置 不论注册员说。
 
 ## Web components
 
-Each web component is declared by a spec that maps its attributes and properties to the
-factory's config and setters, its events to the factory's, and its child elements (`<m-tab>`,
-`<m-menu-item>`) to the factory's items. One element framework turns every spec into a custom
-element, so they all behave alike:
+每个网络组件都由一个小块来宣布,该小块将它的属性和属性映射到工厂的配置和设置上,其事件映射到工厂,以及其儿童元素(S.`<m-tab>`, `<m-menu-item>`)到工厂的物项。一个元素框架将每个光谱变成自定义元素,所以它们都具有相同的行为:
 
-- **Shadow DOM.** The element renders its factory inside a shadow root, with the component's
-  CSS as a shared, adopted stylesheet (a `<style>` where the browser lacks them), so page styles and `material`'s styles never collide. Tokens
-  still reach it, since custom properties inherit.
-- **Attributes as defaults.** An attribute gives the initial state; once the user or a script
-  changes it, the element's state wins, and a form reset returns to the attribute.
-- **Forms.** Inputs are form-associated: they submit a value, reset, restore and report
-  validity like native controls, and work with `<label for>`.
-- **Before upgrade.** Pre-upgrade rules give each element its final size before its script
-  runs, so server-rendered pages don't shift.
+- **影子DOM(英语:Shadow DOM).** 元素使其工厂处于阴影根中,其组件的
+  CSS 是一个共享的、被采纳的样式表(a) `<style>` ),所以页面样式和 `material`风格从不碰撞。 Tokens
+  仍然可以到达它,因为定制属性继承。
+- **属性作为默认值 。** 属性给出初始状态;一旦用户或脚本
+  更改它, 元素状态获胜, 并重置一个形式返回属性 。
+- **Forms.** 输入与形式相关:它们提交值、重置、恢复和报告
+  有效性,如本地控件, 并工作 `<label for>`.
+- **升级前.** 升级前规则在脚本前给出每个元素的最终大小
+  运行,所以服务器发送的页面不会移动.
 
 ## Framework components
 
-The React, Vue, Svelte and Solid components are generated from the element specs, never
-written by hand. Each renders its `<m-*>` element, passes props as properties or attributes,
-maps events to the framework's convention (`onChange`, `@change`, `onchange`), registers the
-element the first time it mounts, and loads its CSS. A fix in a factory or an element reaches
-every framework at once. The frameworks are optional peer dependencies of the one `material`
-package, imported from `material/react`, `material/vue`, `material/svelte` and `material/solid`.
+反应、 Vue、 Svelte 和 Solid 组件由元素谱来生成, 绝不是手工写出。每个组件都使其 `<m-*>` 将事件映射到框架公约中(`onChange`, `@change`, `onchange`,在它第一次挂起时登记该元素,并加载其 CSS。工厂或元素中的固定件一次到达每个框架。这些框架是该单元的可选同伴依赖性 `material` 软件包,从 `material/react`, `material/vue`, `material/svelte` 和 `material/solid`.
 
 ## Overlays and the top layer
 
-Menus, selects, dialogs, sheets, snackbars and tooltips can open in the browser's top layer,
-above every stacking context, with the platform's own focus and dismissal. A snackbar shown
-while a modal dialog is open appears inside that dialog, so it stays visible and reachable.
+菜单、 选择、 对话框、 工作表、小吃栏和工具提示可以在浏览器的上层打开, 上方是每个堆叠的上下文, 平台的焦点和解析。在该对话框内显示模式对话框时显示的小吃栏,因此它可以保持可见和可达到 。
 
 ## Where to go next
 
-- [Installation](installation.md) to add `material` to an app.
-- The guide for your way of using it: [Factory](vanilla.md), [Web Components](web-components.md),
-  [React](react.md), [Vue](vue.md), [Svelte](svelte.md) or [Solid](solid.md).
-- [Custom properties](custom-properties.md) for tokens and themes, [Server rendering](server-rendering.md) for SSR.
+- [安装](installation.md) 添加 `material` 给一个应用。
+- 使用指南: [工厂](vanilla.md), [Web 组件](web-components.md),
+  [React](react.md), [Vue](vue.md), [Svelte](svelte.md) 或 [Solid](solid.md).
+- [自定义属性](custom-properties.md) 以物配主, [服务端渲染](server-rendering.md) 给安保部门

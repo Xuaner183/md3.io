@@ -19,7 +19,7 @@
     "name": "time entry",
     "content": {
       "template": "picker",
-      "title": "Select time",
+      "title": "选择时间",
       "type": "input",
       "value": "11:00"
     }
@@ -27,8 +27,8 @@
   "groups": [
     {
       "key": "type",
-      "title": "Variant",
-      "text": "Scroll fields that snap to a value, a clock dial, or keyboard entry. People switch to keyboard entry with the toggle in the picker.",
+      "title": "变体",
+      "text": "滚动字段,以按到一个值,一个时钟拨号,或者键盘条目。人们会切换到键盘条目,并切换到取取器中的切换.",
       "layout": "stage",
       "row": true,
       "values": [
@@ -37,7 +37,7 @@
           "name": "Scroll",
           "content": {
             "template": "picker",
-            "title": "Select time",
+            "title": "选择时间",
             "value": "07:00",
             "type": "scroll"
           }
@@ -47,7 +47,7 @@
           "name": "Dial",
           "content": {
             "template": "picker",
-            "title": "Select time",
+            "title": "选择时间",
             "value": "07:00",
             "type": "dial"
           }
@@ -57,7 +57,7 @@
           "name": "Input",
           "content": {
             "template": "picker",
-            "title": "Select time",
+            "title": "选择时间",
             "value": "07:00",
             "type": "input"
           }
@@ -66,8 +66,8 @@
     },
     {
       "key": "inline",
-      "title": "Inline or modal",
-      "text": "In the page, each choice commits at once, with no Cancel and OK; in a dialog, OK commits the time.",
+      "title": "内在或模式",
+      "text": "在页面中,每个选项都会同时承诺,没有取消和确定;在对话框中,OK会承诺时间。",
       "layout": "stage",
       "row": true,
       "values": [
@@ -86,7 +86,7 @@
           "name": "Modal",
           "content": {
             "template": "picker",
-            "title": "Select time",
+            "title": "选择时间",
             "value": "07:00",
             "type": "scroll"
           }
@@ -95,8 +95,8 @@
     },
     {
       "key": "format",
-      "title": "Clock format",
-      "text": "How the time is shown: 12-hour or 24-hour. The value is 24-hour either way.",
+      "title": "时钟格式",
+      "text": "时间如何显示: 12小时或24小时。 数值是24小时。 不论如何, 都使用 24小时 。",
       "layout": "stage",
       "row": true,
       "values": [
@@ -105,7 +105,7 @@
           "name": "12-hour",
           "content": {
             "template": "picker",
-            "title": "Select time",
+            "title": "选择时间",
             "value": "11:00",
             "format": "12h"
           }
@@ -115,7 +115,7 @@
           "name": "24-hour",
           "content": {
             "template": "picker",
-            "title": "Select time",
+            "title": "选择时间",
             "value": "11:00",
             "format": "24h"
           }
@@ -124,8 +124,8 @@
     },
     {
       "key": "orientation",
-      "title": "Orientation",
-      "text": "The dialog's layout: horizontal puts the dial beside the time.",
+      "title": "方向",
+      "text": "对话框的布局:水平将拨号放在时间旁边.",
       "layout": "stage",
       "row": true,
       "values": [
@@ -133,7 +133,7 @@
           "label": "vertical",
           "content": {
             "template": "picker",
-            "title": "Select time",
+            "title": "选择时间",
             "value": "11:00",
             "orientation": "vertical"
           }
@@ -142,7 +142,7 @@
           "label": "horizontal",
           "content": {
             "template": "picker",
-            "title": "Select time",
+            "title": "选择时间",
             "value": "11:00",
             "orientation": "horizontal"
           }
@@ -151,8 +151,8 @@
     },
     {
       "key": "seconds",
-      "title": "Seconds",
-      "text": "Seconds can be added to the time and the value.",
+      "title": "秒数",
+      "text": "秒可以被加入时间和值.",
       "layout": "stage",
       "row": true,
       "values": [
@@ -161,7 +161,7 @@
           "name": "Without seconds",
           "content": {
             "template": "picker",
-            "title": "Select time",
+            "title": "选择时间",
             "value": "11:00",
             "showSeconds": false
           }
@@ -171,7 +171,7 @@
           "name": "With seconds",
           "content": {
             "template": "picker",
-            "title": "Select time",
+            "title": "选择时间",
             "value": "11:00",
             "showSeconds": true
           }
@@ -180,8 +180,8 @@
     },
     {
       "key": "spring",
-      "title": "Dial motion",
-      "text": "Choose an hour: the hand moves with the fast spatial spring, or the default one of 3.16.",
+      "title": "拨号动议",
+      "text": "选择一个小时:手会随快空间弹簧移动,或默认为3.16.",
       "layout": "stage",
       "row": true,
       "values": [
@@ -190,7 +190,7 @@
           "name": "Fast",
           "content": {
             "template": "picker",
-            "title": "Select time",
+            "title": "选择时间",
             "value": "11:00",
             "dialSpring": "fast-spatial"
           }
@@ -200,7 +200,7 @@
           "name": "Default",
           "content": {
             "template": "picker",
-            "title": "Select time",
+            "title": "选择时间",
             "value": "11:00",
             "dialSpring": "default-spatial"
           }

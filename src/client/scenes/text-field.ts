@@ -93,7 +93,7 @@ export function createTextFieldScene(
   if (scene === 'amount') {
     const actions = document.createElement('div');
     actions.className = 'input-scene__actions';
-    const send = createButton({ text: 'Continue', variant: 'filled' });
+    const send = createButton({ text: '继续', variant: 'filled' });
     owned.push(send);
     send.on('click', () => message('Transfer continued'));
     actions.append(send.element);
@@ -104,7 +104,7 @@ export function createTextFieldScene(
   if (scene === 'password') {
     const actions = document.createElement('div');
     actions.className = 'input-scene__actions';
-    const signIn = createButton({ text: 'Sign in', variant: 'filled' });
+    const signIn = createButton({ text: '签名', variant: 'filled' });
     owned.push(signIn);
     signIn.on('click', () => message('Sign in clicked'));
     actions.append(signIn.element);
@@ -115,7 +115,7 @@ export function createTextFieldScene(
   if (scene === 'email') {
     const actions = document.createElement('div');
     actions.className = 'input-scene__actions';
-    const subscribe = createButton({ text: 'Subscribe', variant: 'filled' });
+    const subscribe = createButton({ text: '订阅', variant: 'filled' });
     owned.push(subscribe);
     subscribe.on('click', () => message('Subscribe clicked'));
     actions.append(subscribe.element);
@@ -126,10 +126,10 @@ export function createTextFieldScene(
   if (scene === 'search') {
     const divider = createDivider({});
     const list = createList({
-      ariaLabel: 'Matching trails',
+      ariaLabel: '匹配线索',
       items: [
-        { id: 'mist', headline: 'Mist Trail', supportingText: '5.4 mi · Yosemite Valley', leading: { type: 'icon', content: symbols.landscape } },
-        { id: 'pine', headline: 'Pine Ridge', supportingText: '3.8 mi · Marin Headlands', leading: { type: 'icon', content: symbols.forest } },
+        { id: 'mist', headline: '雾轨', supportingText: '5.4 mi · Yosemite Valley', leading: { type: 'icon', content: symbols.landscape } },
+        { id: 'pine', headline: '松岭镇', supportingText: '3.8 mi · Marin Headlands', leading: { type: 'icon', content: symbols.forest } },
       ],
     });
     owned.push(divider, list);
@@ -150,7 +150,7 @@ export function createTextFieldScene(
   // message
   const actions = document.createElement('div');
   actions.className = 'input-scene__actions';
-  const send = createButton({ text: 'Send', variant: 'filled', icon: symbols.send });
+  const send = createButton({ text: '发送', variant: 'filled', icon: symbols.send });
   owned.push(send);
   send.on('click', () => message('Message sent'));
   actions.append(send.element);

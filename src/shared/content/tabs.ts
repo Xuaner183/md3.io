@@ -31,33 +31,33 @@ interface TabSet {
  */
 const tabSets: Record<string, TabSet> = {
   'trip-planner': {
-    name: 'Trip planner',
-    ariaLabel: 'Travel',
+    name: '旅行规划员',
+    ariaLabel: '旅费',
     active: 'flights',
     items: [
-      { id: 'flights', label: 'Flights', icon: symbols.flight },
-      { id: 'trips', label: 'Trips', icon: symbols.luggage },
-      { id: 'explore', label: 'Explore', icon: symbols.explore },
+      { id: 'flights', label: '飞行', icon: symbols.flight },
+      { id: 'trips', label: '旅行', icon: symbols.luggage },
+      { id: 'explore', label: '探索', icon: symbols.explore },
     ],
   },
   'media-gallery': {
-    name: 'Media gallery',
-    ariaLabel: 'Saved media',
+    name: '媒体画廊',
+    ariaLabel: '已保存的媒体',
     active: 'video',
     items: [
-      { id: 'video', label: 'Video', icon: symbols.videocam },
-      { id: 'photos', label: 'Photos', icon: symbols.photoLibrary },
-      { id: 'audio', label: 'Audio', icon: symbols.musicNote },
+      { id: 'video', label: '视频', icon: symbols.videocam },
+      { id: 'photos', label: '照片', icon: symbols.photoLibrary },
+      { id: 'audio', label: '音频', icon: symbols.musicNote },
     ],
   },
   'recipe-sections': {
-    name: 'Recipe sections',
-    ariaLabel: 'Recipe',
+    name: '食谱部分',
+    ariaLabel: '食谱',
     active: 'overview',
     items: [
-      { id: 'overview', label: 'Overview' },
-      { id: 'ingredients', label: 'Ingredients' },
-      { id: 'instructions', label: 'Instructions' },
+      { id: 'overview', label: '概览' },
+      { id: 'ingredients', label: '成份数' },
+      { id: 'instructions', label: '说明' },
     ],
   },
 };
@@ -90,12 +90,12 @@ const selectable = [
 ];
 
 const tabSetControl: Control = {
-  ...choose('tabSet', 'Tabs', ['default', 'trip-planner', 'media-gallery', 'recipe-sections'], 'default', 'select'),
+  ...choose('tabSet', '选项卡', ['default', 'trip-planner', 'media-gallery', 'recipe-sections'], 'default', 'select'),
   labels: { default: 'Default', ...Object.fromEntries(Object.entries(tabSets).map(([id, set]) => [id, set.name])) },
 };
 
 const activeControl: Control = {
-  ...choose('active', 'Selected', [...new Set(selectable.map(([id]) => id))], 'inbox', 'select'),
+  ...choose('active', '已选中', [...new Set(selectable.map(([id]) => id))], 'inbox', 'select'),
   labels: Object.fromEntries(selectable),
 };
 
@@ -106,31 +106,31 @@ const activeControl: Control = {
  */
 const tabsScenarios: readonly Scenario[] = [
   {
-    id: 'trip-planner', name: 'Trip planner', source: 'https://m3.material.io/components/tabs/guidelines',
-    description: 'Choosing a travel view: Flights, Trips or Explore.',
+    id: 'trip-planner', name: '旅行规划员', source: 'https://m3.material.io/components/tabs/guidelines',
+    description: '选择旅行视图:飞行,出行或探索.',
     options: { tabSet: 'trip-planner', variant: 'primary', icons: true, badges: false, active: 'flights' },
   },
   {
-    id: 'media-gallery', name: 'Media gallery', source: 'https://m3.material.io/components/tabs/guidelines',
-    description: 'Switching a saved-media library between Video, Photos and Audio.',
+    id: 'media-gallery', name: '媒体画廊', source: 'https://m3.material.io/components/tabs/guidelines',
+    description: '切换视频,相片和音频之间的被保存媒体库.',
     options: { tabSet: 'media-gallery', variant: 'primary', icons: true, badges: false, active: 'video' },
   },
   {
-    id: 'recipe-sections', name: 'Recipe sections', source: 'https://m3.material.io/components/tabs/guidelines',
-    description: 'Moving through a recipe: Overview, Ingredients, Instructions.',
+    id: 'recipe-sections', name: '食谱部分', source: 'https://m3.material.io/components/tabs/guidelines',
+    description: '通取一出"食谱":"概论","入物","训导".',
     options: { tabSet: 'recipe-sections', variant: 'secondary', icons: false, badges: false, active: 'overview' },
   },
 ];
 
 export const tabsComponent = {
-  group: 'Navigation', name: 'Tabs', factory: 'createTabs', variable: 'tabs',
-  description: 'Switch between related views. Try primary and secondary tabs, icons, and badges.',
-  summary: 'Related views, one active tab.', styles: ['progress', 'button', 'badge', 'tabs'],
+  group: '导航', name: '选项卡', factory: 'createTabs', variable: 'tabs',
+  description: '切换到相关取景区相关相关相关的相关相关取景地. 试取主和副分页,图标和徽章.',
+  summary: '相关视图,一个活动标签 。', styles: ['progress', 'button', 'badge', 'tabs'],
   scenarios: tabsScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['primary', 'secondary'], 'primary'), toggle('showDivider', 'Divider', true)]),
-    ...section('Content', [tabSetControl, activeControl, toggle('icons', 'Icons', true), toggle('badges', 'Badges'), { ...choose('count', 'Tab count', ['3', '6'], '3'), enabledWhen: 'tabsDefault', replaced: 'tabsDefault' }]),
-    ...section('Behavior', [toggle('scrollable', 'Scrollable'), toggle('autoActivate', 'Select on arrow keys')]),
+    ...section('外观', [choose('variant', '变体', ['primary', 'secondary'], 'primary'), toggle('showDivider', '分隔线', true)]),
+    ...section('内容', [tabSetControl, activeControl, toggle('icons', '图标', true), toggle('badges', '徽标'), { ...choose('count', '标签计数', ['3', '6'], '3'), enabledWhen: 'tabsDefault', replaced: 'tabsDefault' }]),
+    ...section('行为', [toggle('scrollable', '可滚动'), toggle('autoActivate', '在箭头键上选择')]),
   ],
   config: (state: ComponentState): TabsConfig => {
     const named = tabSet(state);

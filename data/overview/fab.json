@@ -57,8 +57,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "Its colour style: a container colour, or the colour itself.",
+      "title": "变体",
+      "text": "它的颜色风格:一种容器颜色,或者颜色本身.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -146,8 +146,8 @@
     },
     {
       "key": "size",
-      "title": "Size",
-      "text": "Default, medium and large are the Expressive sizes. Small is the baseline size.",
+      "title": "尺寸",
+      "text": "默认大小为中和大等为表示大小,小为基线大小.",
       "layout": "stage",
       "set": true,
       "values": [

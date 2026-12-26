@@ -5,44 +5,29 @@ status: published
 lead: What the server sends, layout shift and each framework.
 ---
 
-# Server rendering
+# 服务端渲染
 
-`material`'s components are built in the browser: a web component builds its factory inside its
-shadow root when it upgrades, and a factory needs `document`. So the server sends each component
-as its element, the host tag with its attributes and light DOM, and the browser upgrades it once
-its script defines it. This page covers the first paint and what each framework needs; it holds
-for the plain [web components](web-components.md) in a server template too.
+`material`其组件建于浏览器中:一个网络组件在升级后在其阴影根内建出工厂,一个工厂需要 `document`。所以服务器发送每个组件作为其元素,主机标签带有其属性和光度DOM,浏览器一旦其脚本定义就升级。此页面覆盖了第一个颜料和每个框架需要的内容;它持有平原 [网络组件](web-components.md) 服务器模板中也显示。
 
 ## What the server sends
 
-Next.js, Nuxt, SvelteKit and SolidStart render the framework components to their elements. A
-switch that is on, with its label, arrives as:
+下一步,js、Nuxt、SvelteKit和SolidStart将框架组件变成其元素。一个开着标签的开关的到来是:
 
 ```html
 <m-switch checked>Wi-Fi</m-switch>
 ```
 
-Strings, numbers and booleans become attributes, a bound value becomes its default attribute
-(`checked`, `value`), and children stay children. Objects, functions and listeners wait for
-the browser, where the component registers its element when it first mounts and the element
-upgrades in place. The framework hydrates its own markup; the shadow root is the element's
-alone, so the two never disagree.
+字符串、数字和布尔成为属性,约束值成为其默认属性(`checked`, `value`),而儿童则留有孩子。对象、功能和听众等待浏览器,在浏览器中,组件在首次挂起时会登记其元素,并且组件升级到位。框架水合了自己的标记;阴影根是元素的单独,所以两者从未有异议。
 
 ## Importing on the server
 
-Every `material` module imports safely without a DOM, the framework entries included. Importing
-`material/elements` registers nothing, and the framework components register their elements only
-when they mount, which never happens on a server. So no import needs a guard and `material`'s
-components need no client-only wrapper. Only calls need the browser: run a factory such as
-`createButton()`, or `defineAll()`, in client code or an effect.
+每一个 `material` 模块在不带 DOM 的情况下安全导入,包括框架条目。导入 `material/elements` 注册无,框架组件仅在挂载时才登记其元素,这在服务器上永远不会发生。所以不需要导入守护符和 `material`组件不需要只使用客户端的包装。 只需调用浏览器: 运行一个像 `createButton()`,或 ,或 `defineAll()`,在客户端代码或效果中。
 
 ## Avoiding layout shift
 
-Until it upgrades, an element has no shadow root, so none of its styles: a button shows as its
-bare label, then jumps to its real size when the script arrives.
+在升级之前,一个元素没有阴影根,所以其风格都没有:一个按钮显示为它的赤色标签,然后在脚本到达时跳到其真实大小.
 
-The pre-upgrade stylesheet fixes the size. Put it in the server-rendered `<head>`, after the
-base stylesheet, so it applies from the first paint:
+升级前样式表会修正大小。 将其放入服务器上 `<head>`,在底版表后,从第一个漆上应用:
 
 ```html
 <head>
@@ -51,24 +36,20 @@ base stylesheet, so it applies from the first paint:
 </head>
 ```
 
-The files are `material/styles/base` and `material/elements/preupgrade.css`: serve copies of them, or
-import them where your bundler handles CSS, as the framework guides do:
+档案是 `material/styles/base` 和 `material/elements/preupgrade.css`:按框架指南,在您的捆绑者处理 CSS 时, 提供副本或导入:
 
 ```typescript
 import 'material/styles/base';
 import 'material/elements/preupgrade.css';
 ```
 
-A page that uses one element can load that element's file instead,
-`material/elements/preupgrade/<name>.css`, named as the element is (`text-field`, `select`,
-`icon-button`). Each file holds that element's rules, in the same cascade layer:
+使用一个元素的页面可以装入该元素的文件, `material/elements/preupgrade/<name>.css`,作为元素(`text-field`, `select`, `icon-button`。每个文件都持有该元素的规则,在同一级联层:
 
 ```typescript fragment
 import 'material/elements/preupgrade/button.css';
 ```
 
-The rules are built for the `m-` prefix. With elements registered under another one, build the
-same rules on the server and inline them in a `<style>`:
+规则是为 `m-` 前缀。如果在另一个下注册的元素,在服务器上建立同样的规则,并将其内入到 `<style>`:
 
 ```typescript
 import { preupgradeStyles } from 'material/elements/preupgrade';
@@ -76,73 +57,62 @@ import { preupgradeStyles } from 'material/elements/preupgrade';
 const head = `<style>${preupgradeStyles('md')}</style>`;
 ```
 
-Applications that compile Sass can also build layered pre-upgrade rules (including the
-`[data-mtrl-ssr]` rollback) with `material/src/styles/preupgrade` configured through
-`material/src/styles/config` — for example to set a custom `$tag-prefix` or enable
-`$typescale-tokens: true` (see
-[Web Components](web-components.md#application-compiled-element-styles)).
+编译 Sass 的应用程序也可以构建分层的升级前规则(包括 `[data-mtrl-ssr]` 倒转) `material/src/styles/preupgrade` 配置通过 `material/src/styles/config` ——比如设置自定义 `$tag-prefix` 或启用 `$typescale-tokens: true` (见A/C.5/61/L.48,第16段) [Web 组件](web-components.md#application-compiled-element-styles)).
 
 ### What it does
 
-Every rule is scoped to `:not(:defined)`, so none of them can reach an upgraded element. Until
-then, they give each element the box it will have:
+每一条规则都属于 `:not(:defined)`,因此它们都无法达到升级的元素。在此之前,它们会给每个元素一个框:
 
-- **The host's box:** its display, height, width or minimum width, margins, and corners where
-  they shape it. A filled button has its container colour, and a text field its container and
+- **宿主盒:  ⁇ .** 显示、高度、宽度或最小宽度、边距和角,其中
+  装满的按钮有它的容器颜色, 文本字段有它的容器和
   indicator.
-- **Its text in its final style.** A button's label is set in the type style and colour it
-  will have; a text field shows its label at rest and its value on the input's line.
-- **Declaration children aren't painted.** `<m-tab>`, `<m-chip>`, `<m-list-item>` and the like
-  only mean something after upgrade, so they are hidden while their room stays reserved.
-- **Overlays render nothing.** A dialog, sheet, menu, tooltip or snackbar opens in the top layer
-  and takes no room on the page, so it stays hidden until it upgrades, even with `open`.
+- **其文字以终作取.** 按钮的标签设置在类型样式中并配上颜色
+  ; 文本字段显示其标签和输入行上的值。
+- **宣言中的儿童没有被画出来。** `<m-tab>`, `<m-chip>`, `<m-list-item>` 和类似
+  升级后只是意味着什么所以在房间保留时就藏起来
+- **重叠使什么也做不了。** 顶层打开对话框、工作表、菜单、工具提示或小吃栏
+  并且没有在页面上留有空间,所以它会一直隐藏到升级,即使与 `open`.
 
-The colours come from the theme, so the base stylesheet goes in the head too. The rules sit in
-their own cascade layer, `mtrl.preupgrade`, so your CSS wins over them. Load
-`material/elements/preupgrade.css` explicitly. The element CSS modules do not apply these rules,
-and an element's own CSS does not include them.
+颜色来自主题,所以基底样式表也从头部走出。规则坐落在自己的级联层中, `mtrl.preupgrade`,所以你的CSS胜过它们。装入 `material/elements/preupgrade.css` 。元素 CSS 模块不应用这些规则,元素本身的 CSS 也不包括这些规则。
 
-`material` measures this in CI: every element, in its common configurations, and a React server
-render must shift the layout by less than 0.01 (the Cumulative Layout Shift score) between the
-first paint and the upgrade.
+`material` 测量 CI 中的此值: 每一个元素, 在其共同配置中, 以及 React 服务器渲染, 必须在第一次涂料和升级之间将布局转换为小于 0.01 (累积布局 Shift 分数) 。
 
 ### Its limits
 
-- **One line of supporting text.** A text field, select or date picker with `supporting-text`
-  or `maxlength` reserves one line under the field. Supporting text that wraps onto a second
-  line once upgraded still pushes what follows down.
-- **An open overlay appears at upgrade.** A dialog rendered with `open` shows when its script
-  runs, not at first paint. It moves nothing when it does.
-- **Size, not behaviour.** Before upgrade an element looks right but does nothing: it ignores
+- **支持文本一行.** 文本字段、 选择或取日期器 `supporting-text`
+  或 `maxlength` 字段下保留一行。支持将文字围入第二行
+  线条一旦升级,仍然会推动后续的走向。
+- **升级时会出现一个开放式的上覆.** 与 $1 的对话框 `open` 显示其脚本时
+  跑步,一开始不是画画,它动不了
+- **大小,不是行为。** 在升级元素前, 外观正确,但无所作为:它忽略了
   clicks.
-- **Some of what a person does first is lost.** On a page drawn with declarative shadow DOM, a
-  text field keeps the text typed before its script, and a checkbox, a switch and radio buttons
-  keep what was chosen. Focus is lost, so the next keys go nowhere, and a password is cleared.
-  Checked on 3.17.0-next.6, in Chromium, Firefox and WebKit. A focused destination of a
-  navigation bar or rail keeps its focus.
-- **A form sent before the script has no values** for `material`'s text fields and checkboxes, not
-  even their defaults.
+- **一个人先做的一些事情是失去的.** 在一张用宣示式阴影DOM绘制的页面上,
+  文本字段保留文本在脚本之前的键入,以及一个复选框、一个开关和收音机按钮
+  保留所选内容。焦点丢失,所以下一个密钥无处可去,密码被清除。
+  检查了3.17.0-next.6, Chromium, Firefox 和 WebKit。
+  导航栏或铁路保持其重点。
+- **脚本没有值之前发送的窗体** 备忘 `material`'s text fields and checkboxes, not
+  甚至是他们的默认。
 
 ## Per framework
 
-Each framework guide has a section on server rendering; in short:
+每个框架指南都有关于服务器渲染的部分;简而言之:
 
-- **[Next.js](react.md#nextjs-and-server-rendering).** `material/react` starts with
-  `"use client"`, so Server Components can render its components; handlers and refs need a
-  client component of your own. Import both stylesheets in the root layout.
-- **[Nuxt](vue.md#nuxt-and-server-rendering).** The components register in `onMounted`, so
-  no `<ClientOnly>` is needed. Load the pre-upgrade stylesheet in `app.vue` or in
+- **[Next.js](react.md#nextjs-and-server-rendering).** `material/react` 开始于
+  `"use client"`,因此服务器组件可以使其组件;处理器和校对器需要一个
+  客户端组件。导入根版式中的两个样式表。
+- **[纳克特](vue.md#nuxt-and-server-rendering).** 组件注册到 `onMounted`,所以,我说
+  没有 `<ClientOnly>` 。装入升级前样式表 `app.vue` 或 在内
   `nuxt.config`'s `css`.
-- **[SvelteKit](svelte.md#sveltekit-and-server-rendering).** Nothing to turn off for the
-  server: import the pre-upgrade stylesheet once in the root `+layout.svelte`.
-- **[SolidStart](solid.md#solidstart-and-server-rendering).** SolidStart adds Solid's
-  hydration script; a hand-made server render puts `generateHydrationScript()` in the head. No
-  `clientOnly` is needed. Import the stylesheet in `src/app.tsx`.
+- **[SvelteKit](svelte.md#sveltekit-and-server-rendering).** 没有什么可以关闭
+  服务器: 一次在根中导入升级前样式表 `+layout.svelte`.
+- **[SolidStart](solid.md#solidstart-and-server-rendering).** 固态启动添加固态
+  水分脚本; 手工服务器渲染点 `generateHydrationScript()` 头部没有
+  `clientOnly` 样式表导入到 `src/app.tsx`.
 
-In all four, a ref to the element is only set in the browser, so reach the element in a mount
-hook or an event handler.
+在全部四个中,对元素的回放只在浏览器中设置,所以在挂载钩或事件处理器中到达元素.
 
-A server template without a framework registers the elements in its client script:
+没有框架的服务器模板将客户端脚本中的元素注册:
 
 ```typescript
 import 'material/elements/css';
@@ -153,11 +123,9 @@ defineAll();
 
 ## The shadow root from the server
 
-`material/ssr` renders an element with its shadow root, server only. The browser attaches
-that root while parsing, before any script runs, so the first paint is the component.
-Pages that don't use it keep the pre-upgrade stylesheet as the fallback.
+`material/ssr` 仅将一个元素与其阴影根, 服务器相匹配。 浏览器在解析时附加了该根,在任何脚本运行之前,第一个涂料就是组件。不使用它保存预升级样式表作为倒置的页面 。
 
-This call is server-only, so the docs check does not run it in the browser:
+此呼叫只使用服务器,因此文件检查不会在浏览器中运行 :
 
 ```typescript fragment
 import { renderElement } from 'material/ssr';
@@ -165,21 +133,18 @@ import { renderElement } from 'material/ssr';
 renderElement('m-button', { variant: 'filled' }, 'Save');
 ```
 
-The four bridges make a framework's components emit the same roots. Import the one for your
-framework in the server bootstrap:
+四个桥架使框架的组件发出相同的根。在服务器的靴子夹中导入用于框架的:
 
-| Framework | Bridge |
+| 框架 | 桥 |
 |---|---|
 | React | `material/ssr/react` |
 | Vue | `material/ssr/vue` |
 | Svelte | `material/ssr/svelte` |
 | Solid | `material/ssr/solid` |
 
-Importing a bridge acts on the whole server process, not on the file that imports it: once
-loaded, every route it renders has shadow roots, and a route rendered before has none. Import it
-where every request passes.
+导入桥在服务器的整个过程中,而不是在导入它的文件上进行:一旦装入,它所制造的每一个路径都有阴影根,而之前提供的路径没有。每次请求通过的地方,导入它。
 
-In Next.js's App Router that is the root layout, in development and in production:
+在Next.js的App路由器中,即根布局,在开发与生产中:
 
 ```tsx react
 import type { ReactNode } from 'react';
@@ -196,117 +161,79 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 }
 ```
 
-Not in one page, which changes the others only once it has been requested; and not in
-`instrumentation.js`, which has no effect on pages built by `next build`. Checked on Next.js 16
-with 3.17.0-next.6.
+在一个页面中不,该页面仅在请求后更改其他页面; `instrumentation.js`,对所构建的页面没有影响 `next build`. Checked on Next.js 16 with 3.17.0-next.6.
 
-Before upgrade, each toolbar item is its own tab stop; after upgrade, the toolbar is one.
+升级前,每个工具栏项目都是自己的制表站;升级后,工具栏是一.
 
 ### Styles: inline or linked
 
-**Inline is the default.** Each root carries its whole CSS as a `<style>`, so it is styled at
-first paint in every engine with no extra request. That has two costs.
+**内置是默认值 。** 每个根都带有整个CSS作为 `<style>`,所以它最初在每台引擎中都是在没有额外要求的情况下被命名的。这有两个成本。
 
-How well it compresses depends on the compressor. gzip cannot see a repeat further back than
-its 32 KB window, and a select's root is about 44 KB of style text, so gzip never finds the
-previous select. Measured pages:
+压缩的好坏取决于压缩器. gzip 无法看到比它的32 KB 窗口更后退的重复,一个选择的根大约是44 KB 样式文本,因此 gzip 永远找不到之前的选中文本. 被测量的页面:
 
-| Page | gzip | brotli |
+| 页次 | 齐普 | 布鲁特利 |
 |---|---|---|
 | 30 selects | 141.0 KB | 5.0 KB |
 | 30 buttons (16 KB a root) | 6.4 KB | |
 | 30 dialogs | 10.3 KB | |
-| Selects, text fields, dialogs and buttons in turn | 83.9 KB | 8.1 KB |
+| 选择、文本字段、对话框和按钮依次 | 83.9 KB | 8.1 KB |
 
-Smaller roots compress well when the same element repeats. Large roots of different types
-that alternate compress badly, because the previous copy of each is out of the window. So
-serve brotli, or use link mode for pages with many selects, or that mix large roots (text
-fields, dialogs) in turn.
+当同一元素重复时, 更小的根会压缩好。 不同类型中大根会非常地交替压缩,因为每个类型的上一份都出自窗口。因此服务 Brotli,或者使用链接模式来连接许多选择的页面,或者将大根( 文本字段, 对话框) 相接而来 。
 
-Uncompressed, the HTML is large: 0.5 to 0.9 MB for 30 to 44 roots (489 KB for 30 buttons,
-671 KB for a list page of 44 roots, 878 KB for the 30 large roots). That matters for anything
-that stores or streams the HTML uncompressed.
+未压缩, HTML 较大: 0. 5到 0. 9 MB 表示30到 44 根 (489 KB 表示30个按钮, 671 KB 表示44个根的列表页,878 KB 表示出30个大根),这对存储或流出 HTML未压缩的任何东西都很重要.
 
-**Link mode** writes `<link>` tags in place of the style text. Serve `dist/elements/css` at
-the base you name:
+**链接模式** 写 `<link>` 标记代替样式文本。服务 `dist/elements/css` 名称位于您命名的基部 :
 
 ```typescript fragment
 renderElement(tag, attributes, children, { styles: 'link', cssBase: '/css' });
 ```
 
-The same pages are 15 to 40 KB of HTML, and the stylesheets are fetched once and cached. Its
-caveat: WebKit paints the roots unstyled until the stylesheets arrive (about 470 ms with each
-stylesheet 300 ms away; a preload in the head does not help), where Chromium and Firefox wait
-for them before painting. When an application compiles its own element shadow CSS (for example with
-`$typescale-tokens: true` via `material/src/styles/element-styles`), point `cssBase` at the
-app-compiled shadow CSS directory while serving component dependencies and unchanged host sheets
-from `dist/elements/css`, and register the same app-built sheets on the client; default inline SSR
-retains the default prebuilt CSS profile.
+相同的页面是 HTML 的 15- 40 KB, 样式表会一次取出并缓存。它的提醒: WebKit 绘制了未样式的根,直到样式表到达( 大约 470ms,每个样式表 300ms 相去; 头部预加载不起作用) 。 Chromium 和 Firefox在绘制它们之前等待它们 。当应用程序编译自己的元素 shadow CSS(例如) 时, `$typescale-tokens: true` 途经 `material/src/styles/element-styles`),点 `cssBase` ,在应用编译的阴影 CSS目录中,同时服务组件依赖和来自未更改的主机工作表 `dist/elements/css`,并在客户端上注册相同的应用程序所构建的页;默认的内置SSR保留默认的预建CSS配置.
 
-Measured on Playwright's engines (Chromium 153, Firefox 155, WebKit 26.6); sizes are of the
-HTML `renderElement` returns, gzip at level 9, brotli at its default.
+在Playwright的引擎上测量(Chrimium 153,Firefox 155,WebKit 26.6);大小为HTML. `renderElement` 返回,在9级时为gzip,默认时为brotli。
 
 ### With the pre-upgrade stylesheet
 
-A framework page that server-renders without a bridge (Next.js, Nuxt, SvelteKit, SolidStart)
-does not reserve an element's box between the HTML and hydration: load the pre-upgrade
-stylesheet, as above. The link reserves the box from the first paint, before any script.
+服务器在不设桥接(Next.js, Nuxt, SvelteKit, SolidStart)的情况下发送的框架页面不保留 HTML 和水合功能之间的元素框: 装入前级样式表,如上。 链接从第一个涂料中保留了框, 任何脚本之前 。
 
-A page can use both. `renderElement`, and each bridge when it emits a shadow root, writes
-`data-mtrl-ssr` on that host. The stylesheet's last rule matches that attribute on a host not
-defined yet and sets `all: revert-layer`, at a higher specificity than any pre-upgrade
-selector. So the stylesheet does not style a host the server already rendered, its
-`::before` and `::after`, or its direct children that are not themselves waiting to upgrade.
+页面可以同时使用. `renderElement`,每道桥在发出阴影根时写道 `data-mtrl-ssr` 。样式表的最后一条规则匹配尚未定义的主机属性,并设定 `all: revert-layer`,在比任何预升级选择器更高的特定性。所以样式表不会给服务器已经提供的主机、其 `::before` 和 `::after`或直接的孩子,他们自己 等待升级。
 
-- The attribute stays after upgrade, where it does nothing: `:not(:defined)` no longer matches.
-- Carousel and the FAB menu opt out of the shadow root and do not carry the attribute: the
-  stylesheet still reserves their box.
-- A page without a bridge does not write the attribute.
-- A Vue menu or split button that opts out of server rendering and has an async child shows
-  its raw items until upgrade, when the page also loads the pre-upgrade stylesheet.
+- 属性在升级后会停留, 因为它没有做任何工作 : `:not(:defined)` 已经不再匹配。
+- 木马和FAB菜单选择退出阴影根,而不携带属性:
+  样式表仍然保留着它们的框。
+- 没有桥的页面不写属性.
+- Vue 菜单或拆分按钮, 选择退出服务器渲染, 并具有一个 async 子显示
+  其原始项目直到升级,当页面也加载了升级前样式表。
 
 ### Runtimes
 
-Node and Bun are supported in `material` 3.0.0. Since 3.14.0 the five SSR subpath entries also
-resolve to their server builds under the `workerd` and `worker` export conditions, ahead of
-`browser`, so a server rendered in a worker runtime (Cloudflare Workers resolves that way) loads
-the real renderer instead of the browser stub — including the four framework bridges and their
-render rollback behavior. Ordinary Node and browser resolution are unchanged.
+节点和 Bun 支持在 `material` 3.0.0.自3.14.0起,五个苏维埃社会主义共和国子路径条目也解决了服务器在以下结构下建造的问题: `workerd` 和 `worker` 出口条件,在出口条件之前 `browser`,因此,在工人运行时间(Cloudflare Workers解决了这个问题)中提供的服务器可以装入真正的渲染器而不是浏览器的分贝,包括四个框架桥及其渲染回滚行为。普通的节点和浏览器分辨率没有变化。
 
 ### React: hydration, Suspense
 
-The React bridge suppresses React's hydration warning on a rendered host, because the server
-adds `data-mtrl-ssr`. So React does not report a host attribute that differs between server
-and client, and a direct text child that differs is kept as the server sent it.
+React Bridge 压制 React 向主机发送的水合警告,因为服务器添加了 `data-mtrl-ssr`。因此 React不报告服务器和客户端之间不同的主机属性,而随着服务器发送,会保留一个不同的直接文本子.
 
-Put a `Suspense` boundary outside the component when its server-rendered shadow root needs
-the resolved child. A boundary inside the component contributes its fallback to that root:
+来,来,来,拿 `Suspense` 当其服务器给定的阴影根需要解析子时, 其组件外的边界。 组件内部的边界会使其返回该根 :
 
-- a button with an empty fallback has no label slot, while a text fallback gives it a slot
-  and shows the fallback text;
-- in tabs, a boundary around a tab leaves the server-rendered root without that tab, with
-  either fallback;
-- a boundary inside a tab label keeps the tab, with an empty or fallback-text label.
+- 空倒置的按钮没有标签位,而文本倒置则给它一个位置
+  并显示倒置文本;
+- 在标签中,标签周围的边界会让服务器上发根没有标签,其中
+  要么倒计时;
+- 标签标签内的边界保留标签,并带有空的或倒回的文本标签。
 
 ### React and Svelte: context
 
-With `material/ssr/react` and `material/ssr/svelte`, the server-rendered shadow root is built
-in a separate render, without the context of providers above the component. The page's own
-render, the light DOM, sees the provided value.
+与 `material/ssr/react` 和 `material/ssr/svelte`,服务器上生成的阴影根是用单独的渲染符构建的,不包含组件上方的提供者。页面上的渲染,光线DOM,可以看到所提供的值。
 
-Until the component upgrades:
+直至组件升级:
 
-- a child reading context with a default shows that default in the painted shadow root;
-- a child requiring its context leaves that component without a declarative shadow root, while
-  the page still renders. React and Svelte each log a development-only warning naming the
+- 默认的儿童读取上下文显示所绘阴影根中的默认;
+- 需要上下文的儿童离开该部分而无宣示性阴影根,而
+  。反应和Svelte 每一个日志都有一个只命名为
   element.
 
-Keep context-dependent text outside the components: pass the resolved string as a prop or
-attribute, or accept client-rendered text until the upgrade. A fix is planned for a later 3.x
-release. The Vue and Solid bridges see the provided value in both the shadow root and light
-DOM.
+将文本保存在组件外: 将解析后的字符串作为道具或属性传递, 或接受客户端的文本直到升级。 计划为以后的3. x 发布设定一个固定。 Vue 和 Solid 桥在阴影根和光 DOM 中都可以看到所提供的值 。
 
 ### Markup
 
-Icon and `content` strings are markup, written as HTML on the server as in the browser. The
-policy set with `configureHTML` applies to `material/ssr` and the four bridges too.
+图标和 `content` 字符串是标记,在服务器上写作HTML,在浏览器上写作。 `configureHTML` 适用于 `material/ssr` 和四座桥也一样。

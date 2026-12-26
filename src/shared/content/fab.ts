@@ -26,43 +26,43 @@ import { type ComponentState, type Scenario, bool, choose, disabled, fabPosition
  */
 const fabScenarios: readonly Scenario[] = [
   {
-    id: 'small-baseline', name: 'Small (baseline)', source: 'https://m3.material.io/components/floating-action-button/specs',
-    description: 'A 40 dp baseline small FAB. Material 3 recommends a larger size in Expressive.',
-    options: { icon: 'add', ariaLabel: 'Add', size: 'small', variant: 'primary-container', position: 'bottom-right' },
+    id: 'small-baseline', name: '小( 基线)', source: 'https://m3.material.io/components/floating-action-button/specs',
+    description: '一种40分贝基线小FAB. 材料3建议在Expressive中尺寸更大.',
+    options: { icon: 'add', ariaLabel: '添加', size: 'small', variant: 'primary-container', position: 'bottom-right' },
   },
   {
-    id: 'compose', name: 'Compose', source: 'https://m3.material.io/components/floating-action-button/guidelines',
-    description: 'A medium pencil for starting a message, the size for most windows, at the lower right of an inbox.',
-    options: { icon: 'edit', ariaLabel: 'Compose', size: 'medium', variant: 'primary-container', position: 'bottom-right' },
+    id: 'compose', name: '编曲', source: 'https://m3.material.io/components/floating-action-button/guidelines',
+    description: '启动信件的中铅笔, 大部分窗口的大小, 位于收件箱的下方右侧 。',
+    options: { icon: 'edit', ariaLabel: '编曲', size: 'medium', variant: 'primary-container', position: 'bottom-right' },
   },
   {
-    id: 'create', name: 'Create', source: 'https://m3.material.io/components/floating-action-button/guidelines',
-    description: 'A large add button at the upper left of a wide screen, the size for large windows, where the primary action is one of the first things people see.',
-    options: { icon: 'add', ariaLabel: 'Create', size: 'large', variant: 'primary-container', position: 'top-left' },
+    id: 'create', name: '创建', source: 'https://m3.material.io/components/floating-action-button/guidelines',
+    description: '宽屏幕左上方的大加按钮,为大窗口大小,其中主动作是人们所看到的最先的一面.',
+    options: { icon: 'add', ariaLabel: '创建', size: 'large', variant: 'primary-container', position: 'top-left' },
   },
   {
-    id: 'add', name: 'Add', source: 'https://m3.material.io/components/floating-action-button/guidelines',
-    description: 'An add button in the primary tone at the lower right, so the container stays distinct from the surface behind it.',
-    options: { icon: 'add', ariaLabel: 'Add', size: 'default', variant: 'primary', position: 'bottom-right' },
+    id: 'add', name: '添加', source: 'https://m3.material.io/components/floating-action-button/guidelines',
+    description: '在右下方的主音中加一个按钮,所以容器会与其后方的表面相区别.',
+    options: { icon: 'add', ariaLabel: '添加', size: 'default', variant: 'primary', position: 'bottom-right' },
   },
 ];
 export const fabComponent = {
   // https://m3.material.io/components names this "Floating action buttons (FABs)" (read 2026-11-30). FABs is the short form.
-  group: 'Actions', name: 'FABs', factory: 'createFab', variable: 'fab',
-  description: 'Give your primary action a place to stand out. Explore color, size, and floating positions.',
-  summary: 'A floating action with a clear purpose.',
+  group: '操作', name: '浮动操作按钮', factory: 'createFab', variable: 'fab',
+  description: '给您的首要动作一个突出的位置。 探索颜色、 大小和浮动位置 。',
+  summary: '浮出水面的动作,目的明确.',
   styles: ['fab'],
   // The named scenarios float the live button over a card.
   previewStyles: ['card', 'list'],
   scenarios: fabScenarios,
   controls: [
-    ...section('Appearance', [toneControl, {
-      ...choose('size', 'Size', ['default', 'medium', 'large', 'small'], 'default', 'select'),
+    ...section('外观', [toneControl, {
+      ...choose('size', '尺寸', ['default', 'medium', 'large', 'small'], 'default', 'select'),
       labels: { small: 'Small (baseline)' },
     },
-      position, toggle('lowered', 'Lowered elevation')]),
-    ...section('Content', [icon(['add', 'edit', 'heart', 'download', 'send'], 'add'), text('ariaLabel', 'Accessible label', 'Create new item')]),
-    ...section('Behavior', [disabled]),
+      position, toggle('lowered', '低地高地')]),
+    ...section('内容', [icon(['add', 'edit', 'heart', 'download', 'send'], 'add'), text('ariaLabel', '可访问标签', 'Create new item')]),
+    ...section('行为', [disabled]),
   ],
   config: (state: ComponentState): FabConfig => ({ variant: string(state, 'variant'), size: string(state, 'size'), icon: iconMarkup(state),
     ariaLabel: string(state, 'ariaLabel').trim() || 'Create new item', disabled: bool(state, 'disabled'), ...fabPosition(state) }),

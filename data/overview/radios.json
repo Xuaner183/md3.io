@@ -72,8 +72,8 @@
   "groups": [
     {
       "key": "selection",
-      "title": "Selection",
-      "text": "One option of a set, at most: none chosen yet, or one.",
+      "title": "选择",
+      "text": "最多一个组合的选项:还没有选择,或者一个。",
       "layout": "stage",
       "set": true,
       "values": [
@@ -129,8 +129,8 @@
     },
     {
       "key": "direction",
-      "title": "Direction",
-      "text": "A column, or a row for two or three short options.",
+      "title": "方向",
+      "text": "列,或作一行取出两三个短选项.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -188,8 +188,8 @@
     },
     {
       "key": "disabled",
-      "title": "Disabled",
-      "text": "One option out of reach, or the whole group.",
+      "title": "已禁用",
+      "text": "无法选择,或者整个团体。",
       "layout": "stage",
       "set": true,
       "values": [

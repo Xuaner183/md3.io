@@ -58,21 +58,21 @@ export const ACCORDION_README_URL =
 export const accordionSectionRows: readonly AccordionRowConfig[] = [
   {
     id: 'schedule',
-    title: 'Schedule',
+    title: '时间表',
     supportingText: 'Tuesday, 10:00–12:00',
     expanded: true,
     content: 'Doors open at 09:45. Bring a laptop for the working session.',
   },
   {
     id: 'venue',
-    title: 'Venue',
+    title: '地点',
     badge: 'Room 4',
     content: 'The workshop meets in the second-floor studio.',
   },
   {
     id: 'materials',
-    title: 'Materials',
-    supportingText: 'Provided on arrival',
+    title: '材料',
+    supportingText: '抵达时提供',
     content: 'Printed guides, colour swatches and sample kits are ready at each table.',
   },
 ];
@@ -80,14 +80,14 @@ export const accordionSectionRows: readonly AccordionRowConfig[] = [
 export const accordionCompactRows: readonly AccordionRowConfig[] = [
   {
     id: 'schedule',
-    title: 'Schedule',
+    title: '时间表',
     supportingText: 'Tuesday, 10:00–12:00',
     expanded: true,
     content: 'Doors open at 09:45. Bring a laptop for the working session.',
   },
   {
     id: 'venue',
-    title: 'Venue',
+    title: '地点',
     badge: 'Room 4',
     content: 'The workshop meets in the second-floor studio.',
   },
@@ -96,22 +96,22 @@ export const accordionCompactRows: readonly AccordionRowConfig[] = [
 export const accordionCardRows: readonly AccordionRowConfig[] = [
   {
     id: 'schedule',
-    title: 'Schedule',
+    title: '时间表',
     supportingText: 'Tuesday, 10:00–12:00',
     content: 'Doors open at 09:45. Bring a laptop for the working session.',
   },
   {
     id: 'venue',
-    title: 'Venue',
+    title: '地点',
     badge: 'Room 4',
     content: 'The workshop meets in the second-floor studio.',
   },
 ];
 
 export const accordionTableColumns: readonly AccordionColumn[] = [
-  { key: 'category', title: 'Category', sortable: true },
-  { key: 'items', title: 'Items', align: 'end', sortable: true },
-  { key: 'budget', title: 'Budget', align: 'end', sortable: true },
+  { key: 'category', title: '类别', sortable: true },
+  { key: 'items', title: '项目', align: 'end', sortable: true },
+  { key: 'budget', title: '预算', align: 'end', sortable: true },
 ];
 
 export const accordionTableRows: readonly AccordionRowConfig[] = [
@@ -150,40 +150,40 @@ export const accordionPresets: Record<AccordionPreset, Pick<AccordionConfig, 'ro
 };
 
 export const accordionComponent: ComponentDefinition<AccordionConfig> = {
-  group: 'Add-ons',
-  name: 'Accordion',
+  group: '扩展组件',
+  name: '手风琴',
   factory: 'createAccordion',
   variable: 'accordion',
-  description: 'Group related sections in a table-shaped disclosure list with Drawer reveal motion.',
-  summary: 'Disclose grouped sections or table rows in place.',
+  description: '与 Draver 一起的表格形状的披露列表中的相关章节 显示运动 。',
+  summary: '将分组的章节或表格行显示在位 。',
   styles: ['drawer'],
   previewLayout: 'fill',
   controls: [
-    ...section('Content', [
-      choose('layout', 'Layout', layouts, 'sections'),
-      toggle('multiple', 'Allow multiple open', false),
-      toggle('sort', 'Sortable columns', false),
+    ...section('内容', [
+      choose('layout', '版式', layouts, 'sections'),
+      toggle('multiple', '允许多个打开', false),
+      toggle('sort', '可排序列', false),
     ]),
-    ...section('Appearance', [
-      choose('variant', 'Variant', variants, 'surface'),
-      choose('dividers', 'Dividers', dividers, 'full'),
-      choose('chevron', 'Chevron', chevrons, 'end'),
-      choose('density', 'Density', densities, '0'),
-      toggle('motion', 'Motion', true),
+    ...section('外观', [
+      choose('variant', '变体', variants, 'surface'),
+      choose('dividers', '分割符', dividers, 'full'),
+      choose('chevron', '雪佛龙', chevrons, 'end'),
+      choose('density', '密度', densities, '0'),
+      toggle('motion', '动议', true),
     ]),
   ],
   scenarios: [
     {
       id: 'workshop-details',
-      name: 'Workshop details',
-      description: 'Group related event sections in a one-column disclosure table.',
+      name: '讲习班详情',
+      description: '在一个一栏披露表中的分组相关活动部分。',
       options: { layout: 'sections', variant: 'surface', dividers: 'full' },
       source: ACCORDION_README_URL,
     },
     {
       id: 'quarterly-budget',
-      name: 'Quarterly budget',
-      description: 'Compare grouped figures in a sortable table with sub-rows and a total row.',
+      name: '季度预算',
+      description: '比较可排序表格中分组数字与子行和行总数。',
       options: { layout: 'table', variant: 'surface-container', sort: true, multiple: true },
       source: ACCORDION_README_URL,
     },

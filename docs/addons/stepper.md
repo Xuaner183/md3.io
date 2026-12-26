@@ -4,9 +4,9 @@ updated: 2026-11-21
 status: published
 ---
 
-# Stepper
+# 步骤条
 
-A stepper breaks a task into an ordered set of panels. It shows progress and keeps the current step identified.
+步器将任务分解为一组命令的面板。它显示进度并保持当前步骤的识别 。
 
 ## Create a workflow
 
@@ -26,10 +26,10 @@ const pickup = createStepper({
 document.body.append(pickup.element);
 ```
 
-Give each step a stable `value` and a clear `label`. Use `linear` when people must complete earlier steps before moving ahead. Call `next()` and `prev()` for panel actions, or `goTo(value)` for a named step. The `beforechange` event can prevent a move, and `change` reports the new step.
+给每一步一个马厩 `value` 和明确的, `label`使用时 `linear` 要求在行动之前完成早期步骤。 `next()` 和 `prev()` 用于小组行动,或 `goTo(value)` 用于一个命名步骤。 `beforechange` 事件可以防止移动,以及 `change` 报告新的步骤。
 
 ## Frameworks
 
-In HTML, declare `<m-step>` children inside `<m-stepper>`. Panel contents stay in the light DOM so inputs and buttons work normally. The adapters provide `Stepper` and `Step`, with `M` prefixes in Vue.
+在 HTML 中,声明 `<m-step>` 儿童在其中 `<m-stepper>`。面板内容留在光度DOM中,所以输入和按钮正常工作。适配器提供 `Stepper` 和 `Step`,与 `M` Vue 中的前缀。
 
-Give the stepper an accessible name that identifies its workflow. The horizontal headers act as tabs. The vertical headers expand their own panels, which suits narrower layouts.
+给步子一个可访问的名称, 以识别其工作流程。 水平头像制表符。 垂直头像会扩展自己的面板, 适合更窄的布局 。

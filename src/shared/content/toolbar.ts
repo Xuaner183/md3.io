@@ -45,62 +45,62 @@ export interface ToolbarActionSet extends ToolbarContent {
  */
 const toolbarActionSets: Record<string, ToolbarActionSet> = {
   'video-call': {
-    name: 'Video call',
-    ariaLabel: 'Call controls',
+    name: '视频通话',
+    ariaLabel: '调用控制',
     items: [
-      { icon: symbols.videocamOff, ariaLabel: 'Camera off' },
-      { icon: symbols.mic, ariaLabel: 'Microphone' },
-      { icon: symbols.frontHand, ariaLabel: 'Raise hand', toggle: true, selected: true },
+      { icon: symbols.videocamOff, ariaLabel: '关闭相机' },
+      { icon: symbols.mic, ariaLabel: '麦克风' },
+      { icon: symbols.frontHand, ariaLabel: '举起手来', toggle: true, selected: true },
     ],
     // The figure's end-call button reads red; the FAB has no error colour, so it pairs as tertiary-container.
-    fab: { icon: symbols.callEnd, ariaLabel: 'End call', variant: 'tertiary-container' },
+    fab: { icon: symbols.callEnd, ariaLabel: '结束呼叫', variant: 'tertiary-container' },
     fabPosition: 'end',
     overflow: [
-      { id: 'chat', text: 'Chat' },
-      { id: 'participants', text: 'Participants' },
-      { id: 'settings', text: 'Settings' },
+      { id: 'chat', text: '聊天' },
+      { id: 'participants', text: '与会者' },
+      { id: 'settings', text: '设置' },
     ],
   },
   'text-formatting': {
-    name: 'Text formatting',
-    ariaLabel: 'Formatting',
+    name: '文本格式化',
+    ariaLabel: '格式化',
     items: [
-      { icon: symbols.bold, ariaLabel: 'Bold', toggle: true, selected: true },
-      { icon: symbols.italic, ariaLabel: 'Italic', toggle: true },
-      { icon: symbols.underline, ariaLabel: 'Underline', toggle: true },
-      { icon: symbols.formatColorText, ariaLabel: 'Text colour' },
-      { icon: symbols.formatColorFill, ariaLabel: 'Fill colour' },
+      { icon: symbols.bold, ariaLabel: '粗体', toggle: true, selected: true },
+      { icon: symbols.italic, ariaLabel: '斜体', toggle: true },
+      { icon: symbols.underline, ariaLabel: '下划线', toggle: true },
+      { icon: symbols.formatColorText, ariaLabel: '文本颜色' },
+      { icon: symbols.formatColorFill, ariaLabel: '填充颜色' },
     ],
   },
   browser: {
-    name: 'Browser',
-    ariaLabel: 'Page navigation',
+    name: '浏览器',
+    ariaLabel: '页面导航',
     items: [
-      { icon: symbols.arrowBack, ariaLabel: 'Back' },
-      { icon: symbols.arrowForward, ariaLabel: 'Forward' },
+      { icon: symbols.arrowBack, ariaLabel: '后退 转' },
+      { icon: symbols.arrowForward, ariaLabel: '前进' },
       // The guidelines' one emphasized action: filled and wide, mid-bar by item order.
-      { icon: symbols.add, ariaLabel: 'New tab', variant: 'filled', width: 'wide' },
-      { icon: symbols.tab, ariaLabel: 'Tabs' },
+      { icon: symbols.add, ariaLabel: '新建标签', variant: 'filled', width: 'wide' },
+      { icon: symbols.tab, ariaLabel: '选项卡' },
     ],
     overflow: [
-      { id: 'bookmarks', text: 'Bookmarks' },
-      { id: 'downloads', text: 'Downloads' },
-      { id: 'history', text: 'History' },
+      { id: 'bookmarks', text: '书签' },
+      { id: 'downloads', text: '下载' },
+      { id: 'history', text: '历史' },
     ],
   },
   'document-editing': {
-    name: 'Document editing',
-    ariaLabel: 'Editing tools',
+    name: '文件编辑',
+    ariaLabel: '编辑工具',
     items: [
-      { icon: symbols.undo, ariaLabel: 'Undo' },
-      { icon: symbols.redo, ariaLabel: 'Redo' },
-      { icon: symbols.add, ariaLabel: 'Add' },
-      { icon: symbols.formatColorText, ariaLabel: 'Text colour' },
+      { icon: symbols.undo, ariaLabel: '撤销' },
+      { icon: symbols.redo, ariaLabel: '重做( R)' },
+      { icon: symbols.add, ariaLabel: '添加' },
+      { icon: symbols.formatColorText, ariaLabel: '文本颜色' },
     ],
     overflow: [
-      { id: 'link', text: 'Insert link' },
-      { id: 'image', text: 'Insert image' },
-      { id: 'find', text: 'Find and replace' },
+      { id: 'link', text: '插入链接' },
+      { id: 'image', text: '插入图像' },
+      { id: 'find', text: '查找和替换' },
     ],
     // The rail's tools sit under the more button; its menu opens beside the rail
     // instead (the menu's position, inline end of a vertical bar) — read in the
@@ -108,19 +108,19 @@ const toolbarActionSets: Record<string, ToolbarActionSet> = {
     overflowPosition: 'right-start',
   },
   'step-navigation': {
-    name: 'Step navigation',
-    ariaLabel: 'Step navigation',
-    items: [{ text: 'Back', variant: 'text' }, { text: 'Next', variant: 'filled' }],
+    name: '步态导航',
+    ariaLabel: '步态导航',
+    items: [{ text: '后退 转', variant: 'text' }, { text: 'Next', variant: 'filled' }],
   },
   'email-actions': {
-    name: 'Email actions',
-    ariaLabel: 'Email actions',
+    name: '电子邮件动作',
+    ariaLabel: '电子邮件动作',
     items: [
-      { icon: symbols.archive, ariaLabel: 'Archive' },
-      { icon: symbols.delete, ariaLabel: 'Delete' },
-      { icon: symbols.markEmailUnread, ariaLabel: 'Mark as unread' },
-      { icon: symbols.snooze, ariaLabel: 'Snooze' },
-      { icon: symbols.star, ariaLabel: 'Star' },
+      { icon: symbols.archive, ariaLabel: '存档' },
+      { icon: symbols.delete, ariaLabel: '删除' },
+      { icon: symbols.markEmailUnread, ariaLabel: '标记为未读' },
+      { icon: symbols.snooze, ariaLabel: '斯努兹语Name' },
+      { icon: symbols.star, ariaLabel: '星号' },
     ],
   },
 };
@@ -133,7 +133,7 @@ export function toolbarContent(state: ComponentState): ToolbarContent {
     : {};
 }
 const toolbarActions: Control = {
-  ...choose('actions', 'Actions', ['default', ...Object.keys(toolbarActionSets)], 'default', 'select'),
+  ...choose('actions', '操作', ['default', ...Object.keys(toolbarActionSets)], 'default', 'select'),
   labels: { default: 'Default', ...Object.fromEntries(Object.entries(toolbarActionSets).map(([id, set]) => [id, set.name])) },
 };
 /**
@@ -145,48 +145,48 @@ const toolbarActions: Control = {
  */
 const toolbarScenarios: readonly Scenario[] = [
   {
-    id: 'video-call', name: 'Video call', source: 'https://m3.material.io/components/toolbars/guidelines',
+    id: 'video-call', name: '视频通话', source: 'https://m3.material.io/components/toolbars/guidelines',
     description: 'A video call\'s controls — camera, microphone, raise hand — floating beside an end-call FAB.',
     options: { actions: 'video-call', variant: 'floating', color: 'standard', orientation: 'horizontal', elevated: true },
   },
   {
-    id: 'text-formatting', name: 'Text formatting', source: 'https://m3.material.io/components/toolbars/guidelines',
-    description: 'Formatting a text selection: bold on, with italic, underline and colour picks, in the vibrant colour that signals an edit mode.',
+    id: 'text-formatting', name: '文本格式化', source: 'https://m3.material.io/components/toolbars/guidelines',
+    description: '格式化文本选择:用斜体、下划线和颜色选择来显示显示编辑模式的活性颜色。',
     options: { actions: 'text-formatting', variant: 'floating', color: 'vibrant', orientation: 'horizontal', elevated: true },
   },
   {
-    id: 'browser', name: 'Browser', source: 'https://m3.material.io/components/toolbars/guidelines',
-    description: 'Page navigation in a browser: back, forward and tabs, with a filled, wide new-tab action standing out mid-bar.',
+    id: 'browser', name: '浏览器', source: 'https://m3.material.io/components/toolbars/guidelines',
+    description: '浏览器中的页面导航:后,前和后分页,并有填充,宽的新tab动作站出中栏.',
     options: { actions: 'browser', variant: 'floating', color: 'standard', orientation: 'horizontal', elevated: true },
   },
   {
-    id: 'document-editing', name: 'Document editing', source: 'https://m3.material.io/components/toolbars/guidelines',
-    description: 'Editing a document on a large screen: undo, redo and insert tools in a vertical rail beside the text.',
+    id: 'document-editing', name: '文件编辑', source: 'https://m3.material.io/components/toolbars/guidelines',
+    description: '在大屏幕上编辑文档:撤销、重做和在文本旁边的垂直栏杆上插入工具。',
     options: { actions: 'document-editing', variant: 'floating', color: 'standard', orientation: 'vertical', elevated: true },
   },
   {
-    id: 'step-navigation', name: 'Step navigation', source: 'https://m3.material.io/components/toolbars/guidelines',
-    description: 'A step-by-step flow: Back at the start and Next at the end of a full-width bar.',
+    id: 'step-navigation', name: '步态导航', source: 'https://m3.material.io/components/toolbars/guidelines',
+    description: '分步走的出行:回回起行行行行行起行行行起起行行行入行行行行入入行行行入出行行行行出行行行入通行行行行相行行行行.',
     options: { actions: 'step-navigation', variant: 'docked', color: 'standard', arrangement: 'spread' },
   },
   {
-    id: 'email-actions', name: 'Email actions', source: 'https://m3.material.io/components/toolbars/guidelines',
-    description: 'Acting on an open email — archive, delete, mark unread, snooze, star — in the vibrant bar that marks the temporary mode.',
+    id: 'email-actions', name: '电子邮件动作', source: 'https://m3.material.io/components/toolbars/guidelines',
+    description: '在一个公开的电子邮件上行事——在标志临时模式的活泼的酒吧里,存档,删除,标记未读,snooze,star.',
     options: { actions: 'email-actions', variant: 'docked', color: 'vibrant', arrangement: 'spread' },
   },
 ];
 
 export const toolbarComponent = {
-  group: 'Navigation', name: 'Toolbars', factory: 'createToolbar', variable: 'toolbar',
+  group: '导航', name: '工具栏', factory: 'createToolbar', variable: 'toolbar',
   description: 'Keep the page\'s actions, or a selection\'s tools, in reach. Try the docked and floating toolbars, the vibrant colour and a vertical layout.',
-  summary: 'Docked or floating actions, standard or vibrant.', styles: ['toolbar', 'icon-button', 'button', 'fab', 'menu', 'progress'],
+  summary: '被锁定或被浮动,标准或活泼。', styles: ['toolbar', 'icon-button', 'button', 'fab', 'menu', 'progress'],
   previewStyles: ['card', 'list', 'divider'],
   scenarios: toolbarScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['docked', 'floating'], 'floating'), choose('color', 'Color', ['standard', 'vibrant'], 'standard'), toggle('elevated', 'Elevated', true)]),
-    ...section('Layout', [choose('orientation', 'Orientation', ['horizontal', 'vertical'], 'horizontal'), choose('arrangement', 'Docked items', ['spread', 'center'], 'spread')]),
+    ...section('外观', [choose('variant', '变体', ['docked', 'floating'], 'floating'), choose('color', '颜色', ['standard', 'vibrant'], 'standard'), toggle('elevated', '升华', true)]),
+    ...section('版式', [choose('orientation', '方向', ['horizontal', 'vertical'], 'horizontal'), choose('arrangement', '被锁定的项目', ['spread', 'center'], 'spread')]),
     // The item count and the toggles configure the default sets; a named set fixes the whole list.
-    ...section('Content', [toolbarActions, { ...choose('items', 'Item count', ['2', '3', '4', '5'], '4'), enabledWhen: 'actionsDefault', replaced: 'actionsDefault' }, { ...toggle('toggles', 'Formatting toggles', true), enabledWhen: 'actionsDefault', replaced: 'actionsDefault' }]),
+    ...section('内容', [toolbarActions, { ...choose('items', '项目计数', ['2', '3', '4', '5'], '4'), enabledWhen: 'actionsDefault', replaced: 'actionsDefault' }, { ...toggle('toggles', '格式切换', true), enabledWhen: 'actionsDefault', replaced: 'actionsDefault' }]),
   ],
   config: (state: ComponentState): ToolbarConfig => {
     const set = toolbarSet(state);
@@ -196,7 +196,7 @@ export const toolbarComponent = {
       orientation: pick(state, 'orientation', ['horizontal', 'vertical'], 'horizontal'),
       arrangement: pick(state, 'arrangement', ['spread', 'center'], 'spread'),
       ...(state.elevated ? {} : { elevated: false }),
-      ariaLabel: set ? set.ariaLabel : state.toggles ? 'Formatting' : 'Actions',
+      ariaLabel: set ? set.ariaLabel : state.toggles ? 'Formatting' : '操作',
       items: set ? set.items : toolbarItems(state),
     };
   },

@@ -15,8 +15,8 @@ import { createIconNamer, isMarkup } from './icon-code';
 export type Framework = 'html' | 'react' | 'vue' | 'svelte' | 'solid' | 'vanilla';
 
 export const FRAMEWORKS: { id: Framework; label: string; language: 'xml' | 'typescript' | 'javascript' }[] = [
-  { id: 'vanilla', label: 'Vanilla', language: 'javascript' },
-  { id: 'html', label: 'Web Components', language: 'xml' },
+  { id: 'vanilla', label: '香草( 香草)', language: 'javascript' },
+  { id: 'html', label: 'Web 组件', language: 'xml' },
   { id: 'react', label: 'React', language: 'typescript' },
   { id: 'vue', label: 'Vue', language: 'xml' },
   { id: 'svelte', label: 'Svelte', language: 'xml' },

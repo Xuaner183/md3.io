@@ -490,10 +490,10 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
   const sets = tokenSets(tokens);
   const options = sets.map(set => m('select-option', { value: set }, escape(`${componentName} - ${setLabel(set)}`))).join('');
   const firstCount = tokens.filter(t => t.set === sets[0] && measured(t)).length;
-  const header = `<div class="matrix-header" role="search"><div class="matrix-toolbar token-toolbar">${title ? `<div class="sr-only">${escape(title)}</div>` : ''}${m('select', { variant: 'outlined', density: 'compact', label: 'Token set', value: sets[0], class: 'token-set' }, options)}`
+  const header = `<div class="matrix-header" role="search"><div class="matrix-toolbar token-toolbar">${title ? `<div class="sr-only">${escape(title)}</div>` : ''}${m('select', { variant: 'outlined', density: 'compact', label: '脚本集', value: sets[0], class: 'token-set' }, options)}`
     // Only the tokens material measures in the selected set.
     + m('button', { variant: 'outlined', toggle: true, icon: symbols.straighten, class: 'token-measured', 'aria-label': `Only the tokens material measures in this set (${firstCount})`, title: `Only the tokens material measures in this set (${firstCount})` }, `${firstCount} measured`)
-    + m('search', { placeholder: 'Search tokens', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'token-search' })
+    + m('search', { placeholder: '搜索符号', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'token-search' })
     + m('icon-button', { icon: symbols.unfoldMore, 'aria-label': 'Open every group', 'aria-pressed': 'false', class: 'token-unfold', 'data-icon-open': symbols.unfoldLess, 'data-icon-closed': symbols.unfoldMore }) + `</div></div>`;
   const colhead = tokenColumns();
   const body = sets.map((set, index) => {

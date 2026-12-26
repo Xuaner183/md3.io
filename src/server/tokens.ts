@@ -104,18 +104,18 @@ export const contrastThemeTokens = Object.fromEntries(['medium', 'high'].map(lev
 
 /** M3's colour groups. A role shows only when some theme declares it. */
 const M3_GROUPS: { label: string; roles: string[] }[] = [
-  { label: 'Primary', roles: ['primary', 'on-primary', 'primary-container', 'on-primary-container'] },
-  { label: 'Secondary', roles: ['secondary', 'on-secondary', 'secondary-container', 'on-secondary-container'] },
-  { label: 'Tertiary', roles: ['tertiary', 'on-tertiary', 'tertiary-container', 'on-tertiary-container'] },
-  { label: 'Error', roles: ['error', 'on-error', 'error-container', 'on-error-container'] },
-  { label: 'Surface', roles: ['surface', 'surface-dim', 'surface-bright', 'surface-container-lowest', 'surface-container-low', 'surface-container', 'surface-container-high', 'surface-container-highest', 'on-surface', 'surface-variant', 'on-surface-variant'] },
-  { label: 'Outline', roles: ['outline', 'outline-variant'] },
-  { label: 'Inverse', roles: ['inverse-surface', 'inverse-on-surface', 'inverse-primary'] },
-  { label: 'Fixed', roles: ['primary', 'secondary', 'tertiary'].flatMap(c => [`${c}-fixed`, `${c}-fixed-dim`, `on-${c}-fixed`, `on-${c}-fixed-variant`]) },
-  { label: 'Other', roles: ['shadow', 'scrim'] },
+  { label: '小学', roles: ['primary', 'on-primary', 'primary-container', 'on-primary-container'] },
+  { label: '中学', roles: ['secondary', 'on-secondary', 'secondary-container', 'on-secondary-container'] },
+  { label: '高等教育', roles: ['tertiary', 'on-tertiary', 'tertiary-container', 'on-tertiary-container'] },
+  { label: '错误', roles: ['error', 'on-error', 'error-container', 'on-error-container'] },
+  { label: '表面', roles: ['surface', 'surface-dim', 'surface-bright', 'surface-container-lowest', 'surface-container-low', 'surface-container', 'surface-container-high', 'surface-container-highest', 'on-surface', 'surface-variant', 'on-surface-variant'] },
+  { label: '大纲', roles: ['outline', 'outline-variant'] },
+  { label: '反向( 反向)', roles: ['inverse-surface', 'inverse-on-surface', 'inverse-primary'] },
+  { label: '固定', roles: ['primary', 'secondary', 'tertiary'].flatMap(c => [`${c}-fixed`, `${c}-fixed-dim`, `on-${c}-fixed`, `on-${c}-fixed-variant`]) },
+  { label: '其他人员', roles: ['shadow', 'scrim'] },
 ];
 /** mtrl's status roles, beyond M3's scheme, in every theme since mtrl#291 (badges read them). */
-const STATUS_GROUP = { label: 'Status', note: 'The material library adds these to every theme, beyond the M3 scheme.', roles: ['success', 'on-success', 'warning', 'on-warning', 'info', 'on-info'] };
+const STATUS_GROUP = { label: '状态', note: 'The material library adds these to every theme, beyond the M3 scheme.', roles: ['success', 'on-success', 'warning', 'on-warning', 'info', 'on-info'] };
 
 /** Every role any theme declares, in either mode. */
 export const allRoles: Set<string> = new Set([
@@ -130,7 +130,7 @@ const extraRoles = [...allRoles].filter(role => !known.has(role))
   .sort((a, b) => a.replace(/^on-/, '').localeCompare(b.replace(/^on-/, '')) || (a.startsWith('on-') ? 1 : -1));
 export const colorGroups: ColorGroup[] = [
   ...[...M3_GROUPS, STATUS_GROUP].map(group => ({ ...group, roles: group.roles.filter(role => allRoles.has(role)) })),
-  { label: 'Theme extras', note: 'Roles outside the M3 scheme that some themes add.', roles: extraRoles },
+  { label: '主题额外', note: 'Roles outside the M3 scheme that some themes add.', roles: extraRoles },
 ].filter(group => group.roles.length);
 /** M3 groups whose roles mtrl does not ship at all. */
 export const missingGroups: string[] = M3_GROUPS.filter(group => !group.roles.some(role => allRoles.has(role))).map(group => group.label);

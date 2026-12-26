@@ -51,7 +51,7 @@ export function createProgressScene(state: ComponentState, message: (text: strin
 
     const header = document.createElement('div');
     header.className = 'progress-scene__head';
-    const more = createIconButton({ icon: symbols.moreVert, ariaLabel: 'Episode options', variant: 'standard' });
+    const more = createIconButton({ icon: symbols.moreVert, ariaLabel: '集词选项', variant: 'standard' });
     owned.push(more);
     more.on('click', () => message('Episode options clicked'));
     header.append(iconEl(symbols.podcasts), heading('My episodes', 'Updating feed…'), more.element);
@@ -64,9 +64,9 @@ export function createProgressScene(state: ComponentState, message: (text: strin
     owned.push(divider);
 
     const list = createList({
-      ariaLabel: 'Recent episodes',
+      ariaLabel: '近期事件',
       items: [
-        { id: 'ep-14', headline: 'Ep. 14 · Color roles in M3', supportingText: '32 min · Downloaded', leading: { type: 'icon', content: symbols.playCircle } },
+        { id: 'ep-14', headline: '第14页 · M3中的有色角色', supportingText: '32 min · Downloaded', leading: { type: 'icon', content: symbols.playCircle } },
         { id: 'ep-13', headline: 'Ep. 13 · Motion physics', supportingText: '28 min · Downloaded', leading: { type: 'icon', content: symbols.playCircle } },
       ],
     });
@@ -85,8 +85,8 @@ export function createProgressScene(state: ComponentState, message: (text: strin
     header.className = 'progress-scene__head';
     const actions = document.createElement('div');
     actions.className = 'progress-scene__head-actions';
-    const bookmark = createIconButton({ icon: symbols.bookmark, ariaLabel: 'Bookmark article', variant: 'standard' });
-    const share = createIconButton({ icon: symbols.share, ariaLabel: 'Share article', variant: 'standard' });
+    const bookmark = createIconButton({ icon: symbols.bookmark, ariaLabel: '书签文章', variant: 'standard' });
+    const share = createIconButton({ icon: symbols.share, ariaLabel: '共享文章', variant: 'standard' });
     owned.push(bookmark, share);
     bookmark.on('click', () => message('Article bookmarked'));
     share.on('click', () => message('Share clicked'));
@@ -130,7 +130,7 @@ export function createProgressScene(state: ComponentState, message: (text: strin
 
     const footer = document.createElement('div');
     footer.className = 'progress-scene__actions';
-    const cancel = createButton({ text: 'Cancel', variant: 'text' });
+    const cancel = createButton({ text: '取消', variant: 'text' });
     owned.push(cancel);
     cancel.on('click', () => message('Copy cancelled'));
     footer.append(cancel.element);
@@ -177,7 +177,7 @@ export function createProgressScene(state: ComponentState, message: (text: strin
   card.element.classList.add('progress-scene', 'progress-scene--download');
 
   const list = createList({
-    ariaLabel: 'Episode',
+    ariaLabel: '集 记',
     items: [
       { id: 'ep-15', headline: 'Ep. 15 · Adaptive layouts', supportingText: '41 min · 48 MB', leading: { type: 'icon', content: symbols.podcasts } },
     ],
@@ -189,8 +189,8 @@ export function createProgressScene(state: ComponentState, message: (text: strin
 
   const actions = document.createElement('div');
   actions.className = 'progress-scene__actions progress-scene__actions--download';
-  const play = createButton({ text: 'Play', variant: 'tonal', icon: symbols.playArrow });
-  const cancel = createButton({ text: 'Cancel', variant: 'text' });
+  const play = createButton({ text: '播放( L)', variant: 'tonal', icon: symbols.playArrow });
+  const cancel = createButton({ text: '取消', variant: 'text' });
   owned.push(play, cancel);
   play.on('click', () => message('Play clicked'));
   cancel.on('click', () => message('Download cancelled'));

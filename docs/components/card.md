@@ -4,16 +4,14 @@ updated: 2026-11-30
 status: published
 ---
 
-# Cards
+# 卡片
 
-A card groups the content and actions about one subject on one surface: a title, media,
-supporting text and buttons. Use cards when each item needs its own title, media and
-controls, and should read as a separate object. M3 has three: **elevated**, **filled** and
-**outlined**. See the [M3 card guidelines](https://m3.material.io/components/cards/overview).
+一张卡片将一个主题的内容和动作组合在一个表面:标题,媒体,支持文本和按钮。当每个项目需要自己的标题,媒体和控件时使用卡片,并应当读取为单独的对象。 M3有三: **浮起**, **填充** 和
+**描边**。参见 [M3 card guidelines](https://m3.material.io/components/cards/overview).
 
-## Usage
+## 用法
 
-The card places its sections in M3 order: media, header, content, then actions.
+卡片将其各部分按M3顺序排列:媒体,头,内容,再做动作.
 
 ```example
 card:
@@ -23,13 +21,11 @@ card:
     - { text: Details, variant: text }
 ```
 
-## Examples
+## 示例
 
 ### Media
 
-`media` puts an image at the top, clipped to the card's shape. Its `alt` is required when the
-image carries meaning, and `''` when it does not. In the factory, `aspectRatio` (`'16:9'`,
-`'4:3'`, `'1:1'`) sets its crop, and `contain: true` fits it whole.
+`media` 将一幅图像放入顶端, 剪到卡片的形状。它的 `alt` 当图像带有意义时,需要使用,以及 `''` 工厂里 `aspectRatio` (`'16:9'`, `'4:3'`, `'1:1'`种植其作物,以及 `contain: true` 完全适合这个
 
 ```example
 card:
@@ -40,12 +36,7 @@ card:
 
 ### Clickable
 
-`clickable` makes the whole card a button: it is in the tab order, `Enter` and `Space` click
-it, and a press shows the ripple. By default, keep other controls out of a clickable card.
-Opt in with `promoteChildActions: true` (`promote-child-actions` on `<m-card>`) to let a clickable
-card containing child actions become an `article` container. The card leaves the tab order;
-its child controls remain keyboard reachable, activating a child does not activate the card,
-and the development warning stays off. The option defaults to `false`.
+`clickable` 使整张卡成为按钮:它在制表顺序中, `Enter` 和 `Space` 单击它,然后按下显示波纹。默认情况下,不要在可点击的卡片中设置其他控件。 `promoteChildActions: true` (`promote-child-actions` 在 `<m-card>`()让包含儿童动作的可点击卡成为 `article` 。卡片会离开标签顺序;其子控件仍然可以到达键盘,激活一个子不会激活卡片,开发警告会关闭。选项默认为 `false`.
 
 ```example
 card:
@@ -64,20 +55,15 @@ const childActionCard = createCard({
 document.body.append(childActionCard.element);
 ```
 
-A card has no width of its own: it fills the column, grid cell or flex track it is in, as the
-M3 specs describe. The `--small`, `--medium` and `--large` classes fix it at 344, 480 and
-624dp. The factory's content helpers, `createCardHeader()`, `createCardContent()`,
-`createCardMedia()` and `createCardActions()`, build sections for `setHeader()`,
-`addContent()`, `addMedia()` and `setActions()`. The web component takes its sections in
-slots: `media`, `avatar`, `headline`, `subhead`, `header-action`, the content, and `actions`.
+一张卡片没有自己的宽度:它填充了它的列,网格单元格或弹性音轨,正如M3 的规格描述的那样。 `--small`, `--medium` 和 `--large` 工厂的内涵帮助者 `createCardHeader()`, `createCardContent()`, `createCardMedia()` 和 `createCardActions()`,为 `setHeader()`, `addContent()`, `addMedia()` 和 `setActions()`。网络部分将其各节放在槽中: `media`, `avatar`, `headline`, `subhead`, `header-action`,内容,和 `actions`.
 
 ### Composing Loading and Expandable Cards
 
-`createCard` is a pure layout and surface container — it does not ship built-in loading spinners or accordion state. Compose those states with `createProgress` and `createIconButton`:
+`createCard` 是一个纯版式和表面容器——它不装入自旋器或手风琴状态的内置装入。 `createProgress` 和 `createIconButton`:
 
 #### Loading Card (`createCard` + `createProgress`)
 
-Place an indeterminate `createProgress` inside a `createCardContent` section and mark the card root with `aria-busy="true"` until the content settles:
+放置一个不确定的 `createProgress` 内置 a `createCardContent` 区域,并用 `aria-busy="true"` 直至内容解决:
 
 ```typescript
 import {
@@ -110,7 +96,7 @@ function onDataReady(summaryText: string) {
 
 #### Expandable Card (`createCard` + `createIconButton`)
 
-Pass a standard `createIconButton` (without `toggle: true`, following the [WAI-ARIA APG Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) with a constant accessible name so `aria-expanded` conveys the collapsed/expanded state and `aria-pressed` is not set) as the `action` of `createCardHeader`, and wire `aria-expanded`, `aria-controls`, `setIcon()`, and the collapsible section's `hidden` property in its `click` listener:
+传递标准 `createIconButton` (无) `toggle: true`,然后 [WAI-ARIA APG 披露模式](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) 经常使用的名称 `aria-expanded` 表示崩溃/扩大状态, `aria-pressed` 以下列方式设置: `action` 的 `createCardHeader`,和线 `aria-expanded`, `aria-controls`, `setIcon()`,和相撞的一节 `hidden` 财产中的财产 `click` 监听器 :
 
 ```typescript
 import {
@@ -164,64 +150,63 @@ expandableCard.addContent(details);
 <!-- API: generated from mtrl's types and <m-card>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `variant` | `'elevated' \| 'filled' \| 'outlined'` | `'elevated'` | Card variant |
-| `clickable` | `boolean` | `false` | A button: ripple, `Enter` and `Space`, and the `click` event |
-| `ripple` | `boolean` | `true` | Whether a press on a clickable card ripples; `false`, or `no-ripple` on the web component, keeps a still pressed state. From 3.17 |
-| `promoteChildActions` | `boolean` | `false` | Opt in so a clickable card with child actions becomes an article container (`promote-child-actions` on `<m-card>`) |
-| `interactive` | `boolean` | `false` | Hover and press states only: no role, no tab stop, no key handling |
+| `variant` | `'elevated' \| 'filled' \| 'outlined'` | `'elevated'` | 纸牌变型 |
+| `clickable` | `boolean` | `false` | 按钮: 接合, `Enter` 和 `Space`,并 `click` 事件 |
+| `ripple` | `boolean` | `true` | 可点击卡片波纹上的是否按下; `false`,或 ,或 `no-ripple` 。从 3. 17 开始。 |
+| `promoteChildActions` | `boolean` | `false` | 点击可点击的有儿童动作的卡片就成为一个物品容器(`promote-child-actions` 在 `<m-card>`) |
+| `interactive` | `boolean` | `false` | 仅限新闻发布:没有角色,没有制表站,没有按键处理 |
 | `fullWidth` | `boolean` | `false` | `width: 100%` |
-| `draggable` | `boolean` | `false` | HTML drag, with elevation while dragged and `dragstart` / `dragend` |
+| `draggable` | `boolean` | `false` | HTML 拖曳, 拖曳时高空 `dragstart` / `dragend` |
 | `header` | `CardHeaderConfig` | `undefined` | `{ title, subtitle, avatar, action, class }` |
-| `content` | `CardContentConfig` | `undefined` | `{ text, html, children, padding, class }`; `html` wins over `text`, `padding` is on by default |
-| `media` | `CardMediaConfig` | `undefined` | `{ src, alt, element, aspectRatio, contain, position, class }`; `position` is `'top'` or `'bottom'` |
-| `actions` | `CardActionsConfig` | `undefined` | `{ actions, align, fullBleed, vertical, class }`; `align` is `'start'`, `'center'`, `'end'` or `'space-between'` |
-| `buttons` | `ButtonConfig[]` | `undefined` | An actions row of buttons, added a microtask after creation |
-| `aria` | `CardAriaAttributes` | `undefined` | `{ role, label, labelledby, describedby }`, each written as an `aria-` attribute; `role` defaults to `article`, or `button` when clickable |
-| `class` | `string` | `undefined` | Additional CSS classes |
-| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
+| `content` | `CardContentConfig` | `undefined` | `{ text, html, children, padding, class }`; `html` 赢过 `text`, `padding` 默认状态 |
+| `media` | `CardMediaConfig` | `undefined` | `{ src, alt, element, aspectRatio, contain, position, class }`; `position` 为 `'top'` 或 `'bottom'` |
+| `actions` | `CardActionsConfig` | `undefined` | `{ actions, align, fullBleed, vertical, class }`; `align` 为 `'start'`, `'center'`, `'end'` 或 `'space-between'` |
+| `buttons` | `ButtonConfig[]` | `undefined` | 按钮的动作行, 创建后添加一个微任务 |
+| `aria` | `CardAriaAttributes` | `undefined` | `{ role, label, labelledby, describedby }`,每个字写成 `aria-` 属性; `role` 默认为 `article`,或 ,或 `button` 当可单击时 |
+| `class` | `string` | `undefined` | 补充CSS类 |
+| `prefix` | `string` | `'mtrl'` | CSS 类名称的前缀 |
 
-`headerConfig`, `contentConfig`, `mediaConfig` and `actionsConfig` are the long forms of
-`header`, `content`, `media` and `actions`.
+`headerConfig`, `contentConfig`, `mediaConfig` 和 `actionsConfig` 长的形态 `header`, `content`, `media` 和 `actions`.
 
-### Methods
+### 方法
 
-| Method | Returns | Description |
+| 方法 | 返回值 | 说明 |
 |--------|---------|-------------|
-| `setHeader(element)` | `CardComponent` | Replaces the header; after the media when there is some, otherwise first |
-| `addContent(element)` | `CardComponent` | Appends a content section; one without the `mtrl-card-content` class is ignored |
-| `addMedia(element, position?)` | `CardComponent` | Inserts media at the top (default) or the bottom |
-| `setActions(element)` | `CardComponent` | Replaces the actions row, last |
-| `makeDraggable(onDragStart?)` | `CardComponent` | Makes the card draggable, keeping `aria-grabbed` in step |
-| `focus()` | `CardComponent` | Focuses the card |
-| `destroy()` | `void` | Removes the card and its listeners |
+| `setHeader(element)` | `CardComponent` | 替换标题; 媒体后面, 有一些,否则首先 |
+| `addContent(element)` | `CardComponent` | 附加内容部分; 不含 `mtrl-card-content` 类被忽略 |
+| `addMedia(element, position?)` | `CardComponent` | 在上( 默认) 或下方插入媒体 |
+| `setActions(element)` | `CardComponent` | 替换动作行, 最后一个 |
+| `makeDraggable(onDragStart?)` | `CardComponent` | 使牌可以拖动,保持 `aria-grabbed` 步进中 |
+| `focus()` | `CardComponent` | 将牌聚焦 |
+| `destroy()` | `void` | 删除卡片及其收听器 |
 
-| Helper | Returns | Description |
+| 帮助 | 返回值 | 说明 |
 |--------|---------|-------------|
-| `createCardHeader(config)` | `HTMLElement` | A header from `CardHeaderConfig` |
-| `createCardContent(config)` | `HTMLElement` | A content section from `CardContentConfig` |
-| `createCardMedia(config)` | `HTMLElement` | Media from `CardMediaConfig` |
-| `createCardActions(config)` | `HTMLElement` | An actions row from `CardActionsConfig` |
+| `createCardHeader(config)` | `HTMLElement` | 信头来自 `CardHeaderConfig` |
+| `createCardContent(config)` | `HTMLElement` | 内容一节来自 `CardContentConfig` |
+| `createCardMedia(config)` | `HTMLElement` | 媒体来自 `CardMediaConfig` |
+| `createCardActions(config)` | `HTMLElement` | 动作行从 `CardActionsConfig` |
 
-### Events
+### 事件
 
-| Event | Payload | Description |
+| 事件 | 有效载荷 | 说明 |
 |-------|---------|-------------|
-| `click` | the DOM event | A clickable card was clicked, or activated with `Enter` or `Space` |
-| `dragstart` / `dragend` | `{ event }` | A draggable card's drag began or ended |
+| `click` | DOM 活动 | 点击了可点击的卡片,或启用了 `Enter` 或 `Space` |
+| `dragstart` / `dragend` | `{ event }` | 可拖动的卡拖曳开始或结束 |
 
-The web component's activation is the native `click`.
+网络组件的激活是原生的 `click`.
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
-The elevation follows the variant, and rises while the card is hovered or dragged.
+高地沿变体而起,而卡被徘徊或被拖走.
 
 ```css
 .mtrl-card { }
@@ -233,15 +218,15 @@ The elevation follows the variant, and rises while the card is hovered or dragge
 .mtrl-card__media, .mtrl-card__content, .mtrl-card__actions { }
 ```
 
-## Measurements
+## 尺寸规格
 
-| Attribute | Value | Token |
+| 属性 | 值 | 调试 |
 |-----------|-------|-------|
-| Container corner | 12dp | `ContainerShape` (CornerMedium), all three variants |
-| Elevated container | `surface-container-low` | `ElevatedCardTokens.ContainerColor` |
-| Filled container | `surface-container-highest` | `FilledCardTokens.ContainerColor` |
-| Outlined container | `surface` | `OutlinedCardTokens.ContainerColor` |
-| Outline | 1dp `outline-variant`; `on-surface` focused | `OutlinedCardTokens.OutlineColor` / `OutlineWidth` / `FocusOutlineColor` |
-| Elevated elevation | Level 1, level 2 hovered | `ContainerElevation` / `HoverContainerElevation` |
-| Filled and outlined elevation | Level 0, level 1 hovered | `HoverContainerElevation` |
-| Dragged elevation | Level 4 elevated, level 3 otherwise | `DraggedContainerElevation` |
+| 集装箱角 | 12dp | `ContainerShape` (CornerMedium),所有三种变体 |
+| 高架集装箱 | `surface-container-low` | `ElevatedCardTokens.ContainerColor` |
+| 已装填的容器 | `surface-container-highest` | `FilledCardTokens.ContainerColor` |
+| 外观容器 | `surface` | `OutlinedCardTokens.ContainerColor` |
+| 大纲 | 1dp `outline-variant`; `on-surface` 重点 | `OutlinedCardTokens.OutlineColor` / `OutlineWidth` / `FocusOutlineColor` |
+| 高地高地 | Level 1, level 2 hovered | `ContainerElevation` / `HoverContainerElevation` |
+| 填充并概述的海拔 | Level 0, level 1 hovered | `HoverContainerElevation` |
+| 拖曳高地 | Level 4 elevated, level 3 otherwise | `DraggedContainerElevation` |

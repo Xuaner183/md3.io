@@ -62,7 +62,7 @@
     }
   },
   "keyboard": {
-    "text": "Tab reaches the menu button, then each destination in turn; the up and down arrows move along the column. Try it here.",
+    "text": "标签到达菜单按钮,然后每个目的地依次; 上下箭头沿着列移动。请在这里尝试 。",
     "rows": [
       {
         "on": "Page",
@@ -248,7 +248,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the menu button first, then any header control, then each destination from top to bottom. The ring is 3px, 2px away from the pill on a destination and drawn inside the menu button. A pointer shows no ring. A modal rail keeps Tab inside while it is open.",
+    "text": "标签先到达菜单按钮,然后是任何标题控制,然后从上到下,每个目的地。 环是 3px, 2px , 远离目的地的药丸, 并被绘制在菜单按钮内。 指针显示没有环 。 模式铁路打开时会将标签保存在其中 。",
     "ring": {
       "part": "first",
       "on": ".mtrl-navigation-rail__indicator",
@@ -308,7 +308,7 @@
     ]
   },
   "targets": {
-    "text": "The menu button and each destination can be pressed over at least 48 by 48px: the menu button is 48 by 48px, and each destination spans the rail's width at 64px tall when collapsed and 56px tall when expanded.",
+    "text": "菜单按钮和每个目的地至少可以按48乘48px:菜单按钮为48乘48pX,每个目的地倒塌时横跨铁路宽度为64px高,扩建后为56px高.",
     "least": 48,
     "figures": [
       {
@@ -354,7 +354,7 @@
     ]
   },
   "app": {
-    "text": "Give each destination a short `label` and an `icon`, and set `ariaLabel` on the rail when the page has more than one navigation landmark.",
+    "text": "给每个目的地一个短的 `label` 和一个 `icon`设置 `ariaLabel` 页面上有一个以上的导航地标",
     "example": "navigation-rail:\n  ariaLabel: Mail\n  items:\n    - { id: inbox, label: Inbox, icon: inboxIcon, activeIcon: heartFilledIcon, badge: 24, badgeLabel: 24 unread, active: true }\n    - { id: outbox, label: Outbox, icon: outboxIcon }\n    - { id: favorites, label: Favorites, icon: starIcon }",
     "points": [
       "Give `badgeLabel` when a count needs context, such as `\"24 unread\"` instead of `\"24\"`.",

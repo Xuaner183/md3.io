@@ -38,10 +38,10 @@ export function createFabScene(state: ComponentState, clicked: () => void): Dest
   if (scene === 'none') return button;
 
   const rows = scene === 'compose'
-    ? { title: 'Inbox', items: [['Alex', 'The notes from Friday'], ['Sam', 'Trail photos']] }
+    ? { title: '收件箱', items: [['Alex', 'The notes from Friday'], ['Sam', 'Trail photos']] }
     : scene === 'create'
-      ? { title: 'Projects', items: [['Trail guide', 'Updated today'], ['Field notes', 'Shared with the team']] }
-      : { title: 'Collection', items: [['Coast path', '12 photos'], ['Harbor', '4 photos']] };
+      ? { title: '项目', items: [['Trail guide', 'Updated today'], ['Field notes', 'Shared with the team']] }
+      : { title: '收藏', items: [['Coast path', '12 photos'], ['Harbor', '4 photos']] };
   const list = createList({
     ariaLabel: rows.title,
     items: rows.items.map(([headline, supportingText], index) => ({ id: String(index), headline, supportingText })),

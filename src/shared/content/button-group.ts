@@ -7,9 +7,9 @@ import { type ComponentState, type Scenario, bool, choose, disabled, iconByName,
 // button groups should be used for single or multi-select patterns that use toggle
 // buttons. Avoid using a connected group when none of the buttons can be toggled."
 const groupItems = [
-  { value: 'bold', text: 'Bold', selected: true },
-  { value: 'italic', text: 'Italic', selected: true },
-  { value: 'underline', text: 'Underline' },
+  { value: 'bold', text: '粗体', selected: true },
+  { value: 'italic', text: '斜体', selected: true },
+  { value: 'underline', text: '下划线' },
 ];
 
 interface GroupSet {
@@ -20,7 +20,7 @@ interface GroupSet {
 /** Named groups from the saved figures. `default` is not here: Bold, Italic and Underline stay as they were. */
 const groupSets: Record<string, GroupSet> = {
   'select-size': {
-    name: 'Select size',
+    name: '选择大小',
     items: [
       { value: '8oz', text: '8oz', selected: true },
       { value: '12oz', text: '12oz' },
@@ -28,7 +28,7 @@ const groupSets: Record<string, GroupSet> = {
     ],
   },
   price: {
-    name: 'Price',
+    name: '价格',
     items: [
       { value: '$', text: '$', selected: true },
       { value: '$$', text: '$$', selected: true },
@@ -46,36 +46,36 @@ const groupSet = (state: ComponentState): GroupSet | undefined => groupSets[stri
  */
 const buttonGroupScenarios: readonly Scenario[] = [
   {
-    id: 'select-size', name: 'Select size', source: 'https://m3.material.io/components/button-groups/guidelines',
-    description: 'A connected choice of cup size, with 8oz selected.',
+    id: 'select-size', name: '选择大小', source: 'https://m3.material.io/components/button-groups/guidelines',
+    description: '连接的杯大小选择, 选择 8oz 。',
     options: { groupSet: 'select-size', kind: 'connected', selection: 'single' },
   },
   {
-    id: 'price', name: 'Price', source: 'https://m3.material.io/components/button-groups/guidelines',
+    id: 'price', name: '价格', source: 'https://m3.material.io/components/button-groups/guidelines',
     description: 'A connected choice of price, where $ and $$ can both be selected.',
     options: { groupSet: 'price', kind: 'connected', selection: 'multi' },
   },
 ];
 
 const itemsControl = {
-  ...choose('groupSet', 'Items', ['default', 'select-size', 'price'], 'default', 'select'),
+  ...choose('groupSet', '项目', ['default', 'select-size', 'price'], 'default', 'select'),
   labels: { default: 'Default', 'select-size': 'Select size', price: 'Price' },
 };
 
 export const buttonGroupComponent = {
-  group: 'Actions', name: 'Button groups', factory: 'createButtonGroup', variable: 'buttonGroup',
-  description: 'Bring related actions together. Explore connected shapes and single or multiple selection.',
-  summary: 'Related actions. Shared shapes. Flexible selection.',
+  group: '操作', name: '按钮组', factory: 'createButtonGroup', variable: 'buttonGroup',
+  description: '将相关动作相接到一起. 探索相接的形状和单或多选择.',
+  summary: '相关动作 共享形状 灵活选择',
   styles: ['progress', 'button', 'icon-button', 'button-group'],
   scenarios: buttonGroupScenarios,
   controls: [
-    ...section('Appearance', [choose('kind', 'Kind', ['standard', 'connected'], 'connected'), choose('variant', 'Variant', variants, 'filled', 'select'), size, square]),
-    ...section('Layout', [choose('orientation', 'Orientation', ['horizontal', 'vertical'], 'horizontal'),
-      choose('density', 'Density', ['default', 'comfortable', 'compact'], 'default', 'select'), toggle('equalWidth', 'Equal widths')]),
-    ...section('Content', [itemsControl,
-      { ...choose('content', 'Content', ['text', 'icons', 'both'], 'text'), enabledWhen: 'groupDefault' },
-      { ...choose('labels', 'Labels', ['always', 'selected'], 'always'), enabledWhen: 'groupDefault' }]),
-    ...section('Behavior', [choose('selection', 'Selection', ['none', 'single', 'multi'], 'multi'), toggle('required', 'Require a selection'), disabled]),
+    ...section('外观', [choose('kind', '温柔', ['standard', 'connected'], 'connected'), choose('variant', '变体', variants, 'filled', 'select'), size, square]),
+    ...section('版式', [choose('orientation', '方向', ['horizontal', 'vertical'], 'horizontal'),
+      choose('density', '密度', ['default', 'comfortable', 'compact'], 'default', 'select'), toggle('equalWidth', '等宽')]),
+    ...section('内容', [itemsControl,
+      { ...choose('content', '内容', ['text', 'icons', 'both'], 'text'), enabledWhen: 'groupDefault' },
+      { ...choose('labels', '标签', ['always', 'selected'], 'always'), enabledWhen: 'groupDefault' }]),
+    ...section('行为', [choose('selection', '选择', ['none', 'single', 'multi'], 'multi'), toggle('required', '需要选择'), disabled]),
   ],
   config: (state: ComponentState): ButtonGroupConfig => {
     const set = groupSet(state);

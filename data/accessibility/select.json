@@ -7,28 +7,28 @@
       "label": "Fruit",
       "name": "fruit",
       "value": "apple",
-      "supportingText": "Pick one fruit",
+      "supportingText": "挑个水果",
       "options": [
         {
           "id": "apple",
-          "text": "Apple"
+          "text": "苹果公司"
         },
         {
           "id": "banana",
-          "text": "Banana"
+          "text": "香蕉"
         },
         {
           "id": "cherry",
-          "text": "Cherry",
+          "text": "樱桃",
           "disabled": true
         },
         {
           "id": "date",
-          "text": "Date"
+          "text": "日期"
         },
         {
           "id": "fig",
-          "text": "Fig"
+          "text": "数字"
         }
       ]
     }
@@ -86,7 +86,7 @@
     }
   },
   "keyboard": {
-    "text": "Focus stays on the field. The highlight moves through the options while the current value stays in the field until you choose.",
+    "text": "焦点留在字段上。当当前值停留在字段直到您选择时,突出显示会移动到选项中。",
     "rows": [
       {
         "on": "Closed field",
@@ -427,7 +427,7 @@
     ]
   },
   "focus": {
-    "text": "The field is the one stop. The ring is 3px, drawn inside the highlighted option. A pointer shows no ring.",
+    "text": "字段是一站。 环为 3px, 被绘制在突出显示的选项内。 指针显示没有环 。",
     "ring": {
       "part": "second",
       "width": "3px",
@@ -442,7 +442,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. Opening the field links it to the listbox and sets the active option through `aria-activedescendant`.",
+    "text": "浏览器告诉上面示例的辅助技术。 屏幕阅读器如何说这是它自己的选择。 打开字段将其链接到列表框, 并设置活动选项 `aria-activedescendant`.",
     "rows": [
       {
         "part": "Field",
@@ -490,7 +490,7 @@
     ]
   },
   "targets": {
-    "text": "The default field can be pressed over 56px of height and the compact one over 40px; supporting text, when there is some, opens the list too. An option can be pressed over at least 48 by 48px. The dashed areas are measured on these fields.",
+    "text": "默认字段可以按高56px,紧凑字段可以按40px;如果有的话,支持文本也可以打开列表。至少48px可以按48。这些字段上测量了被破折的字段。",
     "least": 48,
     "parts": [
       "first",
@@ -533,7 +533,7 @@
     "The compact field without supporting text has a 40px target height, below 48px."
   ],
   "app": {
-    "text": "Give the field a visible label and make each option clear on its own.",
+    "text": "给字段一个可见的标签,并让每个选项自己清晰.",
     "example": "select:\n  label: Fruit\n  name: fruit\n  options:\n    - { id: apple, text: Apple }\n    - { id: banana, text: Banana }\n    - { id: cherry, text: Cherry }",
     "points": [
       "Mark unavailable options disabled. Use supporting text for a hint or a message that explains an error."

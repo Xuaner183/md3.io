@@ -3,7 +3,7 @@
 import { highlightCode } from './content';
 
 const FRAMEWORK_SNIPPETS: readonly [id: string, name: string, code: string, note: string][] = [
-  ['vanilla', 'Vanilla JS', "import { createButton } from 'material';\n\nconst save = createButton({ text: 'Save' });\ndocument.body.append(save.element);", "createButton() and the other factories, in any page."],
+  ['vanilla', 'Vanilla JS', "import { createButton } from 'material';\n\nconst save = createButton({ text: '保存' });\ndocument.body.append(save.element);", "createButton() and the other factories, in any page."],
   ['html', 'Web Components', "import 'material/elements/css';\nimport { defineAll } from 'material/elements';\n\ndefineAll();\n// <m-button variant=\"filled\">Save</m-button>", "<m-button> and the other elements, after defineAll()."],
   ['react', 'React', "import { Button } from 'material/react';\n\n<Button variant=\"filled\">Save</Button>", "<Button> and the others, from material/react."],
   ['vue', 'Vue', "import { MButton } from 'material/vue';\n\n<MButton variant=\"filled\">Save</MButton>", "<MButton> and the others, from material/vue."],

@@ -24,11 +24,11 @@ export const root = resolve(import.meta.dir, '../..');
 export const docsDir = resolve(root, 'docs/components');
 export const addonDocsDir = resolve(root, 'docs/addons');
 const groups: Record<string, string[]> = {
-  'Actions': ['button', 'icon-button', 'button-group', 'split-button', 'segmented-button', 'fab', 'extended-fab', 'fab-menu'],
+  '操作': ['button', 'icon-button', 'button-group', 'split-button', 'segmented-button', 'fab', 'extended-fab', 'fab-menu'],
   'Selection & input': ['checkbox', 'switch', 'radios', 'chips', 'slider', 'text-field', 'select', 'search', 'datepicker', 'timepicker', 'scroll-fields'],
-  'Navigation': ['navigation-rail', 'navigation-bar', 'navigation-drawer', 'tabs', 'menu', 'app-bar', 'toolbar', 'navigation'],
-  'Containment': ['card', 'list', 'carousel', 'divider', 'dialog', 'bottom-sheet', 'side-sheet'],
-  'Communication': ['badge', 'progress', 'loading-indicator', 'snackbar', 'tooltip'],
+  '导航': ['navigation-rail', 'navigation-bar', 'navigation-drawer', 'tabs', 'menu', 'app-bar', 'toolbar', 'navigation'],
+  '内容容器': ['card', 'list', 'carousel', 'divider', 'dialog', 'bottom-sheet', 'side-sheet'],
+  '信息传达': ['badge', 'progress', 'loading-indicator', 'snackbar', 'tooltip'],
   // M3 puts the scaffold in Foundations, Layout (m3.material.io/foundations/layout/scaffold/overview, read 2026-12-06).
   'Layout': ['scaffold'],
 };
@@ -55,7 +55,7 @@ type GuideMenu = readonly (string | { name: string; id: string; overview?: strin
 /** Styles' guides, before its pages (the owner, 2026-12-23): the CSS, out of Get started: what to load, the custom
  *  properties a theme sets (once Theming, renamed 2026-12-23), and Tailwind CSS. */
 const STYLES_MENU: GuideMenu = [
-  { name: 'Stylesheets', id: 'stylesheets', overview: 'stylesheets', slugs: ['custom-properties', 'tailwind'] },
+  { name: '样式表', id: 'stylesheets', overview: 'stylesheets', slugs: ['custom-properties', 'tailwind'] },
 ];
 
 // Develop left the rail (the owner, 2026-12-22): the library's own systems are Core, setting it up in a
@@ -72,9 +72,9 @@ const START: GuideMenu = [
  *  and Layout, as m3.material.io's Foundations. */
 const CORE: GuideMenu = [
   'accessibility',
-  { name: 'Architecture', id: 'architecture', overview: 'architecture', slugs: ['vanilla', 'web-components', 'server-rendering', 'events-and-overlays', 'markup'] },
-  { name: 'Frameworks', id: 'frameworks', overview: 'frameworks', slugs: ['react', 'vue', 'svelte', 'solid'] },
-  { name: 'Layout', id: 'layout', overview: 'layout', slugs: ['scaffold', 'breakpoints', 'grids-spacing', 'rtl'] },
+  { name: '架构', id: 'architecture', overview: 'architecture', slugs: ['vanilla', 'web-components', 'server-rendering', 'events-and-overlays', 'markup'] },
+  { name: '框架', id: 'frameworks', overview: 'frameworks', slugs: ['react', 'vue', 'svelte', 'solid'] },
+  { name: '版式', id: 'layout', overview: 'layout', slugs: ['scaffold', 'breakpoints', 'grids-spacing', 'rtl'] },
 ];
 const menuSlugs = (menu: GuideMenu) => menu.flatMap(item => typeof item === 'string' ? [item] : [...item.overview ? [item.overview] : [], ...item.slugs]);
 const START_SLUGS = menuSlugs(START);
@@ -83,7 +83,7 @@ const CORE_SLUGS = menuSlugs(CORE);
 /** A Core guide's group: its folder. */
 const coreGroup = (slug: string) => CORE.find((item): item is Exclude<GuideMenu[number], string> => typeof item !== 'string' && (item.overview === slug || item.slugs.includes(slug)));
 const GUIDES = [...Object.keys(ALONE), ...START_SLUGS, ...STYLES, ...CORE_SLUGS];
-const names: Record<string, string> = { tailwind: 'Tailwind CSS', frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', breakpoints: 'Breakpoints', 'grids-spacing': 'Grids and spacing', rtl: 'Right-to-left', 'custom-properties': 'Custom properties', accessibility: 'Accessibility', 'upgrading': 'Upgrading', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
+const names: Record<string, string> = { 'forms': '表单', 'theming': '主题设置', 'bundle-size': '打包体积', 'performance': '性能', 'stylesheets': '样式表', 'layout': '应用布局', 'architecture': '架构', 'installation': '安装指南', tailwind: 'Tailwind CSS', 'frameworks': '框架', 'vanilla': '工厂函数', 'why-material': '为什么选择material', 'web-components': 'Web组件', solid: 'Solid', 'server-rendering': '服务端渲染', 'breakpoints': '断点', 'grids-spacing': '网格与间距', 'rtl': '从右到左', 'custom-properties': '自定义属性', accessibility: '无障碍', 'upgrading': '升级指南', 'markup': '标记与过滤', 'events-and-overlays': '事件与浮层', 'bottom-app-bar': '底部应用栏' };
 export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
   .filter(name => name.endsWith('.md') && !name.startsWith('_'))
@@ -261,13 +261,13 @@ type GuideRow = ReturnType<typeof guideMenu>[number];
 const menuOrder = (menu: GuideRow[]) => menu.flatMap(item => 'items' in item ? [...item.overview ? [item.overview] : [], ...item.items] : [item]);
 const menuGroups = (menu: GuideRow[]) => menu.map(item => 'items' in item
   ? { label: item.name, items: [...item.overview ? [item.overview] : [], ...item.items] } : { label: item.name, items: [item] });
-export const coreOverview = { name: 'Core overview', href: '/core/' };
+export const coreOverview = { name: '核心概览', href: '/core/' };
 /** Design tokens: material's tokens measured against M3's, once the Specs section (the owner, 2026-12-23). Dev-only
  *  while the owner reviews it, as Specs was (src/shared/visibility.ts). */
 export const designTokensPath = '/core/design-tokens/';
 const tokenPage = (slug: string, name: string, href: string, summary: string) => ({ slug, name, href, summary });
 const designTokensRow = {
-  name: 'Design tokens', id: 'design-tokens', href: designTokensPath, expanded: true,
+  name: '设计符号', id: 'design-tokens', href: designTokensPath, expanded: true,
   overview: tokenPage('design-tokens', 'Design tokens', designTokensPath, 'How material follows Material 3, component by component and token by token.'),
   items: [
     tokenPage('design-tokens-reference', 'Reference', `${designTokensPath}reference/`, 'Every Material 3 token and its value in material, grouped by component.'),
@@ -279,7 +279,7 @@ export const coreDrawer = [coreOverview, ...coreMenu];
 export const coreOrder = [coreOverview, ...menuOrder(coreMenu)];
 /** Core's overview: a group per parent. */
 export const coreOverviewGroups = menuGroups(coreMenu);
-export const startOverview = { name: 'Get started', href: '/get-started/' };
+export const startOverview = { name: '快速入门', href: '/get-started/' };
 const startMenu = guideMenu(START);
 export const startDrawer = [startOverview, ...startMenu];
 /** Get started's guides in its drawer's order, after its own page. */
@@ -294,12 +294,12 @@ export const stylesMenu = guideMenu(STYLES_MENU);
 export const stylesGuideGroups = menuGroups(stylesMenu);
 export const isStylesGuide = (path: string) => stylesGuides.some(guide => guide.href === path);
 export const guideGroups = [
-  { label: 'Get started', items: startOrder },
-  { label: 'Core', items: menuOrder(coreMenu) },
-  { label: 'Styles', items: stylesGuides },
-  { label: 'Why material', items: [entry('why-material')] },
+  { label: '快速入门', items: startOrder },
+  { label: '核心', items: menuOrder(coreMenu) },
+  { label: '样式', items: stylesGuides },
+  { label: '为什么选择 material', items: [entry('why-material')] },
 ].filter(group => group.items.length);
-export const addonDocGroup = { label: 'Add-ons', items: addonDocSlugs.map(entry).sort((a, b) => a.name.localeCompare(b.name, 'en')) };
+export const addonDocGroup = { label: '扩展组件', items: addonDocSlugs.map(entry).sort((a, b) => a.name.localeCompare(b.name, 'en')) };
 /** The components' documents, by group: their Develop tabs now, no longer Docs pages. */
 export const componentDocGroups = Object.entries(groups).map(([label, items]) => ({ label, items: items.filter(slug => slugs.has(slug) && !isHiddenComponent(slug)).map(entry) })).filter(group => group.items.length);
 /** Docs' own groups after the guides: none, an add-on's documentation is its own tabs (the owner, 2026-11-29). */
@@ -347,11 +347,49 @@ export const documentSource = (slug: string): string => {
   return withAccessibility(slug, slug === 'performance' ? withHeapBudgets(source, libraryVersion()) : source);
 };
 /** One document's heading ids, in order: a slug of the title, numbered when it repeats. */
+const headingAnchors: Record<string, string> = {
+  "键盘操作": "keyboard", "焦点": "focus", "屏幕阅读器": "screen-readers",
+  "触控目标": "touch-targets", "显示": "display", "最佳实践": "best-practices", "已知问题": "known-gaps",
+  "用法": "usage",
+  "示例": "examples",
+  "选项": "options",
+  "方法": "methods",
+  "事件": "events",
+  "无障碍": "accessibility",
+  "样式设置": "styling",
+  "尺寸规格": "measurements",
+  "相关资源": "resources",
+  "安装": "install",
+  "选择使用方式": "choose-how-to-use-it",
+  "添加样式": "add-the-styles",
+  "第一个组件": "a-first-component",
+  "主题与深色模式": "themes-and-dark-mode",
+  "后续步骤": "next-steps",
+  "强调程度、尺寸与形状": "emphasis-size-and-shape",
+  "添加图标": "an-icon",
+  "操作期间禁用按钮": "disabled-while-it-works",
+  "值相关方法": "value-methods",
+  "状态方法": "state-methods",
+  "变体方法": "variant-methods",
+  "尺寸方法": "size-methods",
+  "形状方法": "shape-methods",
+  "内容方法": "content-methods",
+  "进度方法（需配置进度指示器）": "progress-methods-when-progress-is-configured",
+  "事件方法": "event-methods",
+  "样式方法": "style-methods",
+  "生命周期方法": "lifecycle-methods",
+  "设置值": "setting-the-value",
+  "元素": "element",
+  "本版本的其他变化": "more-in-this-release",
+  "更新": "update",
+  "组件更新": "component-updates"
+};
+
 export function headingIds(): (text: string) => { title: string; id: string } {
   const ids = new Map<string, number>();
   return text => {
     const title = text.replace(/[`*_]/g, '');
-    const base = title.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-') || 'section';
+    const base = (Object.hasOwn(headingAnchors, title) && headingAnchors[title]) || title.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-') || 'section';
     const count = ids.get(base) ?? 0; ids.set(base, count + 1);
     return { title, id: count ? `${base}-${count}` : base };
   };

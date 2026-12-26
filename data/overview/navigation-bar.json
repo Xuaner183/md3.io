@@ -194,8 +194,8 @@
   "groups": [
     {
       "key": "item-layout",
-      "title": "Item layout",
-      "text": "The icon above the label, or beside it.",
+      "title": "项目布局",
+      "text": "标签上方的图标,或者旁边的图标.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -262,8 +262,8 @@
     },
     {
       "key": "badges",
-      "title": "Badges",
-      "text": "A destination can carry a badge, a count or a dot.",
+      "title": "徽标",
+      "text": "目的地可以携带徽章,伯爵或点.",
       "layout": "stage",
       "set": true,
       "stack": true,

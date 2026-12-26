@@ -11,21 +11,21 @@
     },
     "content": {
       "template": "downloads",
-      "title": "Your downloads",
+      "title": "您的下载",
       "ariaLabel": "Downloads",
       "segments": [
         {
           "value": "songs",
-          "text": "Songs",
+          "text": "歌声",
           "selected": true
         },
         {
           "value": "albums",
-          "text": "Albums"
+          "text": "相册"
         },
         {
           "value": "podcasts",
-          "text": "Podcasts"
+          "text": "播客"
         }
       ],
       "lists": {
@@ -99,17 +99,17 @@
     },
     "content": {
       "template": "data-usage",
-      "title": "Data usage",
+      "title": "数据使用",
       "ariaLabel": "Period",
       "segments": [
         {
           "value": "overall",
-          "text": "Overall",
+          "text": "总体情况",
           "selected": true
         },
         {
           "value": "daily",
-          "text": "Daily"
+          "text": "每日"
         }
       ],
       "periods": {
@@ -175,8 +175,8 @@
   "groups": [
     {
       "key": "mode",
-      "title": "Selection",
-      "text": "Single-select keeps one segment chosen, as radio buttons do; multi-select lets people choose any number, none included, as checkboxes do.",
+      "title": "选择",
+      "text": "单选保留一个段,就像收音机按钮一样;多选让人们选择任意数字,没有包含,就像收发箱一样.",
       "layout": "stage",
       "row": true,
       "values": [
@@ -189,12 +189,12 @@
             "segments": [
               {
                 "value": "restaurants",
-                "text": "Restaurants",
+                "text": "餐厅",
                 "selected": true
               },
               {
                 "value": "bars",
-                "text": "Bars"
+                "text": "条"
               }
             ]
           }
@@ -232,8 +232,8 @@
     },
     {
       "key": "icons",
-      "title": "Icons",
-      "text": "Text, or an icon beside the text. A selected segment shows a check mark in place of its icon.",
+      "title": "图标",
+      "text": "文本,或文本旁的图标。选中的片段显示一个检查标记,以取代其图标。",
       "layout": "stage",
       "row": true,
       "values": [
@@ -246,16 +246,16 @@
             "segments": [
               {
                 "value": "music",
-                "text": "Music",
+                "text": "音乐",
                 "selected": true
               },
               {
                 "value": "albums",
-                "text": "Albums"
+                "text": "相册"
               },
               {
                 "value": "podcasts",
-                "text": "Podcasts"
+                "text": "播客"
               }
             ]
           }
@@ -269,18 +269,18 @@
             "segments": [
               {
                 "value": "music",
-                "text": "Music",
+                "text": "音乐",
                 "icon": "musicNote",
                 "selected": true
               },
               {
                 "value": "albums",
-                "text": "Albums",
+                "text": "相册",
                 "icon": "album"
               },
               {
                 "value": "podcasts",
-                "text": "Podcasts",
+                "text": "播客",
                 "icon": "podcasts"
               }
             ]
@@ -290,8 +290,8 @@
     },
     {
       "key": "density",
-      "title": "Density",
-      "text": "Each step down takes 4px from the height: 40, 36 and 32px. Only the height changes.",
+      "title": "密度",
+      "text": "每一步下行取出从高度取出4px:40,36和32px,只有高度会改变.",
       "layout": "stage",
       "values": [
         {
@@ -303,16 +303,16 @@
             "segments": [
               {
                 "value": "day",
-                "text": "Day"
+                "text": "天数"
               },
               {
                 "value": "week",
-                "text": "Week",
+                "text": "周数",
                 "selected": true
               },
               {
                 "value": "month",
-                "text": "Month"
+                "text": "月份"
               }
             ]
           }
@@ -326,16 +326,16 @@
             "segments": [
               {
                 "value": "day",
-                "text": "Day"
+                "text": "天数"
               },
               {
                 "value": "week",
-                "text": "Week",
+                "text": "周数",
                 "selected": true
               },
               {
                 "value": "month",
-                "text": "Month"
+                "text": "月份"
               }
             ],
             "density": "comfortable"
@@ -350,16 +350,16 @@
             "segments": [
               {
                 "value": "day",
-                "text": "Day"
+                "text": "天数"
               },
               {
                 "value": "week",
-                "text": "Week",
+                "text": "周数",
                 "selected": true
               },
               {
                 "value": "month",
-                "text": "Month"
+                "text": "月份"
               }
             ],
             "density": "compact"

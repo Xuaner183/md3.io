@@ -5,115 +5,70 @@ status: published
 description: Material 3 and Expressive coverage, measured bundle sizes, browser and server support, and release history.
 ---
 
-# Why material
+# 为什么选择 material
 
-`material` is an independent Material Design 3 component library for the web, with Expressive
-components, plain JavaScript factories, web components, and framework bindings. This guide
-sets out what it ships, what a page downloads, and the limits to check before choosing it.
-See [Installation](installation.md) for installation.
+`material` 是一个独立的网络Material Design 3 组件库, 包含 Expressive 组件、 Plain JavaScript 工厂、 网络组件和框架绑定。本指南列出了它所传送的、 下载的页面以及选择前的检查限制 。请参见 。 [安装](installation.md) 用于安装。
 
-- **Material 3 Expressive, today.** Google's latest Material Design, built for the web: the new
-  shapes, motion and components, in {{material.count}} components.
-- **One library, every stack.** Plain JavaScript factories, web components, and React, Vue, Svelte
-  and Solid components, with server rendering. In TypeScript.
-- **Small by design.** Tree-shakable, with zero runtime dependencies: a {{material.core}} KB core, then
-  each component adds from {{material.least}} KB gzip. [See every size](bundle-size.md)
+- **即刻体验 Material 3 Expressive** 谷歌最新Material Design为网络所建:新.
+  形状、运动和部件,单位:千分之 {{material.count}} 个组件。
+- **一套组件，适配多种技术栈** 平面 JavaScript 工厂、 网络组件和 React、 Vue、 Svelte
+  和 Solid 组件, 并带有服务器渲染。在 TypeScript 中。
+- **轻量设计** 支持按需打包，无运行时依赖。核心仅 {{material.core}} 那么KB核心就够了
+  每个组成部分都从 {{material.least}} KB（gzip 压缩后）。 [查看各组件体积](bundle-size.md)
 
 ## Material 3 and Expressive coverage
 
-Google describes [M3 Expressive as an evolution of Material 3](https://m3.material.io/blog/building-with-m3-expressive),
-with new and updated components, spring motion, and changes to shape, colour and typography.
-It does not replace every baseline component. `material` combines baseline components with
-Expressive controls and styling, without claiming every option of the design guidelines: the
-[component catalogue](/components/) has all {{material.count}} components, and each page its options,
-limits and known issues.
+谷歌描述 [M3 表示为材料3的演化](https://m3.material.io/blog/building-with-m3-expressive),其中含有新的和更新的组件、弹簧运动以及形状、颜色和打字的改变。它并不取代每一个基线组件。 `material` 将基线组件与快取控制和外观组合起来,而不要求设计准则的每个选项: [构成部分目录](/components/) 拥有所有 {{material.count}} 组件,以及每一页的选项、限制和已知问题。
 
-The colour roles, shape tokens and motion are shared across these components. See
-[Custom properties](custom-properties.md) for customisation and [Architecture](architecture.md) for how the same
-implementation serves the different bindings.
+色彩角色、形状符号和运动在这些组件之间共享。见 [自定义属性](custom-properties.md) 定制和 [架构](architecture.md) 如何使同样的执行服务于不同的约束力。
 
 ## Measured bundle sizes
 
-The following is the published **material {{material.version}}** size table, taken from its
-[README's CI-measured rows](https://github.com/floor/material/blob/v{{material.version}}/README.md#sizes).
-These are minified, gzipped outputs measured from the packed package, not estimates or the
-size of an entire app. Here, kB means 1,000 bytes. The table comes from the installed
-package when this site is built, so it follows each release.
+以下为已公布的 **material {{material.version}}** 大小表,取自其 [读取了 共线的行](https://github.com/floor/material/blob/v{{material.version}}/README.md#sizes)。这些是用包装包测量的精密、被克zip的输出,而不是估计或整个应用程序的大小。这里, kB 表示1000字节。 表格来自此站点建成时所安装的软件包,因此它跟随每个发布 。
 
 {{material.sizes}}
 
-The full stylesheet is **about {{material.stylesheet}} kB gzip**.
-The [release changelog](https://github.com/floor/material/blob/v{{material.version}}/CHANGELOG.md)
-records the underlying package measurements.
+完整样式表是 **约 {{material.stylesheet}} kB 语法**。该词 [释放更改日志](https://github.com/floor/material/blob/v{{material.version}}/CHANGELOG.md) 记录基本的包测量。
 
-A page pays only for what it imports when its bundler tree-shakes the JavaScript and it uses
-selective style entries. Importing `material/styles` deliberately brings the whole stylesheet;
-importing `material/styles/base` and the needed component styles keeps that cost selective.
-Web components and framework bindings carry their shadow-root styles. The
-[component catalogue](/components/) shows per-component sizes; shared code means adding
-individual figures is not a reliable way to predict a combined bundle. Measure your own
-production build too.
+页面只支付它当捆绑树摇动 JavaScript 时的导入, 并且使用选择性样式条目。 导入 `material/styles` 故意带来整个样式表;导入 `material/styles/base` 和所需的组件样式保持成本选择。Web组件和框架绑定带其阴影根样式。 [构成部分目录](/components/) 显示每个组件大小; 共享代码意味着添加单个数字不是预测组合的可靠方法。 测量自己的生产结构。
 
 ## Browser support
 
-The supported target is **current Chrome, Edge, Firefox and Safari**. The
-[library's browser support statement](https://github.com/floor/material/blob/v3.16.17/README.md#browser-support)
-also names the ES2022 JavaScript floor and the platform features used by its elements.
+支持的目标是 **当前 Chrome、边缘、 Firefox 和 Safari 语句**。该词 [库的浏览器支持语句](https://github.com/floor/material/blob/v3.16.17/README.md#browser-support) 也命名了 ES2022 JavaScript 地板及其元素使用的平台特性.
 
-| Browser | Components, forms and overlays | CSS `linear()` spring motion |
+| 浏览器 | 组件、形式和上加 | CSS `linear()` 春季运动 |
 |---------|-------------------------------|------------------------------|
-| Chrome, current | Supported | Supported |
-| Edge, current | Supported | Supported |
-| Firefox, current | Supported | Supported |
-| Safari, current | Supported | Safari 17.2 and later |
+| 时色色( C) | 支助 | 支助 |
+| 边缘,当前 | 支助 | 支助 |
+| 火狐,当前 | 支助 | 支助 |
+| 萨法里,当前 | 支助 | Safari 17.2 and later |
 
-In older browsers without CSS `linear()`, every component renders correctly without the spring
-transitions, provided the browser meets the JavaScript and other platform requirements. This
-motion fallback is not a promise of support for every old browser.
+在没有 CSS 的更老浏览器中 `linear()`,每个组件在不带弹簧转换的情况下都会正确进行,但前提是浏览器满足JavaScript和其他平台的要求。这个运动倒置并不是每个旧浏览器的支持承诺。
 
-The elements use **form-associated custom elements** for form values and validation, and the
-**top layer** through `popover` and `<dialog>` for overlays. All current browsers in the table
-provide those features. Check your actual browser or embedded webview target when it is older
-than the current releases.
+使用的元素 **窗体关联自定义元素** 格式值和验证,以及
+**顶层** 结束 `popover` 和 `<dialog>` 。表格中的所有当前浏览器都提供了这些功能。当浏览器或嵌入式网页查看目标比当前发布时,请检查它是否更老。
 
 ## Frameworks and server rendering
 
-There are **zero runtime dependencies**. React, Vue, Svelte and Solid are optional peer
-dependencies: the library uses the framework your app already has. The
-[published README](https://github.com/floor/material/blob/v3.16.17/README.md#react-vue-svelte-and-solid)
-describes the shared implementation and binding contracts.
+There are **零运行时间依赖关系**。React, Vue, Svelte 和 Solid是可选的对等依赖: 库使用您的应用程序已有的框架 。 [已出版的 README 读取](https://github.com/floor/material/blob/v3.16.17/README.md#react-vue-svelte-and-solid) 说明共同执行和具有约束力的合同。
 
-| Way to use it | Entry | Guide |
+| 如何使用它的方式( 使用它的方式) | 条目 | 指南 |
 |---------------|-------|-------|
-| Vanilla JavaScript factories | `material` | [Vanilla](vanilla.md) |
-| Web Components | `material/elements` | [Web Components](web-components.md) |
+| 香草JavaScript工厂 | `material` | [香草( 香草)](vanilla.md) |
+| Web 组件 | `material/elements` | [Web 组件](web-components.md) |
 | React 18 and 19 | `material/react` | [React](react.md) |
 | Vue 3 | `material/vue` | [Vue](vue.md) |
 | Svelte 5 | `material/svelte` | [Svelte](svelte.md) |
 | Solid | `material/solid` | [Solid](solid.md) |
 
-For SSR, `renderElement` from **`material/ssr`** emits **Declarative Shadow DOM**, and the
-framework bridges are `material/ssr/react`, `material/ssr/vue`, `material/ssr/svelte` and
-`material/ssr/solid`. They render the same element roots on the server and hydrate in the
-browser. SSR supports Node and Bun. Workers can use the renderer and all four bridges through the
-`workerd` and `worker` export conditions. See the [server rendering guide](server-rendering.md#runtimes)
-for runtime setup. Plain factories need a browser DOM. Use the server entry for server output.
+安保部门 `renderElement` 从 **`material/ssr`** 发射 **宣告阴影 DOM**,框架桥梁是 `material/ssr/react`, `material/ssr/vue`, `material/ssr/svelte` 和 `material/ssr/solid`。它们可以在服务器上生成相同的元素根并给浏览器中水合物。SSSR支持节点和Bun。工人可以通过该程序使用渲染器和所有四个桥。 `workerd` 和 `worker` 出口条件。 [服务器渲染指南](server-rendering.md#runtimes) 用于运行时间设置。普通工厂需要浏览器 DOM。使用服务器条目进行服务器输出。
 
-The [SSR contract](https://github.com/floor/material/blob/v3.16.17/README.md#server-rendering)
-describes inline styles for a styled first paint and link mode for smaller HTML. Link mode can
-paint unstyled roots in WebKit until its stylesheets arrive. The FAB menu opts out of server
-rendering, and the React and Svelte bridges have limits around context and `Suspense`; check
-the [server-rendering guide](server-rendering.md) before designing around those features.
+此 [安保部门合同](https://github.com/floor/material/blob/v3.16.17/README.md#server-rendering) 描述一个样式化的第一个涂料和链接模式的内置样式,用于较小的 HTML 。链接模式可以在 WebKit 中绘制未样式化的根,直到其样式表到达。FAB 菜单选择退出服务器渲染,React 和Svelte 桥的上下文和 `Suspense`; 检查 [服务器发送指南](server-rendering.md) 设计这些功能之前
 
 ## Release history and reporting issues
 
-Releases are frequent; that is what has been seen, not a promised schedule or support response time.
+释放是经常发生的;这就是人们看到的,而不是承诺的时间表或支持答复的时间。
 
-Read the [changelog](https://github.com/floor/material/blob/main/CHANGELOG.md) for changes and
-migration notes, and the [release history](https://github.com/floor/material/releases) to check
-what has actually shipped. Evaluate that history against the maintenance needs of your app.
+读取 [更改日志](https://github.com/floor/material/blob/main/CHANGELOG.md) 更改和移徙说明,以及 [释放历史](https://github.com/floor/material/releases) 以检查实际运出的东西。根据您的应用程序的维护需求来评估历史。
 
-Report bugs or request features in the [issue tracker](https://github.com/floor/material/issues).
-Include the package version, browser and framework, a small reproduction, and what you expected
-to happen. An independent project still needs evidence you can inspect: working examples,
-release notes and reproducible issue reports are more useful than a blanket completeness claim.
+报告错误或请求特性 [问题跟踪器](https://github.com/floor/material/issues)。包括软件包版本、浏览器和框架、小版复制以及您预期会发生的事情。一个独立项目仍然需要您可以检查的证据:工作实例、发布注释和可复制的问题报告比一揽子完整性索赔更有用。

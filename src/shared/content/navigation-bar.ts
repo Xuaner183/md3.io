@@ -31,34 +31,34 @@ interface BarSet {
  */
 const barSets: Record<string, BarSet> = {
   'unread-nav-bar': {
-    name: 'Unread',
-    ariaLabel: 'Primary navigation',
+    name: '未读',
+    ariaLabel: '主导航',
     active: 'mail',
     items: [
-      { id: 'mail', label: 'Mail', icon: symbols.mail, activeIcon: symbols.mailFilled, badge: '999+' },
-      { id: 'chat', label: 'Chat', icon: symbols.chatBubble, badge: '10' },
-      { id: 'rooms', label: 'Rooms', icon: symbols.groups, badge: true },
-      { id: 'meet', label: 'Meet', icon: symbols.videoCameraFront, badge: '3' },
+      { id: 'mail', label: '邮件', icon: symbols.mail, activeIcon: symbols.mailFilled, badge: '999+' },
+      { id: 'chat', label: '聊天', icon: symbols.chatBubble, badge: '10' },
+      { id: 'rooms', label: '房间', icon: symbols.groups, badge: true },
+      { id: 'meet', label: '来见见', icon: symbols.videoCameraFront, badge: '3' },
     ],
   },
   'new-in-music': {
-    name: 'New in music',
-    ariaLabel: 'Primary navigation',
+    name: '音乐中的新',
+    ariaLabel: '主导航',
     active: 'music',
     items: [
-      { id: 'home', label: 'Home', icon: symbols.home, activeIcon: symbols.homeFilled },
-      { id: 'music', label: 'Music', icon: symbols.musicNote, badge: true },
-      { id: 'explore', label: 'Explore', icon: symbols.explore },
+      { id: 'home', label: '首页', icon: symbols.home, activeIcon: symbols.homeFilled },
+      { id: 'music', label: '音乐', icon: symbols.musicNote, badge: true },
+      { id: 'explore', label: '探索', icon: symbols.explore },
     ],
   },
   'ten-in-music': {
-    name: 'Ten in music',
-    ariaLabel: 'Primary navigation',
+    name: '音乐十人',
+    ariaLabel: '主导航',
     active: 'home',
     items: [
-      { id: 'home', label: 'Home', icon: symbols.home, activeIcon: symbols.homeFilled },
-      { id: 'music', label: 'Music', icon: symbols.musicNote, badge: '10' },
-      { id: 'explore', label: 'Explore', icon: symbols.explore },
+      { id: 'home', label: '首页', icon: symbols.home, activeIcon: symbols.homeFilled },
+      { id: 'music', label: '音乐', icon: symbols.musicNote, badge: '10' },
+      { id: 'explore', label: '探索', icon: symbols.explore },
     ],
   },
 };
@@ -75,7 +75,7 @@ export function barActiveOptions(state: ComponentState): { value: string; label:
 const layouts = ['auto', 'vertical', 'horizontal'] as const;
 
 const destinationControl: Control = {
-  ...choose('destinations', 'Destinations', ['default', 'unread-nav-bar', 'new-in-music', 'ten-in-music'], 'default', 'select'),
+  ...choose('destinations', '目标', ['default', 'unread-nav-bar', 'new-in-music', 'ten-in-music'], 'default', 'select'),
   labels: { default: 'Default', 'unread-nav-bar': 'Unread', 'new-in-music': 'New in music', 'ten-in-music': 'Ten in music' },
 };
 
@@ -83,12 +83,12 @@ const activeIds = [...destinations.map(item => item.id), ...Object.values(barSet
 const activeLabels = Object.fromEntries([...destinations, ...Object.values(barSets).flatMap(set => set.items)].map(item => [item.id, item.label]));
 
 const activeControl: Control = {
-  ...choose('active', 'Selected', [...new Set(activeIds)], 'inbox', 'select'),
+  ...choose('active', '已选中', [...new Set(activeIds)], 'inbox', 'select'),
   labels: activeLabels,
 };
 
 const itemLayoutControl: Control = {
-  ...choose('itemLayout', 'Item layout', layouts, 'auto', 'select'),
+  ...choose('itemLayout', '项目布局', layouts, 'auto', 'select'),
   labels: { auto: 'Auto', vertical: 'Vertical', horizontal: 'Horizontal' },
 };
 
@@ -99,31 +99,31 @@ const itemLayoutControl: Control = {
  */
 const navigationBarScenarios: readonly Scenario[] = [
   {
-    id: 'unread-nav-bar', name: 'Unread', source: 'https://m3.material.io/components/badges/guidelines',
-    description: 'Mail selected with 999+, Chat with 10, Rooms with a dot, and Meet with 3.',
-    options: { destinations: 'unread-nav-bar', active: 'mail', itemLayout: 'vertical', ariaLabel: 'Primary navigation' },
+    id: 'unread-nav-bar', name: '未读', source: 'https://m3.material.io/components/badges/guidelines',
+    description: '以 999+ 选择邮件,以 10 选择聊天,以 点 选择房间,以 3 选择相会 。',
+    options: { destinations: 'unread-nav-bar', active: 'mail', itemLayout: 'vertical', ariaLabel: '主导航' },
   },
   {
-    id: 'new-in-music', name: 'New in music', source: 'https://m3.material.io/components/badges/guidelines',
-    description: 'Home, Music selected with a dot, and Explore, with the labels shown.',
-    options: { destinations: 'new-in-music', active: 'music', itemLayout: 'vertical', ariaLabel: 'Primary navigation' },
+    id: 'new-in-music', name: '音乐中的新', source: 'https://m3.material.io/components/badges/guidelines',
+    description: '家,Music 以点选择,并出出出标签的"探索".',
+    options: { destinations: 'new-in-music', active: 'music', itemLayout: 'vertical', ariaLabel: '主导航' },
   },
   {
-    id: 'ten-in-music', name: 'Ten in music', source: 'https://m3.material.io/components/badges/guidelines',
+    id: 'ten-in-music', name: '音乐十人', source: 'https://m3.material.io/components/badges/guidelines',
     description: 'Home selected, Music with 10, and Explore.',
-    options: { destinations: 'ten-in-music', active: 'home', itemLayout: 'vertical', ariaLabel: 'Primary navigation' },
+    options: { destinations: 'ten-in-music', active: 'home', itemLayout: 'vertical', ariaLabel: '主导航' },
   },
 ];
 
 export const navigationBarComponent = {
-  group: 'Navigation', name: 'Navigation bar', factory: 'createNavigationBar', variable: 'navigationBar',
-  description: 'Move between destinations along the bottom of the window.',
-  summary: 'Three to five destinations in a bar.', styles: ['navigation-bar'],
+  group: '导航', name: '导航栏', factory: 'createNavigationBar', variable: 'navigationBar',
+  description: '沿窗口底部移动到目的地之间 。',
+  summary: '3到5个目的地在酒吧里', styles: ['navigation-bar'],
   scenarios: navigationBarScenarios,
   controls: [
-    ...section('Content', [destinationControl, activeControl, text('ariaLabel', 'Accessible label', 'Mail navigation')]),
-    ...section('Layout', [itemLayoutControl]),
-    ...section('Behavior', [toggle('ripple', 'Ripple', true)]),
+    ...section('内容', [destinationControl, activeControl, text('ariaLabel', '可访问标签', 'Mail navigation')]),
+    ...section('版式', [itemLayoutControl]),
+    ...section('行为', [toggle('ripple', '连线', true)]),
   ],
   config: (state: ComponentState): NavigationBarConfig => {
     const set = barSet(state);

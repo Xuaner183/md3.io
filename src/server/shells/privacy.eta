@@ -1,15 +1,15 @@
 <%/* The guides' layout: their wrapper, inset and text column (the owner, 2026-12-03). */%><div class="page-wrap"><div class="document-layout"><article class="md">
-  <h1>Privacy</h1>
-  <h2>How the site reaches you</h2>
-  <p>md3.io is served through Cloudflare. To deliver the pages, Cloudflare processes information about your request, including your IP address. Cloudflare describes this in its <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.</p>
-  <p>Cloudflare's responses also ask your browser to report failed requests: if a request to md3.io fails, a browser that supports this may send a report of the failure to Cloudflare, at <code>a.nel.cloudflare.com</code>.</p>
-  <h2>Counting visits</h2>
-  <p>Visits are counted with Cloudflare Web Analytics. If your visit reaches Cloudflare through one of its data centers in the EU, the EEA, Switzerland or the UK, the analytics script isn't loaded (<a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">Cloudflare's description</a>, read on 3 October 2026). Otherwise, your browser loads the script from <code>static.cloudflareinsights.com</code> and reports to <code>cloudflareinsights.com</code>.</p>
-  <p>Cloudflare says that Web Analytics "does not use any client-side state, such as cookies or localStorage, to collect usage metrics", and that it doesn't "fingerprint" individuals through their IP address, User Agent string, or any other data to display analytics. Source: <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>, read on 3 October 2026.</p>
-  <h2>Cookies and other sites</h2>
-  <p>The site sets no cookies. Apart from Cloudflare's analytics script, where it is loaded, pages load nothing from other sites: fonts, scripts, styles and example photos all come from md3.io itself.</p>
-  <h2>What stays in your browser</h2>
-  <p>The site keeps your choices in your browser's local storage, and only once you change one of them:</p>
+  <h1>隐私</h1>
+  <h2>网站怎么联系到你的</h2>
+  <p>md3.io通过 Cloudflare 服务。要发送页面, Cloudflare 处理关于您请求的信息, 包括您的 IP 地址。 Cloudfllare 在其中描述此信息 。 <a href="https://www.cloudflare.com/privacypolicy/">隐私政策</a>.</p>
+  <p>Cloudflare的答复还要求您的浏览器报告失败的请求:如果对md3.io 的请求失败,支持此请求的浏览器可能会发送Cloudflae失败的报告, at <code>a.nel.cloudflare.com</code>.</p>
+  <h2>数访问</h2>
+  <p>访问用 Cloudflare Web 分析计算。如果您的访问通过欧盟、 欧洲经济区、瑞士或英国的数据中心到达 Cloudflare, 分析脚本不会被载入( ) 。<a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">云花的描述</a>,于2026年10月3日阅读。否则,您的浏览器会从中加载脚本。 <code>static.cloudflareinsights.com</code> 和向 <code>cloudflareinsights.com</code>.</p>
+  <p>Cloudflare说,Web分析"不使用任何客户端状态,如饼干或本地Storage来收集使用量度",并且它不通过他们的IP地址,用户代理字符串或其他任何数据来"指印"个人来显示分析. 来源: <a href="https://www.cloudflare.com/web-analytics/">云花网分析</a>, read on 3 October 2026.</p>
+  <h2>饼干和其他网站</h2>
+  <p>网站设置没有饼干,除了Cloudflare的解析脚本,它被加载的地方,页面没有从其他站点装入任何内容:字体,脚本,样式和实例相片都来自md3.io本身.</p>
+  <h2>浏览器中保留的内容</h2>
+  <p>网站将你的选择保留在浏览器的本地存储器中,只有您改变其中之一:</p>
   <ul>
     <li>light or dark appearance for the site;</li>
     <li>the framework the code samples show;</li>
@@ -20,10 +20,10 @@
     <li>the theme, mode and shape corners you set in Styles;</li>
     <li>whether the Styles preview panel is open;</li>
     <li>whether a component playground's settings are open;</li>
-    <li>the device size and orientation of the example frame.</li>
+    <li>示例框架的设备大小和方向。</li>
   </ul>
-  <p>These values never leave your browser: the site doesn't send them anywhere. To remove them, clear the site data for md3.io in your browser's settings.</p>
-  <h2>Contact</h2>
-  <p>Questions about this page: open an issue on <a href="https://github.com/floor/md3.io/issues">GitHub</a>.</p>
+  <p>这些值永远不会离开您的浏览器: 网站不会把它们发送到任何地方。要删除它们,请清除浏览器设置中的md3.io 的站点数据 。</p>
+  <h2>联系人</h2>
+  <p>关于此页面的问题:在 <a href="https://github.com/floor/md3.io/issues">GitHub</a>.</p>
   <p>Last updated 8 December 2026.</p>
 </article></div></div>

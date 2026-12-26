@@ -57,7 +57,7 @@ export function cornerRadius(shape: ShapeState | undefined, base: ThemeBase, ste
 
 export const sections: { [K in SectionKey]: ThemeSection<Sections[K]> } = {
   shape: {
-    label: 'Shape',
+    label: '形状',
     href: '/styles/shape/',
     // Links made while the page had a global "roundness" carry it: it is dropped here.
     normalize(raw, base) {

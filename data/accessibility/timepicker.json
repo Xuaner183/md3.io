@@ -6,7 +6,7 @@
     "content": {
       "template": "opener",
       "opener": "Choose alarm time",
-      "title": "Select time",
+      "title": "选择时间",
       "value": "14:30",
       "format": "12h",
       "type": "dial",
@@ -158,7 +158,7 @@
     }
   },
   "keyboard": {
-    "text": "Open the picker, move around the dial, or switch to typing. Changes stay in a draft until OK.",
+    "text": "打开取号器, 绕到拨号器周围移动, 或切换到打字。 更改会停留在草稿中直到确定 。",
     "rows": [
       {
         "on": "Opener button",
@@ -447,7 +447,7 @@
     ]
   },
   "focus": {
-    "text": "The hour selector gets focus first. Tab reaches the chosen period, the dial, the input toggle, the cancel button and the confirm button. Tab reaches one radio in each group. In input mode, the named number fields replace the selectors and dial. The ring is 3px, 2px away from the dial number. The Tab sequence and dial arrow direction are the same in left-to-right and right-to-left text.",
+    "text": "小时选择器首先获得焦点。 Tab 到达了所选择的时段、 拨号、 输入切换、 取消按钮和确认按钮。 Tab 在每个组中达到一个收音机。在输入模式中, 命名的数字字段替换选择器和拨号。 环是 3px, 2px 离拨号号很远。 Tab 序列和拨号箭头方向在从左到右文本和从右文本中相同。",
     "ring": {
       "part": "dial",
       "width": "3px",
@@ -475,7 +475,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "Picker",
@@ -553,7 +553,7 @@
     ]
   },
   "targets": {
-    "text": "The hour and minute selectors can be pressed over 96 by 80px, and the dial numbers over at least 48 by 48px. The input toggle and action buttons have 40px of height and the period buttons at least 38.5px. The dashed areas are measured in the figure.",
+    "text": "小时和分钟选择器可按下 96 乘以 80px, 拨号至少48 乘以 48px。 输入切换和动作按钮的高度为 40px, 周期按钮至少38.5px。 虚线区域由图中测量 。",
     "least": 38.5,
     "figures": [
       {
@@ -655,7 +655,7 @@
     ]
   },
   "app": {
-    "text": "Give the picker a title, a button to open it and somewhere to show the chosen time.",
+    "text": "给取取取取取者取取取取出标题,按下按钮打开,并到某处显示所选时间.",
     "example": "timepicker:\n  title: Select time\n  value: '14:30'\n  action pick: open",
     "points": [
       "Use minTime, maxTime and the minute and second steps to constrain the choices.",

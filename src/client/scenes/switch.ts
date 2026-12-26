@@ -68,8 +68,8 @@ export function createSwitchScene(
     const div1 = createDivider({});
     const div2 = createDivider({});
     const list = createList({
-      ariaLabel: 'Related audio settings',
-      items: [{ id: 'eq', headline: 'Equalizer', supportingText: 'Balanced', leading: { type: 'icon', content: symbols.musicNote } }],
+      ariaLabel: '相关相关相关的相关相关音效设定',
+      items: [{ id: 'eq', headline: '平和器', supportingText: '余额d', leading: { type: 'icon', content: symbols.musicNote } }],
     });
     owned.push(div1, div2, list);
 
@@ -101,7 +101,7 @@ export function createSwitchScene(
     const { row } = header(symbols.person, 'Sign in', 'Continue to your account');
     const field = createTextField({
       variant: 'outlined',
-      label: 'Password',
+      label: '密码',
       type: control.isChecked() ? 'text' : 'password',
       value: 'm3-expressive',
     });
@@ -116,7 +116,7 @@ export function createSwitchScene(
 
     const actions = document.createElement('div');
     actions.className = 'scene-card__actions';
-    const signIn = createButton({ text: 'Sign in', variant: 'filled' });
+    const signIn = createButton({ text: '签名', variant: 'filled' });
     owned.push(signIn);
     signIn.on('click', () => message('Sign in clicked'));
     actions.append(signIn.element);
@@ -135,7 +135,7 @@ export function createSwitchScene(
   const div1 = createDivider({});
   const div2 = createDivider({});
   const list = createList({
-    ariaLabel: 'Wireless radios',
+    ariaLabel: '无线无线电',
     items: [
       { id: 'wifi', headline: 'Wi-Fi', supportingText: control.isChecked() ? 'Off in airplane mode' : 'Studio 5G', leading: { type: 'icon', content: symbols.wifi } },
     ],

@@ -8,7 +8,7 @@ import { SITE } from './seo';
 export interface BlogPost { slug: string; title: string; date: string; summary: string; kind: 'post' | 'release'; category: BlogCategory; canonical?: string; hero?: string; art?: string; playground?: string; author: string; role?: string; model?: string; effort?: string; file: string; source: string }
 
 /** The categories (the owner, 2026-12-19): a post's `category:`, in the list's order. A release's notes are Releases. */
-export const BLOG_CATEGORIES = [['releases', 'Releases'], ['components', 'Components'], ['engineering', 'Engineering'], ['team', 'Team']] as const;
+export const BLOG_CATEGORIES = [['releases', 'Releases'], ['components', '组件'], ['engineering', 'Engineering'], ['team', 'Team']] as const;
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number][0];
 const categoryOf = (category: string | undefined, kind: string | undefined): BlogCategory =>
   BLOG_CATEGORIES.find(([id]) => id === category)?.[0] ?? (kind === 'release' ? 'releases' : 'engineering');

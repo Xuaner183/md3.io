@@ -6,8 +6,8 @@ import { icons as buttonIcons, sizes } from '../button';
 import { symbols } from '../icons';
 import { type ComponentState, type Scenario, bool, choose, disabled, icon, iconMarkup, pick, section, size, string, text } from './types';
 
-const saveItems: MenuContent[] = [{ id: 'save-as', text: 'Save as…' }, { id: 'save-copy', text: 'Save a copy' }, { id: 'download', text: 'Download' }];
-const shareItems: MenuContent[] = [{ id: 'link', text: 'Copy link' }, { id: 'email', text: 'Send by email' }, { id: 'export', text: 'Export file' }];
+const saveItems: MenuContent[] = [{ id: 'save-as', text: '另存为...' }, { id: 'save-copy', text: '保存副本' }, { id: 'download', text: '下载' }];
+const shareItems: MenuContent[] = [{ id: 'link', text: '复制链接' }, { id: 'email', text: '以电子邮件发送' }, { id: 'export', text: '导出文件' }];
 
 /** Named menus from the saved figures. The save and share sets stay the ones the page already had. */
 const menuSets: Record<string, MenuContent[]> = {
@@ -20,18 +20,18 @@ const menuSets: Record<string, MenuContent[]> = {
     { id: '2x', text: '2x' },
   ],
   slideshow: [
-    { id: 'presenter', text: 'Open presenter view' },
-    { id: 'beginning', text: 'Start from beginning' },
-    { id: 'slideshow', text: 'Start slideshow', icon: symbols.playCircle },
+    { id: 'presenter', text: '打开演示文稿视图' },
+    { id: 'beginning', text: '从头开始' },
+    { id: 'slideshow', text: '开始幻灯片放映', icon: symbols.playCircle },
   ],
   // The enamel-mug figure leaves this menu closed. The items are the colors the
   // product line prints beside the button: "Comes in navy, black, white, forest, cherry."
   enamel: [
-    { id: 'navy', text: 'Navy' },
-    { id: 'black', text: 'Black' },
-    { id: 'white', text: 'White' },
-    { id: 'forest', text: 'Forest' },
-    { id: 'cherry', text: 'Cherry' },
+    { id: 'navy', text: '海军' },
+    { id: 'black', text: '黑色' },
+    { id: 'white', text: '白色' },
+    { id: 'forest', text: '森林' },
+    { id: 'cherry', text: '樱桃' },
   ],
 };
 
@@ -50,37 +50,37 @@ const menuSets: Record<string, MenuContent[]> = {
  */
 const splitButtonScenarios: readonly Scenario[] = [
   {
-    id: 'playback-speed', name: 'Playback speed', source: 'https://m3.material.io/components/split-button/guidelines',
-    description: 'Someone watching a video sets playback to 1.5x, or opens the menu for a slower or faster speed.',
+    id: 'playback-speed', name: '回放速度', source: 'https://m3.material.io/components/split-button/guidelines',
+    description: '有人观看一段视频将播放设定为1.5x,或者打开菜单以慢快快的速度播放.',
     options: { variant: 'tonal', text: '1.5x', icon: 'none', menu: 'playback-speed', trailingLabel: 'Playback speeds' },
   },
   {
-    id: 'slideshow', name: 'Slideshow', source: 'https://m3.material.io/components/split-button/guidelines',
-    description: 'Someone presenting starts the slideshow, or opens the menu for presenter view and where to begin.',
-    options: { variant: 'filled', text: 'Slideshow', icon: 'playCircle', menu: 'slideshow', trailingLabel: 'Slideshow options' },
+    id: 'slideshow', name: '幻灯片放映', source: 'https://m3.material.io/components/split-button/guidelines',
+    description: '显示者开始幻灯片放映,或打开菜单供演示人观看和从何处开始。',
+    options: { variant: 'filled', text: '幻灯片放映', icon: 'playCircle', menu: 'slideshow', trailingLabel: 'Slideshow options' },
   },
   {
-    id: 'enamel-mugs', name: 'Enamel mugs', source: 'https://m3.material.io/components/split-button/guidelines',
+    id: 'enamel-mugs', name: '以名相标', source: 'https://m3.material.io/components/split-button/guidelines',
     description: 'Someone buying an enamel mug on a small screen uses the large button for the $7.49 purchase, and the menu offers the colors the product line names.',
     options: { variant: 'filled', size: 'l', text: '$7.49', icon: 'add', menu: 'enamel', trailingLabel: 'Choose a color' },
   },
 ];
 export const splitButtonComponent = {
-  group: 'Actions', name: 'Split buttons', factory: 'createSplitButton', variable: 'splitButton',
-  description: 'A primary action and its alternatives. Open the trailing menu to try them.',
-  summary: 'One primary action, with more options close by.',
+  group: '操作', name: '拆分按钮', factory: 'createSplitButton', variable: 'splitButton',
+  description: '初级动作及其替代品 打开后导菜单来尝试它们 。',
+  summary: '一项主要行动,临近更多选择。',
   styles: ['menu', 'progress', 'button', 'split-button'],
   scenarios: splitButtonScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['filled', 'tonal', 'outlined', 'elevated'], 'filled', 'select'), size]),
-    ...section('Content', [icon([...Object.keys(buttonIcons), 'playCircle', 'add'], 'none'), text('text', 'Text', 'Save'), text('trailingLabel', 'Menu label', 'More save options'),
-      { ...choose('menu', 'Menu options', ['save', 'share', 'playback-speed', 'slideshow', 'enamel'], 'save', 'select'), labels: { save: 'Save', share: 'Share', 'playback-speed': 'Playback speed', slideshow: 'Slideshow', enamel: 'Mug colors' } }]),
-    ...section('Behavior', [disabled]),
+    ...section('外观', [choose('variant', '变体', ['filled', 'tonal', 'outlined', 'elevated'], 'filled', 'select'), size]),
+    ...section('内容', [icon([...Object.keys(buttonIcons), 'playCircle', 'add'], 'none'), text('text', '文本', 'Save'), text('trailingLabel', '菜单标签', 'More save options'),
+      { ...choose('menu', '菜单选项', ['save', 'share', 'playback-speed', 'slideshow', 'enamel'], 'save', 'select'), labels: { save: 'Save', share: 'Share', 'playback-speed': 'Playback speed', slideshow: 'Slideshow', enamel: 'Mug colors' } }]),
+    ...section('行为', [disabled]),
   ],
   config: (state: ComponentState): SplitButtonConfig => ({
     variant: pick(state, 'variant', ['filled', 'tonal', 'outlined', 'elevated'], 'filled'), size: pick(state, 'size', sizes, 's'),
     text: string(state, 'text'), ...(iconMarkup(state) ? { icon: iconMarkup(state) } : {}),
-    ...(!string(state, 'text').trim() ? { ariaLabel: 'Primary action' } : {}),
+    ...(!string(state, 'text').trim() ? { ariaLabel: '主要行动' } : {}),
     trailingLabel: string(state, 'trailingLabel').trim() || 'More options', disabled: bool(state, 'disabled'),
     items: menuSets[string(state, 'menu')] ?? saveItems,
   }),

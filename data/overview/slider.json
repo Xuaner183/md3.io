@@ -68,8 +68,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "Expressive offers several track sizes. Baseline uses a thin track and a circular handle at a fixed size.",
+      "title": "变体",
+      "text": "通式提供多道道尺寸. 基线使用一个薄道和一个圆形柄,固定大小.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -108,8 +108,8 @@
     },
     {
       "key": "configuration",
-      "title": "Configuration",
-      "text": "Standard, from the start; centred, from the middle, for a value either side of zero; or a range, between two handles.",
+      "title": "配置",
+      "text": "标准,从起;从中间,从0到0的一面取出一个值;或者在一范围,从两个手柄之间取出.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -154,8 +154,8 @@
     },
     {
       "key": "size",
-      "title": "Size",
-      "text": "From XS to XL: the track's thickness, for more presence on screen.",
+      "title": "尺寸",
+      "text": "从XS到XL:轨道的厚度,用于屏幕上更多的存在.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -224,8 +224,8 @@
     },
     {
       "key": "icon",
-      "title": "Inset icon",
-      "text": "From size M, an icon inside the track says what it sets, and can change at the minimum.",
+      "title": "设置图标",
+      "text": "从M大小来看,赛道内部的一幅图标会说出它设定的,并且至少可以改变.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -261,8 +261,8 @@
     },
     {
       "key": "stops",
-      "title": "Stops",
-      "text": "With a step, the handle snaps to set values; ticks mark them.",
+      "title": "停止( T)",
+      "text": "步骤下, 手柄会按住设置值; 勾选标记它们 。",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -295,8 +295,8 @@
     },
     {
       "key": "value",
-      "title": "Value",
-      "text": "The value shows above the handle while it is pressed or dragged; on a range, on one handle at a time. It is optional: leave it out when the value shows elsewhere. Drag a handle.",
+      "title": "值",
+      "text": "值在按下或拖动时显示在控点上方;在某个区域, 一次一个控点上。 选项是:当值显示在其它位置时, 将其放出。 拖动一个控点 。",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -345,8 +345,8 @@
     },
     {
       "key": "orientation",
-      "title": "Orientation",
-      "text": "Horizontal, or vertical, from bottom to top.",
+      "title": "方向",
+      "text": "水平,或从下到上垂直.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -379,8 +379,8 @@
     },
     {
       "key": "disabled",
-      "title": "Disabled",
-      "text": "Disabled, it shows its value and takes no input.",
+      "title": "已禁用",
+      "text": "已禁用,它显示其值, 无需输入 。",
       "layout": "stage",
       "set": true,
       "stack": true,

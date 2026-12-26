@@ -81,8 +81,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "Four, in descending order of emphasis.",
+      "title": "变体",
+      "text": "四,依下分重心顺序排列.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -126,8 +126,8 @@
     },
     {
       "key": "size",
-      "title": "Size",
-      "text": "From xs to xl: the size of its container.",
+      "title": "尺寸",
+      "text": "从xs到xl:其容器大小.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -190,8 +190,8 @@
     },
     {
       "key": "width",
-      "title": "Width",
-      "text": "Narrow, default or wide, relative to the size's container.",
+      "title": "宽度",
+      "text": "与大小容器相对的窄,默认或宽.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -232,8 +232,8 @@
     },
     {
       "key": "shape",
-      "title": "Shape",
-      "text": "Round or square.",
+      "title": "形状",
+      "text": "圆相或相相相相相.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -263,8 +263,8 @@
     },
     {
       "key": "toggle",
-      "title": "Toggle",
-      "text": "A toggle icon button keeps its selected state, and can swap its icon with it.",
+      "title": "切换",
+      "text": "一个切换图标按钮会保持它所选择的状态,并且可以将其图标与它相换.",
       "layout": "stage",
       "set": true,
       "values": [

@@ -38,28 +38,28 @@ export const scrollFieldFormatCode = (state: ComponentState): string | undefined
 
 export const scrollFieldsComponent = {
   group: 'Selection & input',
-  name: 'Scroll fields',
+  name: '滚动字段',
   factory: 'createScrollField',
   variable: 'field',
-  description: 'Select a value from a finite or looping list by dragging, scrolling, using the keyboard, or typing.',
-  summary: 'Snapping scroll selectors with optional text input.',
+  description: '通过拖放、滚动、使用键盘或打字从有限或循环列表中选择一个值。',
+  summary: '以可选文本输入来抓取滚动选择器 。',
   styles: ['scroll-field'],
   previewStyles: ['card', 'list', 'divider'],
   scenarios: [],
   controls: [
-    ...section('Appearance', [
-      choose('size', 'Size', ['small', 'medium', 'large', 'auto'], 'medium'),
-      choose('sizing', 'Sizing', ['hug', 'fill', 'fixed'], 'hug'),
+    ...section('外观', [
+      choose('size', '尺寸', ['small', 'medium', 'large', 'auto'], 'medium'),
+      choose('sizing', '大小', ['hug', 'fill', 'fixed'], 'hug'),
     ]),
-    ...section('Content', [
-      choose('valuesSet', 'Values', ['numbers', 'decimals', 'strings', 'steps'], 'numbers'),
-      text('label', 'Label', 'Minutes'),
+    ...section('内容', [
+      choose('valuesSet', '数值', ['numbers', 'decimals', 'strings', 'steps'], 'numbers'),
+      text('label', '标签', 'Minutes'),
     ]),
-    ...section('Behavior', [
-      toggle('loop', 'Loop', true),
-      toggle('textInput', 'Text input', true),
-      choose('mode', 'Mode', ['scroll', 'input'], 'scroll'),
-      toggle('error', 'Error'),
+    ...section('行为', [
+      toggle('loop', '循环', true),
+      toggle('textInput', '文本输入', true),
+      choose('mode', '模式', ['scroll', 'input'], 'scroll'),
+      toggle('error', '错误'),
       disabled,
     ]),
   ],

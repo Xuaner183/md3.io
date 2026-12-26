@@ -7,7 +7,7 @@
       "template": "opener",
       "opener": "Open filters",
       "variant": "modal",
-      "title": "Filters",
+      "title": "过滤器",
       "content": "Choose which places to show."
     }
   },
@@ -62,7 +62,7 @@
     }
   },
   "keyboard": {
-    "text": "Open the sheet, then try its handle. Enter and Space change its height without dragging.",
+    "text": "打开工作表,然后尝试它的手柄。输入和空间会改变它的高度,而不会拖动 。",
     "rows": [
       {
         "on": "Opener button",
@@ -219,7 +219,7 @@
     ]
   },
   "focus": {
-    "text": "Opening a modal sheet focuses its container. Tab reaches the handle; closing returns the focus to the opener. A standard sheet leaves the focus where it was. The ring is 3px, 2px outside the handle.",
+    "text": "打开模式表会将焦点放在容器上。 Tab 到达了手柄; 关闭返回到打开器上。 标准表会将焦点留在原位置。 环是3px, 2px 位于手柄外 。",
     "ring": {
       "part": "handle",
       "width": "3px",
@@ -237,7 +237,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "Modal sheet",
@@ -279,7 +279,7 @@
     ]
   },
   "targets": {
-    "text": "The handle draws a 32 by 4px bar. Its button can be pressed over at least 48 by 48px. The dashed area is measured in the standard sheet.",
+    "text": "手柄绘制了 32 个乘以 4px 栏。它的按钮至少可以按48 个乘以 48px。 破折的面积在标准工作表中测量 。",
     "least": 48,
     "figures": [
       {
@@ -323,7 +323,7 @@
     ]
   },
   "app": {
-    "text": "Give the sheet a title that describes its content.",
+    "text": "给工作表一个描述其内容的标题.",
     "example": "bottom-sheet:\n  variant: modal\n  title: Share\n  content: Anyone with the link can view it.\n  action share:\n    open",
     "points": [
       "Without a title, give `ariaLabel`, or `aria-label` on `<m-bottom-sheet>`.",

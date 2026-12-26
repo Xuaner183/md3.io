@@ -52,7 +52,7 @@
     }
   },
   "keyboard": {
-    "text": "Show a message, then try its shortcut and buttons. Depending on the keyboard, F8 may need Fn.",
+    "text": "显示消息,然后尝试它的快捷键和按钮。视键盘而定,F8可能需要Fn.",
     "rows": [
       {
         "on": "Opener button",
@@ -213,7 +213,7 @@
     ]
   },
   "focus": {
-    "text": "Showing the snackbar leaves focus alone. F8 moves it to the action button. Tab reaches the close button; Shift+Tab returns to the action button. Closing while focus is inside returns it where it came from. The ring is 3px, 2px away from the action button.",
+    "text": "显示小吃栏会让焦点单独存在。 F8 将其移动到动作按钮上。 Tab 到达关闭按钮; Shift+Tab 返回动作按钮。当焦点在内部时, 关闭返回它来自何处。 环是 3px, 2px 远离动作按钮 。",
     "ring": {
       "part": "action",
       "width": "3px",
@@ -241,7 +241,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "Message",
@@ -277,7 +277,7 @@
     ]
   },
   "targets": {
-    "text": "The action and compact close buttons draw 40px tall. They can be pressed over at least 48 by 48px. The regular close button draws 48 by 48px. The dashed areas are measured in the figure.",
+    "text": "动作和紧凑的关闭按钮画出高40px。它们至少可以按48px。正则关闭按钮画出48 乘48px。 虚线区域用图来测量 。",
     "least": 48,
     "figures": [
       {
@@ -331,7 +331,7 @@
     ]
   },
   "app": {
-    "text": "Say what happened. If the action can undo it, label it Undo.",
+    "text": "说出发生了什么如果动作能解除它 把它贴上＂撤销＂的标签",
     "example": "snackbar:\n  message: Message archived\n  action: Undo\n  on action: undoArchive()\n  action archive:\n    open",
     "points": [
       "With an action, it stays until used or dismissed by default.",

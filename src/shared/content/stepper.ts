@@ -5,18 +5,18 @@ import { stepperSteps } from './stepper-demo';
 const orientations = ['auto', 'horizontal', 'vertical'] as const;
 
 export const stepperComponent: ComponentDefinition<StepperConfig> = {
-  group: 'Add-ons', name: 'Stepper', factory: 'createStepper', variable: 'stepper',
-  description: 'Break a task into steps and show one panel at a time.',
-  summary: 'Guide someone through a multi-step task.',
+  group: '扩展组件', name: '步骤条', factory: 'createStepper', variable: 'stepper',
+  description: '将任务分解为步骤, 并一次显示一个面板 。',
+  summary: '引导某人通过多步任务.',
   styles: [],
   previewLayout: 'fill',
   controls: [
-    ...section('Content', [choose('workflow', 'Workflow', ['pickup', 'account'], 'pickup', 'select')]),
-    ...section('Layout', [choose('orientation', 'Orientation', orientations, 'auto')]),
+    ...section('内容', [choose('workflow', '工作流程', ['pickup', 'account'], 'pickup', 'select')]),
+    ...section('版式', [choose('orientation', '方向', orientations, 'auto')]),
   ],
   scenarios: [
-    { id: 'pickup-order', name: 'Order pickup', description: 'Edit the store and pickup time before reviewing an order.', options: { workflow: 'pickup' }, source: 'https://github.com/floor/material-addons/tree/v3.2.0#stepper' },
-    { id: 'account-setup', name: 'Account setup', description: 'Create an account and workspace, with required fields checked before moving on.', options: { workflow: 'account', orientation: 'vertical' }, source: 'https://github.com/floor/material-addons/tree/v3.2.0#stepper' },
+    { id: 'pickup-order', name: '点菜', description: '检查订单前先编辑商店和取货时间.', options: { workflow: 'pickup' }, source: 'https://github.com/floor/material-addons/tree/v3.2.0#stepper' },
+    { id: 'account-setup', name: '账户设置', description: '创建账户和工作空间, 继续前检查所需的字段 。', options: { workflow: 'account', orientation: 'vertical' }, source: 'https://github.com/floor/material-addons/tree/v3.2.0#stepper' },
   ],
   config: state => {
     const account = state.workflow === 'account';

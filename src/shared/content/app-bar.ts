@@ -25,21 +25,21 @@ interface BarContext {
  */
 const barContexts: Record<string, BarContext> = {
   'trail-guide': {
-    name: 'Trail guide',
-    actions: [{ icon: symbols.bookmark, ariaLabel: 'Bookmark', variant: 'tonal' }],
+    name: '轨道指南',
+    actions: [{ icon: symbols.bookmark, ariaLabel: '书签', variant: 'tonal' }],
   },
   'article-review': {
-    name: 'Article review',
-    actions: [{ icon: symbols.share, ariaLabel: 'Share', variant: 'tonal' }],
+    name: '条款审查',
+    actions: [{ icon: symbols.share, ariaLabel: '份额', variant: 'tonal' }],
   },
   'media-attachment': {
-    name: 'Media attachment',
+    name: '媒体附件',
     actions: [],
-    trailingButton: { text: 'Send', icon: symbols.send, variant: 'filled' },
+    trailingButton: { text: '发送', icon: symbols.send, variant: 'filled' },
   },
   'article-reader': {
-    name: 'Article reader',
-    actions: [{ icon: symbols.share, ariaLabel: 'Share', variant: 'standard' }],
+    name: '文章阅读器',
+    actions: [{ icon: symbols.share, ariaLabel: '份额', variant: 'standard' }],
   },
 };
 
@@ -55,9 +55,9 @@ export const appBarActions = (state: ComponentState): IconButtonConfig[] => ['he
 /** What an app bar preview adds beside its config: the icon buttons, a trailing button, the FAB, and the state it is put in. */
 export function appBarContent(state: ComponentState): { leading?: IconButtonConfig; actions: IconButtonConfig[]; trailingButton?: AppBarButton; fab?: FabConfig; scrolled?: boolean; visible?: boolean } {
   const named = barContext(state);
-  if (!named) return { ...(state.leading ? { leading: { icon: iconByName('menu'), ariaLabel: 'Open navigation' } } : {}), actions: appBarActions(state), scrolled: state.scrolled === true };
+  if (!named) return { ...(state.leading ? { leading: { icon: iconByName('menu'), ariaLabel: '开放导航' } } : {}), actions: appBarActions(state), scrolled: state.scrolled === true };
   return {
-    ...(state.leading ? { leading: { icon: symbols.arrowBack, ariaLabel: 'Back' } } : {}),
+    ...(state.leading ? { leading: { icon: symbols.arrowBack, ariaLabel: '后退 转' } } : {}),
     actions: [...named.actions],
     ...(named.trailingButton ? { trailingButton: named.trailingButton } : {}),
     scrolled: state.scrolled === true,
@@ -65,7 +65,7 @@ export function appBarContent(state: ComponentState): { leading?: IconButtonConf
 }
 
 const contextControl: Control = {
-  ...choose('context', 'Context', ['default', 'trail-guide', 'article-review', 'media-attachment', 'article-reader'], 'default', 'select'),
+  ...choose('context', '内容', ['default', 'trail-guide', 'article-review', 'media-attachment', 'article-reader'], 'default', 'select'),
   labels: { default: 'Default', ...Object.fromEntries(Object.entries(barContexts).map(([id, set]) => [id, set.name])) },
 };
 
@@ -76,45 +76,45 @@ const contextControl: Control = {
  */
 const appBarScenarios: readonly Scenario[] = [
   {
-    id: 'trail-guide', name: 'Trail guide', source: 'https://m3.material.io/components/app-bars/guidelines',
-    description: 'A large bar for a trail guide, with a bookmark.',
+    id: 'trail-guide', name: '轨道指南', source: 'https://m3.material.io/components/app-bars/guidelines',
+    description: '一条大酒吧,用来做追踪指南,并配有书签.',
     options: { context: 'trail-guide', type: 'large', title: 'Top 10 hiking trails', leading: true, scrolled: false, actions: '1' },
   },
   {
-    id: 'article-review', name: 'Article review', source: 'https://m3.material.io/components/app-bars/guidelines',
-    description: 'A medium bar for a review of sushi spots, with a share action.',
-    options: { context: 'article-review', type: 'medium', title: 'The best sushi spots in Los Angeles and Orange County', leading: true, scrolled: false, actions: '1' },
+    id: 'article-review', name: '条款审查', source: 'https://m3.material.io/components/app-bars/guidelines',
+    description: '寿司点评的中条,有分取行动.',
+    options: { context: 'article-review', type: 'medium', title: '洛杉矶和橙县最好的寿司地', leading: true, scrolled: false, actions: '1' },
   },
   {
-    id: 'media-attachment', name: 'Media attachment', source: 'https://m3.material.io/components/app-bars/guidelines',
-    description: 'A small bar over an image, with a Send button.',
-    options: { context: 'media-attachment', type: 'small', title: 'Image', leading: true, scrolled: false, actions: '0' },
+    id: 'media-attachment', name: '媒体附件', source: 'https://m3.material.io/components/app-bars/guidelines',
+    description: '一个小栏子在图像上,带有发送按钮.',
+    options: { context: 'media-attachment', type: 'small', title: '图像', leading: true, scrolled: false, actions: '0' },
   },
   {
-    id: 'article-reader', name: 'Article reader', source: 'https://m3.material.io/components/app-bars/guidelines',
-    description: 'A small bar for an article, scrolled, with a share action.',
+    id: 'article-reader', name: '文章阅读器', source: 'https://m3.material.io/components/app-bars/guidelines',
+    description: '一条小条,为一篇文章所取,有卷卷,有分行.',
     options: { context: 'article-reader', type: 'small', title: 'Material 3', leading: true, scrolled: true, actions: '1' },
   },
 ];
 
 export const appBarComponent = {
-  group: 'Navigation', name: 'App bars', factory: 'createAppBar', variable: 'topBar',
-  description: 'Give a view its title and actions. Explore bar sizes and the scrolled appearance.',
-  summary: 'A title, navigation, and contextual actions.', styles: ['top-app-bar', 'icon-button'],
+  group: '导航', name: '应用栏', factory: 'createAppBar', variable: 'topBar',
+  description: '显示其标题和动作。 探索条大小和滚动外观 。',
+  summary: '标题、导航和背景动作。', styles: ['top-app-bar', 'icon-button'],
   // The Send button and scenario scene surfaces: the preview only.
   previewStyles: ['button', 'card', 'list', 'divider'],
   scenarios: appBarScenarios,
   controls: [
-    ...section('Appearance', [
-      { ...choose('type', 'Type', barTypes, 'small', 'select'), labels: { center: 'Centre-aligned', 'medium-flexible': 'Medium flexible', 'large-flexible': 'Large flexible' } },
-      toggle('scrolled', 'Scrolled state'), toggle('compressible', 'Compressible', true),
+    ...section('外观', [
+      { ...choose('type', '类型', barTypes, 'small', 'select'), labels: { center: 'Centre-aligned', 'medium-flexible': 'Medium flexible', 'large-flexible': 'Large flexible' } },
+      toggle('scrolled', '滚动状态'), toggle('compressible', '可压缩', true),
     ]),
-    ...section('Content', [
-      contextControl, text('title', 'Title', 'My library'),
-      { ...text('subtitle', 'Subtitle', ''), replaced: 'appBarFlexible' },
-      { ...toggle('centerTitle', 'Centre title'), replaced: 'appBarFlexible' },
-      { ...toggle('showImage', 'Show image'), replaced: 'appBarFlexible' },
-      toggle('leading', 'Navigation button', true), { ...choose('actions', 'Action count', ['0', '1', '2'], '1'), enabledWhen: 'contextDefault' },
+    ...section('内容', [
+      contextControl, text('title', '标题', 'My library'),
+      { ...text('subtitle', '字幕', ''), replaced: 'appBarFlexible' },
+      { ...toggle('centerTitle', '中标题'), replaced: 'appBarFlexible' },
+      { ...toggle('showImage', '显示图像'), replaced: 'appBarFlexible' },
+      toggle('leading', '导航按钮', true), { ...choose('actions', '动作计数', ['0', '1', '2'], '1'), enabledWhen: 'contextDefault' },
     ]),
   ],
   config: (state: ComponentState): AppBarConfig => ({

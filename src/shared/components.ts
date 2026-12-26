@@ -339,7 +339,7 @@ export function elementConfig(slug: ComponentSlug, state: ComponentState): Recor
     case 'datepicker': return state.dateOpen === true ? { ...config, open: true } : config;
     case 'snackbar': return { ...config, open: state.visible === true, ...trigger('Show snackbar') };
     case 'tooltip': return { ...config, target: tooltipTarget(state) };
-    case 'select': return String(state.label).trim() ? config : { ...config, ariaLabel: 'Select an option' };
+    case 'select': return String(state.label).trim() ? config : { ...config, ariaLabel: '选择一个选项' };
     // The factory opens with `open()`. The element tabs declare the same thing
     // with the `open` attribute, which the generator writes from this key.
     case 'fab-menu': return { ...config, open: state.open === true };
@@ -401,9 +401,9 @@ function buildComponentCode(slug: ComponentSlug, state: ComponentState): string 
   if (slug === 'form') return formSnippet(components.form.config(state));
   if (slug === 'virtual-list') return virtualListSnippet(components['virtual-list'].config(state));
   if (slug === 'stepper') return stepperDemoCode('vanilla', components.stepper.config(state), { theme: String(state.theme), mode: String(state.mode) });
-  if (components[slug].group === 'Navigation') return navigationCode(slug, state);
-  if (components[slug].group === 'Containment') return containmentCode(slug, state);
-  if (components[slug].group === 'Communication') return communicationCode(slug, state);
+  if (components[slug].group === '导航') return navigationCode(slug, state);
+  if (components[slug].group === '内容容器') return containmentCode(slug, state);
+  if (components[slug].group === '信息传达') return communicationCode(slug, state);
   const component = components[slug];
   // A filter chip's trailing menu needs its handler, which JSON cannot carry.
   const trailing = trailingHandler(slug, state);
@@ -532,7 +532,7 @@ function navigationCode(slug: ComponentSlug, state: ComponentState): string {
     after = `const actions = ${literal(appBarActions(state))}.map(config => createIconButton(config));\nactions.forEach(button => topBar.addTrailingElement(button.element));\n`;
     cleanup = '// actions.forEach(button => button.destroy());\n';
     if (state.leading) {
-      after += `const navigation = createIconButton(${literal({ icon: componentIcons.menu, ariaLabel: 'Open navigation' })});\ntopBar.addLeadingElement(navigation.element);\n`;
+      after += `const navigation = createIconButton(${literal({ icon: componentIcons.menu, ariaLabel: '开放导航' })});\ntopBar.addLeadingElement(navigation.element);\n`;
       cleanup += '// navigation.destroy();\n';
     }
     after += `topBar.setScrollState(${state.scrolled});\n`;
@@ -603,7 +603,7 @@ function communicationCode(slug: ComponentSlug, state: ComponentState): string {
     after = '';
     cleanup = '// target.destroy();\n';
   } else if (slug === 'snackbar') {
-    after = "const trigger = createButton({ text: 'Show snackbar', variant: 'tonal' });\ntrigger.on('click', () => snackbar.show());\ndocument.body.append(trigger.element);\n" + (state.visible ? 'snackbar.show();\n' : '');
+    after = "const trigger = createButton({ text: '显示小吃栏', variant: 'tonal' });\ntrigger.on('click', () => snackbar.show());\ndocument.body.append(trigger.element);\n" + (state.visible ? 'snackbar.show();\n' : '');
     cleanup = '// trigger.destroy();\n';
   } else if (slug === 'progress' && state.variant === 'linear') {
     after = "progress.element.style.width = 'min(100%, 360px)';\n" + after;

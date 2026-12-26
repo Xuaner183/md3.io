@@ -39,8 +39,8 @@
   "groups": [
     {
       "key": "content",
-      "title": "Content",
-      "text": "A short message; one action at most, such as Undo; a close button where it stays until dismissed; and a longer message on two lines.",
+      "title": "内容",
+      "text": "短消息;最多一个动作,如Undo;关闭按钮,在它被解禁之前停留;以及两行更长的消息.",
       "layout": "stage",
       "tools": {
         "open": "notifications"
@@ -91,8 +91,8 @@
     },
     {
       "key": "close",
-      "title": "Close button",
-      "text": "A 48dp target, or the 40dp one of 3.16.",
+      "title": "关闭按钮",
+      "text": "48dp目标,或3.16的40dp之一.",
       "layout": "stage",
       "values": [
         {

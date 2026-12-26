@@ -4,23 +4,15 @@ updated: 2026-11-21
 status: published
 ---
 
-# Form
+# 表单
 
-A form builds a set of fields from a layout, and keeps their data: it reads and sets it,
-knows when it has changed, validates it and submits it. M3 has no form component; its fields
-are `material`'s, such as [text fields](text-field.md), and M3's guidance for them
-applies.
+窗体从布局中构建出一组字段,并保存其数据:它读取并设置,知道何时更改,验证并提交. M3没有窗体组件;它的字段是 `material`喜欢,比如 [文本字段](text-field.md),M3的指南 适用于他们。
 
-From **material-addons**. Form is factory-only; Avatar, Skeleton and Stepper
-also have web components in 3.2.0, and Accordion adds one in 3.3.0.
-A form's layout names `material`'s factories, so these examples use plain JavaScript:
-the vanilla factory, which works in any framework.
+从 **material-addons**。表单是工厂专用;Avatar, Skeleton和Stepper 的网络组件也包含在 3. 2. 0 中,Anion 增加了一个。表单的布局名称是 : `material`工厂,所以这些例子使用平原JavaScript:香草厂,在任何框架都起作用.
 
-## Usage
+## 用法
 
-The layout is an array of `[factory, name, options]`. A field named `info.<key>` (or
-`data.<key>`) is the data's `<key>`; buttons named `submit` and `cancel` submit and reset the
-form, and are enabled while its data differs from what it started with.
+版式是一组 `[factory, name, options]`。一个命名的字段 `info.<key>` (或 ) 或 减 减 `data.<key>`)是数据 `<key>`; 按钮名称 `submit` 和 `cancel` 提交并重置窗体,并启用,同时其数据与起始数据不同。
 
 ```javascript
 import { createForm } from 'material-addons';
@@ -40,15 +32,13 @@ const form = createForm({
 });
 ```
 
-A layout item can also be an element, `['section', { class: 'details' }, ...children]`, to
-group the fields.
+排版项目也可以是元素, `['section', { class: 'details' }, ...children]`,以组合田园。
 
-## Examples
+## 示例
 
 ### Validation
 
-Each rule validates one field's value, with all the data at hand: it returns `true`, or a
-message. `validate()` shows the messages on the fields, and `submit()` validates first.
+每个规则都验证一个字段的值,所有数据都放在手头:它返回 `true`,或一条消息。 `validate()` 显示字段上的信息,以及 `submit()` 先证入.
 
 ```javascript
 import { createForm } from 'material-addons';
@@ -71,8 +61,7 @@ const { valid, errors } = form.validate();
 
 ### Submitting
 
-With `action`, `submit()` sends the data as JSON with `fetch`, by `method` (`POST` by
-default); `onSubmit` replaces the request. While it submits, the controls are disabled.
+与 `action`, `submit()` 以 JSON 格式发送数据 `fetch`,则 `method` (`POST` 默认; `onSubmit` 替换请求。在提交请求时,控件已禁用。
 
 ```javascript
 import { createForm } from 'material-addons';
@@ -93,8 +82,7 @@ form.on('submit:success', () => router.go('/profile'));
 
 ### Loading data
 
-`setData(data, true)` sets the data as the new starting point, so the form is not modified.
-`setData(data)` changes it as an edit would.
+`setData(data, true)` 将数据设定为新的起点,因此窗体没有被修改。 `setData(data)` 修改它作为编辑。
 
 ```javascript
 import { createForm } from 'material-addons';
@@ -108,89 +96,87 @@ const form = createForm({
 form.setData({ name: 'Grace' }, true);
 ```
 
-`protectChanges` guards unsaved changes: `beforeUnload` asks before the page is left, and
-`onDataOverwrite` blocks clicks outside the form and emits `data:conflict`, whose `cancel()`
-keeps the changes and `proceed()` discards them.
+`protectChanges` 守护未保存的更改 : `beforeUnload` 询问页面左出前,以及 `onDataOverwrite` 块单击窗体外并释放 `data:conflict`,其名称为: `cancel()` 保留更改,并 `proceed()` 丢弃他们
 
 ## API
 
 <!-- API: generated from material-addons' types in a later step. Until then these tables are
 hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `layout` | `LayoutSchema` | `undefined` | The fields, buttons and elements |
-| `skeleton` | `boolean` | `false` | Shows layout placeholders until `reveal()` replaces them with the fields |
-| `data` | `FormData` | `undefined` | The data it starts with |
-| `container` | `HTMLElement` | `undefined` | Where it is mounted |
-| `action` | `string` | `undefined` | Where `submit()` sends the data |
-| `method` | `'GET' \| 'POST' \| 'PUT' \| 'PATCH' \| 'DELETE'` | `'POST'` | How it sends it |
-| `onSubmit` | `(data, form) => Promise<unknown>` | `undefined` | Submits in place of the request |
-| `onCancel` | `(form) => void` | `undefined` | Runs on `cancel` in place of `reset()` |
-| `controls` | `string[] \| null` | `['submit', 'cancel']` | The buttons it wires; `null` wires none |
-| `useChanges` | `boolean` | `true` | Enables the controls only while the data has changed |
-| `validation` | `FormValidationRule[]` | `[]` | `{ field, validate(value, data), message? }`: `validate` returns `true` or a message |
-| `showFieldErrorMessages` | `boolean` | `true` | Shows a message on its field, or only the error state |
-| `protectChanges` | `boolean \| { beforeUnload?, onDataOverwrite? }` | `false` | Guards unsaved changes; `true` is both |
-| `sysinfo` | `string[]` | `[]` | Fields left out of the data |
-| `autocomplete` | `'on' \| 'off'` | `'off'` | The form's `autocomplete` |
-| `on` | `FormEventHandlers` | `undefined` | Event handlers registered at creation |
-| `class` | `string` | `undefined` | Additional CSS classes |
-| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
+| `layout` | `LayoutSchema` | `undefined` | 字段、按钮和元素 |
+| `skeleton` | `boolean` | `false` | 显示布局占位符直至 `reveal()` 以字段替换它们 |
+| `data` | `FormData` | `undefined` | 数据从 |
+| `container` | `HTMLElement` | `undefined` | 装在车上的地方 |
+| `action` | `string` | `undefined` | 哪里 哪里 哪里 `submit()` 发送数据 |
+| `method` | `'GET' \| 'POST' \| 'PUT' \| 'PATCH' \| 'DELETE'` | `'POST'` | 如何传递 |
+| `onSubmit` | `(data, form) => Promise<unknown>` | `undefined` | 以请求取代请求 |
+| `onCancel` | `(form) => void` | `undefined` | 运行在 `cancel` 替换 `reset()` |
+| `controls` | `string[] \| null` | `['submit', 'cancel']` | 扣子会把它接上 `null` 无线 |
+| `useChanges` | `boolean` | `true` | 仅在数据更改时启用控件 |
+| `validation` | `FormValidationRule[]` | `[]` | `{ field, validate(value, data), message? }`: `validate` 返回时 `true` 或消息 |
+| `showFieldErrorMessages` | `boolean` | `true` | 显示信件所在字段, 或仅显示错误状态 |
+| `protectChanges` | `boolean \| { beforeUnload?, onDataOverwrite? }` | `false` | 警卫未保存的更改; `true` 两者都是 |
+| `sysinfo` | `string[]` | `[]` | 数据中遗漏的字段 |
+| `autocomplete` | `'on' \| 'off'` | `'off'` | 表格的 `autocomplete` |
+| `on` | `FormEventHandlers` | `undefined` | 创建时注册的事件处理者 |
+| `class` | `string` | `undefined` | 补充CSS类 |
+| `prefix` | `string` | `'mtrl'` | CSS 类名称的前缀 |
 
-### Methods
+### 方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `getData()` / `setData(data, silent?)` | `data: FormData, silent?: boolean` | `FormData` / `FormComponent` | The data; `silent` sets it as the starting point |
-| `getFieldValue(name)` / `setFieldValue(name, value, silent?)` | `name: string, value: FieldValue` | `FieldValue` / `FormComponent` | One field's value |
-| `getField(name)` / `getFieldNames()` | `name: string` | `FormField \| undefined` / `string[]` | The fields |
-| `isModified()` / `getDataState()` | none | `boolean` / `'pristine' \| 'dirty'` | Whether the data differs from its starting point |
-| `snapshot()` | none | `void` | Makes the current data the starting point |
-| `reveal()` | none | `void` | Replaces skeleton placeholders with the fields and clears the form's busy state |
-| `reset(force?)` / `clear(force?)` | `force?: boolean` | `boolean` | Back to the starting point, or empty; `false` when change protection stopped it |
-| `validate()` / `validateField(name)` | `name: string` | `{ valid, errors }` / `string \| undefined` | Validates, and shows the messages |
-| `getFieldError(name)` / `setFieldError(name, message)` / `clearFieldError(name)` / `clearErrors()` | `name: string, message: string` | `string \| undefined` / `FormComponent` | The errors |
-| `submit(options?)` | `{ method?, headers?, validate?, handler? }` | `Promise<unknown>` | Validates, unless `validate: false`, and submits |
-| `enable()` / `disable()` | none | `FormComponent` | Every field |
-| `enableControls()` / `disableControls()` | none | `FormComponent` | The `submit` and `cancel` buttons |
-| `on(event, handler)` / `off(event, handler)` / `emit(event, data?)` | `event: string` | `FormComponent` / `void` | Listeners, and events of your own |
-| `destroy()` | none | `void` | Removes it |
+| `getData()` / `setData(data, silent?)` | `data: FormData, silent?: boolean` | `FormData` / `FormComponent` | 数据; `silent` 把它设定为起点 |
+| `getFieldValue(name)` / `setFieldValue(name, value, silent?)` | `name: string, value: FieldValue` | `FieldValue` / `FormComponent` | 一个字段的价值 |
+| `getField(name)` / `getFieldNames()` | `name: string` | `FormField \| undefined` / `string[]` | 田园 |
+| `isModified()` / `getDataState()` | 无 | `boolean` / `'pristine' \| 'dirty'` | 数据是否与其起点不同 |
+| `snapshot()` | 无 | `void` | 使当前数据成为起点 |
+| `reveal()` | 无 | `void` | 用字段替换骨架占位符, 清除窗体繁忙的状态 |
+| `reset(force?)` / `clear(force?)` | `force?: boolean` | `boolean` | 回到起点,或者空地; `false` 当更改保护停止时 |
+| `validate()` / `validateField(name)` | `name: string` | `{ valid, errors }` / `string \| undefined` | 校验并显示信件 |
+| `getFieldError(name)` / `setFieldError(name, message)` / `clearFieldError(name)` / `clearErrors()` | `name: string, message: string` | `string \| undefined` / `FormComponent` | 错误 |
+| `submit(options?)` | `{ method?, headers?, validate?, handler? }` | `Promise<unknown>` | 校验,除非 `validate: false`,并提交 |
+| `enable()` / `disable()` | 无 | `FormComponent` | 每个字段 |
+| `enableControls()` / `disableControls()` | 无 | `FormComponent` | 此 `submit` 和 `cancel` 按钮 |
+| `on(event, handler)` / `off(event, handler)` / `emit(event, data?)` | `event: string` | `FormComponent` / `void` | 听众,以及你们自己的事件 |
+| `destroy()` | 无 | `void` | 把它删除 |
 
-| Property | Type | Description |
+| 财产 | 类型 | 说明 |
 |----------|------|-------------|
-| `element` | `HTMLElement` | The root |
-| `form` | `HTMLFormElement` | The `<form>` inside it |
-| `ui` | `Record<string, unknown>` | Every named component of the layout |
-| `fields` | `Map<string, FormField>` | The data's fields |
+| `element` | `HTMLElement` | 根头 |
+| `form` | `HTMLFormElement` | 此 `<form>` 里面,里面,我看见了 |
+| `ui` | `Record<string, unknown>` | 版式中每个命名组件 |
+| `fields` | `Map<string, FormField>` | 数据字段 |
 | `state` | `FormState` | `{ modified, submitting, disabled, initialData, currentData, errors }` |
 
-`DATA_STATE` and `FORM_EVENTS` are in `material-addons/components/form/constants`.
+`DATA_STATE` 和 `FORM_EVENTS` 正在输入 `material-addons/components/form/constants`.
 
-### Events
+### 事件
 
-| Event | Description | Data |
+| 事件 | 说明 | 数据 |
 |-------|-------------|------|
-| `change` / `field:change` | A field changed | `{ name, value }` |
-| `state:change` | The data became modified, or not | `{ modified, state }` |
-| `data:set` / `data:get` | `setData()` or `getData()` was called | the data |
-| `submit` | It is submitting | the data |
-| `submit:success` / `submit:error` | It submitted, or failed | the response / the error |
-| `validation:error` | Validation failed | `{ [field]: message }` |
-| `reset` | It was reset | none |
-| `data:conflict` | Protected changes were about to be lost | `{ currentData, newData, cancelled, cancel(), proceed() }` |
+| `change` / `field:change` | 字段已更改 | `{ name, value }` |
+| `state:change` | 数据是否被修改 | `{ modified, state }` |
+| `data:set` / `data:get` | `setData()` 或 `getData()` 被叫着 | 数据 |
+| `submit` | 它正在提交 | 数据 |
+| `submit:success` / `submit:error` | 提交或失败 | 回复/ 错误 |
+| `validation:error` | 验证失败 | `{ [field]: message }` |
+| `reset` | 重设了 | 无 |
+| `data:conflict` | 受保护的更改即将丢失 | `{ currentData, newData, cancelled, cancel(), proceed() }` |
 
-## Accessibility
+## 无障碍
 
-- A native `<form>`; each field keeps its own semantics, label and keyboard.
-- A validation message is the field's supporting text, and its error state its
+- 本地人 本地人 当地人 `<form>`;每个字段保留了自己的语义,标签和键盘.
+- 校验消息是字段的辅助文本,其错误是表示其
   `aria-invalid`.
-- `Enter` in a field does not submit the form: submitting is the `submit` button's, or
+- `Enter` 字段中不提交表格:提交是 `submit` 按钮,或
   `submit()`.
 
-## Styling
+## 样式设置
 
 ```css
 .mtrl-form { }

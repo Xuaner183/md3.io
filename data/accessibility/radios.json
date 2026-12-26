@@ -57,7 +57,7 @@
     }
   },
   "keyboard": {
-    "text": "The browser moves and selects native radio buttons that share a name.",
+    "text": "浏览器会移动并选择一个名字共享的本地收音机按钮.",
     "rows": [
       {
         "on": "Radio button",
@@ -183,7 +183,7 @@
     ]
   },
   "focus": {
-    "text": "The enabled radios are numbered in order. A row follows the reading direction. The ring is 3px, 2px away from the radio mark. A pointer shows no ring.",
+    "text": "所启用的收音机按顺序编号。一行遵循读取方向。 环是3px, 2px 离收音机标记很远。 指针显示没有环 。",
     "ring": {
       "part": "first",
       "on": ".mtrl-radios__ripple",
@@ -217,7 +217,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "Group",
@@ -253,7 +253,7 @@
     ]
   },
   "targets": {
-    "text": "An enabled radio and its label can be pressed over at least 48px of height. The dashed areas are measured on these radios.",
+    "text": "启用的收音机及其标签至少可以按48px高度。这些收音机上测量了被破损的区域。",
     "least": 48,
     "figures": [
       {
@@ -291,7 +291,7 @@
     ]
   },
   "app": {
-    "text": "Name the group and give each choice a label that makes sense within it.",
+    "text": "给每个选择一个合理的标签。",
     "example": "radios:\n  name: size\n  ariaLabel: Size\n  value: s\n  options:\n    - { value: s, label: Small }\n    - { value: m, label: Medium }\n    - { value: l, label: Large }",
     "points": [
       "Use `aria-label` to name the web component. The factory group can also take `aria-labelledby`."

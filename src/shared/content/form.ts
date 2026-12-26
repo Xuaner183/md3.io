@@ -8,19 +8,19 @@ export interface FormDemo {
 }
 
 export const formComponent: ComponentDefinition<FormDemo> = {
-  group: 'Add-ons', name: 'Form', factory: 'createForm', variable: 'form',
-  description: 'Build fields from a layout, validate their values, and track edits before submission.',
-  summary: 'Create a form with fields, validation, and submission.',
+  group: '扩展组件', name: '表单', factory: 'createForm', variable: 'form',
+  description: '构建布局中的字段,验证其值,并在提交前跟踪编辑。',
+  summary: '创建带有字段、验证和提交格式。',
   styles: ['text-field', 'button'],
   previewLayout: 'fill',
-  controls: section('Content', [choose('workflow', 'Form', ['registration', 'contact'], 'registration', 'select')]),
+  controls: section('内容', [choose('workflow', '表单', ['registration', 'contact'], 'registration', 'select')]),
   scenarios: [
-    { id: 'event-registration', name: 'Event registration', description: 'Collect a required name and email address for an event.', options: { workflow: 'registration' }, source: 'https://github.com/floor/material-addons/tree/v3.2.0#form' },
-    { id: 'contact-details', name: 'Contact details', description: 'Edit existing contact information and save the changes.', options: { workflow: 'contact' }, source: 'https://github.com/floor/material-addons/tree/v3.2.0#form' },
+    { id: 'event-registration', name: '事件登记', description: '收集事件所需的名称和电子邮件地址 。', options: { workflow: 'registration' }, source: 'https://github.com/floor/material-addons/tree/v3.2.0#form' },
+    { id: 'contact-details', name: '联系方式', description: '编辑已有的联系人信息并保存更改。', options: { workflow: 'contact' }, source: 'https://github.com/floor/material-addons/tree/v3.2.0#form' },
   ],
   config: state => state.workflow === 'contact'
-    ? { label: 'Contact details', name: 'Ada Lovelace', email: 'ada@example.com', submit: 'Save' }
-    : { label: 'Event registration', name: '', email: '', submit: 'Register' },
+    ? { label: '联系方式', name: '艾达·洛芙蕾丝', email: 'ada@example.com', submit: 'Save' }
+    : { label: '事件登记', name: '', email: '', submit: 'Register' },
 };
 
 export function formSnippet({ label, name, email, submit }: FormDemo): string {
@@ -33,8 +33,8 @@ import 'material-addons/styles';
 
 const form = createForm({
   layout: [
-    [createTextField, 'name', { label: 'Name', required: true }],
-    [createTextField, 'email', { label: 'Email', type: 'email', required: true }],
+    [createTextField, 'name', { label: '名称', required: true }],
+    [createTextField, 'email', { label: '电子邮件', type: 'email', required: true }],
     [createButton, 'submit', { text: ${JSON.stringify(submit)} }],
   ],
   data: ${JSON.stringify({ name, email })},

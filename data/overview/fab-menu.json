@@ -43,17 +43,17 @@
           "items": [
             {
               "id": "folder",
-              "text": "Folder",
+              "text": "文件夹",
               "icon": "folder"
             },
             {
               "id": "upload",
-              "text": "Upload",
+              "text": "上传",
               "icon": "arrowUpward"
             },
             {
               "id": "scan",
-              "text": "Scan",
+              "text": "扫描",
               "icon": "addAPhoto"
             }
           ]
@@ -99,17 +99,17 @@
           "items": [
             {
               "id": "note",
-              "text": "Note",
+              "text": "说明",
               "icon": "edit"
             },
             {
               "id": "list",
-              "text": "List",
+              "text": "列表",
               "icon": "check"
             },
             {
               "id": "photo",
-              "text": "Photo",
+              "text": "照片",
               "icon": "image"
             }
           ]
@@ -120,8 +120,8 @@
   "groups": [
     {
       "key": "color",
-      "title": "Color",
-      "text": "Its colour set: primary, secondary or tertiary.",
+      "title": "颜色",
+      "text": "其颜色集:初等、二级或三级。",
       "layout": "stage",
       "set": true,
       "values": [
@@ -135,17 +135,17 @@
             "items": [
               {
                 "id": "note",
-                "text": "Note",
+                "text": "说明",
                 "icon": "edit"
               },
               {
                 "id": "list",
-                "text": "List",
+                "text": "列表",
                 "icon": "check"
               },
               {
                 "id": "photo",
-                "text": "Photo",
+                "text": "照片",
                 "icon": "image"
               }
             ],
@@ -163,17 +163,17 @@
             "items": [
               {
                 "id": "note",
-                "text": "Note",
+                "text": "说明",
                 "icon": "edit"
               },
               {
                 "id": "list",
-                "text": "List",
+                "text": "列表",
                 "icon": "check"
               },
               {
                 "id": "photo",
-                "text": "Photo",
+                "text": "照片",
                 "icon": "image"
               }
             ],
@@ -191,17 +191,17 @@
             "items": [
               {
                 "id": "note",
-                "text": "Note",
+                "text": "说明",
                 "icon": "edit"
               },
               {
                 "id": "list",
-                "text": "List",
+                "text": "列表",
                 "icon": "check"
               },
               {
                 "id": "photo",
-                "text": "Photo",
+                "text": "照片",
                 "icon": "image"
               }
             ],
@@ -213,8 +213,8 @@
     },
     {
       "key": "size",
-      "title": "Size",
-      "text": "The FAB's size: default, medium or large.",
+      "title": "尺寸",
+      "text": "出纳分会的大小:默认,中或大.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -228,17 +228,17 @@
             "items": [
               {
                 "id": "note",
-                "text": "Note",
+                "text": "说明",
                 "icon": "edit"
               },
               {
                 "id": "list",
-                "text": "List",
+                "text": "列表",
                 "icon": "check"
               },
               {
                 "id": "photo",
-                "text": "Photo",
+                "text": "照片",
                 "icon": "image"
               }
             ],
@@ -255,17 +255,17 @@
             "items": [
               {
                 "id": "note",
-                "text": "Note",
+                "text": "说明",
                 "icon": "edit"
               },
               {
                 "id": "list",
-                "text": "List",
+                "text": "列表",
                 "icon": "check"
               },
               {
                 "id": "photo",
-                "text": "Photo",
+                "text": "照片",
                 "icon": "image"
               }
             ],
@@ -282,17 +282,17 @@
             "items": [
               {
                 "id": "note",
-                "text": "Note",
+                "text": "说明",
                 "icon": "edit"
               },
               {
                 "id": "list",
-                "text": "List",
+                "text": "列表",
                 "icon": "check"
               },
               {
                 "id": "photo",
-                "text": "Photo",
+                "text": "照片",
                 "icon": "image"
               }
             ],

@@ -4,18 +4,13 @@ updated: 2026-09-30
 status: published
 ---
 
-# Search
+# 搜索
 
-Search lets people enter a keyword or phrase and find what they are looking for. It starts as
-a **search bar**; focusing it opens the **search view**, with suggestions or results under the
-bar, **docked** on larger screens or **full screen** on compact ones. See the
-[M3 search guidelines](https://m3.material.io/components/search/overview).
+搜索让人们输入关键词或短语, 并找到他们要找的东西。它从一个开始 **搜索栏**; 聚焦打开 **搜索视图**,在酒吧下附有建议或结果, **已停靠** 显示在更大的屏幕上,或 **全屏显示** 紧凑的。 [M3 search guidelines](https://m3.material.io/components/search/overview).
 
-## Usage
+## 用法
 
-Focusing the bar opens the view. `input` fires as the query changes, including when the clear
-button or Escape empties it; Enter submits, and a chosen suggestion fills the bar and closes
-the view.
+聚焦栏杆开放风景. `input` 点火,因为查询会发生变化,包括当清晰的按钮或逃逸空出时; Enter reference, 以及一个选中的建议填充了栏并关闭视图。
 
 ```example
 search:
@@ -24,13 +19,11 @@ search:
   on input: runSearch(value)
 ```
 
-## Examples
+## 示例
 
 ### Style and view mode
 
-`variant` is **contained**, M3 Expressive's style and the default, or **divided**, the
-baseline. `viewMode: 'fullscreen'` opens the view over the whole screen; compact windows open
-a docked view full screen anyway.
+`variant` 为 **包含**, M3 表达式的风格和默认,或 **已除以**,基线。 `viewMode: 'fullscreen'` 打开整个屏幕上的视图; 紧凑的窗口打开一个已停靠的全屏幕。
 
 ```example
 search:
@@ -41,8 +34,7 @@ search:
 
 ### Grouped suggestions
 
-A suggestion is a string or `{ text, value, icon, group }`. A change of `group` between two
-suggestions draws a divider.
+一条建议是字符串或 `{ text, value, icon, group }`。修改 `group` 将两个建议之间划出一个分隔符。
 
 ```example
 search:
@@ -55,7 +47,7 @@ search:
 
 ### Setting the query
 
-An action sets the query; here, it empties it.
+动作设置查询;这里,它会空出它 。
 
 ```example
 search:
@@ -65,80 +57,75 @@ search:
     set value: ''
 ```
 
-The factory also takes `trailingItems`, up to two trailing icon buttons or one and an avatar,
-each `{ id, type, content, ariaLabel, onClick }`; the web component takes one icon and one
-avatar, as `trailing-icon` and `avatar`, and dispatches `action` with the item's id on a click.
+工厂也收 `trailingItems`,最多两个后缀图标按钮或一个并有一个相机,每个 `{ id, type, content, ariaLabel, onClick }`; 网页组件需要一个图标和一个相机,如 `trailing-icon` 和 `avatar`,和派遣 `action` 点击时,项目编号为 id。
 
 ## API
 
 <!-- API: generated from mtrl's types and <m-search>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `variant` | `'contained' \| 'divided'` | `'contained'` | The M3 style: a filled pill bar with results in their own container, or a bar that squares off above a divider |
-| `viewMode` | `'docked' \| 'fullscreen'` | `'docked'` | Where the view opens: under the bar, or over the whole screen. Compact windows open docked as full screen |
-| `initialState` | `'bar' \| 'view'` | `'bar'` | Whether it starts open |
-| `placeholder` | `string` | `'Search'` | The hinted text, and the input's accessible name |
-| `value` | `string` | `''` | The initial query |
-| `name` | `string` | — | Submits the query with a surrounding form |
-| `suggestions` | `SearchSuggestion[] \| string[]` | `[]` | The list in the view: `{ text, value?, icon?, supportingText?, group? }`; `supportingText` makes a two-line item, a change of `group` adds a divider |
-| `leadingIcon` | `string` | search icon | SVG for the leading icon (the view shows a back arrow) |
-| `trailingItems` | `SearchTrailingItem[]` | — | Up to two trailing icon buttons, or one and an avatar: `{ id, type: 'icon' \| 'avatar', content, ariaLabel?, onClick? }` |
-| `showClearButton` | `boolean` | `true` | A clear button while there is text |
-| `expandOnFocus` | `boolean` | `true` | Open the view when the bar is focused |
-| `collapseOnBlur` | `boolean` | `true` | Close the view when focus leaves the search |
-| `collapseDelay` | `number` | `150` | Milliseconds before closing on blur |
-| `minWidth` / `maxWidth` | `number` | `360` / `720` | The bar's width range, in pixels |
-| `fullWidth` | `boolean` | `false` | Fill the container instead |
-| `disabled` | `boolean` | `false` | Whether it starts disabled |
-| `class` | `string` | — | Additional CSS classes |
-| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
-| `onInput` / `onSubmit` / `onClear` / `onSuggestionSelect` | `SearchEvent` | — | `{ component, value, originalEvent, suggestion?, preventDefault, defaultPrevented }`; `suggestion` is set for `onSuggestionSelect` |
+| `variant` | `'contained' \| 'divided'` | `'contained'` | M3风格:在自己的容器里装满了药丸的条,或者在分牌上方方方能平整的条 |
+| `viewMode` | `'docked' \| 'fullscreen'` | `'docked'` | 打开视图的地方:在栏下或整个屏幕上。 打开的压缩窗口作为全屏幕对接 |
+| `initialState` | `'bar' \| 'view'` | `'bar'` | 是否打开 |
+| `placeholder` | `string` | `'Search'` | 提示文本和输入的可访问名称 |
+| `value` | `string` | `''` | 初始查询 |
+| `name` | `string` | — | 以周围窗体提交查询 |
+| `suggestions` | `SearchSuggestion[] \| string[]` | `[]` | 所见清单: `{ text, value?, icon?, supportingText?, group? }`; `supportingText` 更改 `group` 添加分隔符 |
+| `leadingIcon` | `string` | 搜索图标 | 用于主图标的 SVG( 视图显示后箭头) |
+| `trailingItems` | `SearchTrailingItem[]` | — | 最多有两个后导图标按钮, 或一个和一个相机: `{ id, type: 'icon' \| 'avatar', content, ariaLabel?, onClick? }` |
+| `showClearButton` | `boolean` | `true` | 文本时的按钮清晰 |
+| `expandOnFocus` | `boolean` | `true` | 条子被聚焦时打开视图 |
+| `collapseOnBlur` | `boolean` | `true` | 焦点离开搜索时关闭视图 |
+| `collapseDelay` | `number` | `150` | 关闭模糊前的毫秒 |
+| `minWidth` / `maxWidth` | `number` | `360` / `720` | 栏的宽度范围, 以像素为单位 |
+| `fullWidth` | `boolean` | `false` | 装入容器 |
+| `disabled` | `boolean` | `false` | 是否开始禁用 |
+| `class` | `string` | — | 补充CSS类 |
+| `prefix` | `string` | `'mtrl'` | CSS 类名称的前缀 |
+| `onInput` / `onSubmit` / `onClear` / `onSuggestionSelect` | `SearchEvent` | — | `{ component, value, originalEvent, suggestion?, preventDefault, defaultPrevented }`; `suggestion` 设定为 `onSuggestionSelect` |
 | `onExpand` / `onCollapse` | `SearchStateEvent` | — | `{ component, state, viewMode }` |
-| `on` | `{ [event]: handler }` | — | Event handlers, by event name |
+| `on` | `{ [event]: handler }` | — | 事件处理器,按事件名称 |
 
-### Methods
+### 方法
 
-| Method | Returns | Description |
+| 方法 | 返回值 | 说明 |
 |--------|---------|-------------|
-| `getValue()` / `setValue(value, triggerEvent?)` | `string` / `SearchComponent` | The query |
-| `getPlaceholder()` / `setPlaceholder(text)` | `string` / `SearchComponent` | The hinted text |
-| `expand()` / `collapse()` | `SearchComponent` | Opens or closes the view |
-| `isExpanded()` / `getState()` | `boolean` / `'bar' \| 'view'` | Whether it is open |
-| `setViewMode(mode)` / `getViewMode()` | `SearchComponent` / `SearchViewMode` | Docked or full screen, also while open |
-| `setVariant(variant)` / `getVariant()` | `SearchComponent` / `SearchVariant` | Contained or divided |
-| `setSuggestions(list)` / `getSuggestions()` / `clearSuggestions()` | `SearchComponent` / `SearchSuggestion[]` | The list in the view |
-| `setLeadingIcon(svg)` | `SearchComponent` | The bar's leading icon |
-| `setTrailingItems(items)` / `addTrailingItem(item)` / `removeTrailingItem(id)` | `SearchComponent` | Trailing icons and avatar |
-| `focus()` / `blur()` / `clear()` / `submit()` | `SearchComponent` | Input actions |
-| `enable()` / `disable()` / `isDisabled()` | `SearchComponent` / `boolean` | Disabled state |
-| `on(event, handler)` / `off(event, handler)` | `SearchComponent` | Events |
-| `destroy()` | `void` | Closes the view and removes the search |
+| `getValue()` / `setValue(value, triggerEvent?)` | `string` / `SearchComponent` | 查询 |
+| `getPlaceholder()` / `setPlaceholder(text)` | `string` / `SearchComponent` | 提示文本 |
+| `expand()` / `collapse()` | `SearchComponent` | 打开或关闭视图 |
+| `isExpanded()` / `getState()` | `boolean` / `'bar' \| 'view'` | 是否打开 |
+| `setViewMode(mode)` / `getViewMode()` | `SearchComponent` / `SearchViewMode` | 关闭或全屏, 打开时也关闭 |
+| `setVariant(variant)` / `getVariant()` | `SearchComponent` / `SearchVariant` | 包含或分割 |
+| `setSuggestions(list)` / `getSuggestions()` / `clearSuggestions()` | `SearchComponent` / `SearchSuggestion[]` | 视图中的清单 |
+| `setLeadingIcon(svg)` | `SearchComponent` | 酒吧的主要图标 |
+| `setTrailingItems(items)` / `addTrailingItem(item)` / `removeTrailingItem(id)` | `SearchComponent` | 拖曳图标和相机 |
+| `focus()` / `blur()` / `clear()` / `submit()` | `SearchComponent` | 投入行动 |
+| `enable()` / `disable()` / `isDisabled()` | `SearchComponent` / `boolean` | 已禁用状态 |
+| `on(event, handler)` / `off(event, handler)` | `SearchComponent` | 活动 |
+| `destroy()` | `void` | 关闭视图并删除搜索 |
 
-### Events
+### 事件
 
-| Event | Description |
+| 事件 | 说明 |
 |-------|-------------|
-| `input` | The query changed: typing, or the clear button or Escape emptying it |
-| `submit` | Enter was pressed with a query |
-| `clear` | The clear button or Escape cleared the query, after its `input` |
-| `suggestionSelect` | A suggestion was chosen; `suggestion` carries it |
-| `expand` / `collapse` | The view opened or closed |
-| `focus` / `blur` | The input gained or lost focus |
+| `input` | 查询更改: 输入, 或打开或退出 |
+| `submit` | 输入时被按了查询 |
+| `clear` | 清除了查询后, 打开了清晰的按钮或逃逸。 `input` |
+| `suggestionSelect` | 选择了一项建议; `suggestion` 拿着 |
+| `expand` / `collapse` | 打开或关闭的视图 |
+| `focus` / `blur` | 获得或失去的焦点投入 |
 
-`input`, `submit`, `clear`, `suggestionSelect`, `focus` and `blur` receive the `SearchEvent`:
-`{ component, value, originalEvent, suggestion?, preventDefault(), defaultPrevented }`.
-`expand` and `collapse` receive `{ component, state, viewMode }`. The web component's events are `input`, `change` (a submit), `select` (a
-suggestion), each with `{ value }`, then `open`, `close` and `action`.
+`input`, `submit`, `clear`, `suggestionSelect`, `focus` 和 `blur` 接收 `SearchEvent`: `{ component, value, originalEvent, suggestion?, preventDefault(), defaultPrevented }`. `expand` 和 `collapse` 实收 `{ component, state, viewMode }`。网站部分的活动是 `input`, `change` (a) 提交, `select` (建议),每个建议 `{ value }`,则 `open`, `close` 和 `action`.
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
 ```css
 .mtrl-search { }                                       /* the root; keeps the bar's place */
@@ -159,20 +146,20 @@ suggestion), each with `{ value }`, then `open`, `close` and `action`.
 }
 ```
 
-## Measurements
+## 尺寸规格
 
 From the M3 search specs (`SearchBarTokens`, `SearchViewTokens`):
 
-| Attribute | Value |
+| 属性 | 值 |
 |-----------|-------|
-| Bar | 56dp, full corners, `surface-container-high`; 360–720dp wide |
-| Input | Body Large, `on-surface`; hinted text `on-surface-variant` |
-| Icons | 24dp in 48dp targets, 4dp from the ends; text at 56dp; a 30dp avatar |
-| States | Hover 8%, focus and pressed 10%; a 3dp `secondary` focus ring |
-| Contained, docked | Results 2dp below the pill, in a `surface-container-high` container with 12dp corners, 240dp tall at least and 2/3 of the screen at most |
-| Contained, full screen | `surface-container-low`, the bar inset 12dp |
-| Divided, docked | The bar's lower corners square off above a 1dp `outline` divider; 28dp corners overall |
-| Divided, full screen | A 72dp header, no corners, `surface-container-high` |
-| Scrim | 0.32, docked |
-| Suggestions | 56dp one-line items, Body Large, 16dp padding |
-| Motion | The results reveal over 300ms, emphasized decelerate; none with reduced motion |
+| 栏 | 56dp, full corners, `surface-container-high`; 360–720dp wide |
+| 投入 | 体型大, `on-surface`; 提示文本 `on-surface-variant` |
+| 图标 | 48dp目标中的24dp,从尾端取出4dp; 文本为56dp;一个 30dp 变相器 |
+| 国家 | 超过8%, 聚焦和按下10%; a 3dp `secondary` 焦点环 |
+| 装有,停靠 | 药丸以下2分分的结果,a `surface-container-high` 容器有12个Dp角,至少高240dp,最多可显示屏幕的2/3 |
+| 包含, 完整屏幕 | `surface-container-low`, 栏杆设置 12dp |
+| 分拆, 接驳 | 酒吧的下角 平起平平地在1dp上方 `outline` 分隔符; 总体28dp角 |
+| 分拆,全屏 | A 72dp header, no corners, `surface-container-high` |
+| 闪光 | 0.32, docked |
+| 建议 | 56dp one-line items, Body Large, 16dp padding |
+| 动议 | 结果显示,超过300毫分,强调减速;无一项减速 |

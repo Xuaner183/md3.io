@@ -136,7 +136,7 @@ export function createColourLab(root: HTMLElement): { destroy: () => void } {
     listen(tab, 'click', () => selectTab(tab));
     listen(tab, 'keydown', event => {
       const key = (event as KeyboardEvent).key;
-      const next = key === 'Home' ? 0 : key === 'End' ? tabs.length - 1 : key === 'ArrowRight' ? (index + 1) % tabs.length : key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length : null;
+      const next = key === '首页' ? 0 : key === 'End' ? tabs.length - 1 : key === 'ArrowRight' ? (index + 1) % tabs.length : key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length : null;
       if (next === null) return;
       event.preventDefault();
       selectTab(tabs[next]!);

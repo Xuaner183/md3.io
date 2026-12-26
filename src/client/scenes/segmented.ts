@@ -47,10 +47,10 @@ export function createSegmentedScene(state: ComponentState, message: (text: stri
 
   if (scene === 'places') {
     const list = createList({
-      ariaLabel: 'Places',
+      ariaLabel: '地点',
       items: [
-        { id: 'a', headline: 'Riverside', supportingText: 'Italian · Open now' },
-        { id: 'b', headline: 'Harbor grill', supportingText: 'Seafood · 0.4 km' },
+        { id: 'a', headline: '河边', supportingText: '意大利语 : 打开' },
+        { id: 'b', headline: '港湾烤肉', supportingText: 'Seafood · 0.4 km' },
       ],
     });
     contain(segmented.element);
@@ -58,7 +58,7 @@ export function createSegmentedScene(state: ComponentState, message: (text: stri
     list.element.style.minWidth = '0';
     const card = createCard({
       variant: 'outlined',
-      header: { title: 'Places', subtitle: 'Near you' },
+      header: { title: '地点', subtitle: 'Near you' },
       content: { children: [segmented.element, list.element] },
     });
     segmented.on('change', event => {
@@ -82,7 +82,7 @@ export function createSegmentedScene(state: ComponentState, message: (text: stri
     contain(segmented.element);
     const card = createCard({
       variant: 'outlined',
-      header: { title: 'Iced tea', subtitle: 'Medium · 16 oz' },
+      header: { title: '冰茶 冰茶 茶茶 冰茶', subtitle: 'Medium · 16 oz' },
       content: { children: [segmented.element] },
     });
     segmented.on('change', event => {
@@ -97,7 +97,7 @@ export function createSegmentedScene(state: ComponentState, message: (text: stri
   contain(segmented.element);
   const card = createCard({
     variant: 'outlined',
-    header: { title: 'Restaurants', subtitle: '$$ and $$$' },
+    header: { title: '餐厅', subtitle: '$$ and $$$' },
     content: { children: [segmented.element] },
   });
   segmented.on('change', event => {

@@ -1,37 +1,37 @@
 <div class="styles-layout">
 <div class="page-wrap styles-page">
-  <header class="page-heading"><span class="eyebrow">STYLES</span><h1>Styles</h1><p>Shape your own Material: tune <code>material</code>'s tokens and export one theme.</p></header>
+  <header class="page-heading"><span class="eyebrow">STYLES</span><h1>样式</h1><p>形状你自己的材料:调制 <code>material</code>'s tokens and export one theme.</p></header>
   <section class="styles-summary" id="styles-summary" aria-labelledby="styles-summary-title" data-reset-scope tabindex="-1">
-    <div class="styles-head"><h2 class="catalog-label" id="styles-summary-title">Your theme</h2><button type="button" class="ui-btn" data-open-export aria-haspopup="dialog" aria-controls="styles-export">Export theme</button></div>
-    <p class="styles-summary__lead">Based on <strong class="styles-summary__base">Baseline, light</strong>. Pick another base theme and mode on the <a href="/styles/color/">Color</a> page.</p>
-    <p class="styles-summary__empty">Nothing changed yet: your theme is the base theme as <code>material</code> ships it. Start with <a href="/styles/shape/">Shape</a>.</p>
+    <div class="styles-head"><h2 class="catalog-label" id="styles-summary-title">您的主题</h2><button type="button" class="ui-btn" data-open-export aria-haspopup="dialog" aria-controls="styles-export">导出主题</button></div>
+    <p class="styles-summary__lead">依据 <strong class="styles-summary__base">基线,轻型</strong>中选择另一个基本主题和模式。 <a href="/styles/color/">颜色</a> page.</p>
+    <p class="styles-summary__empty">还没有改变:您的主题为 <code>material</code> 开始 <a href="/styles/shape/">形状</a>.</p>
     <ul class="styles-summary__list"></ul>
   </section>
-  <section aria-labelledby="styles-available"><h2 class="catalog-label" id="styles-available">Foundations</h2>
+  <section aria-labelledby="styles-available"><h2 class="catalog-label" id="styles-available">基金会</h2>
     <div class="styles-cards">
       <a class="styles-card ui-card ui-card--interactive" href="/styles/color/">
         <div class="styles-card__visual styles-card__visual--color" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <div class="styles-card__body"><div><h3>Color</h3><p>Every color role in each theme, light and dark, with contrast checks.</p></div></div>
+        <div class="styles-card__body"><div><h3>颜色</h3><p>每个主题中每个颜色角色,光和暗,都有对比检查.</p></div></div>
       </a>
       <a class="styles-card ui-card ui-card--interactive" href="/styles/typography/">
         <div class="styles-card__visual styles-card__visual--type" aria-hidden="true"><span>Aa</span></div>
-        <div class="styles-card__body"><div><h3>Typography</h3><p>The 15 type scale roles as live samples you can edit.</p></div></div>
+        <div class="styles-card__body"><div><h3>字型学</h3><p>15个类型尺度角色作为活取样本,您可以编辑.</p></div></div>
       </a>
       <a class="styles-card ui-card ui-card--interactive" href="/styles/shape/">
         <div class="styles-card__visual styles-card__visual--shape" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <div class="styles-card__body"><div><h3>Shape</h3><p>The corner scale: make your components squarer or rounder.</p></div></div>
+        <div class="styles-card__body"><div><h3>形状</h3><p>角平面:使组件平方或圆形。</p></div></div>
       </a>
     </div>
   </section>
   <section class="styles-lab-link ui-card" aria-labelledby="styles-lab-title">
-    <div><span class="eyebrow">RUNTIME COLOUR</span><h2 id="styles-lab-title">Colour Lab</h2><p>Start with a seed or an image. Explore seven variants on real components, then take the tokens into your app.</p></div>
-    <a class="ui-btn" href="/styles/color-lab/">Open Colour Lab <%~ it.icon('arrow_forward') %></a>
+    <div><span class="eyebrow">RUNTIME COLOUR</span><h2 id="styles-lab-title">色彩实验室</h2><p>以种子或图像开始。 探索真实组件上的七个变体,然后将符号带入您的应用程序 。</p></div>
+    <a class="ui-btn" href="/styles/color-lab/">打开颜色实验室 <%~ it.icon('arrow_forward') %></a>
   </section>
-  <section aria-labelledby="styles-coming"><h2 class="catalog-label" id="styles-coming">Coming</h2>
+  <section aria-labelledby="styles-coming"><h2 class="catalog-label" id="styles-coming">来了</h2>
     <ul class="styles-cards styles-cards--coming">
       <% it.comingStyles.forEach(style => { %>
       <li class="styles-card styles-card--coming ui-card" aria-disabled="true">
-        <div class="styles-card__body"><div><h3><%= style.name %></h3><p><%= style.summary %></p></div><span class="styles-badge">Coming</span></div>
+        <div class="styles-card__body"><div><h3><%= style.name %></h3><p><%= style.summary %></p></div><span class="styles-badge">来了</span></div>
       </li>
       <% }); %>
     </ul>

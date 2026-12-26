@@ -20,10 +20,10 @@ const plantPhoto = (photo: number): ListSlot =>
  * The figure cuts every preview at the right edge; the words past each cut are ours.
  */
 const inboxThreads: ListItem[] = [
-  { kind: 'subheader', headline: 'Today' },
-  { id: 'tickets', headline: 'Pre-sale concert tickets', supportingText: 'I just saw there are a couple good deals left', leading: avatarPhoto(1005) },
-  { id: 'lunch', headline: 'Good healthy lunch idea', supportingText: 'My coworker just sent this recipe and it looks easy', leading: avatarPhoto(1027) },
-  { id: 'birthday', headline: 'Cumpleaños de mamá', supportingText: "With mamá's birthday around the corner, let's plan", leading: avatarPhoto(338) },
+  { kind: 'subheader', headline: '今天,我们来' },
+  { id: 'tickets', headline: '预售音乐会票', supportingText: '刚刚我看到还有几件好买卖', leading: avatarPhoto(1005) },
+  { id: 'lunch', headline: '不错的午餐主意', supportingText: '我的同僚刚送来这个菜谱 看上去很简单', leading: avatarPhoto(1027) },
+  { id: 'birthday', headline: '母亲的坎普莱埃尼奥斯', supportingText: "With mamá's birthday around the corner, let's plan", leading: avatarPhoto(338) },
 ];
 
 /**
@@ -33,9 +33,9 @@ const inboxThreads: ListItem[] = [
  * single selection — the trailing checkbox is a gap, see briefs/gaps.md.
  */
 const colorPicker: ListItem[] = [
-  { kind: 'subheader', headline: 'Color selection' },
-  { id: 'periwinkle', headline: 'Periwinkle', leading: swatch('#8C9EFF'), selected: true },
-  { id: 'mauve', headline: 'Mauve', leading: swatch('#B39DDB') },
+  { kind: 'subheader', headline: '颜色选择' },
+  { id: 'periwinkle', headline: '佩里温克勒', leading: swatch('#8C9EFF'), selected: true },
+  { id: 'mauve', headline: '毛发', leading: swatch('#B39DDB') },
 ];
 
 /**
@@ -46,17 +46,17 @@ const colorPicker: ListItem[] = [
  */
 const plantCart: ListItem[] = [
   { kind: 'subheader', headline: '4 items in your cart' },
-  { id: 'cactus', headline: 'Cactus', supportingText: 'In stock', leading: plantPhoto(530) },
-  { id: 'succulent', headline: 'Succulent', supportingText: 'In stock', leading: plantPhoto(958) },
-  { id: 'moss', headline: 'Tropical moss', supportingText: 'In stock', leading: plantPhoto(803) },
-  { id: 'frangipani', headline: 'Frangipani', supportingText: 'In stock', leading: plantPhoto(106) },
+  { id: 'cactus', headline: '仙人掌', supportingText: '库存', leading: plantPhoto(530) },
+  { id: 'succulent', headline: '苏克兰特', supportingText: '库存', leading: plantPhoto(958) },
+  { id: 'moss', headline: '热带苔藓', supportingText: '库存', leading: plantPhoto(803) },
+  { id: 'frangipani', headline: '弗兰吉帕尼', supportingText: '库存', leading: plantPhoto(106) },
 ];
 
 /** Figure 12's contacts: one line each, a photo apiece, nothing trailing. */
 const addressBook: ListItem[] = [
-  { id: 'alejandro', headline: 'Alejandro Ortega', leading: avatarPhoto(1005) },
-  { id: 'sofia', headline: 'Sofia Sacchi', leading: avatarPhoto(1027) },
-  { id: 'ana', headline: 'Ana Russo', leading: avatarPhoto(338) },
+  { id: 'alejandro', headline: '亚历杭德罗·奥尔特加', leading: avatarPhoto(1005) },
+  { id: 'sofia', headline: '索菲亚·萨克奇', leading: avatarPhoto(1027) },
+  { id: 'ana', headline: '安娜·鲁索', leading: avatarPhoto(338) },
 ];
 
 /** A named list: its items whole, and the accessible name its screen carries in the figure. */
@@ -75,16 +75,16 @@ interface ListSet {
  * See briefs/gaps.md.
  */
 const listSets: Record<string, ListSet> = {
-  'inbox-threads': { name: 'Inbox threads', items: inboxThreads, ariaLabel: 'Inbox' },
-  'color-picker': { name: 'Color picker', items: colorPicker, ariaLabel: 'Color selection' },
-  'plant-cart': { name: 'Plant cart', items: plantCart, ariaLabel: 'Cart' },
-  'address-book': { name: 'Address book', items: addressBook, ariaLabel: 'Contacts' },
+  'inbox-threads': { name: '收件箱线索', items: inboxThreads, ariaLabel: '收件箱' },
+  'color-picker': { name: '取色器', items: colorPicker, ariaLabel: '颜色选择' },
+  'plant-cart': { name: '工厂推车', items: plantCart, ariaLabel: '纸盒' },
+  'address-book': { name: '通讯簿', items: addressBook, ariaLabel: '联系人' },
 };
 
 const listSet = (state: ComponentState): ListSet | undefined => listSets[string(state, 'listSet')];
 
 const listSetControl: Control = {
-  ...choose('listSet', 'Items', ['default', ...Object.keys(listSets)], 'default', 'select'),
+  ...choose('listSet', '项目', ['default', ...Object.keys(listSets)], 'default', 'select'),
   labels: { default: 'Default', ...Object.fromEntries(Object.entries(listSets).map(([id, set]) => [id, set.name])) },
 };
 
@@ -97,7 +97,7 @@ function listConfig(state: ComponentState): ListConfig<ListItem> {
     items.push(...named.items);
   } else {
     const labels = ['Morning walk', 'Read a chapter', 'Try a new recipe', 'Call a friend', 'Plan a weekend'].slice(0, Number(state.count));
-    if (state.subheader) items.push({ kind: 'subheader', headline: 'Ideas for today' });
+    if (state.subheader) items.push({ kind: 'subheader', headline: '今天的想法' });
     labels.forEach((headline, index) => {
       if (index && state.dividers !== 'none') items.push({ kind: 'divider', ...(state.dividers === 'inset' ? { inset: true } : {}) });
       let leading: ListSlot | undefined;
@@ -128,56 +128,56 @@ function listConfig(state: ComponentState): ListConfig<ListItem> {
  */
 const listScenarios: readonly Scenario[] = [
   {
-    id: 'inbox-threads', name: 'Inbox threads', source: 'https://m3.material.io/components/lists/guidelines',
+    id: 'inbox-threads', name: '收件箱线索', source: 'https://m3.material.io/components/lists/guidelines',
     description: "Today's mail at a glance: who wrote, and the first line of what they said.",
     options: { listSet: 'inbox-threads', variant: 'segmented', selection: 'none' },
   },
   {
-    id: 'color-picker', name: 'Color picker', source: 'https://m3.material.io/components/lists/guidelines',
-    description: 'Choosing a color by its swatch and name, one of them already picked.',
+    id: 'color-picker', name: '取色器', source: 'https://m3.material.io/components/lists/guidelines',
+    description: '选择一种颜色,用它的表和名,其中之一已经选取。',
     options: { listSet: 'color-picker', selection: 'single' },
   },
   {
-    id: 'plant-cart', name: 'Plant cart', source: 'https://m3.material.io/components/lists/guidelines',
-    description: 'The plants headed for checkout, each one still in stock.',
+    id: 'plant-cart', name: '工厂推车', source: 'https://m3.material.io/components/lists/guidelines',
+    description: '工厂都准备退房了, 每一个都还在库存中.',
     options: { listSet: 'plant-cart', selection: 'none' },
   },
   {
-    id: 'address-book', name: 'Address book', source: 'https://m3.material.io/components/lists/guidelines',
-    description: 'Contacts to call: a face and a name, one line each.',
+    id: 'address-book', name: '通讯簿', source: 'https://m3.material.io/components/lists/guidelines',
+    description: '要联系人:面相相相和名相相相相相,相相相一行相相相相.',
     options: { listSet: 'address-book', selection: 'none' },
   },
 ];
 
 export const listComponent = {
-  group: 'Containment', name: 'Lists', factory: 'createList', variable: 'list',
-  description: 'Explore Material list anatomy. Configure text lines, media, supporting actions, and selection.',
-  summary: 'One, two, or three lines with flexible content slots.', styles: ['list'],
+  group: '内容容器', name: '列表', factory: 'createList', variable: 'list',
+  description: '探索 Material 列表解剖学。 配置文本行、 介质、 支持动作和选择 。',
+  summary: '一二三行 内容档段灵活.', styles: ['list'],
   scenarios: listScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['standard', 'segmented'], 'standard')]),
-    ...section('Layout', [
-      { ...choose('lines', 'Text lines', ['1', '2', '3'], '2'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
-      { ...choose('leading', 'Leading', ['none', 'icon', 'avatar', 'image', 'video'], 'icon', 'select'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
-      { ...choose('trailing', 'Trailing', ['none', 'text', 'icon', 'control'], 'text', 'select'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
-      { ...choose('dividers', 'Dividers', ['none', 'full-width', 'inset'], 'none', 'select'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
-      { ...toggle('subheader', 'Subheader'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
+    ...section('外观', [choose('variant', '变体', ['standard', 'segmented'], 'standard')]),
+    ...section('版式', [
+      { ...choose('lines', '文本行', ['1', '2', '3'], '2'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
+      { ...choose('leading', '领 领', ['none', 'icon', 'avatar', 'image', 'video'], 'icon', 'select'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
+      { ...choose('trailing', '拖曳', ['none', 'text', 'icon', 'control'], 'text', 'select'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
+      { ...choose('dividers', '分割符', ['none', 'full-width', 'inset'], 'none', 'select'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
+      { ...toggle('subheader', '副标题'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
     ]),
-    ...section('Content', [
+    ...section('内容', [
       listSetControl,
-      { ...choose('count', 'Item count', ['3', '5'], '3'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
-      { ...text('supportingText', 'Supporting text', 'Make a little time for yourself'), enabledWhen: 'hasSupporting', replaced: 'listContentDefault' },
-      { ...toggle('overline', 'Overline', false, 'threeLines'), replaced: 'listContentDefault' },
-      { ...text('ariaLabel', 'Accessible label', 'Ideas for today'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
+      { ...choose('count', '项目计数', ['3', '5'], '3'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
+      { ...text('supportingText', '辅助文本', 'Make a little time for yourself'), enabledWhen: 'hasSupporting', replaced: 'listContentDefault' },
+      { ...toggle('overline', '超线', false, 'threeLines'), replaced: 'listContentDefault' },
+      { ...text('ariaLabel', '可访问标签', 'Ideas for today'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
     ]),
-    ...section('Behavior', [
-      choose('selection', 'Selection', ['none', 'single', 'multi'], 'single'),
-      { ...toggle('disableLast', 'Disable last item'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
-      { ...toggle('first', 'First selected', true, 'selectable'), replaced: 'listContentDefault' },
-      { ...toggle('second', 'Second selected', false, 'selectable'), replaced: 'listContentDefault' },
-      { ...toggle('third', 'Third selected', false, 'selectable'), replaced: 'listContentDefault' },
-      { ...toggle('fourth', 'Fourth selected', false, 'extraSelectable'), replaced: 'listContentDefault' },
-      { ...toggle('fifth', 'Fifth selected', false, 'extraSelectable'), replaced: 'listContentDefault' },
+    ...section('行为', [
+      choose('selection', '选择', ['none', 'single', 'multi'], 'single'),
+      { ...toggle('disableLast', '禁用最后一个项目'), enabledWhen: 'listContentDefault', replaced: 'listContentDefault' },
+      { ...toggle('first', '首选', true, 'selectable'), replaced: 'listContentDefault' },
+      { ...toggle('second', '第二处选定', false, 'selectable'), replaced: 'listContentDefault' },
+      { ...toggle('third', '第三个选中', false, 'selectable'), replaced: 'listContentDefault' },
+      { ...toggle('fourth', '第四次选定', false, 'extraSelectable'), replaced: 'listContentDefault' },
+      { ...toggle('fifth', '第五次选中', false, 'extraSelectable'), replaced: 'listContentDefault' },
     ]),
   ],
   config: (state: ComponentState): ListConfig<ListItem> => listConfig(state),

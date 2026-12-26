@@ -13,15 +13,15 @@ function heading(text: string): HTMLHeadingElement {
 
 function mailScene(host: HTMLElement, config: BadgeConfig, message: (value: string) => void) {
   const folders = [
-    { id: 'inbox', label: 'Inbox', icon: symbols.inbox, activeIcon: symbols.inboxFill, active: true, rows: [
-      { headline: 'Maya Patel', supportingText: 'Your order has shipped' },
-      { headline: 'Studio calendar', supportingText: 'Updated time for Monday’s review' },
+    { id: 'inbox', label: '收件箱', icon: symbols.inbox, activeIcon: symbols.inboxFill, active: true, rows: [
+      { headline: '玛雅·帕特尔', supportingText: '订单已经发了' },
+      { headline: '工作室日历', supportingText: '星期一审查的最新时间' },
     ] },
-    { id: 'sent', label: 'Sent', icon: symbols.send, rows: [
-      { headline: 'To: Luca Bianchi', supportingText: 'Notes from today’s review' },
+    { id: 'sent', label: '发送', icon: symbols.send, rows: [
+      { headline: '致:卢卡·比安奇', supportingText: '今日回顾的说明' },
     ] },
-    { id: 'archive', label: 'Archive', icon: symbols.archive, rows: [
-      { headline: 'Travel desk', supportingText: 'Booking confirmation' },
+    { id: 'archive', label: '存档', icon: symbols.archive, rows: [
+      { headline: '旅行台', supportingText: '预订确认' },
     ] },
   ];
   const inbox = folders[0]!;
@@ -39,7 +39,7 @@ function mailScene(host: HTMLElement, config: BadgeConfig, message: (value: stri
     }));
   };
   showFolder(inbox);
-  const bar = createNavigationBar({ items: folders, itemLayout: 'vertical', ariaLabel: 'Mail folders' });
+  const bar = createNavigationBar({ items: folders, itemLayout: 'vertical', ariaLabel: '邮件文件夹' });
   host.append(title, list, bar.element);
 
   // The navigation factory marks the active button with aria-current. Its
@@ -62,19 +62,19 @@ function mailScene(host: HTMLElement, config: BadgeConfig, message: (value: stri
 function chatScene(host: HTMLElement, config: BadgeConfig, message: (value: string) => void) {
   const badge = createBadge(config);
   const items: ListItem[] = [
-    { id: 'studio', headline: 'Studio group', supportingText: 'Maya: I’ve sent the new sketches', leading: { type: 'avatar', content: 'S' }, trailing: { type: 'custom', content: badge.element } },
-    { id: 'luca', headline: 'Luca Bianchi', supportingText: 'See you at the station', leading: { type: 'avatar', content: 'L' }, trailing: { type: 'text', content: '9:24' } },
-    { id: 'riley', headline: 'Riley Chen', supportingText: 'Photos from the lake', leading: { type: 'avatar', content: 'R' }, trailing: { type: 'text', content: '8:10' } },
+    { id: 'studio', headline: '工作室组', supportingText: '玛雅:我已发去新草图', leading: { type: 'avatar', content: 'S' }, trailing: { type: 'custom', content: badge.element } },
+    { id: 'luca', headline: '卢卡·比安奇', supportingText: '车站见', leading: { type: 'avatar', content: 'L' }, trailing: { type: 'text', content: '9:24' } },
+    { id: 'riley', headline: '陈丽', supportingText: '湖边的照片', leading: { type: 'avatar', content: 'R' }, trailing: { type: 'text', content: '8:10' } },
   ];
-  const list = createList({ items, ariaLabel: 'Conversations' });
+  const list = createList({ items, ariaLabel: '对话' });
   host.append(heading('Chats'), list.element);
   list.on('select', ({ item }) => message(`Selected ${item.headline}`));
   return () => { list.destroy(); badge.destroy(); };
 }
 
 function notificationScene(host: HTMLElement, config: BadgeConfig, message: (value: string) => void) {
-  const bar = createAppBar({ title: 'Workspace', scrollable: false });
-  const bell = createIconButton({ icon: symbols.notifications, ariaLabel: 'Notifications' });
+  const bar = createAppBar({ title: '工作空间', scrollable: false });
+  const bell = createIconButton({ icon: symbols.notifications, ariaLabel: '通知' });
   bar.addTrailingElement(bell.element);
   const badge = createBadge({ ...config, target: bell.element });
   if (badge.isVisible()) {
@@ -85,8 +85,8 @@ function notificationScene(host: HTMLElement, config: BadgeConfig, message: (val
   summary.className = 'badge-scene__summary';
   summary.textContent = 'Today';
   const list = createList({
-    ariaLabel: 'Notifications', trackSelection: false,
-    items: [{ headline: 'Design review', supportingText: 'Maya shared new sketches' }],
+    ariaLabel: '通知', trackSelection: false,
+    items: [{ headline: '设计审查', supportingText: '玛雅分享了新素描' }],
   });
   const panel = document.createElement('div');
   panel.id = 'workspace-notifications';

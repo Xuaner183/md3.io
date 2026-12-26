@@ -7,7 +7,7 @@
       "label": "Bio",
       "name": "bio",
       "value": "Hi",
-      "supportingText": "Use at least three characters",
+      "supportingText": "至少使用三个字符",
       "maxLength": 24,
       "required": true,
       "trailingIcon": "close",
@@ -37,7 +37,7 @@
     }
   },
   "keyboard": {
-    "text": "The field uses the browser’s text editing keys. The optional trailing action is a button.",
+    "text": "字段使用浏览器的文本编辑键。可选的后导动作是一个按钮 。",
     "rows": [
       {
         "on": "Field",
@@ -173,7 +173,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the field, then its trailing action when present. The ring is 3px, 2px away from the button.",
+    "text": "Tab 到达字段,然后在出现时其后继动作。 环是 3px, 2px 离按钮很远 。",
     "ring": {
       "part": "action",
       "width": "3px",
@@ -188,7 +188,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The visible label names the field. Supporting text and the character count are its description.",
+    "text": "浏览器告诉上面的例子的辅助技术。 屏幕阅读器如何说这是它自己的选择。 可见的标签名称是字段。 支持文本和字符计数是它的描述 。",
     "rows": [
       {
         "part": "Field",
@@ -217,7 +217,7 @@
     ]
   },
   "targets": {
-    "text": "The default field and its trailing action can be pressed over at least 48 by 48px. The compact field is 40px tall.",
+    "text": "默认字段及其后缀动作至少可以被48px所压取。压缩字段高40px。",
     "least": 40,
     "parts": [
       "field",
@@ -268,7 +268,7 @@
     "The compact field has a 40px target height, below 48px."
   ],
   "app": {
-    "text": "Use a visible label and pair an error with a short message that explains what to fix.",
+    "text": "使用可见的标签并用一个解释要修复的短信息对错。",
     "example": "text-field:\n  label: Bio\n  name: bio\n  required: true\n  maxLength: 24\n  supportingText: A short introduction",
     "points": [
       "Use `name` to put the value into form data. Required, read-only, length, pattern, autocomplete, input mode, and enter key hint settings reach the native control.",

@@ -7,7 +7,7 @@ export function renderOnThisPage({ path, title, toc, tocs, component }: {
 }): string {
   if (!toc) return '';
   const tab = /\/(develop|accessibility|specs)\/$/.exec(path)?.[1];
-  const name = component ? tab ? tab[0]!.toUpperCase() + tab.slice(1) : 'Overview' : title;
+  const name = component ? tab ? tab[0]!.toUpperCase() + tab.slice(1) : '概览' : title;
   const items = toc.filter((item, index) => item.id !== 'page-content-top' && !(index === 0 && item.title === name));
   // A framework-specific guide contributes only its own sections, never all six at once.
   if (!items.length && !(tocs ?? []).some(guide => guide.items.length)) return '';

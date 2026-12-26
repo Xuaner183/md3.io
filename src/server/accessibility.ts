@@ -93,14 +93,14 @@ export function accessibilityMarkdown(slug: string): string {
   const { keyboard, focus, readers, targets, display, app, issues } = spec;
   return [
     // Nothing to press: the example stands where it is described, under Screen readers.
-    '### Keyboard', keyboard.text, ...keyboard.rows.length ? ['<!-- figure: keyboard -->', table(['On', 'Keys', 'What it does'], keyboard.rows.map(({ on, keys, does }) => [on, keys.map(key => `\`${key}\``).join(' '), does]))] : [],
-    ...focus ? ['### Focus', focus.text, ...focus.figures.length ? ['<!-- figure: focus -->'] : []] : [],
-    '### Screen readers', ...keyboard.rows.length ? [] : ['<!-- figure: keyboard -->'], readers.text,
+    '### 键盘操作', keyboard.text, ...keyboard.rows.length ? ['<!-- figure: keyboard -->', table(['操作对象', '按键', '效果'], keyboard.rows.map(({ on, keys, does }) => [on, keys.map(key => `\`${key}\``).join(' '), does]))] : [],
+    ...focus ? ['### 焦点', focus.text, ...focus.figures.length ? ['<!-- figure: focus -->'] : []] : [],
+    '### 屏幕阅读器', ...keyboard.rows.length ? [] : ['<!-- figure: keyboard -->'], readers.text,
     table(['Part', 'Role', 'Name', 'State'], readers.rows.map(({ part, role, name, state }) => [part, `\`${role}\``, name, state])),
-    ...targets ? ['### Touch targets', targets.text, ...targets.figures.length ? ['<!-- figure: targets -->'] : []] : [],
-    '### Display', bullets(display.points),
-    '### Best practices', app.text, ...app.example ? [`\`\`\`example\n${app.example}\n\`\`\``] : [], bullets(app.points),
-    ...issues?.length ? ['### Known gaps', bullets(issues)] : [],
+    ...targets ? ['### 触控目标', targets.text, ...targets.figures.length ? ['<!-- figure: targets -->'] : []] : [],
+    '### 显示', bullets(display.points),
+    '### 最佳实践', app.text, ...app.example ? [`\`\`\`example\n${app.example}\n\`\`\``] : [], bullets(app.points),
+    ...issues?.length ? ['### 已知问题', bullets(issues)] : [],
   ].join('\n\n');
 }
 

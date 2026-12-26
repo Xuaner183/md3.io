@@ -11,56 +11,56 @@ hero: loading-indicator
 art: benchmark
 ---
 
-# Speed, size and memory: our benchmark method
+# 速度、大小和内存:我们的基准方法
 
-We record speed, size and memory separately. Each timed figure below carries its run date, its engine or build, and whether the run followed the timing rules.
+我们分别记录速度、大小和内存。下面的每个定时图都带有运行日期、引擎或构建,以及运行是否遵循计时规则。
 
 ## How a timed run is kept
 
-A timed run happens one at a time, on a clean checkout of one commit. Two commits are run back to back in the same session. A control measured in both halves must stay within its interquartile range, or the comparison is repeated. Each observation uses a fresh browser context. The usual speed harness takes seven trials and reports the median, with the quartiles beside it.
+一次一次一次时间运行,一次清空一次。两次任务在同一场次中回跑。用两个半个比例测量的控制必须停留在它的相位范围之内,或者重复比较。每次观测都使用新的浏览器上下文。通常的速度控制需要7次试验,并报告中间值,其中的四分位数就位于其中。
 
 
-An exploratory run can give exact sizes and counts. Its timings show an order of magnitude.
+探索性运行可以给出精确的大小和计数。它的时间显示一个数量级的顺序 。
 
 ## Mount time
 
-The rules run of 7 December 2026 timed each exported component at 250 and 1,000 instances, on tag v3.17.2. The paths were factory append, element appended, element parsed, and element late upgrade, where the component has them. The empty control appended the same number of plain `div` elements. Seven trials, a fresh context each trial, one untimed setup then the timed setup, CPU rate 1. The engines were Chromium 153.0.8010.12, Firefox 155.0 and WebKit 26.6. The delta is the script median minus the empty control.
+2026年12月7日的规则在标签 v3.17.2 上将每个导出组件的时间定在250和1000个例上。路径是厂房附件、元素附件、元素解析和元素后期升级,组件所在部分是这些路径。空控件附加了同样数量的平原 `div` 。七次试验,每次试验都有一个新上下文,一次没有时间设定然后定时设置,CPU 速率 1. 引擎是: Chromium153.0.8010.12、Firefox 155.0和WebKit 26.6. 三角洲是脚本中位数减去空控。
 
-The matrix is final: 576 rows, 192 per engine, no invalid cell. Half of the WebKit run of 7 December is not a source; it was run again on 10 December. The 5 December matrix is not publishable: below about 50 ms its figures sit on frame boundaries.
+矩阵为最终:576行,每引擎192个,没有无效的单元格. 12月7日WebKit运行的一半不是源;它于12月10日再次运行. 12月5日矩阵无法被公布:以下为50ms,因为其数字坐落在帧边界上.
 
 ## Quiet and loaded
 
-**1,000 text fields mounted in about 147 ms as factories and 288 ms as elements, and a machine twice as loaded slowed them by less than 4%.**
+**1000个装在大约147米以内作为工厂和288米以内作为元素的文字场被加载,而装入的机器比它们慢了两倍不到4%.**
 
-On 2 October 2026 we mounted 1,000 text fields of version 3.0.0-next.0 in Chromium 153.0.8010.12, 15 trials, at CPU rates 1 and 4. Each pass waited for the timing lock. The quiet pass waited until the one-minute load was under 15. The loaded pass waited until it was under 30. The page sat idle, then the mount ran between two trace marks. The quiet run’s load median was 11.28. The loaded run’s load median was 24.09.
+2026年10月2日,我们在Chrimium153.0.8010.12、15个试验中安装了1000个3.0.0-next.0版本的文字字段,每道口等待时间锁。 静态口等待到一分钟的负载不到15分。 已装入的口口等待到30分以下。 页面闲置后,山体在两个痕量之间跑去。静态跑的负载中位数为11.28分。 已放入的跑道负载中位值为24.09分。
 
-At rate 1, the quiet medians were 146.8 ms for factories and 288 ms for elements. The loaded medians were 149.6 ms and 298.1 ms. Factory script time was 42.8 ms quiet and 43.5 ms loaded. We have no record that this run was kept under the timing rules.
+以1为标准,工厂的静中位数为146.8米,元素为288米,装入中位数为149.6米和298.1米,工厂脚本时间为42.8米和43.5米,我们没有记录显示这一跑步是按照计时规则进行的。
 
 ## A paired change
 
-**One change cut factory script time by 16%, from 49.9 ms to 41.8 ms, and element script time by 12%; wall time fell by 6%.**
+**一次更改将工厂脚本时间缩短了16%,从49.9ms减少到41.8ms,元素脚本时间缩短12%;墙壁时间缩短了6%.**
 
-On 1 October 2026 we timed 1,000 text fields before and after one change, in Chromium 153.0.8010.12, seven trials, under the timing rules. The before commit was 7c0b43d. The record does not name a package version. The control stayed within its interquartile range. At rate 1, factory script time went from 49.9 ms to 41.8 ms, and wall time from 149.1 ms to 140.8 ms. Factory style and layout went from 58.7 ms to 62.1 ms, outside the quartiles, while wall time still fell. Factory added heap went from 10,933 KB to 10,910 KB. Element script time went from 77.6 ms to 68.1 ms. At rate 4, factory script time went from 192.1 ms to 165.3 ms.
+2026年10月1日,我们根据计时规则,在一次更改前后时间为1000个文字字段,在Chrimium153.0.8010.12中计时了7个试验,前期为7c0b43d. 记录中未列出一个包版本,控制时间停留在它的方间范围之内,按1,厂脚本时间从49.9米到41.8米,墙壁时间从149.1米到140.8米. 工厂风格和布局从58.7米到62.1米,而墙外时间仍然下降;工厂加堆从10,933克B到10,910克B;元素脚本时间从77.6米到68.1米;按4,厂脚本的时间从192.1米到165.3米.
 
 ## Size
 
-**The whole library is about 245 KB gzip as factories and 279 KB as elements, and a single button starts at 13.6 KB.**
+**整个库中大约为245 KB gzip作为工厂,279 KB作为元素,一个按钮从13.6 KB开始.**
 
-On 17 December 2026 the recorded payloads were 244,526 B gzip for the full library as factories, 278,537 B as elements, and 56,866 B for the full styles. That record does not name the package version or the engine.
+2026年12月17日,记录到的载荷为:作为工厂的完整库为244,526 B克兹普,作为元素的278,537 B和作为全样式的56,866 B,该记录没有列出包版本或发动机的名称.
 
-On 2 October 2026 a size run built a pre-release tree, commit b73fa30f, with Vite 7, minified, gzip level 9. Initial load is what the page fetches first. Lazy chunks are counted apart. For factories, one button was 13.6 KB initial and 6.5 KB lazy, a form of six controls was 38.3 KB initial and 8.6 KB lazy, and a page of 16 components was 79.4 KB initial and 2.1 KB lazy. For elements the same pages were 18.3 KB and 6.5 KB, 46.7 KB and 8.6 KB, and 95.0 KB and 2.1 KB. The packed tarball that day was 1,031 KB, with no runtime dependencies.
+2026年10月2日,一跑跑跑跑跑行搭建了出行前树,承诺b73fa30f,有Vite 7,精密,gzip等9. 初始负载是页面首先取出的部分. 懒散块被分出.对工厂来说,一个按钮是 13.6 KB 初始和 6.5 KB 懒散,一个6个控制形式是 38.3 KB 初始值和 8.6 KB 懒惰,一个16个组件的页面是 79.4 KB 初始出行和 2.1 KB 懒懒惰,对于相同的内容,是 18.3 KB 和 6.5 K B 和 8.6 K B, 以及 95.0 KB 和 2.1 KB. 当天包装的焦油球是 1,031 KB,没有运行时间依赖度。
 
 ## Memory
 
-**A button holds about 5.8 KB of heap and a text field about 12 KB; after destroy, none of the five keeps more than 207 bytes, and 1,000 idle buttons allocate nothing.**
+**一个按钮能持住约5.8个堆积的KB和一个文本字段,大约12个KB;被破坏后,五个键中没有一个能保存超过207字节,而1000个闲置按钮则一无所获.**
 
-On 28 November 2026 an exploratory run in Chromium 153.0.8010.12, on commit 6ea3e064, read JavaScript heap after a forced collection. The figures are bytes per instance. Live heap, then bytes kept after destroy: switch 5,729 and 67, button 5,779 and 74, checkbox 4,637 and 65, text field 12,340 and 127, carousel of 12 slides 11,306 and 207. With 1,000 live buttons idle, library code allocated 0 bytes per 10 ms tick. This run was not under the timing rules.
+2026年11月28日,在Chromium153.0.8010.12, 承诺6ea3e064上, 读取 JavaScript 堆积在强制收集后, 数字是每例字节。 Live 堆积,然后在销毁后保存字节: 开关 5,729和67, 按钮 5,779和74, 按钮 4, 637和65, 复选框 4, 639和65, 文本字段 12, 3, 3,第12行相接子 11, 306和 207 个滑动键闲置, 组件库代码为每10ms 滴出0字节。
 
 ## Two exploratory changes
 
-**Inserting one element among 5,000 live buttons went from about 1 ms to 1.2 microseconds, and creating 200 text buttons from 6.3 ms to 1.9 ms.**
+**在5000个活按钮中插入一个元素从大约1ms到1.2微秒,并创建了从6.3ms到1.9ms的200个文本按钮.**
 
-On 28 November 2026 a direction-tracking change was timed in Chromium 153.0.8010.12, before and after, on fresh pages. The run was not under the timing rules. One leaf insertion with 1,000 live buttons went from 189.6 microseconds to 1.2 microseconds, and with 5,000 live buttons from 1,026.2 to 1.2. Mounting 2,000 buttons, the microtasks after creation went from 0.9 ms to 2.6 ms.
+2026年11月28日,有轨电车在新版前后期的Chrimium153.0.8010.12中定时,运行时不按计时规则进行,1个带1000活按钮的入出出出出出入出出出入入出出出取出出出出取入出出出自189.6微秒至1.2微秒,并用出出出出自出出出出行出出出出去出出出出从出行出出自出行出行出出行出行的出出出出走出出出出发出出出出回出行出出入出入出出入出自出行的出行出行入行出行出行行出行出入行出行入出行出行取出行出行走出行出行到行出行出走行出行出去行出行出取出行出出走行出出行入行入行出出行行出出行走行出行入入行出行行入行出走行入行出入行入行入出行入行行出行入去行出行入取行出行出作行出行出轨出行出行去行出行行行出行行走行出出出行行行行出出出入行出出入行行
 
-The same day, a ripple-at-creation change was timed in Chromium 153, under load, before and after, two runs each. The run was not under the timing rules. Creating 200 text buttons under a connected parent took 6.3 ms and 6.6 ms, then 1.9 ms and 1.9 ms. The median is of 41 batches. With the ripple off, both sides stayed at 1.7 to 1.8 ms.
+同日,Chromium 153的出局时间被定了,负载在下,前后各出两次出局,运行时间不按出局规则. 连接后,在连接的母公司下创建出200个文本按钮取了6.3ms和6.6ms,再取1.9ms和1.9ms,中间值为41批,随着出局时间的减少,两侧的出局时间为1.7至1.8ms.
 

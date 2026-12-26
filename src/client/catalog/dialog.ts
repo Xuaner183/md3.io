@@ -47,7 +47,7 @@ registerStyles({
     + '.catalog-dialog.catalog-dialog--sized .mtrl-dialog:not(.mtrl-dialog--small):not(.mtrl-dialog--fullwidth){width:90%;max-width:560px}',
 });
 
-const choices = [{ value: 'none', label: 'None' }, { value: 'bright', label: 'Bright' }, { value: 'chimes', label: 'Chimes' }, { value: 'waves', label: 'Waves' }];
+const choices = [{ value: 'none', label: '无' }, { value: 'bright', label: '亮点' }, { value: 'chimes', label: '齐声' }, { value: 'waves', label: '浪声' }];
 
 /** Where a figure stands: a property section's block, or the glance's alarm screen; and its own code's options. */
 interface DialogConfig { scene?: boolean; section?: boolean; options?: Record<string, unknown> }
@@ -87,7 +87,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
     if (config.section) kit.announce(true);
     // The figure's options are its code's (the radios in its content too); the card, which has no code, has its own:
     // its OK waits for a choice.
-    const own = config.options ?? { title: 'Alarm sound', size: 'small', divider: true, buttons: [{ text: 'Cancel', variant: 'text', closeDialog: true }, { text: 'OK', variant: 'text', closeDialog: true, attributes: { disabled: true } }] };
+    const own = config.options ?? { title: '警报声', size: 'small', divider: true, buttons: [{ text: '取消', variant: 'text', closeDialog: true }, { text: 'OK', variant: 'text', closeDialog: true, attributes: { disabled: true } }] };
     const cardRadios = config.options ? undefined : createRadios({ name: 'alarm-sound', options: choices, direction: 'vertical' });
     const buttons = own.buttons as Record<string, unknown>[];
     const dialog = createDialog({

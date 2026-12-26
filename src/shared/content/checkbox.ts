@@ -5,8 +5,8 @@ import { type ComponentState, type Control, type Scenario, bool, choose, disable
 
 /** The children of the checkbox playground's parent, from the m3.material.io guidelines. */
 export const checkboxChildren = [
-  { label: 'Pickles', value: 'pickles' }, { label: 'Tomato', value: 'tomato' },
-  { label: 'Lettuce', value: 'lettuce' }, { label: 'Cheese', value: 'cheese' },
+  { label: '腌菜', value: 'pickles' }, { label: '番茄酱', value: 'tomato' },
+  { label: '生菜( 低调)', value: 'lettuce' }, { label: '奶酪( 奶酪)', value: 'cheese' },
 ] as const;
 
 export interface CheckboxChild {
@@ -24,30 +24,30 @@ export interface CheckboxFamily {
 
 export const checkboxFamilies: Record<string, CheckboxFamily> = {
   'burger-additions': {
-    name: 'Burger additions',
+    name: '汉堡加剂',
     parent: 'Additions',
     groupName: 'additions',
     children: [
-      { label: 'Pickles', value: 'pickles' },
-      { label: 'Tomato', value: 'tomato', checkedWhenMixed: true },
-      { label: 'Lettuce', value: 'lettuce' },
+      { label: '腌菜', value: 'pickles' },
+      { label: '番茄酱', value: 'tomato', checkedWhenMixed: true },
+      { label: '生菜( 低调)', value: 'lettuce' },
     ],
   },
   'email-frequency': {
-    name: 'Email notifications',
+    name: '电子邮件通知',
     parent: 'Receive emails',
     groupName: 'notifications',
     children: [
-      { label: 'Daily', value: 'daily' },
-      { label: 'Weekly', value: 'weekly', checkedWhenMixed: true },
-      { label: 'Monthly', value: 'monthly' },
+      { label: '每日', value: 'daily' },
+      { label: '每周活动', value: 'weekly', checkedWhenMixed: true },
+      { label: '每月', value: 'monthly' },
     ],
   },
 };
 checkboxFamilies['email-notifications'] = checkboxFamilies['email-frequency'];
 
 const familySetControl: Control = {
-  ...choose('familySet', 'Options', ['default', 'burger-additions', 'email-frequency'], 'default', 'select'),
+  ...choose('familySet', '选项', ['default', 'burger-additions', 'email-frequency'], 'default', 'select'),
   labels: {
     default: 'Default',
     'burger-additions': 'Burger additions',
@@ -62,14 +62,14 @@ const familySetControl: Control = {
  */
 const checkboxScenarios: readonly Scenario[] = [
   {
-    id: 'burger-additions', name: 'Burger additions', source: 'https://m3.material.io/components/checkbox/guidelines',
-    description: 'Customising a food order with optional toppings under an indeterminate parent checkbox.',
-    options: { familySet: 'burger-additions', family: true, label: 'Additions', name: 'additions', state: 'indeterminate' },
+    id: 'burger-additions', name: '汉堡加剂', source: 'https://m3.material.io/components/checkbox/guidelines',
+    description: '在不确定的父复选框下自定义带有可选上标的食品顺序 。',
+    options: { familySet: 'burger-additions', family: true, label: '增额', name: 'additions', state: 'indeterminate' },
   },
   {
-    id: 'email-frequency', name: 'Email notifications', source: 'https://m3.material.io/components/checkbox/guidelines',
-    description: 'Setting email digest frequencies with a parent toggle and child cadences.',
-    options: { familySet: 'email-frequency', family: true, label: 'Receive emails', name: 'notifications', state: 'indeterminate' },
+    id: 'email-frequency', name: '电子邮件通知', source: 'https://m3.material.io/components/checkbox/guidelines',
+    description: '设定邮件摘要频率, 使用父切换和孩子的幼稚节 。',
+    options: { familySet: 'email-frequency', family: true, label: '接收电子邮件', name: 'notifications', state: 'indeterminate' },
   },
 ];
 
@@ -101,19 +101,19 @@ export const checkboxEditClearsCheckedSet = (key: string): boolean =>
   key === 'state' || key === 'family' || key === 'familySet';
 
 export const checkboxComponent = {
-  group: 'Selection & input', name: 'Checkbox', factory: 'createCheckbox', variable: 'checkbox',
-  description: 'Make a choice, or represent a partial selection. Explore checkbox states, labels, and form behavior.',
-  summary: 'Single choices and mixed selections.',
+  group: 'Selection & input', name: '复选框', factory: 'createCheckbox', variable: 'checkbox',
+  description: '选择, 或代表部分选择。 探索复选框状态、 标签和行为 。',
+  summary: '单选和混合选取.',
   styles: ['checkbox'],
   scenarios: checkboxScenarios,
   controls: [
-    ...section('Appearance', [choose('labelPosition', 'Label position', ['start', 'end'], 'end')]),
+    ...section('外观', [choose('labelPosition', '标签位置', ['start', 'end'], 'end')]),
     // The m3.material.io checkbox guidelines' parent and children: the label names
     // the parent, the children are the guideline's own.
     // Value names the one standalone box's submitted value; a family's boxes carry
     // their own, so the control waits for a standalone box (`standalone`, derived).
-    ...section('Content', [toggle('family', 'Parent and children', true), familySetControl, text('label', 'Label', 'Additions'), text('name', 'Name', 'additions'), { ...text('value', 'Value', 'on'), enabledWhen: 'standalone' }]),
-    ...section('Behavior', [choose('state', 'State', ['unchecked', 'checked', 'indeterminate'], 'indeterminate', 'select'), toggle('error', 'Error'), toggle('required', 'Required'), disabled]),
+    ...section('内容', [toggle('family', '父母和子女', true), familySetControl, text('label', '标签', 'Additions'), text('name', '名称', 'additions'), { ...text('value', '值', 'on'), enabledWhen: 'standalone' }]),
+    ...section('行为', [choose('state', '状态', ['unchecked', 'checked', 'indeterminate'], 'indeterminate', 'select'), toggle('error', '错误'), toggle('required', '所需'), disabled]),
   ],
   config: (state: ComponentState): CheckboxConfig => ({
     label: string(state, 'label'), name: string(state, 'name'), value: string(state, 'value') || 'on',

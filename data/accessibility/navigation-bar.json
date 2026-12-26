@@ -58,7 +58,7 @@
     }
   },
   "keyboard": {
-    "text": "Tab reaches each destination in turn, and the left and right arrows move along the row. Try it here.",
+    "text": "标签依次到达每个目的地,左右箭头会沿着行走。请在这里尝试。",
     "rows": [
       {
         "on": "Page",
@@ -181,7 +181,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the destinations in order from start to end; in right-to-left, the row reverses and the first destination is on the right. The ring is 3px, 2px away from the pill. A pointer shows no ring.",
+    "text": "Tab 到达目的地顺序从头到尾;在右到左,行倒转和第一个目的地位于右边。环是3px,2px离药丸很远。指针显示没有环。",
     "ring": {
       "part": "first",
       "on": ".mtrl-navigation-bar__indicator",
@@ -234,7 +234,7 @@
     ]
   },
   "targets": {
-    "text": "Each destination fills its share of the bar's width, is 64px tall, and can be pressed over at least 48 by 48px in both vertical and horizontal layouts.",
+    "text": "每个目的地都填充了自己在栏宽度中的份额,高为64px,在纵向和横向布局上至少可以被48px所压.",
     "least": 48,
     "figures": [
       {
@@ -282,7 +282,7 @@
     ]
   },
   "app": {
-    "text": "Give each destination a short `label` and an `icon`, and set `ariaLabel` on the bar when the page has more than one navigation landmark.",
+    "text": "给每个目的地一个短的 `label` 和一个 `icon`设置 `ariaLabel` 当页面有多个导航地标时,请在栏上。",
     "example": "navigation-bar:\n  ariaLabel: Mail navigation\n  items:\n    - { id: inbox, label: Inbox, icon: inboxIcon, badge: 8, active: true }\n    - { id: favorites, label: Favorites, icon: heartOutlineIcon, badge: true }\n    - { id: sent, label: Sent, icon: outboxIcon }",
     "points": [
       "Give `badgeLabel` when a count needs context, such as `\"8 unread\"` instead of `\"8\"`.",

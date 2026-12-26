@@ -4,7 +4,7 @@ import type { HeaderSet } from '../header-sets';
 
 export const layers: HeaderSet = {
   id: 'layers',
-  name: 'Layers',
+  name: '层',
   paths: { '/blog/$': { shape: 'stroke' }, '/styles/': { shape: 'swell' } },
   places: {
     home: { shape: 'petals' },

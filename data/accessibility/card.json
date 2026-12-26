@@ -10,20 +10,20 @@
           "id": "button",
           "variant": "outlined",
           "clickable": true,
-          "header": { "title": "Unsaved changes" },
-          "content": { "text": "Your edits have not been published yet." }
+          "header": { "title": "未保存的更改" },
+          "content": { "text": "您的编辑尚未出版 。" }
         },
         {
           "id": "article",
-          "header": { "title": "A little time outside", "subtitle": "Find your next escape" },
-          "content": { "text": "Take the scenic route." }
+          "header": { "title": "外面一点时间", "subtitle": "Find your next escape" },
+          "content": { "text": "取出相道相会." }
         },
         {
           "id": "disabled",
           "clickable": true,
           "disabled": true,
-          "header": { "title": "Closed" },
-          "content": { "text": "Not now." }
+          "header": { "title": "关闭" },
+          "content": { "text": "现在不行" }
         }
       ]
     }
@@ -34,7 +34,7 @@
     "disabled": { "role": "button", "name": "Closed" }
   },
   "keyboard": {
-    "text": "Tab skips a card. With `clickable`, Tab reaches it, and Enter and Space press it. `interactive` adds no key. With `promoteChildActions`, Tab reaches the action and not the card.",
+    "text": "标签跳过一张牌。用 `clickable`,Tab到达它,然后Enter and Space按下它。 `interactive` 添加无密钥。 使用 `promoteChildActions`,Tab到达动作而不是卡。",
     "rows": [
       {
         "on": "Button",
@@ -48,7 +48,7 @@
     ]
   },
   "focus": {
-    "text": "A clickable card is one stop. Its two actions follow the reading direction. The ring is 3px, 2px away from the button. A pointer shows no ring.",
+    "text": "可点击的卡片是一站。它的两个动作遵循读取方向。 环是 3px, 2px 离按钮很远。 指针显示没有环 。",
     "ring": { "part": "button", "width": "3px", "offset": "2px" },
     "figures": [
       {
@@ -59,8 +59,8 @@
               "id": "button",
               "variant": "outlined",
               "clickable": true,
-              "header": { "title": "Unsaved changes" },
-              "content": { "text": "Your edits have not been published yet." }
+              "header": { "title": "未保存的更改" },
+              "content": { "text": "您的编辑尚未出版 。" }
             }
           ]
         },
@@ -73,10 +73,10 @@
           "elements": [
             {
               "id": "actions",
-              "header": { "title": "A little time outside" },
+              "header": { "title": "外面一点时间" },
               "buttons": [
-                { "text": "Explore", "variant": "text" },
-                { "text": "Save", "variant": "tonal" }
+                { "text": "探索", "variant": "text" },
+                { "text": "保存", "variant": "tonal" }
               ]
             }
           ]
@@ -90,10 +90,10 @@
           "elements": [
             {
               "id": "actions",
-              "header": { "title": "A little time outside" },
+              "header": { "title": "外面一点时间" },
               "buttons": [
-                { "text": "Explore", "variant": "text" },
-                { "text": "Save", "variant": "tonal" }
+                { "text": "探索", "variant": "text" },
+                { "text": "保存", "variant": "tonal" }
               ]
             }
           ]
@@ -103,7 +103,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. A title makes the card an article of that name. With no name, it has no role. The title is a heading, and a subtitle is a paragraph. The header and the body have no role of their own. Actions are a group of buttons.",
+    "text": "浏览器告诉上面的例子的辅助技术。 屏幕阅读器如何说这是它自己的选择。 标题让卡片成为那个名字的文章。没有名字,它就没有角色。 标题是标题, 字幕是段落。 标题和正文没有自己的角色。 动作是一组按钮 。",
     "rows": [
       { "part": "Article", "role": "article", "name": "Its title, or `aria.label`", "state": "" },
       { "part": "Button", "role": "button", "name": "Its title, or `aria.label`", "state": "" },
@@ -128,7 +128,7 @@
     ]
   },
   "targets": {
-    "text": "The actions can be pressed over at least 48 by 48px.",
+    "text": "动作可以被至少48 被48px所压.",
     "least": 48,
     "figures": [
       {
@@ -137,10 +137,10 @@
           "elements": [
             {
               "id": "actions",
-              "header": { "title": "A little time outside" },
+              "header": { "title": "外面一点时间" },
               "buttons": [
-                { "text": "Explore", "variant": "text" },
-                { "text": "Save", "variant": "tonal" }
+                { "text": "探索", "variant": "text" },
+                { "text": "保存", "variant": "tonal" }
               ]
             }
           ]
@@ -164,7 +164,7 @@
     ]
   },
   "app": {
-    "text": "Give the card a title. Make the whole card the action only when it holds no other control.",
+    "text": "给卡片一个标题,只有当卡片没有其他控制时,才让整张卡片成为动作.",
     "example": "card:\n  variant: outlined\n  clickable: true\n  header: { title: Unsaved changes }\n  content: { text: Your edits have not been published yet. }",
     "points": [
       "Leave actions out of a clickable card, or set `promoteChildActions` so the card is an article and Tab reaches the actions.",

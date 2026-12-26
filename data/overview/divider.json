@@ -42,8 +42,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "Full width, to set groups apart; inset, from where the text starts, between items of one group; or middle inset, in from both ends.",
+      "title": "变体",
+      "text": "宽度完全,以设置组; 设置,文本起始处,在一个组的项目之间; 或中间设置,从两端。",
       "layout": "stage",
       "set": true,
       "values": [
@@ -76,8 +76,8 @@
     },
     {
       "key": "orientation",
-      "title": "Orientation",
-      "text": "Horizontal, between rows; or vertical, between items in a row.",
+      "title": "方向",
+      "text": "水平,行间;或垂直,行内项目间.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -101,8 +101,8 @@
     },
     {
       "key": "thickness",
-      "title": "Thickness",
-      "text": "One pixel by default, the outline-variant colour; thicker for a stronger break.",
+      "title": "高处",
+      "text": "一个像素默认,轮廓-变色;更厚以更强的断裂.",
       "layout": "stage",
       "set": true,
       "values": [

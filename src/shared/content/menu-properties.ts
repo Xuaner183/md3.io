@@ -11,7 +11,7 @@ const sub = [item('Sub item 1'), item('Sub item 2')];
 // As M3's figures (the owner's reference, 2026-11-26): items 1 to 4, the third selected, the fourth opening a submenu.
 const vertical = (between: 'gap' | 'divider'): Entries => [item('Item 1', { icon: symbols.visibility }), item('Item 2', { icon: symbols.contentCopy, shortcut: '⌘C' }),
   item('Item 3', { icon: symbols.edit }), { type: between }, item('Item 4', { icon: symbols.cloud, hasSubmenu: true, submenu: sub })] as Entries;
-const baseline: Entries = [item('Menu item', { hasSubmenu: true, submenu: sub }), item('Selected item', { supportingText: 'Supporting text' }),
+const baseline: Entries = [item('Menu item', { hasSubmenu: true, submenu: sub }), item('Selected item', { supportingText: '辅助文本' }),
   item('Plain item'), { type: 'divider' }, item('Cut', { icon: symbols.contentCut, hasSubmenu: true, submenu: sub })] as Entries;
 const standard: Entries = [item('Refresh'), item('Settings'), item('Help'), item('More')];
 const grouped: Entries = [item('Item 1', { icon: symbols.visibility }), item('Item 2', { icon: symbols.contentCopy, shortcut: '⌘C' }), item('Item 3', { icon: symbols.check }),
@@ -44,11 +44,11 @@ export const MENU_PROPERTIES: Record<string, { config?: Partial<MenuConfig>; ent
 };
 /** Each opener as the code's trigger; the split button holds its own menu. */
 export const MENU_TRIGGERS: Record<Exclude<Trigger, 'split'>, Record<string, unknown>> = {
-  button: { text: 'Edit', icon: symbols.edit, variant: 'tonal' },
-  format: { text: 'Format', variant: 'text' },
-  icon: { component: 'icon-button', icon: symbols.moreVert, ariaLabel: 'More options', variant: 'tonal' },
-  photo: { component: 'icon-button', icon: symbols.moreVert, ariaLabel: 'Photo options', variant: 'standard' },
-  fab: { component: 'fab', icon: symbols.edit, ariaLabel: 'Edit', variant: 'primary-container', size: 'medium' },
+  button: { text: '编辑', icon: symbols.edit, variant: 'tonal' },
+  format: { text: '格式化', variant: 'text' },
+  icon: { component: 'icon-button', icon: symbols.moreVert, ariaLabel: '更多选项', variant: 'tonal' },
+  photo: { component: 'icon-button', icon: symbols.moreVert, ariaLabel: '相片选项', variant: 'standard' },
+  fab: { component: 'fab', icon: symbols.edit, ariaLabel: '编辑', variant: 'primary-container', size: 'medium' },
 };
-export const MENU_SPLIT = { text: 'Label', icon: symbols.edit, trailingLabel: 'More options', variant: 'tonal' } as const;
+export const MENU_SPLIT = { text: '标签', icon: symbols.edit, trailingLabel: 'More options', variant: 'tonal' } as const;
 

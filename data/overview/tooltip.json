@@ -13,7 +13,7 @@
         "variant": "tonal"
       },
       "subhead": "Upload quality",
-      "text": "Photos upload in full quality. Change it any time in Settings.",
+      "text": "照片上传到完整质量, 随时在设置中更改 。",
       "actions": [
         { "label": "Open settings" },
         { "label": "Dismiss" }
@@ -34,7 +34,7 @@
         "ariaLabel": "Notifications",
         "variant": "standard"
       },
-      "text": "Notifications",
+      "text": "通知",
       "variant": "plain",
       "position": "bottom"
     }
@@ -42,8 +42,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "Plain, a short label for an icon button; or rich, a few lines about a feature.",
+      "title": "变体",
+      "text": "平面,图标按钮的短标签;或富含,几行关于一个特性.",
       "layout": "stage",
       "row": true,
       "values": [
@@ -57,7 +57,7 @@
               "ariaLabel": "Add to playlist",
               "variant": "tonal"
             },
-            "text": "Add to playlist",
+            "text": "添加到播放列表",
             "variant": "plain",
             "position": "top"
           }
@@ -73,7 +73,7 @@
               "variant": "tonal"
             },
             "subhead": "Upload quality",
-            "text": "Photos upload in full quality. Change it any time in Settings.",
+            "text": "照片上传到完整质量, 随时在设置中更改 。",
             "actions": [
               { "label": "Open settings" },
               { "label": "Dismiss" }
@@ -86,8 +86,8 @@
     },
     {
       "key": "caret",
-      "title": "Caret",
-      "text": "Opt-in: by default a tooltip has none, and sits 4dp from its target; with one, 8dp, as 3.16 always had it.",
+      "title": "护身符",
+      "text": "opt-in:默认一个工具提示没有,并且从目标坐到4dp;与一个,8dp,因为3.16总是有.",
       "layout": "stage",
       "row": true,
       "values": [
@@ -101,7 +101,7 @@
               "ariaLabel": "Add to playlist",
               "variant": "tonal"
             },
-            "text": "Add to playlist",
+            "text": "添加到播放列表",
             "position": "top",
             "caret": false
           }
@@ -116,7 +116,7 @@
               "ariaLabel": "Add to playlist",
               "variant": "tonal"
             },
-            "text": "Add to playlist",
+            "text": "添加到播放列表",
             "position": "top",
             "caret": true
           }

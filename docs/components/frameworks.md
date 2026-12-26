@@ -5,10 +5,10 @@ status: published
 description: Choose a guide for material in React, Vue, Svelte or Solid.
 ---
 
-# Frameworks
+# 框架
 
-Choose the guide for your framework.
+选择框架的指南 。
 
-Without one, use the [factories](vanilla.md) or the [web components](web-components.md).
+没有了,就用那个 [工厂](vanilla.md) 或 时间 [网络组件](web-components.md).
 
 <!-- framework-guides -->

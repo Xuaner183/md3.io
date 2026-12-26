@@ -159,7 +159,7 @@ const themeSheets = JSON.stringify(Object.fromEntries(themes
 // 2026-12-20). The head script marks the color on the root (data-theme-color), so the dot is right at first paint.
 const colorDot = (open: boolean) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${open ? 7 : 9}" style="fill: var(--site-color-seed, ${THEME_COLORS[0]!.seed})"/>${open ? '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>' : ''}</svg>`;
 const colorSeeds = `<style>${THEME_COLORS.map(c => `:root[data-theme-color="${c.id}"]{--site-color-seed:${c.seed}}`).join('')}</style>`;
-const colorButton = colorSeeds + renderElement('m-icon-button', { id: 'color-picker', 'aria-label': 'Color', 'aria-haspopup': 'menu', 'aria-expanded': 'false', icon: colorDot(false) }, '', renderStyles);
+const colorButton = colorSeeds + renderElement('m-icon-button', { id: 'color-picker', 'aria-label': '颜色', 'aria-haspopup': 'menu', 'aria-expanded': 'false', icon: colorDot(false) }, '', renderStyles);
 const themeButton = renderElement('m-icon-button', { id: 'theme-picker', 'aria-label': 'Style and contrast', 'aria-haspopup': 'menu', 'aria-expanded': 'false', icon: readFileSync(resolve(import.meta.dir, 'icons/tune.svg'), 'utf8') }, '', renderStyles);
 const checkIcon = readFileSync(resolve(import.meta.dir, 'icons/check.svg'), 'utf8').trim().replaceAll('"', '&quot;');
 const swatch = (seed: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${seed}"/></svg>`.replaceAll('"', '&quot;');
@@ -183,7 +183,7 @@ const modeButton = renderElement('m-icon-button', { id: 'theme-toggle', 'aria-la
 // The search trigger, material's button. Until its definition loads on a page, the rendered inner
 // button is the control, so it carries the popup semantics; search.ts restores them after an upgrade.
 const searchKeys = '<span class="header__search-kbd" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>';
-const searchButton = renderElement('m-button', { id: 'search-trigger', class: 'header__search', variant: 'tonal', 'aria-label': 'Search (⌘K)', icon: readFileSync(resolve(import.meta.dir, 'icons/search.svg'), 'utf8').trim() }, `<span class="header__search-label">Search</span>${searchKeys}`, renderStyles)
+const searchButton = renderElement('m-button', { id: 'search-trigger', class: 'header__search', variant: 'tonal', 'aria-label': 'Search (⌘K)', icon: readFileSync(resolve(import.meta.dir, 'icons/search.svg'), 'utf8').trim() }, `<span class="header__search-label">搜索</span>${searchKeys}`, renderStyles)
   .replace('<button part="button"', '<button aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K" part="button"');
 // The site header, material's app bar. The logo is a link in the leading slot, so the bar's empty
 // headline is not a heading: each page keeps its own single h1 (site.ts repeats this after an upgrade).
@@ -246,7 +246,7 @@ const playgroundDirectory = componentDirectory([...componentSlugs.filter(slug =>
 const addonEntries = addonSlugs.filter(isListedAddon).map(slug => ({ slug, name: addons[slug].name, href: playgroundHref(slug) }))
   .sort((a, b) => a.name.localeCompare(b.name, 'en'));
 // The overview also shows the listed add-ons not built yet, as cards without a link; the drawer and the pager do not.
-const addonDirectory = { entries: addonEntries, sections: [{ id: 'addons', name: 'Add-ons', items: [...addonEntries, ...upcomingAddons.map(addon => ({ ...addon, href: '', upcoming: true }))]
+const addonDirectory = { entries: addonEntries, sections: [{ id: 'addons', name: '扩展组件', items: [...addonEntries, ...upcomingAddons.map(addon => ({ ...addon, href: '', upcoming: true }))]
   .sort((a, b) => a.name.localeCompare(b.name, 'en')) }] };
 function page(path: string, title: string, description: string, template: string, data: Record<string, unknown> = {}, status = 200) {
   const preview = previewContext.getStore() ?? null;
@@ -268,14 +268,14 @@ function page(path: string, title: string, description: string, template: string
   const pager = status !== 200 ? ''
     : isComponents ? pagerHtml(isAddons ? addonsOrder : componentsOrder, path, true)
     // Get started leads on as the rail does: back to Home, on to Core, so its pages never show one link twice (the owner, 2026-12-22).
-    : isStart ? pagerHtml([{ name: 'Home', href: '/' }, ...startReadingOrder, coreOverview], path)
+    : isStart ? pagerHtml([{ name: '首页', href: '/' }, ...startReadingOrder, coreOverview], path)
     // Every Styles page, sub-pages and review pages included, as the components (the owner, 2026-12-19).
     // A page off the menu (Color, Workbench, Colour Lab) reads among its review siblings.
     : isStyles ? (isHiddenPath(path) ? '' : pagerHtml(readingOrder, path, true)) || pagerHtml(reviewReadingOrder, path, true)
     // Home leads on as the rail does: back to Blog, its last destination, on to Get started (the owner, 2026-12-22).
-    : isHome ? pagerHtml([{ name: 'Blog', href: '/blog/' }, { name: 'Home', href: '/' }, { name: 'Get started', href: GET_STARTED_HREF }], path)
+    : isHome ? pagerHtml([{ name: '博客', href: '/blog/' }, { name: '首页', href: '/' }, { name: '快速入门', href: GET_STARTED_HREF }], path)
     // The blog and its posts read in a loop, the latest post first (the owner, 2026-12-22).
-    : isBlogList || blogPostAt(path) ? pagerHtml([{ name: 'Blog', href: '/blog/' }, ...blogPosts.map(post => ({ name: post.title, href: blogHref(post) }))], path, true)
+    : isBlogList || blogPostAt(path) ? pagerHtml([{ name: '博客', href: '/blog/' }, ...blogPosts.map(post => ({ name: post.title, href: blogHref(post) }))], path, true)
     : sidebar.length ? pagerHtml(readingOrder, path, true) : '';
   const componentDrawer = isComponents
     ? isAddons
@@ -287,8 +287,8 @@ function page(path: string, title: string, description: string, template: string
   // Its header's place on the site, for the header set (header-sets.ts).
   const place: HeaderPlace = template === 'homepage' ? 'home' : template === 'blog-post' ? 'post' : template === 'catalog' ? 'catalog'
     : template === 'docs' ? 'overview' : data.heading && data.headline ? 'feature' : 'page';
-  const content = eta.render(template, { ...data, headerArt: headerArt(path, place), preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : coreOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
-  const section = isStart ? 'Get started' : isCore ? 'Core' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : blogPublic && isBlogPath(path) ? 'Blog' : isComponents ? 'Components' : '';
+  const content = eta.render(template, { ...data, headerArt: headerArt(path, place), preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: '框架指南', items: frameworkCards }] : coreOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const section = isStart ? '快速入门' : isCore ? '核心' : isStyles ? '样式' : isAddons ? '扩展组件' : blogPublic && isBlogPath(path) ? '博客' : isComponents ? '组件' : '';
   // A component's tab in Core marks the component's row, as the component list does.
   const sectionDrawer = sidebar.length ? renderSectionDrawer(isComponentDetail ? path.replace(/(?:develop|accessibility)\/$/, '') : path, `${section} links`, sidebar) : '';
   // From 1600px the page's own section is docked beside the rail on arrival. It comes drawn, so it is there before any
@@ -352,7 +352,7 @@ const escapeHtml = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;
  * developer documentation, and its accessibility notes, each its own page.
  */
 type ComponentTab = 'overview' | 'playground' | 'develop' | 'specs' | 'accessibility';
-const componentTabLabels: Record<ComponentTab, string> = { overview: 'Overview', playground: 'Playground', develop: 'Develop', specs: 'Specs', accessibility: 'Accessibility' };
+const componentTabLabels: Record<ComponentTab, string> = { overview: '概览', playground: '交互演示', develop: '开发', specs: '规范', accessibility: '无障碍' };
 const componentTabIcons: Record<ComponentTab, string> = { overview: 'explore', playground: 'play_circle', develop: 'article', specs: 'style', accessibility: 'accessibility_new' };
 // An add-on's pages are a component's, under /addons/ (the owner, 2026-11-27).
 // The scaffold's component page lives in Core, under Layout (the owner, 2026-12-22): same hero and tabs, new place.
@@ -437,7 +437,7 @@ const componentRedirect = (path: string): string | null => {
  *  joins the tabs when its page exists. The seed keeps the header in place across a tab switch (client-navigation). */
 type SpecsTab = 'overview' | 'matrix' | 'coverage';
 const specsTabs: { id: SpecsTab; label: string; icon: string; href: string }[] = [
-  { id: 'overview', label: 'Overview', icon: 'explore', href: designTokensPath },
+  { id: 'overview', label: '概览', icon: 'explore', href: designTokensPath },
   // The token reference: each token's value in every reference compared, M3 and Compose (the owner, 2026-12-23).
   { id: 'matrix', label: 'Reference', icon: 'table', href: `${designTokensPath}reference/` },
   { id: 'coverage', label: 'Coverage', icon: 'bar_chart', href: `${designTokensPath}coverage/` },
@@ -454,7 +454,7 @@ function specsHeader(current: SpecsTab): string {
   const heroText = isComposeShown()
     ? `How material follows ${escapeHtml(guidelinesFullName)} and ${escapeHtml(composeFullName)}, component by component and property by property.`
     : `How material follows ${escapeHtml(guidelinesFullName)}, component by component and token by token.`;
-  return `<header class="page-hero component-hero specs-hero"><div class="page-hero__text"><h1>Design tokens</h1><p>${heroText}</p></div>`
+  return `<header class="page-hero component-hero specs-hero"><div class="page-hero__text"><h1>设计令牌</h1><p>${heroText}</p></div>`
     + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true" ${headerArt(designTokensPath, 'stage')} data-seed="specs"></div></div></header>`
     + tabs;
 }
@@ -507,16 +507,16 @@ const withFrameworkChips = (document: ReturnType<typeof renderDocument>) => {
 };
 // M3's names and order (the owner, 2026-12-01: "the same naming and structures").
 const primaryDestinations: { label: string; href: string; icon: string; selectedIcon?: string }[] = [
-  { label: 'Get started', href: startHref, icon: 'apps' },
+  { label: '快速入门', href: startHref, icon: 'apps' },
   // Core replaces Develop (the owner, 2026-12-22): the library's own systems; a cube, Material Symbols' deployed_code.
-  { label: 'Core', href: '/core/', icon: 'deployed_code' },
+  { label: '核心', href: '/core/', icon: 'deployed_code' },
   // Filled when selected, as Components (the owner, 2026-12-11).
-  { label: 'Styles', href: '/styles/', icon: 'palette', selectedIcon: 'palette-fill' },
-  { label: 'Components', href: '/components/', icon: 'add_circle', selectedIcon: 'add_circle-fill' },
-  ...(addonsPublic ? [{ label: 'Add-ons', href: '/addons/', icon: 'add' }] : []),
+  { label: '样式', href: '/styles/', icon: 'palette', selectedIcon: 'palette-fill' },
+  { label: '组件', href: '/components/', icon: 'add_circle', selectedIcon: 'add_circle-fill' },
+  ...(addonsPublic ? [{ label: '扩展组件', href: '/addons/', icon: 'add' }] : []),
   // The owner, 2026-12-19: a Blog, last; not on md3.io yet (visibility.ts).
   // m3.material.io's rail icon for its Blog (the Material Symbol `pages`, read from its script on 2026-12-19).
-  ...(blogPublic ? [{ label: 'Blog', href: '/blog/', icon: 'pages', selectedIcon: 'pages-fill' }] : []),
+  ...(blogPublic ? [{ label: '博客', href: '/blog/', icon: 'pages', selectedIcon: 'pages-fill' }] : []),
 ];
 // The site's rail is material's navigation rail. The header slot holds search, which the
 // page moves in from the phone's bar, and the button that opens the modal drawer on a tablet.
@@ -527,7 +527,7 @@ const primaryRail = (current: string): string => {
   if (!markup) {
     // Home is a Material shape, in the rail's own color (the owner, 2026-11-30).
     // Home keeps its outline when selected (the owner, 2026-12-11); the header's mark stays filled.
-    const items = [{ label: 'Home', href: '/', icon: HOME_ICON }, ...primaryDestinations]
+    const items = [{ label: '首页', href: '/', icon: HOME_ICON }, ...primaryDestinations]
       .map(item => `<m-navigation-rail-item value="${item.href}" href="${item.href}" icon="${railAttr(icon(item.icon))}"${'selectedIcon' in item && item.selectedIcon ? ` selected-icon="${railAttr(icon(item.selectedIcon))}"` : ''}>${item.label}</m-navigation-rail-item>`).join('');
     const opener = `<button type="button" class="site-icon-button site-nav-button" id="site-nav-open" aria-label="Expand navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-nav-dialog" hidden>${icon('menu')}</button>`;
     markup = renderElement('m-navigation-rail', { ...(current ? { value: current } : {}), 'no-toggle': true, 'aria-label': 'Primary navigation' }, `<div slot="header" class="site-rail-top ${HEADER_SCOPE}">RAIL_HEADER</div>${items}`, renderStyles)
@@ -553,24 +553,24 @@ function railSections(): string {
 let railHrefs: Set<string> | undefined;
 const railSectionHrefs = (): Set<string> => railHrefs ??= new Set(Object.keys(JSON.parse(railSections()) as Record<string, unknown>));
 /** The components overview, then every component in the drawer's order: a loop. */
-const componentsOrder: PagerItem[] = [{ name: 'Components overview', href: '/components/' }, ...playgroundDirectory.entries.flatMap(entry => 'items' in entry ? entry.items : [entry])
+const componentsOrder: PagerItem[] = [{ name: '构成部分概览', href: '/components/' }, ...playgroundDirectory.entries.flatMap(entry => 'items' in entry ? entry.items : [entry])
   // The scaffold reads in Core, where its address is.
   .filter(({ href }) => href.startsWith('/components/'))
   // Each component's tabs in turn: "Button: Develop".
   .flatMap(({ name, slug }) => componentTabs(slug).map(tab => ({ name: tab === 'overview' ? name : `${name}: ${componentTabLabels[tab]}`, href: componentTabHref(slug, tab) })))]
-  .map(({ name, href }) => ({ name, href, section: 'Components' }));
+  .map(({ name, href }) => ({ name, href, section: '组件' }));
 /** The add-ons overview, then every add-on's tabs: a loop of its own. */
 const addonsOrder: PagerItem[] = [{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries
   .flatMap(({ name, slug }) => componentTabs(slug).map(tab => ({ name: tab === 'overview' ? name : `${name}: ${componentTabLabels[tab]}`, href: componentTabHref(slug, tab) })))]
-  .map(({ name, href }) => ({ name, href, section: 'Add-ons' }));
-const startReadingOrder: PagerItem[] = [{ name: 'Get started', href: GET_STARTED_HREF, section: 'Get started' }, ...startItems.map(item => ({ ...item, section: 'Get started' }))];
+  .map(({ name, href }) => ({ name, href, section: '扩展组件' }));
+const startReadingOrder: PagerItem[] = [{ name: '快速入门', href: GET_STARTED_HREF, section: '快速入门' }, ...startItems.map(item => ({ ...item, section: '快速入门' }))];
 // Styles reads in its drawer's order: an entry, then the pages under it (Shape's four, each pattern group's kinds).
 // A group without a page of its own reads as its pages; one with a page (Stylesheets) reads as the page, then its pages.
 const stylesOrder = (entries: { name: string; href?: string; items?: { name: string; href: string }[] }[]): PagerItem[] => entries
   .flatMap(entry => entry.href === '/styles/patterns/' ? patternsOrder() : [...entry.href ? [{ name: entry.name, href: entry.href }] : [], ...(entry.items ?? []).map(item => ({ name: entry.href ? `${entry.name}: ${item.name}` : item.name, href: item.href }))])
-  .map(item => ({ ...item, section: 'Styles' }));
+  .map(item => ({ ...item, section: '样式' }));
 const readingOrder: PagerItem[] = [
-  ...coreOrder.map(item => ({ ...item, section: 'Core' })),
+  ...coreOrder.map(item => ({ ...item, section: '核心' })),
   ...stylesOrder(stylesDrawer),
 ];
 // A hidden page reads among its review siblings, as its drawer lists them.
@@ -715,15 +715,15 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   const inSection = (slug: string) => path.startsWith(`/${componentSection(slug)}/`);
   const componentTabMatch = /^\/(?:components|addons|core\/layout)\/([a-z-]+)\/(develop|accessibility)\/$/.exec(path);
   if (path === '/get-started.md') response = text(request.method === 'HEAD' ? null : getStartedMarkdown(), 'text/markdown');
-  else if (path === GET_STARTED_HREF) response = page(path, 'Get started — material', 'Install material, choose your framework and theme the components. APIs, measured bundle sizes and implementation guides.', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
-  else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: heroInstall(), releaseSwitch: heroReleaseToolbar(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
+  else if (path === GET_STARTED_HREF) response = page(path, '快速入门 — material', '安装 material，选择开发框架，为组件设置主题。', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
+  else if (path === '/') response = page(path, 'material — Material Design for the web', '使用 TypeScript 编写的 Material Design 3 组件。在线体验并定制组件，将它们用于自己的项目。', 'homepage', { install: heroInstall(), releaseSwitch: heroReleaseToolbar(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['操作', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['导航', ['tabs', 'navigation-bar']], ['内容容器', ['card', 'dialog']], ['信息传达', ['snackbar', 'tooltip']]]) });
   else if (path === '/components/top-app-bar/' || path === '/preview/top-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('top-app-bar', 'app-bar') + url.search } });
   else if (path === '/components/drawer/' || path === '/preview/drawer/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('/drawer/', '/navigation-drawer/') + url.search } });
   // Bottom app bar left the site for Toolbar; its published URLs keep working.
   else if (path === '/components/bottom-app-bar/' || path === '/preview/bottom-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('bottom-app-bar', 'toolbar') + url.search } });
-  else if (path === '/components/') response = page(path, 'Components — material', 'Material 3 Expressive components for the web, Material Design 3\'s latest: try each one live, then copy its code for React, Vue, Svelte, Solid or vanilla JS.', 'catalog', { catalogCard, catalogVisuals });
+  else if (path === '/components/') response = page(path, '组件 — material', '面向 Web 的 Material 3 Expressive 组件。在线体验组件并复制配置。', 'catalog', { catalogCard, catalogVisuals });
   // The add-ons overview is the components overview (the owner, 2026-11-27): cards with their tabs' actions.
-  else if (path === '/addons/') response = page(path, 'Add-ons — material', 'Explore add-on components built on Material design tokens.', 'catalog', { catalogCard, catalogVisuals, upcomingCard });
+  else if (path === '/addons/') response = page(path, '扩展组件 — material', 'Explore add-on components built on Material design tokens.', 'catalog', { catalogCard, catalogVisuals, upcomingCard });
   else if (path === '/preview/scroll-field/') {
     const slug = 'scroll-fields' as const;
     response = internalHtml(eta.render('preview', { themes, themeSheets, appearanceBoot: themeBootScript(), slug, component: components[slug], styles: previewStyles(components[slug]), addonStyles: [] }));
@@ -749,17 +749,17 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   }
   // The Showcase (formerly Examples) was removed (the owner, 2026-11-30); its addresses go to the components.
   else if (/^\/(showcase|examples)\/([a-z-]+\/)?(frame\/[a-z]+\/)?$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/components/' } });
-  else if (path === '/styles/') response = page(path, 'Styles — material', 'Theming and stylesheets of the material library: color roles, type, shapes, density and what each sheet holds.', 'docs', { docCard, stylesIndex: true });
-  else if (path === '/styles/workbench/') response = page(path, 'Styles — material', styleDescription('/styles/workbench/'), 'styles-overview', { stylePages, comingStyles, themeBase });
+  else if (path === '/styles/') response = page(path, '样式 — material', '了解 material 的主题和样式表，包括颜色角色、排版、形状和密度。', 'docs', { docCard, stylesIndex: true });
+  else if (path === '/styles/workbench/') response = page(path, '样式 — material', styleDescription('/styles/workbench/'), 'styles-overview', { stylePages, comingStyles, themeBase });
   else if (path === '/styles/themes/') {
     const linked = url.searchParams.get('theme');
     response = page(path, 'Color system — material', styleDescription('/styles/themes/'), 'styles-themes', { themes: builtInThemes, roles: THEME_ROLES, selected: linked ? resolveTheme(linked).theme : 'baseline', mtrlVersion, themeBase });
   }
-  else if (path === '/styles/color/') response = page(path, 'Color — material', styleDescription('/styles/color/'), 'styles-color', { themes, themeLabel, themeTokens, contrastThemeTokens, colorGroups, missingGroups, mtrlVersion, pairFor, contrastRatio, AA_TEXT, themeBase });
-  else if (path === '/styles/color-lab/') response = page(path, 'Colour Lab — material', styleDescription('/styles/color-lab/'), 'styles-color-lab', { seeds: LAB_SEEDS, variants: LAB_VARIANTS, samples: LAB_SAMPLES, roleGroups: LAB_ROLE_GROUPS });
-  else if (path === '/styles/typography/') response = page(path, 'Typography — material', styleDescription('/styles/typography/'), 'document', { title: 'Typography', heading: '<h1>Typography</h1>', lead: 'The Material 3 type scale: five roles in three sizes, as material ships them.', ...typographyPage(), playground: null });
+  else if (path === '/styles/color/') response = page(path, '颜色 — material', styleDescription('/styles/color/'), 'styles-color', { themes, themeLabel, themeTokens, contrastThemeTokens, colorGroups, missingGroups, mtrlVersion, pairFor, contrastRatio, AA_TEXT, themeBase });
+  else if (path === '/styles/color-lab/') response = page(path, '色彩实验室 — material', styleDescription('/styles/color-lab/'), 'styles-color-lab', { seeds: LAB_SEEDS, variants: LAB_VARIANTS, samples: LAB_SAMPLES, roleGroups: LAB_ROLE_GROUPS });
+  else if (path === '/styles/typography/') response = page(path, '排版 — material', styleDescription('/styles/typography/'), 'document', { title: '字型学', heading: '<h1>排版</h1>', lead: 'The Material 3 type scale: five roles in three sizes, as material ships them.', ...typographyPage(), playground: null });
   // Shape: an overview and a page per part, laid out as the patterns are (src/server/shape-page.ts).
-  else if (path === '/styles/shape/') response = page(path, 'Shape — material', styleDescription('/styles/shape/'), 'document', { title: 'Shape', heading: '<h1>Shape</h1>', lead: 'Shape draws the eye, shows what changed and gives a product its character. Material 3 builds it from corner radii, 35 shapes, and shape morphing.', html: shapeOverview().html, playground: null });
+  else if (path === '/styles/shape/') response = page(path, '形状 — material', styleDescription('/styles/shape/'), 'document', { title: '形状', heading: '<h1>形状</h1>', lead: 'Shape draws the eye, shows what changed and gives a product its character. Material 3 builds it from corner radii, 35 shapes, and shape morphing.', html: shapeOverview().html, playground: null });
   else if (/^\/styles\/shape\/[a-z-]+\/$/.test(path) && shapeSection(path.split('/')[3]!)) {
     const part = shapeSection(path.split('/')[3]!)!;
     response = page(path, `${part.title} — Shape — material`, part.summary, 'document', { title: part.title, heading: `<h1>${part.title}</h1>`, lead: part.summary, html: part.html, toc: part.toc, playground: null });
@@ -771,9 +771,9 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   else if (path.startsWith('/conformance/') || /^\/components\/[a-z-]+\/conformance\/$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: (path.startsWith('/conformance/') ? path.replace(/^\/conformance\//, designTokensPath).replace(/\/matrix\/$/, '/reference/') : path.replace(/\/conformance\//, '/specs/')) + url.search } });
   // Specs became Core's Design tokens (the owner, 2026-12-23): its old addresses answer 301, query kept.
   else if (/^\/specs\/(?:(matrix|coverage)\/)?$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace(/^\/specs\//, designTokensPath).replace(/\/matrix\/$/, '/reference/') + url.search } });
-  else if (path === designTokensPath) response = page(path, 'Design tokens — material', isComposeShown() ? 'How closely the material library follows the Material 3 guidelines and Compose Material 3, component by component.' : 'How closely the material library follows the Material 3 guidelines, component by component.', 'specs', (() => { const specs = specsIndex(playgroundDirectory.sections); return { specs, toc: specs.toc, header: specsHeader('overview') }; })());
-  else if (path === `${designTokensPath}coverage/`) response = page(path, 'Design tokens coverage — material', isComposeShown() ? 'Every Compose Material 3 component token, and whether the material library\'s specs matrix measures it.' : 'How many of each component\'s Material 3 tokens the material library measures.', 'specs', { specs: specsCoverage(), header: specsHeader('coverage') });
-  else if (path === `${designTokensPath}reference/`) response = page(path, 'Design tokens reference — material', isComposeShown() ? 'Compare Material Design 3 tokens and component specs across material and Compose Material 3, grouped by component.' : 'Every Material Design 3 token and its value in material, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
+  else if (path === designTokensPath) response = page(path, '设计令牌 — material', isComposeShown() ? 'How closely the material library follows the Material 3 guidelines and Compose Material 3, component by component.' : 'How closely the material library follows the Material 3 guidelines, component by component.', 'specs', (() => { const specs = specsIndex(playgroundDirectory.sections); return { specs, toc: specs.toc, header: specsHeader('overview') }; })());
+  else if (path === `${designTokensPath}coverage/`) response = page(path, '设计令牌覆盖范围 — material', isComposeShown() ? 'Every Compose Material 3 component token, and whether the material library\'s specs matrix measures it.' : 'How many of each component\'s Material 3 tokens the material library measures.', 'specs', { specs: specsCoverage(), header: specsHeader('coverage') });
+  else if (path === `${designTokensPath}reference/`) response = page(path, '设计令牌参考 — material', isComposeShown() ? 'Compare Material Design 3 tokens and component specs across material and Compose Material 3, grouped by component.' : 'Every Material Design 3 token and its value in material, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
   // The list's pages, for vlist's data plugin; hidden with the page until the owner approves it.
   // The specs API (hidden with the pages until the owner approves them). ?version=<material version>, default the
   // latest vendored release; a version's answer never changes, so it is cached for good.
@@ -805,7 +805,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   }
   // The Blog (src/server/blog.ts): the list, each post, and the RSS feed.
   // The patterns (not only for headers, the owner, 2026-12-19): an overview, then a page per group (src/server/patterns.ts). Hidden with Styles.
-  else if (path === '/styles/patterns/' && stylesPublic) response = page(path, 'Patterns — material', 'Patterns drawn from material\'s shapes and the theme\'s colours, by group.', 'document', { title: 'Patterns', heading: '<h1>Patterns</h1>', lead: `Patterns drawn from material's shapes and the theme's colours, for a page's header, a card's media or a background, in ${PATTERN_GROUPS.length} groups. Each tile is the same drawing on every visit; its code shows the markup that draws it, and an edit of the code redraws it.`, html: patternsOverview().html, playground: null });
+  else if (path === '/styles/patterns/' && stylesPublic) response = page(path, '图案 — material', 'Patterns drawn from material\'s shapes and the theme\'s colours, by group.', 'document', { title: '模式', heading: '<h1>图案</h1>', lead: `Patterns drawn from material's shapes and the theme's colours, for a page's header, a card's media or a background, in ${PATTERN_GROUPS.length} groups. Each tile is the same drawing on every visit; its code shows the markup that draws it, and an edit of the code redraws it.`, html: patternsOverview().html, playground: null });
   else if (/^\/styles\/patterns\/[a-z0-9]+\/$/.test(path) && stylesPublic && patternsGroup(path.split('/')[3]!)) {
     const group = patternsGroup(path.split('/')[3]!)!;
     response = page(path, `${group.title} — Patterns — material`, group.summary, 'document', { title: group.title, heading: `<h1>${group.title}</h1>`, lead: `${group.summary} Open a kind to change its colours and settings, and copy its markup.`, html: group.html, toc: group.toc, playground: null });
@@ -814,7 +814,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     const sub = patternsSubgroup(path.split('/')[3]!, path.split('/')[4]!)!;
     response = page(path, `${sub.title} — ${sub.group} — Patterns — material`, sub.summary, 'document', { title: sub.title, heading: `<h1>${sub.title}</h1>`, lead: `${sub.summary} One of the ${sub.group} patterns: change it with the controls at its top left, and copy its markup from its code.`, html: sub.html, playground: null });
   }
-  else if (blogPublic && path === '/blog/') response = page(path, 'Blog — material', 'News about material, Material Design 3 for the web, and the notes of each release.', 'docs', { docCard, blogIndex: true, title: 'Blog', toc: blogGroups().map(group => ({ id: group.id, title: group.label })) });
+  else if (blogPublic && path === '/blog/') response = page(path, '博客 — material', 'News about material, Material Design 3 for the web, and the notes of each release.', 'docs', { docCard, blogIndex: true, title: '博客', toc: blogGroups().map(group => ({ id: group.id, title: group.label })) });
   else if (blogPublic && path === '/blog/feed.xml') response = new Response(blogFeed(), { headers: { ...commonHeaders, 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
   else if (blogPublic && blogPostAt(path)) {
     const post = blogPostAt(path)!;
@@ -830,9 +830,9 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     const heroArt = live ? `<div class="blog-hero__playground">${live}</div>` : own ? `<div class="catalog-visual catalog-visual--blog-art">${own}</div>` : post.hero && post.hero in catalogVisuals ? catalogVisuals[post.hero as keyof typeof catalogVisuals] : '';
     response = page(path, `${post.title} — material`, post.summary, 'blog-post', { html: rendered.html, toc: rendered.toc, title: post.title, post, dateLabel: formatShortDate(post.date), heroArt });
   }
-  else if (path === '/privacy/') response = page(path, 'Privacy — material', 'How md3.io counts visits, what it keeps in your browser, and how to reach us.', 'privacy');
-  else if (path === '/credits/') response = page(path, 'Credits — material', 'The design system, fonts and icons md3.io and the material library build on.', 'credits');
-  else if (path === '/core/') response = page(path, 'Core — material', 'The material library\'s own systems: its accessibility, the architecture behind the factories and elements, the frameworks, and the layout: the scaffold, breakpoints, grids and spacing, right-to-left.', 'docs', { docCard, coreIndex: true });
+  else if (path === '/privacy/') response = page(path, '隐私 — material', 'How md3.io counts visits, what it keeps in your browser, and how to reach us.', 'privacy');
+  else if (path === '/credits/') response = page(path, '致谢 — material', 'The design system, fonts and icons md3.io and the material library build on.', 'credits');
+  else if (path === '/core/') response = page(path, '核心 — material', 'The material library\'s own systems: its accessibility, the architecture behind the factories and elements, the frameworks, and the layout: the scaffold, breakpoints, grids and spacing, right-to-left.', 'docs', { docCard, coreIndex: true });
   else if (path === '/components/textfield/' || path === '/preview/textfield/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `${path.replace('textfield', 'text-field')}${url.search}` } });
   else if (componentTabMatch && isComponent(componentTabMatch[1]!) && inSection(componentTabMatch[1]!) && componentTabs(componentTabMatch[1]!).includes(componentTabMatch[2] as ComponentTab)) {
     const slug = componentTabMatch[1]!;
@@ -845,7 +845,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
       frameworksRow: frameworkChipsRow(() => true, 'docs-frameworks component-frameworks'),
       html: tab === 'develop' ? document.develop : withFigures(slug, document.accessibility),
       // Its sections, or the section itself where it has none.
-      toc: tab === 'develop' ? [...document.developToc] : accessibilitySpec(slug) ? headingsToc(document.accessibility).filter(({ level }) => level > 2).map(({ id, title }) => ({ id, title })) : [{ id: 'accessibility', title: 'Accessibility' }],
+      toc: tab === 'develop' ? [...document.developToc] : accessibilitySpec(slug) ? headingsToc(document.accessibility).filter(({ level }) => level > 2).map(({ id, title }) => ({ id, title })) : [{ id: 'accessibility', title: '无障碍' }],
       frameworks: document.frameworks && (tab === 'develop' || !!accessibilitySpec(slug)),
     });
   }

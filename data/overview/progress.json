@@ -34,7 +34,7 @@
     "content": {
       "template": "in-card",
       "card": {
-        "headline": "Lisbon, offline map",
+        "headline": "Lisbon 离线地图",
         "subhead": "86 of 120 MB",
         "actions": [
           [
@@ -51,8 +51,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "A line, or a circle.",
+      "title": "变体",
+      "text": "一条线,或一圈.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -78,8 +78,8 @@
     },
     {
       "key": "shape",
-      "title": "Shape",
-      "text": "A flat or a wavy active indicator.",
+      "title": "形状",
+      "text": "平地或花地活性指标.",
       "layout": "stage",
       "set": true,
       "pairs": true,
@@ -130,7 +130,7 @@
     },
     {
       "key": "thickness",
-      "title": "Thickness",
+      "title": "高处",
       "text": "Thin (4px) or thick (8px).",
       "layout": "stage",
       "set": true,
@@ -229,8 +229,8 @@
     },
     {
       "key": "indeterminate",
-      "title": "Type",
-      "text": "A value from 0 to the maximum, or activity without a value.",
+      "title": "类型",
+      "text": "从0到最大值,或没有值的活动。",
       "layout": "stage",
       "set": true,
       "pairs": true,
@@ -320,8 +320,8 @@
     },
     {
       "key": "label",
-      "title": "Percentage",
-      "text": "The value can be shown as a percentage beside the indicator.",
+      "title": "百分比",
+      "text": "数值可以显示为指标外的百分比。",
       "layout": "stage",
       "set": true,
       "pairs": true,

@@ -21,68 +21,68 @@ const CONTAINERS = 'primary-container,secondary-container,tertiary-container';
 const ACCENTS = 'primary,secondary,tertiary';
 
 const scene = (id: string, title: string, summary: string): Subgroup => ({ id, title, summary, base: { shape: id }, variations: [
-  { name: 'Containers', attributes: {} },
-  { name: 'Accents', attributes: { roles: ACCENTS } },
-  { name: 'Primary', attributes: { roles: PRIMARY } },
-  { name: 'Tertiary', attributes: { roles: TERTIARY } },
-  { name: 'Colorful, violet', attributes: { colors: 'colorful', palette: 'violet' } },
-  { name: 'Colorful, green', attributes: { colors: 'colorful', palette: 'green' } },
-  { name: 'Colorful, orange', attributes: { colors: 'colorful', palette: 'orange' } },
-  { name: 'Colorful, blue', attributes: { colors: 'colorful', palette: 'blue' } },
+  { name: '集装箱', attributes: {} },
+  { name: '分数', attributes: { roles: ACCENTS } },
+  { name: '小学', attributes: { roles: PRIMARY } },
+  { name: '高等教育', attributes: { roles: TERTIARY } },
+  { name: '有色有紫色 紫色 紫外线', attributes: { colors: 'colorful', palette: 'violet' } },
+  { name: '色彩鲜艳,绿色', attributes: { colors: 'colorful', palette: 'green' } },
+  { name: '有色,有橙色,有颜色', attributes: { colors: 'colorful', palette: 'orange' } },
+  { name: '彩色,蓝色', attributes: { colors: 'colorful', palette: 'blue' } },
 ] });
 // The sculptures: the theme's containers or its primary, then six colour sets, two of them black and white.
 const sculpture = (id: string, title: string, summary: string): Subgroup => ({ id, title, summary, base: { shape: id }, variations: [
-  { name: 'Containers', attributes: {} },
-  { name: 'Primary', attributes: { roles: PRIMARY } },
-  { name: 'Colorful, violet', attributes: { colors: 'colorful', palette: 'violet' } },
-  { name: 'Colorful, orange', attributes: { colors: 'colorful', palette: 'orange' } },
-  { name: 'Colorful, blue', attributes: { colors: 'colorful', palette: 'blue' } },
-  { name: 'Colorful, green', attributes: { colors: 'colorful', palette: 'green' } },
-  { name: 'Black', attributes: { colors: 'colorful', palette: 'black' } },
-  { name: 'White', attributes: { colors: 'colorful', palette: 'white' } },
+  { name: '集装箱', attributes: {} },
+  { name: '小学', attributes: { roles: PRIMARY } },
+  { name: '有色有紫色 紫色 紫外线', attributes: { colors: 'colorful', palette: 'violet' } },
+  { name: '有色,有橙色,有颜色', attributes: { colors: 'colorful', palette: 'orange' } },
+  { name: '彩色,蓝色', attributes: { colors: 'colorful', palette: 'blue' } },
+  { name: '色彩鲜艳,绿色', attributes: { colors: 'colorful', palette: 'green' } },
+  { name: '黑色', attributes: { colors: 'colorful', palette: 'black' } },
+  { name: '白色', attributes: { colors: 'colorful', palette: 'white' } },
 ] });
 const layout = (id: string, title: string, summary: string, base: Attributes, dense: Variation): Subgroup => ({ id, title, summary, base: { shape: 'shapes', ...base }, variations: [
-  { name: 'Default', attributes: {} },
+  { name: '默认值', attributes: {} },
   dense,
-  { name: 'Primary', attributes: { roles: PRIMARY } },
-  { name: 'Tertiary', attributes: { roles: TERTIARY } },
-  { name: 'Containers', attributes: { roles: CONTAINERS } },
-  { name: 'Accents', attributes: { roles: ACCENTS } },
+  { name: '小学', attributes: { roles: PRIMARY } },
+  { name: '高等教育', attributes: { roles: TERTIARY } },
+  { name: '集装箱', attributes: { roles: CONTAINERS } },
+  { name: '分数', attributes: { roles: ACCENTS } },
 ] });
 const layer = (id: string, summary: string): Subgroup => ({ id, title: id[0]!.toUpperCase() + id.slice(1), summary, base: { shape: id }, variations: [
-  { name: 'Default', attributes: {} },
-  { name: 'Calm', attributes: { waves: '4', points: '3-5', amplitude: '16-32' } },
-  { name: 'Busy', attributes: { waves: '11', points: '6-10', amplitude: '48-96' } },
-  { name: 'Gradient', attributes: { gradient: 'on' } },
-  { name: 'Primary', attributes: { roles: PRIMARY, depth: '2' } },
-  { name: 'Tertiary, light', attributes: { roles: 'tertiary-container,secondary-container,surface-container-highest', depth: '1' } },
+  { name: '默认值', attributes: {} },
+  { name: '冷静点', attributes: { waves: '4', points: '3-5', amplitude: '16-32' } },
+  { name: '忙着', attributes: { waves: '11', points: '6-10', amplitude: '48-96' } },
+  { name: '渐变', attributes: { gradient: 'on' } },
+  { name: '小学', attributes: { roles: PRIMARY, depth: '2' } },
+  { name: '三级,轻型', attributes: { roles: 'tertiary-container,secondary-container,surface-container-highest', depth: '1' } },
 ] });
 
 const m3 = (id: string, title: string, summary: string): Subgroup => ({ id, title, summary, base: { shape: id }, variations: [
-  { name: 'Theme, primary field', attributes: { palette: 'a' } },
-  { name: 'Theme, dark field', attributes: { palette: 'c' } },
-  { name: 'Colorful, violet', attributes: { colors: 'colorful', palette: 'violet' } },
-  { name: 'Colorful, chartreuse', attributes: { colors: 'colorful', palette: 'chartreuse' } },
-  { name: 'Colorful, coral', attributes: { colors: 'colorful', palette: 'coral' } },
-  { name: 'Colorful, pink', attributes: { colors: 'colorful', palette: 'pink' } },
-  { name: 'Colorful, green', attributes: { colors: 'colorful', palette: 'green' } },
-  { name: 'Colorful, orange', attributes: { colors: 'colorful', palette: 'orange' } },
-  { name: 'Colorful, blue', attributes: { colors: 'colorful', palette: 'blue' } },
+  { name: '主题,主字段', attributes: { palette: 'a' } },
+  { name: '主题, 暗字段', attributes: { palette: 'c' } },
+  { name: '有色有紫色 紫色 紫外线', attributes: { colors: 'colorful', palette: 'violet' } },
+  { name: '色彩多彩, 花纹', attributes: { colors: 'colorful', palette: 'chartreuse' } },
+  { name: '彩色的珊瑚 彩色的珍珠 彩色的珊瑚礁', attributes: { colors: 'colorful', palette: 'coral' } },
+  { name: '有色粉红色', attributes: { colors: 'colorful', palette: 'pink' } },
+  { name: '色彩鲜艳,绿色', attributes: { colors: 'colorful', palette: 'green' } },
+  { name: '有色,有橙色,有颜色', attributes: { colors: 'colorful', palette: 'orange' } },
+  { name: '彩色,蓝色', attributes: { colors: 'colorful', palette: 'blue' } },
 ] });
 
 // The Sixties kinds (the owner, 2026-12-23): each in its own period palette first, then the others, the theme's roles
 // and one bold set (src/client/patterns/sixties.ts). Those that repeat are marked (the owner: "mark the one that can be
 // repeated").
 const sixties = (id: string, title: string, summary: string): Subgroup => ({ id, title, summary, base: { shape: id }, repeats: sixtiesRepeats(id), variations: [
-  { name: 'Its own colours', attributes: {} },
-  { name: 'Sunset', attributes: { palette: 'sunset' } },
-  { name: 'Seaside', attributes: { palette: 'seaside' } },
-  { name: 'Groovy', attributes: { palette: 'groovy' } },
-  { name: 'Pastel', attributes: { palette: 'pastel' } },
-  { name: 'Tangerine', attributes: { palette: 'tangerine' } },
-  { name: 'Theme, primary field', attributes: { palette: 'a' } },
-  { name: 'Theme, dark field', attributes: { palette: 'c' } },
-  { name: 'Colorful, violet', attributes: { colors: 'colorful', palette: 'violet' } },
+  { name: '其自有颜色', attributes: {} },
+  { name: '日落( Sunstitut) 时空', attributes: { palette: 'sunset' } },
+  { name: '滨海', attributes: { palette: 'seaside' } },
+  { name: '格鲁维', attributes: { palette: 'groovy' } },
+  { name: '贴纸', attributes: { palette: 'pastel' } },
+  { name: '丹吉林语Name', attributes: { palette: 'tangerine' } },
+  { name: '主题,主字段', attributes: { palette: 'a' } },
+  { name: '主题, 暗字段', attributes: { palette: 'c' } },
+  { name: '有色有紫色 紫色 紫外线', attributes: { colors: 'colorful', palette: 'violet' } },
 ] });
 
 
@@ -105,7 +105,7 @@ export const PATTERN_GROUPS: Group[] = [
     m3('split', 'Split', 'Two halves: a tall oval, and a vase between two knobs.'),
     m3('beads', 'Beads', 'Three large lobes pinched together, then a string of small beads.'),
   ] },
-  { slug: 'sixties', title: 'Sixties', summary: 'Our own patterns in the manner of the sixties and seventies: loops, lava, bands, tiles, stars, brackets, hexagons, zigzags, strips, paisleys, serpents, onions and frames, in the period\'s colours or the theme\'s. Those marked Repeats are one tile, seamless at any size.', sample: { shape: 'loops' }, subgroups: [
+  { slug: 'sixties', title: '六十年代', summary: 'Our own patterns in the manner of the sixties and seventies: loops, lava, bands, tiles, stars, brackets, hexagons, zigzags, strips, paisleys, serpents, onions and frames, in the period\'s colours or the theme\'s. Those marked Repeats are one tile, seamless at any size.', sample: { shape: 'loops' }, subgroups: [
     sixties('loops', 'Loops', 'Rings in columns, each a figure nine: its right half runs down to the next ring, its left half up to the last.'),
     sixties('lava', 'Lava', 'Columns of beads, each out of step with the next, an even gap between them.'),
     sixties('liquid', 'Liquid', 'Bands of colour flowing and curling across the tile.'),
@@ -159,11 +159,11 @@ export const PATTERN_GROUPS: Group[] = [
     scene('helix', 'Helix', 'Beads winding across the tile on a helix.'),
   ] },
   { slug: 'shapes', title: 'M3 shapes', summary: 'Material 3 Expressive shapes, material\'s own, laid out three ways.', sample: { shape: 'shapes' }, subgroups: [
-    layout('scattered', 'Scattered', 'Shapes of mixed sizes and turns, spread over the tile.', {}, { name: 'Dense', attributes: { density: '1.5' } }),
-    layout('tiles', 'Tiles', 'A tidy grid of upright shapes.', { layout: 'tiles' }, { name: 'Dense', attributes: { density: '1.4' } }),
-    layout('orbit', 'Orbit', 'One large shape, smaller ones around it.', { layout: 'orbit' }, { name: 'Sparse', attributes: { density: '0.6' } }),
+    layout('scattered', 'Scattered', 'Shapes of mixed sizes and turns, spread over the tile.', {}, { name: '深色', attributes: { density: '1.5' } }),
+    layout('tiles', 'Tiles', 'A tidy grid of upright shapes.', { layout: 'tiles' }, { name: '深色', attributes: { density: '1.4' } }),
+    layout('orbit', 'Orbit', 'One large shape, smaller ones around it.', { layout: 'orbit' }, { name: '分页', attributes: { density: '0.6' } }),
   ] },
-  { slug: 'layers', title: 'Layers', summary: 'Flat layers of colour over one another: the patterns md3.io\'s pages use today.', sample: { shape: 'ribbons' }, subgroups: [
+  { slug: 'layers', title: '层', summary: 'Flat layers of colour over one another: the patterns md3.io\'s pages use today.', sample: { shape: 'ribbons' }, subgroups: [
     layer('rings', 'Rings spreading from a corner. Component pages and Specs.'),
     layer('dunes', 'Soft sloping dunes. Develop and the other overviews.'),
     layer('pebbles', 'Rounded pebbles. Styles.'),
@@ -183,7 +183,7 @@ const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').re
 // Each group's Tune controls (the owner, 2026-12-19): its kinds, its colour sets (the first kind's variations, each
 // set once), the parameters its family reads (waves.ts, shapes.ts) and the seed. Written once per page.
 const COLOUR_KEYS = ['roles', 'colors', 'palette'];
-const SEED: PlaygroundControl = { label: 'New seed', icon: 'casino', kind: 'seed', attribute: 'data-seed' };
+const SEED: PlaygroundControl = { label: '新种子', icon: 'casino', kind: 'seed', attribute: 'data-seed' };
 /** A menu of values for one attribute; the default's choice removes it. */
 const values = (label: string, icon: string, attribute: string, choices: readonly (readonly [string, string | null])[]): PlaygroundControl =>
   ({ label, icon, kind: 'menu', attribute, options: choices.map(([name, value]) => value === null ? { label: name } : { label: name, value }) });
@@ -219,7 +219,7 @@ const controlsFor = (group: Group): PlaygroundControls => {
   });
   return { target: '.mtrl-pattern', items: [
     { label: group.slug === 'shapes' ? 'Layout' : 'Kind', icon: 'category', kind: 'menu', options: kinds },
-    { label: 'Colours', icon: 'palette', kind: 'menu', options: colours },
+    { label: '颜色', icon: 'palette', kind: 'menu', options: colours },
     ...PARAMETERS[group.slug] ?? [],
     SEED,
   ] };
@@ -279,7 +279,7 @@ export function patternsSubgroup(slug: string, id: string) {
 
 /** Every patterns page in reading order: the overview, then each group and its kinds' pages. */
 export const patternsOrder = () => [
-  { name: 'Patterns', href: '/styles/patterns/' },
+  { name: '模式', href: '/styles/patterns/' },
   ...PATTERN_GROUPS.flatMap(group => [
     { name: group.title, href: `/styles/patterns/${group.slug}/` },
     ...group.subgroups.map(sub => ({ name: `${group.title}: ${sub.title}`, href: `/styles/patterns/${group.slug}/${sub.id}/` })),
@@ -288,5 +288,5 @@ export const patternsOrder = () => [
 
 /** The Styles drawer's patterns: one entry, its groups under it (the owner, 2026-12-19); a kind's page is reached from its group's. */
 export const patternsDrawer = () => [
-  { name: 'Patterns', id: 'patterns', href: '/styles/patterns/', items: PATTERN_GROUPS.map(group => ({ name: group.title, href: `/styles/patterns/${group.slug}/` })) },
+  { name: '模式', id: 'patterns', href: '/styles/patterns/', items: PATTERN_GROUPS.map(group => ({ name: group.title, href: `/styles/patterns/${group.slug}/` })) },
 ];

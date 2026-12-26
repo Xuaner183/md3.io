@@ -125,7 +125,7 @@ registerPage('site-content', (content, life) => {
     });
     life.events(window).addEventListener('pointerup', () => { if (readerUntil === Infinity) readerIntent(); });
     life.events(window).addEventListener('keydown', event => {
-      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) readerIntent();
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', '首页', 'End', ' '].includes(event.key)) readerIntent();
     });
     life.events(window).addEventListener('scroll', () => {
       if (performance.now() <= readerUntil && scrollY !== lastScroll) clicked = undefined;

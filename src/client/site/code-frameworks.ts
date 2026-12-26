@@ -14,7 +14,7 @@ export function mountCodeFrameworks(content: ParentNode): () => void {
     const logos = new Map([...block.querySelectorAll<HTMLElement>(':scope > .doc-code__frameworks > [data-framework]')]
       .map(logo => [logo.dataset.framework!, { label: logo.dataset.label!, svg: logo.innerHTML }]));
     const current = () => (logos.has(framework.get()) ? framework.get() : 'vanilla');
-    const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', size: 'xs', class: placeholder.className });
+    const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: '框架', variant: 'standard', size: 'xs', class: placeholder.className });
     button.element.setAttribute('aria-haspopup', 'menu');
     placeholder.replaceWith(button.element);
     const menu = createMenu({ opener: button.element, class: 'playground__framework-menu', items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-start', dense: true } as never);

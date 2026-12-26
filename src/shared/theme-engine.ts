@@ -32,13 +32,13 @@ export type VariantName =
 
 /** M3's dynamic-scheme variants, as generate-themes.ts names and titles them. */
 export const VARIANTS: readonly { name: VariantName; label: string }[] = [
-  { name: 'tonal-spot', label: 'Tonal Spot' }, { name: 'neutral', label: 'Neutral' }, { name: 'vibrant', label: 'Vibrant' },
-  { name: 'expressive', label: 'Expressive' }, { name: 'fidelity', label: 'Fidelity' }, { name: 'content', label: 'Content' },
-  { name: 'monochrome', label: 'Monochrome' }, { name: 'rainbow', label: 'Rainbow' }, { name: 'fruit-salad', label: 'Fruit Salad' },
+  { name: 'tonal-spot', label: '托纳点' }, { name: 'neutral', label: '中立' }, { name: 'vibrant', label: '振动' },
+  { name: 'expressive', label: '表达式' }, { name: 'fidelity', label: '贞操' }, { name: 'content', label: '内容' },
+  { name: 'monochrome', label: '单色' }, { name: 'rainbow', label: '彩虹' }, { name: 'fruit-salad', label: '水果沙拉' },
 ];
 /** M3's contrast levels: standard, medium and high. */
 export const CONTRAST_LEVELS: readonly { value: number; label: string }[] = [
-  { value: 0, label: 'Standard' }, { value: 0.5, label: 'Medium' }, { value: 1, label: 'High' },
+  { value: 0, label: '标准' }, { value: 0.5, label: '中号' }, { value: 1, label: '高档' },
 ];
 /** The core colours a theme can pin, as MTB's "Core colors" lists them. */
 export const CORE_COLORS = ['primary', 'secondary', 'tertiary', 'error', 'neutral', 'neutralVariant'] as const;

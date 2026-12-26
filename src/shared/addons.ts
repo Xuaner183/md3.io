@@ -45,8 +45,8 @@ export const playgroundHref = (slug: string): string => `/${isAddon(slug) ? 'add
  * Summaries from material-addons main d86f28bc9, src/components/<slug>/README.md.
  */
 const upcoming: Record<string, { name: string; summary: string }> = {
-  accordion: { name: 'Accordion', summary: 'Group related sections, each opened from its header.' },
-  'virtual-list': { name: 'Virtual list', summary: 'Scroll through thousands of rows; only the rows in view are drawn.' },
+  accordion: { name: '手风琴', summary: '组相关部分,每个部分从标题中打开.' },
+  'virtual-list': { name: '虚拟列表', summary: '卷行千行;取所取取取取取所取取行.' },
 };
 export const upcomingAddons = Object.entries(upcoming).filter(([slug]) => isListedAddon(slug) && !isAddon(slug)).map(([slug, addon]) => ({ slug, ...addon }));
 export const componentPlaygroundHref = (slug: string): string => `${playgroundHref(slug)}playground/`;

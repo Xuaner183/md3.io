@@ -7,7 +7,7 @@
       "template": "opener",
       "opener": "Open filters",
       "variant": "modal",
-      "title": "Filters",
+      "title": "过滤器",
       "content": "Choose which places to show."
     }
   },
@@ -50,7 +50,7 @@
     }
   },
   "keyboard": {
-    "text": "Open the sheet, then try its Close button.",
+    "text": "打开工作表,然后尝试关闭它按钮。",
     "rows": [
       {
         "on": "Opener button",
@@ -181,7 +181,7 @@
     ]
   },
   "focus": {
-    "text": "A modal sheet focuses its container when opened. Tab reaches the close button; closing returns the focus to the opener. The order is the same in both reading directions. A standard sheet leaves the focus where it was. The ring is 3px, 2px away from the close button.",
+    "text": "模式表在打开时将焦点放在容器上。 Tab 到达了关闭按钮; 关闭返回焦点到打开器。 命令在两个读取方向上相同。 标准表将焦点放在原位置。 环是 3px, 2px 离关闭按钮很远 。",
     "ring": {
       "part": "close",
       "width": "3px",
@@ -209,7 +209,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "Modal sheet",
@@ -245,7 +245,7 @@
     ]
   },
   "targets": {
-    "text": "The close button is 40 by 40px to the eye. It can be pressed over at least 48 by 48px.",
+    "text": "关闭按钮为40乘40px到眼睛,至少48可按48px.",
     "least": 48,
     "figures": [
       {
@@ -289,7 +289,7 @@
     ]
   },
   "app": {
-    "text": "Give the sheet a title that describes its content.",
+    "text": "给工作表一个描述其内容的标题.",
     "example": "side-sheet:\n  variant: modal\n  title: Filters\n  content: Narrow the results by price and distance.\n  on close: refreshResults()\n  action showFilters:\n    open",
     "points": [
       "Without a title, give it `ariaLabel`.",

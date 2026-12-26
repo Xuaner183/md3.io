@@ -55,7 +55,7 @@
           "label": "Bedtime mode",
           "checked": true,
           "icon": "bedtime",
-          "supportingText": "Dims the screen and silences calls from 22:00"
+          "supportingText": "22: 00开始暗地里 关闭屏幕和静音"
         }
       ]
     }
@@ -63,8 +63,8 @@
   "groups": [
     {
       "key": "state",
-      "title": "State",
-      "text": "Off or on: the change takes effect at once, without a save.",
+      "title": "状态",
+      "text": "关闭或继续:变化立即生效,没有保存。",
       "layout": "stage",
       "set": true,
       "values": [
@@ -90,8 +90,8 @@
     },
     {
       "key": "icon",
-      "title": "Icon",
-      "text": "On, the handle shows a check; an icon of your own can say what the setting is.",
+      "title": "图标",
+      "text": "打开, 手柄显示检查; 图标可以显示设置是什么 。",
       "layout": "stage",
       "set": true,
       "values": [
@@ -118,8 +118,8 @@
     },
     {
       "key": "supporting",
-      "title": "Supporting text",
-      "text": "A line under the label says what the setting does.",
+      "title": "辅助文本",
+      "text": "标签下一条线说设置是做什么的.",
       "layout": "stage",
       "set": true,
       "single": true,
@@ -131,15 +131,15 @@
             "template": "field",
             "label": "Bedtime mode",
             "checked": true,
-            "supportingText": "Dims the screen at 22:00"
+            "supportingText": "22: 00时暗出屏幕"
           }
         }
       ]
     },
     {
       "key": "error",
-      "title": "Error",
-      "text": "An error shows that a required setting is missing.",
+      "title": "错误",
+      "text": "错误显示缺少一个所需的设置 。",
       "layout": "stage",
       "set": true,
       "single": true,
@@ -152,15 +152,15 @@
             "label": "Terms of service",
             "error": true,
             "required": true,
-            "supportingText": "Accept to continue"
+            "supportingText": "接受继续"
           }
         }
       ]
     },
     {
       "key": "disabled",
-      "title": "Disabled",
-      "text": "Disabled, it keeps its state but takes no input.",
+      "title": "已禁用",
+      "text": "已禁用,它保持状态,但不需要输入 。",
       "layout": "stage",
       "set": true,
       "values": [

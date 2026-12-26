@@ -29,17 +29,17 @@ const panel = (value: string, title: string, body: string, first: boolean, last 
 export function stepperSteps(account: boolean): NonNullable<StepperConfig['steps']> {
   const style = `<style>${demoStyles}</style>`;
   return account ? [
-    { value: 'details', label: 'Account', content: style + panel('details', 'Create your account', `<p>Enter a name and a valid email address to continue.</p><div class="fields"><label class="field">Full name<input name="name" autocomplete="name" required></label><label class="field">Email<input name="email" type="email" autocomplete="email" required></label></div>`, true) },
-    { value: 'workspace', label: 'Workspace', content: panel('workspace', 'Name your workspace', '<label class="field">Workspace name<input name="workspace" required minlength="2" placeholder="Studio team"></label><p>Use at least two characters. Back keeps your account details.</p>', false) },
-    { value: 'review', label: 'Review', content: panel('review', 'Review your account', '<p data-demo-summary></p><p>Confirm to finish this example.</p><p role="status" data-demo-confirmation hidden></p>', false, true) },
+    { value: 'details', label: '账户', content: style + panel('details', 'Create your account', `<p>Enter a name and a valid email address to continue.</p><div class="fields"><label class="field">Full name<input name="name" autocomplete="name" required></label><label class="field">Email<input name="email" type="email" autocomplete="email" required></label></div>`, true) },
+    { value: 'workspace', label: '工作空间', content: panel('workspace', 'Name your workspace', '<label class="field">Workspace name<input name="workspace" required minlength="2" placeholder="Studio team"></label><p>Use at least two characters. Back keeps your account details.</p>', false) },
+    { value: 'review', label: '审查', content: panel('review', 'Review your account', '<p data-demo-summary></p><p>Confirm to finish this example.</p><p role="status" data-demo-confirmation hidden></p>', false, true) },
   ] : [
-    { value: 'store', label: 'Store', content: style + panel('store', 'Choose a pickup shop', `<fieldset><legend>Pickup location</legend>
+    { value: 'store', label: '存储', content: style + panel('store', 'Choose a pickup shop', `<fieldset><legend>Pickup location</legend>
     <label class="shop"><input type="radio" name="shop" value="central" checked><span><strong>Central market</strong><small>12 Market Street · Open until 20:00</small></span></label>
     <label class="shop"><input type="radio" name="shop" value="riverside"><span><strong>Riverside</strong><small>48 River Road · Open until 19:00</small></span></label>
     <label class="shop"><input type="radio" name="shop" value="station"><span><strong>Station square</strong><small>3 Station Square · Open until 22:00</small></span></label>
   </fieldset>`, true) },
-    { value: 'time', label: 'Pickup time', content: panel('time', 'Choose your pickup time', '<div class="fields"><label class="field">Pickup date<input name="date" type="date" value="2026-12-10" required></label><label class="field">Pickup time<input name="time" type="time" value="17:30" required></label></div><p>Your order will be ready when you arrive.</p>', false) },
-    { value: 'review', label: 'Review', content: panel('review', 'Review your pickup', '<p data-demo-summary></p><p>Check the location and time, or go Back to change them.</p><p role="status" data-demo-confirmation hidden></p>', false, true) },
+    { value: 'time', label: '接车时间', content: panel('time', 'Choose your pickup time', '<div class="fields"><label class="field">Pickup date<input name="date" type="date" value="2026-12-10" required></label><label class="field">Pickup time<input name="time" type="time" value="17:30" required></label></div><p>Your order will be ready when you arrive.</p>', false) },
+    { value: 'review', label: '审查', content: panel('review', 'Review your pickup', '<p data-demo-summary></p><p>Check the location and time, or go Back to change them.</p><p role="status" data-demo-confirmation hidden></p>', false, true) },
   ];
 }
 

@@ -26,20 +26,20 @@ interface CardSet {
  */
 const cardSets: Record<string, CardSet> = {
   'concert-tour': {
-    name: 'Concert tour',
+    name: '音乐会巡回演唱会',
     header: { title: "Glass Souls' World Tour", subtitle: 'From your recent favorites' },
-    buttons: [{ text: 'Buy tickets', variant: 'filled' }],
+    buttons: [{ text: '买票', variant: 'filled' }],
   },
   'showtime-tickets': {
-    name: 'Showtime tickets',
+    name: '显示时间票',
     header: { title: "See tonight's shows" },
     // The figure cuts this paragraph at the card's edge; "performer" and "show"
     // complete the two cut words.
     body: 'Come see the talented drag queen, performer, singer, and icon at a once in a lifetime show.',
-    buttons: [{ text: 'Get tickets', variant: 'outlined' }],
+    buttons: [{ text: '买票', variant: 'outlined' }],
   },
   'podcast-episode': {
-    name: 'Podcast episode',
+    name: '播客插曲',
     header: { title: '90th minute', subtitle: '4.31 MB' },
   },
 };
@@ -70,7 +70,7 @@ const namedMedia = (state: ComponentState): CardConfig['media'] | CardMediaArt =
 };
 
 const cardSetControl: Control = {
-  ...choose('cardSet', 'Card', ['default', 'concert-tour', 'showtime-tickets', 'podcast-episode'], 'default', 'select'),
+  ...choose('cardSet', '纸牌', ['default', 'concert-tour', 'showtime-tickets', 'podcast-episode'], 'default', 'select'),
   labels: { default: 'Default', ...Object.fromEntries(Object.entries(cardSets).map(([id, set]) => [id, set.name])) },
 };
 
@@ -80,31 +80,31 @@ const cardSetControl: Control = {
  */
 const cardScenarios: readonly Scenario[] = [
   {
-    id: 'concert-tour', name: 'Concert tour', source: 'https://m3.material.io/components/cards/guidelines',
+    id: 'concert-tour', name: '音乐会巡回演唱会', source: 'https://m3.material.io/components/cards/guidelines',
     description: "A tour to buy tickets for, surfaced by the music the listener already plays.",
     options: { cardSet: 'concert-tour', variant: 'elevated', media: true, aspectRatio: '16:9', mediaPosition: 'top', actions: true },
   },
   {
-    id: 'showtime-tickets', name: 'Showtime tickets', source: 'https://m3.material.io/components/cards/guidelines',
+    id: 'showtime-tickets', name: '显示时间票', source: 'https://m3.material.io/components/cards/guidelines',
     description: "See tonight's shows, with Get tickets at the end.",
     options: { cardSet: 'showtime-tickets', variant: 'outlined', media: false, actions: true },
   },
   {
-    id: 'podcast-episode', name: 'Podcast episode', source: 'https://m3.material.io/components/cards/guidelines',
-    description: 'A saved podcast episode, listed by name and file size with no actions.',
+    id: 'podcast-episode', name: '播客插曲', source: 'https://m3.material.io/components/cards/guidelines',
+    description: '被保存的播客插曲,按名称和文件大小列出,没有动作.',
     options: { cardSet: 'podcast-episode', variant: 'outlined', media: true, aspectRatio: '1:1', mediaPosition: 'top', actions: false },
   },
 ];
 
 export const cardComponent = {
-  group: 'Containment', name: 'Cards', factory: 'createCard', variable: 'card',
-  description: 'Bring content and actions together. Try surfaces, media, and interactive cards.',
-  summary: 'Content and actions on one surface.', styles: ['progress', 'button', 'card'],
+  group: '内容容器', name: '卡片', factory: 'createCard', variable: 'card',
+  description: '将内容和动作合并起来。 尝试表面、 媒体和交互式卡片 。',
+  summary: '内容和行动在一个表面。', styles: ['progress', 'button', 'card'],
   scenarios: cardScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['elevated', 'filled', 'outlined'], 'elevated'), toggle('media', 'Show image', true), choose('aspectRatio', 'Image ratio', ['16:9', '4:3', '1:1'], '16:9'), choose('mediaPosition', 'Image position', ['top', 'bottom'], 'top')]),
-    ...section('Content', [cardSetControl, { ...text('title', 'Title', 'A little time outside'), enabledWhen: 'cardContentDefault', replaced: 'cardContentDefault' }, { ...text('subtitle', 'Subtitle', 'Find your next escape'), enabledWhen: 'cardContentDefault', replaced: 'cardContentDefault' }, { ...text('content', 'Body', 'Take the scenic route. There is always something new to discover.'), enabledWhen: 'cardContentDefault', replaced: 'cardContentDefault' }, toggle('actions', 'Show actions', true)]),
-    ...section('Behavior', [toggle('clickable', 'Clickable'), toggle('draggable', 'Draggable')]),
+    ...section('外观', [choose('variant', '变体', ['elevated', 'filled', 'outlined'], 'elevated'), toggle('media', '显示图像', true), choose('aspectRatio', '图像比例', ['16:9', '4:3', '1:1'], '16:9'), choose('mediaPosition', '图像位置', ['top', 'bottom'], 'top')]),
+    ...section('内容', [cardSetControl, { ...text('title', '标题', 'A little time outside'), enabledWhen: 'cardContentDefault', replaced: 'cardContentDefault' }, { ...text('subtitle', '字幕', 'Find your next escape'), enabledWhen: 'cardContentDefault', replaced: 'cardContentDefault' }, { ...text('content', '体质', 'Take the scenic route. There is always something new to discover.'), enabledWhen: 'cardContentDefault', replaced: 'cardContentDefault' }, toggle('actions', '显示动作', true)]),
+    ...section('行为', [toggle('clickable', '可点击'), toggle('draggable', '可拖动')]),
   ],
   config: (state: ComponentState): Omit<CardConfig, 'media'> & { media?: CardConfig['media'] | CardMediaArt } => {
     const named = cardSet(state);
@@ -141,7 +141,7 @@ export const cardComponent = {
         aspectRatio: string(state, 'aspectRatio'),
         position: pick(state, 'mediaPosition', ['top', 'bottom'], 'top'),
       } } : {}),
-      ...(state.actions ? { buttons: [{ text: 'Explore', variant: 'text' }, { text: 'Save', variant: 'tonal' }] } : {}),
+      ...(state.actions ? { buttons: [{ text: '探索', variant: 'text' }, { text: '保存', variant: 'tonal' }] } : {}),
     };
   },
 };

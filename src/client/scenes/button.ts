@@ -47,7 +47,7 @@ export function createButtonScene(state: ComponentState, clicked: () => void, on
 
   if (scene === 'download' || scene === 'large') {
     const list = createList({
-      ariaLabel: 'Episode',
+      ariaLabel: '集 记',
       items: [{
         id: 'episode',
         headline: 'Ep. 15 · Adaptive layouts',
@@ -65,17 +65,17 @@ export function createButtonScene(state: ComponentState, clicked: () => void, on
   if (scene === 'favorite') {
     const card = createCard({
       variant: 'outlined',
-      header: { title: 'Trail notes', subtitle: 'A weekend above the lake', action: button.element },
+      header: { title: '拖车笔记', subtitle: 'A weekend above the lake', action: button.element },
     });
     owned.push(card);
     return { element: fit(card).element, destroy };
   }
 
   const paired = scene === 'save'
-    ? { title: 'Profile', subtitle: 'Alex Rivera', actions: [extra('Discard', 'outlined').element, button.element] }
+    ? { title: '简介', subtitle: 'Alex Rivera', actions: [extra('Discard', 'outlined').element, button.element] }
     : scene === 'secondary'
-      ? { title: 'Now showing', subtitle: 'The trail at dusk', actions: [extra('Play', 'filled').element, button.element] }
-      : { title: 'Discard this draft?', subtitle: 'The note is not saved', actions: [button.element, extra('Keep', 'filled').element] };
+      ? { title: '现在显示', subtitle: 'The trail at dusk', actions: [extra('Play', 'filled').element, button.element] }
+      : { title: '放弃这份草稿?', subtitle: 'The note is not saved', actions: [button.element, extra('Keep', 'filled').element] };
   const card = createCard({
     variant: 'outlined',
     header: { title: paired.title, subtitle: paired.subtitle },

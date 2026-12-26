@@ -11,6 +11,6 @@ export const define = (visual: Element): (() => void) | void => {
   container.style.width = '100%';
   container.style.height = '168px';
   host.replaceChildren(container);
-  const list = createVirtualList({ container, ariaLabel: 'Contacts', variant: 'segmented', item: { height: 72 }, items: virtualListItems(1000) });
+  const list = createVirtualList({ container, ariaLabel: '联系人', variant: 'segmented', item: { height: 72 }, items: virtualListItems(1000) });
   return () => list.destroy();
 };

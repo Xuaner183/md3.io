@@ -4,18 +4,13 @@ updated: 2026-11-19
 status: published
 ---
 
-# Menus
+# 菜单
 
-A menu shows a list of choices on a temporary surface, opened from a button or another
-control: an overflow menu, a context menu, the choices behind an icon button. M3 has the M3
-Expressive **vertical** menu (the default) and the **baseline** menu (`variant: 'baseline'`).
-See the [M3 menu guidelines](https://m3.material.io/components/menus/overview).
+菜单显示临时表面的选择列表,从按钮或另一个控件打开: 外溢菜单, 上下文菜单, 图标按钮后面的选择 。 M3 具有 M3 表达式 **垂直** 菜单(默认)和 **基线** 菜单( 选项)`variant: 'baseline'`见《大会正式记录,第五十八届会议,补编第6号》(A/C.5/54/L. 1)。 [M3 menu guidelines](https://m3.material.io/components/menus/overview).
 
-## Usage
+## 用法
 
-A menu opens against its opener, the button beside it: a click, `Enter`, `Space` or `Down`
-opens it on the first item, `Up` on the last, and focus returns to the opener when it closes.
-Choosing an item closes it.
+菜单打开时,旁边的按钮:点击 `Enter`, `Space` 或 `Down` 在第一个项目上打开, `Up` 上一个,焦点在打开器关闭时返回。选择一个项关闭它。
 
 ```example
 menu:
@@ -27,12 +22,11 @@ menu:
   on open: track('menu')
 ```
 
-## Examples
+## 示例
 
 ### Icons, shortcuts and dividers
 
-An item takes an `icon`, a `shortcut` hint and `disabled`; `{ type: 'divider' }` draws a line
-between groups. Icons on every item, or on none.
+某个项目需要 `icon`, a `shortcut` 提示和 `disabled`; `{ type: 'divider' }` 绘制分组之间的线条。每个项目上都显示图标,或者没有图标。
 
 ```example
 menu:
@@ -46,7 +40,7 @@ menu:
 
 ### The vertical menu
 
-`variant: 'vertical'` is the default across `createMenu`, `<m-menu>`, nested submenus, and every component that opens a menu (`createSelect`, `createSplitButton`, `createFabMenu({ presentation: 'menu' })`, and the `createToolbar` overflow menu): items sit apart in a `16dp` rounded container (`44dp` item height) and round to `12dp` as they are hovered, focused, pressed, or selected (`tertiary-container` fill without a trailing check mark). `color: 'vibrant'` is tertiary-based and more prominent, for sparing use. `supportingText` adds a second line, and `{ type: 'gap' }` splits the menu into separate surfaces.
+`variant: 'vertical'` 横跨默认 `createMenu`, `<m-menu>`,被嵌入子菜单,以及打开菜单的每个组件(`createSelect`, `createSplitButton`, `createFabMenu({ presentation: 'menu' })`,并 `createToolbar` 超时菜单:项目分开排列 `16dp` 圆形容器(`44dp` 和 转至 `12dp` 因为它们被徘徊、被聚焦、被压或被选中(`tertiary-container` 填入时没有后缀标记。 `color: 'vibrant'` 以第三产业为基础,更突出,可以省用。 `supportingText` 增加一行,以及 `{ type: 'gap' }` 将菜单分割成单独的表面。
 
 ```example
 menu:
@@ -60,7 +54,7 @@ menu:
     - { id: delete, text: Delete }
 ```
 
-Pass `variant: 'baseline'` on a single menu for the `48dp` baseline menu (`4dp` container corners and a trailing check mark on the selected item), or opt out once for the whole app at startup (once at boot on a server, never inside a request handler):
+传球 `variant: 'baseline'` 单菜单上 `48dp` 基线菜单( 以`4dp` 容器角和选定项目上的一个后缀检查标记,或在启动时选择退出整个应用程序一次(在服务器上启动时,从不在请求处理器内):
 
 ```typescript
 import { setComponentDefaults } from 'material';
@@ -70,9 +64,7 @@ setComponentDefaults('menu', { variant: 'baseline' });
 
 ### A submenu
 
-An item with `hasSubmenu` and `submenu` opens a nested menu, on hover or `Right`. The submenu
-code loads the first time a menu has one. A vertical menu steps back to an 8dp corner while
-its submenu, with a 24dp one, is open.
+带一个项目 `hasSubmenu` 和 `submenu` 打开嵌入式菜单, 或 `Right`。子菜单代码加载菜单中第一次的菜单。一个垂直菜单步骤返回到8dp角,而它的子菜单中有一个24dp,则打开。
 
 ```example
 menu:
@@ -84,16 +76,11 @@ menu:
     - { id: close, text: Close }
 ```
 
-A choice emits `select` with `{ item, itemId, itemData }`; the web component dispatches
-`select` with `{ value }`, the item's id. `positionTarget` places the menu against another
-element than its opener, as the select does with its field; the opener still opens it and
-gets focus back. With `manualOpen`, the opener only places the menu and the app calls
-`open()`: a context menu at the pointer uses a zero-sized opener it moves there.
+选择的输出 `select` 使用 `{ item, itemId, itemData }`; 网络组件发送 `select` 使用 `{ value }`,项目编号。 `positionTarget` 将菜单与打开器以外的元素相匹配, 选择器会用其字段来显示; 打开器仍然打开并重放焦点。 使用 : `manualOpen`,打开器只放菜单和应用程序的呼叫 `open()`:指针上上下文菜单使用它移动到那里的0个大小的开口器.
 
 ### Deferred delivery
 
-Opt in with `createDeferredMenu` from `material/components/menu/deferred` to load the menu
-implementation on demand when code splitting is enabled. Keep `material/styles/menu` loaded normally:
+选择到 `createDeferredMenu` 从 `material/components/menu/deferred` 以在启用代码分割时按需加载菜单执行。保留 `material/styles/menu` 正常装入 :
 
 ```typescript
 import { createDeferredMenu } from 'material/components/menu/deferred';
@@ -108,104 +95,92 @@ const deferredMenu = createDeferredMenu({
 void deferredMenu.preload().catch(console.error); // optional warm-up; never opens or focuses
 ```
 
-The returned `DeferredMenuComponent` accepts open/close requests, queues `setItems`, `setOpener`,
-`setPosition` and `setSelected`, and accepts `open`, `close`, `select` and `loaderror` subscriptions
-before readiness. `element` is `null` until ready; `isReady()` reports readiness, and `preload()`
-returns a `Promise<void>`. During a cold open, `isOpen()` is already `true` while `aria-expanded`
-stays `false`. Closing cancels presentation even if loading finishes later.
+回来的 `DeferredMenuComponent` 接受打开/ 关闭请求, 队列 `setItems`, `setOpener`, `setPosition` 和 `setSelected`,并接受 `open`, `close`, `select` 和 `loaderror` 准备前订户。 `element` 为 `null` 直至准备就绪; `isReady()` 报告准备情况, `preload()` 返回 a `Promise<void>`寒冷的空地里, `isOpen()` 已经 `true` 时 `aria-expanded` 留下来 `false`关闭会取消演示文稿,即使加载在稍后完成。
 
-Load failures emit `loaderror` with `{ menu, error }` and reject `preload()`; register an error
-handler before opening and catch an awaited preload. Later explicit requests can retry, although
-a browser-cached module failure may need a reload. `destroy()` is terminal: outstanding and future
-preloads reject with `AbortError`.
+装入失败 发射 `loaderror` 使用 `{ menu, error }` 拒绝 `preload()`;在打开前登记一个错误处理器, 并抓取等待的预装。 稍后的明文请求可以重试,尽管浏览器锁定的模块失败可能需要重新装入 。 `destroy()` 已关闭 :未完成的和未来预装拒绝使用 `AbortError`.
 
-For elements, `material/elements/menu` exports `defineMenu` and registers nothing on import.
-Applications can defer it together with `material/elements/css/menu`, keeping
-`material/elements/preupgrade/menu.css` loaded before upgrade. Call `defineMenu()` after both
-deferred imports resolve, and await registration before calling element methods. Initially open
-menus use eager registration and ready styles. See [Web Components](web-components.md).
+对于元素, `material/elements/menu` 出口 `defineMenu` ,并登记任何进口。申请可以推迟。 `material/elements/css/menu`,保留 `material/elements/preupgrade/menu.css` 升级前加载。 呼叫 `defineMenu()` 两种延迟导入解析后, 并等待注册后再调用元素方法。 初始打开的菜单会使用急切的注册和即时样式。请参见 。 [Web 组件](web-components.md).
 
 ## API
 
 <!-- API: generated from mtrl's types and <m-menu>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `opener` | `HTMLElement \| string \| { element }` | required | The element that opens the menu, and that it is placed against |
-| `positionTarget` | `HTMLElement` | the opener | The element the menu is placed against, when it is not the opener |
-| `items` | `MenuContent[]` | `[]` | Items, dividers and gaps |
-| `variant` | `'baseline' \| 'vertical'` | `'vertical'` | `'vertical'` is the M3 Expressive menu (default); `'baseline'` is the 48dp baseline menu (or set globally at boot with `setComponentDefaults('menu', { variant: 'baseline' })`) |
-| `color` | `'standard' \| 'vibrant'` | `'standard'` | The vertical menu's color mapping |
-| `position` | `MenuPosition` | `'bottom-start'` | `top`, `bottom`, `left` or `right` of the opener, alone or with `-start` or `-end` |
-| `offset` | `number` | `0` | Distance from the opener, in pixels |
-| `autoFlip` | `boolean` | `true` | Flip to the other side to stay in the viewport |
-| `closeOnSelect` | `boolean` | `true` | Close when an item is chosen |
-| `closeOnClickOutside` | `boolean` | `true` | Close on a click outside |
-| `closeOnEscape` | `boolean` | `true` | Close on `Escape` |
-| `closeOnResize` | `boolean` | `false` | Close when the window is resized |
-| `openSubmenuOnHover` | `boolean` | `true` | Open submenus on hover |
-| `width` / `maxHeight` | `string` | `undefined` | CSS lengths; past `maxHeight` the list scrolls |
-| `visible` | `boolean` | `false` | Whether it starts open |
-| `container` | `HTMLElement` | `document.body` | Where the menu is appended |
-| `layer` | `'top'` | `undefined` | The menu stays beside its opener and shows in the top layer, as a popover; `container` is then not used |
-| `manualOpen` | `boolean` | `false` | The opener only places the menu; the app calls `open()` |
-| `listbox` | `boolean` | `false` | The listbox popup of a select-only combobox: `option` items, focus kept by the combobox |
-| `dense` | `boolean` | `false` | Deprecated in 3.10.0 (removed in 4.0): compact items and tighter spacing, for toolbars |
-| `on` | `{ open, close, select }` | `undefined` | Event handlers registered at creation |
-| `class` | `string` | `undefined` | Additional CSS classes |
-| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
+| `opener` | `HTMLElement \| string \| { element }` | 所需数额 | 打开菜单的元素, 并放在对面 |
+| `positionTarget` | `HTMLElement` | 打开器 | 菜单的元素被放置在非打开器的对面 |
+| `items` | `MenuContent[]` | `[]` | 项目、分和差距 |
+| `variant` | `'baseline' \| 'vertical'` | `'vertical'` | `'vertical'` is the M3 Expressive menu (default); `'baseline'` 是48dp基线菜单(或全球设定为启动时的 `setComponentDefaults('menu', { variant: 'baseline' })`) |
+| `color` | `'standard' \| 'vibrant'` | `'standard'` | 垂直菜单的颜色映射 |
+| `position` | `MenuPosition` | `'bottom-start'` | `top`, `bottom`, `left` 或 `right` 单独或随同打开者 `-start` 或 `-end` |
+| `offset` | `number` | `0` | 距离打开器, 以像素计 |
+| `autoFlip` | `boolean` | `true` | 翻到另一边,留在景点 |
+| `closeOnSelect` | `boolean` | `true` | 选择项目时关闭 |
+| `closeOnClickOutside` | `boolean` | `true` | 关闭外部点击 |
+| `closeOnEscape` | `boolean` | `true` | 关闭( O) `Escape` |
+| `closeOnResize` | `boolean` | `false` | 窗口调整大小时关闭 |
+| `openSubmenuOnHover` | `boolean` | `true` | 悬浮时打开子菜单 |
+| `width` / `maxHeight` | `string` | `undefined` | CSS 长度; 过去 `maxHeight` 列表滚动 |
+| `visible` | `boolean` | `false` | 是否打开 |
+| `container` | `HTMLElement` | `document.body` | 菜单附后的地方 |
+| `layer` | `'top'` | `undefined` | 菜单留在开口器旁边,在顶层显示,作为弹出器; `container` 则不使用 |
+| `manualOpen` | `boolean` | `false` | 打开器只放菜单; 应用程序调用 `open()` |
+| `listbox` | `boolean` | `false` | 列表框弹出一个只选择组合框 : `option` 选项,焦点由组合框保存 |
+| `dense` | `boolean` | `false` | 折减为 3.1.0 (删除为 4.0): 紧凑项目和收紧间隔,用于工具栏 |
+| `on` | `{ open, close, select }` | `undefined` | 创建时注册的事件处理者 |
+| `class` | `string` | `undefined` | 补充CSS类 |
+| `prefix` | `string` | `'mtrl'` | CSS 类名称的前缀 |
 
-> **Density.** The `dense` option and `dense` attribute are deprecated as of 3.10.0. The library uses one density scale, `--mtrl-density`; menus are not part of it, because Material advises against increasing density in focused tasks such as selecting from a menu. `dense` keeps its current behavior and is removed in 4.0.
+> **Density.** 此 `dense` 选项和 `dense` 属性从 3.1.0 贬值。库使用一个密度尺度, `--mtrl-density`;菜单不是它的一部分,因为材料建议不要在诸如从菜单中选择等重点任务中增加密度. `dense` 保持当前行为,并在 4. 0 中被删除。
 
 #### Items
 
-| Property | Type | Description |
+| 财产 | 类型 | 说明 |
 |----------|------|-------------|
-| `id` | `string` | Unique identifier (required) |
-| `text` | `string` | The label |
-| `icon` | `string` | Leading icon markup |
-| `shortcut` | `string` | Trailing shortcut hint, such as `⌘C` |
-| `supportingText` | `string` | A second line under the label |
-| `disabled` | `boolean` | Not selectable, and skipped by the arrows |
-| `hasSubmenu` / `submenu` | `boolean` / `MenuItem[]` | A nested menu |
-| `data` | `unknown` | App data, passed back as `itemData` |
+| `id` | `string` | 唯一标识符( 需要) |
+| `text` | `string` | 标签 |
+| `icon` | `string` | 图标标记 |
+| `shortcut` | `string` | 拖曳快捷键提示,例如 `⌘C` |
+| `supportingText` | `string` | 标签下第二行 |
+| `disabled` | `boolean` | 无法选择, 被箭头跳过 |
+| `hasSubmenu` / `submenu` | `boolean` / `MenuItem[]` | 嵌入式菜单 |
+| `data` | `unknown` | 应用数据,以 `itemData` |
 
-`{ type: 'divider' }` and `{ type: 'gap' }` separate groups.
+`{ type: 'divider' }` 和 `{ type: 'gap' }` 不同的组。
 
-### Methods
+### 方法
 
-| Method | Returns | Description |
+| 方法 | 返回值 | 说明 |
 |--------|---------|-------------|
-| `open(event?, interactionType?)` | `MenuComponent` | Opens the menu; `'keyboard'` focuses the first item |
-| `close(event?, restoreFocus?)` | `MenuComponent` | Closes the menu |
-| `toggle(event?)` | `MenuComponent` | Opens or closes it |
-| `isOpen()` | `boolean` | Whether it is open |
-| `setItems(items)` / `getItems()` | `MenuComponent` / `MenuContent[]` | The items |
-| `setSelected(itemId)` / `getSelected()` | `MenuComponent` / `string \| null` | The selected item |
-| `setOpener(opener)` / `getOpener()` | `MenuComponent` / `HTMLElement` | The opener |
-| `setPosition(position)` / `getPosition()` | `MenuComponent` / `MenuPosition` | The position |
-| `on(event, handler)` / `off(event, handler)` | `MenuComponent` | Events |
-| `destroy()` | `void` | Destroys the menu and cleans up resources |
+| `open(event?, interactionType?)` | `MenuComponent` | 打开菜单; `'keyboard'` 突出第一个项目 |
+| `close(event?, restoreFocus?)` | `MenuComponent` | 关闭菜单 |
+| `toggle(event?)` | `MenuComponent` | 打开或关闭 |
+| `isOpen()` | `boolean` | 是否打开 |
+| `setItems(items)` / `getItems()` | `MenuComponent` / `MenuContent[]` | 这些项目 |
+| `setSelected(itemId)` / `getSelected()` | `MenuComponent` / `string \| null` | 选中的项目 |
+| `setOpener(opener)` / `getOpener()` | `MenuComponent` / `HTMLElement` | 打开的 |
+| `setPosition(position)` / `getPosition()` | `MenuComponent` / `MenuPosition` | 职位 |
+| `on(event, handler)` / `off(event, handler)` | `MenuComponent` | 活动 |
+| `destroy()` | `void` | 销毁菜单并清理资源 |
 
-### Events
+### 事件
 
-| Event | Payload | Description |
+| 事件 | 有效载荷 | 说明 |
 |-------|---------|-------------|
-| `open` | `{ menu, originalEvent? }` | The menu opened |
-| `close` | `{ menu, originalEvent?, restoreFocus }` | The menu closed; `restoreFocus` says whether focus went back to the opener |
-| `select` | `{ menu, item, itemId, value, itemData?, originalEvent?, preventDefault, defaultPrevented }` | An item was chosen |
+| `open` | `{ menu, originalEvent? }` | 菜单打开 |
+| `close` | `{ menu, originalEvent?, restoreFocus }` | 菜单关闭了; `restoreFocus` 说焦点是否回到打开器 |
+| `select` | `{ menu, item, itemId, value, itemData?, originalEvent?, preventDefault, defaultPrevented }` | 选定了一个项目 |
 
-Opening a menu closes any other root menu that is open, whatever opened it; that one's
-`close` has `restoreFocus: false`.
+打开菜单关闭其它打开的根菜单,不管它打开了什么; 是一个 `close` 已经 `restoreFocus: false`.
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
 ```css
 .mtrl-menu { }                                         /* the surface */
@@ -218,25 +193,25 @@ Opening a menu closes any other root menu that is open, whatever opened it; that
 .mtrl-menu__divider { }
 ```
 
-| Role (vertical) | Standard | Vibrant |
+| 角色( 垂直) | 标准 | 振动 |
 |------|----------|---------|
-| Container | `surface-container-low` | `tertiary-container` |
-| Label | `on-surface` | `on-tertiary-container` |
-| Icons and supporting text | `on-surface-variant` | `on-tertiary-container` |
-| Selected container | `tertiary-container` | `tertiary` |
-| Selected label | `on-tertiary-container` | `on-tertiary` |
+| 集装箱 | `surface-container-low` | `tertiary-container` |
+| 标签 | `on-surface` | `on-tertiary-container` |
+| 图标和辅助文本 | `on-surface-variant` | `on-tertiary-container` |
+| 选中的容器 | `tertiary-container` | `tertiary` |
+| 选中标签 | `on-tertiary-container` | `on-tertiary` |
 
-## Measurements
+## 尺寸规格
 
-| Attribute | Baseline | Vertical |
+| 属性 | 基线 | 垂直 |
 |-----------|----------|----------|
-| Container corner | 4dp | 16dp; 8dp behind an open submenu, 24dp for the submenu |
-| Container padding | 8dp top and bottom | 4dp all round (`GroupPadding`) |
-| Item height | 48dp | 44dp |
-| Item corner | none | 4dp, 12dp when active; the first and last round outwards |
-| Space between items | none | 2dp |
-| Item label | Label Large | Body Large |
-| Supporting text | Body Medium | Body Medium |
-| Trailing text | Label Large | Label Small |
-| Leading icon | 24dp | 20dp |
-| Item padding | 12dp | 8dp and 16dp |
+| 集装箱角 | 4dp | 16dp; 8dp 在一个开放子菜单后, 24dp 用于子菜单 |
+| 集装箱垫装 | 8dp 上下两端 | 4dp 全部回合( 4Dp) (`GroupPadding`) |
+| 项目高度 | 48dp | 44dp |
+| 项目角 | 无 | 4dp, 活动时为12dp; 第一轮和最后一轮向外 |
+| 项之间的空格 | 无 | 2dp |
+| 项目标签 | 标签大 | 体型大 |
+| 辅助文本 | 中线 | 中线 |
+| 拖曳文本 | 标签大 | 标签小 |
+| 引导图标 | 24dp | 20dp |
+| 项目编入 | 12dp | 8dp and 16dp |

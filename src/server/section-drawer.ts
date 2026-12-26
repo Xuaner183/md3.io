@@ -9,7 +9,7 @@ type Entry = Link | Family | { name: string };
 const escape = (value: string) => value.replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]!);
 
 export const componentDrawerEntries = (entries: readonly (Link | Family)[]): readonly Entry[] =>
-  [{ name: 'Components overview', href: '/components/' }, ...entries];
+  [{ name: '构成部分概览', href: '/components/' }, ...entries];
 
 export const drawerHasGroups = (entries: readonly Entry[]): boolean =>
   entries.some(entry => 'items' in entry);

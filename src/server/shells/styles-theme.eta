@@ -4,23 +4,23 @@
 <% if (it.exportTheme) { %><dialog class="styles-export" id="styles-export" aria-labelledby="styles-export-title">
   <div class="styles-export__panel">
     <header class="styles-export__head">
-      <h2 id="styles-export-title">Export theme</h2>
-      <button type="button" class="ui-btn styles-export__close" id="styles-export-close">Close</button>
+      <h2 id="styles-export-title">导出主题</h2>
+      <button type="button" class="ui-btn styles-export__close" id="styles-export-close">关闭</button>
     </header>
     <p class="styles-export__summary" id="styles-export-summary"></p>
     <section aria-labelledby="styles-export-css-title">
       <div class="styles-export__row"><h3 id="styles-export-css-title">CSS</h3>
-        <span class="styles-export__actions"><button type="button" class="ui-btn" id="styles-export-copy">Copy CSS</button><button type="button" class="ui-btn" id="styles-export-download">Download mtrl-theme.css</button></span></div>
-      <pre class="styles-export__css" tabindex="0" aria-label="Theme CSS"><code id="styles-export-css"></code></pre>
-      <p class="styles-export__hint">The same file for web components, React, Vue, Svelte, Solid and the factories: custom properties reach into every component, shadow roots included.</p>
+        <span class="styles-export__actions"><button type="button" class="ui-btn" id="styles-export-copy">复制 CSS</button><button type="button" class="ui-btn" id="styles-export-download">下载mtrl-主题.css</button></span></div>
+      <pre class="styles-export__css" tabindex="0" aria-label="主题 CSS"><code id="styles-export-css"></code></pre>
+      <p class="styles-export__hint">网页组件的同名文件 React, Vue, Svelte, Solid 和工厂:自定义属性可以到达每个组件, 包括阴影根.</p>
     </section>
     <section aria-labelledby="styles-export-link-title">
-      <div class="styles-export__row"><h3 id="styles-export-link-title">Share link</h3><button type="button" class="ui-btn" id="styles-export-copy-link">Copy link</button></div>
+      <div class="styles-export__row"><h3 id="styles-export-link-title">共享链接</h3><button type="button" class="ui-btn" id="styles-export-copy-link">复制链接</button></div>
       <input class="ui-input styles-export__link" id="styles-export-link" type="text" readonly aria-labelledby="styles-export-link-title" />
     </section>
     <section aria-labelledby="styles-export-reset-title">
-      <div class="styles-export__row"><h3 id="styles-export-reset-title">Reset</h3>
-        <span class="styles-export__actions" id="styles-export-resets"><button type="button" class="ui-btn ui-btn--danger" data-theme-reset="">Reset everything</button></span></div>
+      <div class="styles-export__row"><h3 id="styles-export-reset-title">重置( E)</h3>
+        <span class="styles-export__actions" id="styles-export-resets"><button type="button" class="ui-btn ui-btn--danger" data-theme-reset="">重置所有东西</button></span></div>
     </section>
   </div>
 </dialog><% } %>

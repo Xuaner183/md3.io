@@ -19,61 +19,61 @@ export interface RadioOptionSet {
 
 export const radioOptionSets: Record<string, RadioOptionSet> = {
   'express-delivery': {
-    name: 'Express delivery',
+    name: '快递',
     groupName: 'delivery',
-    ariaLabel: 'Delivery method',
+    ariaLabel: '交付方法',
     defaultValue: 'express',
     options: [
-      { value: 'standard', label: 'Standard' },
-      { value: 'express', label: 'Express' },
-      { value: 'pickup', label: 'Pick up' },
+      { value: 'standard', label: '标准' },
+      { value: 'express', label: '运算' },
+      { value: 'pickup', label: '接电话' },
     ],
   },
   'catalog-sort': {
-    name: 'Catalog sort',
+    name: '目录排序',
     groupName: 'sort',
-    ariaLabel: 'Sort by',
+    ariaLabel: '排序为',
     defaultValue: 'relevance',
     options: [
-      { value: 'relevance', label: 'Relevance' },
-      { value: 'lowest-price', label: 'Lowest price' },
-      { value: 'highest-rating', label: 'Highest rating' },
-      { value: 'most-reviewed', label: 'Most reviewed' },
+      { value: 'relevance', label: '相关性' },
+      { value: 'lowest-price', label: '最低价格' },
+      { value: 'highest-rating', label: '最高评级' },
+      { value: 'most-reviewed', label: '接受审查最多的' },
     ],
   },
   'phone-ringtone': {
-    name: 'Phone ringtone',
+    name: '电话铃声',
     groupName: 'ringtone',
-    ariaLabel: 'Ringtone',
+    ariaLabel: '灵通克',
     defaultValue: 'callisto',
     options: [
-      { value: 'none', label: 'None' },
-      { value: 'callisto', label: 'Callisto' },
-      { value: 'ganymede', label: 'Ganymede' },
-      { value: 'luna', label: 'Luna' },
+      { value: 'none', label: '无' },
+      { value: 'callisto', label: '歌词' },
+      { value: 'ganymede', label: '甘美地岛' },
+      { value: 'luna', label: '月花( 月花)' },
     ],
   },
   'app-language': {
-    name: 'App language',
+    name: 'App 语言',
     groupName: 'language',
-    ariaLabel: 'Language',
+    ariaLabel: '语言',
     defaultValue: 'en',
     options: [
-      { value: 'en', label: 'English' },
-      { value: 'zh', label: 'Chinese (Mandarin)' },
-      { value: 'es', label: 'Spanish' },
+      { value: 'en', label: '英语' },
+      { value: 'zh', label: '汉语 (普通话).' },
+      { value: 'es', label: '西班牙语' },
     ],
   },
   // The settings figure in the guidelines (read 8 October 2026): two radios for
   // "Allow notifications" / "Turn off notifications" beside multi-select checkboxes.
   'notifications': {
-    name: 'Notifications',
+    name: '通知',
     groupName: 'notifications',
-    ariaLabel: 'Notifications',
+    ariaLabel: '通知',
     defaultValue: 'allow',
     options: [
-      { value: 'allow', label: 'Allow notifications' },
-      { value: 'off', label: 'Turn off notifications' },
+      { value: 'allow', label: '允许通知' },
+      { value: 'off', label: '关闭通知' },
     ],
   },
 };
@@ -85,7 +85,7 @@ export const radioAriaLabel = (state: ComponentState): string => {
 };
 
 const optionSetControl: Control = {
-  ...choose('optionSet', 'Options', ['default', 'express-delivery', 'catalog-sort', 'phone-ringtone', 'app-language', 'notifications'], 'default', 'select'),
+  ...choose('optionSet', '选项', ['default', 'express-delivery', 'catalog-sort', 'phone-ringtone', 'app-language', 'notifications'], 'default', 'select'),
   labels: {
     default: 'Default',
     'express-delivery': 'Express delivery',
@@ -105,7 +105,7 @@ const allRadioValues = [
 ] as const;
 
 const radioValueControl: Control = {
-  ...choose('value', 'Selected', allRadioValues, 'standard', 'select'),
+  ...choose('value', '已选中', allRadioValues, 'standard', 'select'),
   labels: {
     standard: 'Standard', express: 'Express', pickup: 'Pick up',
     relevance: 'Relevance', 'lowest-price': 'Lowest price', 'highest-rating': 'Highest rating', 'most-reviewed': 'Most reviewed',
@@ -129,41 +129,41 @@ const radioValueControl: Control = {
  */
 const radiosScenarios: readonly Scenario[] = [
   {
-    id: 'express-delivery', name: 'Express delivery', source: 'https://m3.material.io/components/radio-button/guidelines',
-    description: 'Selecting shipping speed in a checkout form with expedited delivery chosen.',
+    id: 'express-delivery', name: '快递', source: 'https://m3.material.io/components/radio-button/guidelines',
+    description: '选择快速交货的运出速度。',
     options: { optionSet: 'express-delivery', value: 'express', name: 'delivery' },
   },
   {
-    id: 'catalog-sort', name: 'Catalog sort', source: 'https://m3.material.io/components/radio-button/guidelines',
-    description: 'Choosing how search results or catalog listings are ordered, with Relevance selected.',
+    id: 'catalog-sort', name: '目录排序', source: 'https://m3.material.io/components/radio-button/guidelines',
+    description: '选择搜索结果或目录列表的顺序,选择相关性。',
     options: { optionSet: 'catalog-sort', value: 'relevance', name: 'sort' },
   },
   {
-    id: 'phone-ringtone', name: 'Phone ringtone', source: 'https://m3.material.io/components/radio-button/guidelines',
-    description: 'Selecting an incoming call chime from a list of audio ringtones.',
+    id: 'phone-ringtone', name: '电话铃声', source: 'https://m3.material.io/components/radio-button/guidelines',
+    description: '从音频铃声列表中选择一个接通的呼叫铃声 。',
     options: { optionSet: 'phone-ringtone', value: 'callisto', name: 'ringtone' },
   },
   {
-    id: 'app-language', name: 'App language', source: 'https://m3.material.io/components/radio-button/guidelines',
-    description: 'Choosing interface display language from supported system locales.',
+    id: 'app-language', name: 'App 语言', source: 'https://m3.material.io/components/radio-button/guidelines',
+    description: '选择界面从支持的系统本地化显示语言.',
     options: { optionSet: 'app-language', value: 'en', name: 'language' },
   },
   {
-    id: 'notifications', name: 'Notifications', source: 'https://m3.material.io/components/radio-button/guidelines',
-    description: 'Turning app notifications on or off in settings; the two choices read as full phrases, so the group is listed vertically with Allow notifications pre-selected.',
+    id: 'notifications', name: '通知', source: 'https://m3.material.io/components/radio-button/guidelines',
+    description: '打开或关闭设置中的应用程序通知; 将两个选项读作完整的短语,因此该组被垂直列出, 并预选了允许通知 。',
     options: { optionSet: 'notifications', value: 'allow', name: 'notifications', direction: 'vertical' },
   },
 ];
 
 export const radiosComponent = {
-  group: 'Selection & input', name: 'Radio button', factory: 'createRadios', variable: 'radios',
-  description: 'Choose one option from a set. Explore orientation, label placement, and disabled options.',
-  summary: 'One choice from a related set.', styles: ['radios'],
+  group: 'Selection & input', name: '单选按钮', factory: 'createRadios', variable: 'radios',
+  description: '从一个集中选择一个选项。 探索方向、 标签位置和禁用选项 。',
+  summary: '相关组合中的一个选择。', styles: ['radios'],
   scenarios: radiosScenarios,
   controls: [
-    ...section('Layout', [choose('direction', 'Direction', ['vertical', 'horizontal'], 'vertical'), toggle('labelBefore', 'Labels before')]),
-    ...section('Content', [optionSetControl, text('name', 'Name', 'delivery'), radioValueControl]),
-    ...section('Behavior', [toggle('disableExpress', 'Disable an option', false, 'isDelivery'), disabled]),
+    ...section('版式', [choose('direction', '方向', ['vertical', 'horizontal'], 'vertical'), toggle('labelBefore', '标签前')]),
+    ...section('内容', [optionSetControl, text('name', '名称', 'delivery'), radioValueControl]),
+    ...section('行为', [toggle('disableExpress', '禁用一个选项', false, 'isDelivery'), disabled]),
   ],
   config: (state: ComponentState): RadiosConfig => {
     const set = radioOptionSets[string(state, 'optionSet')];
@@ -175,9 +175,9 @@ export const radiosComponent = {
           ...(isDelivery && option.value === 'express' && bool(state, 'disableExpress') ? { disabled: true } : {}),
         }))
       : [
-          { value: 'standard', label: 'Standard' },
-          { value: 'express', label: 'Express', disabled: bool(state, 'disableExpress') },
-          { value: 'pickup', label: 'Pick up' },
+          { value: 'standard', label: '标准' },
+          { value: 'express', label: '运算', disabled: bool(state, 'disableExpress') },
+          { value: 'pickup', label: '接电话' },
         ];
     const defaultValue = set ? set.defaultValue : 'standard';
     let value = string(state, 'value') || defaultValue;

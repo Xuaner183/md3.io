@@ -9,17 +9,17 @@
       "items": [
         {
           "id": "open",
-          "text": "Open"
+          "text": "打开"
         },
         {
           "id": "rename",
-          "text": "Rename",
+          "text": "重命名( E)",
           "disabled": true,
           "hasSubmenu": true,
           "submenu": [
             {
               "id": "rename-all",
-              "text": "Rename all"
+              "text": "全部重命名( N)"
             }
           ]
         },
@@ -28,7 +28,7 @@
         },
         {
           "id": "export",
-          "text": "Export",
+          "text": "导出",
           "hasSubmenu": true,
           "submenu": [
             {
@@ -46,7 +46,7 @@
         },
         {
           "id": "close",
-          "text": "Close"
+          "text": "关闭"
         }
       ]
     }
@@ -125,7 +125,7 @@
     }
   },
   "keyboard": {
-    "text": "Tab to the button, then open the menu with the keyboard. Try moving through the list or opening a submenu.",
+    "text": "标签到按钮,然后用键盘打开菜单。尝试通过列表移动或打开子菜单。",
     "rows": [
       {
         "on": "Button",
@@ -429,7 +429,7 @@
     ]
   },
   "focus": {
-    "text": "The button is the one stop while the menu is closed. Opening it with the keyboard moves focus to an item. The ring is 3px, drawn inside the item. A pointer shows no ring.",
+    "text": "按钮是菜单关闭时的一站。 打开时键盘会将焦点移到某个项目。 环是 3px, 画在项目内。 指针显示没有环 。",
     "ring": {
       "part": "first",
       "width": "3px",
@@ -444,7 +444,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. A gap groups items within the same list.",
+    "text": "浏览器告诉上面示例的辅助技术。 屏幕阅读器如何说这是它自己的选择。 空白将项目归为同一列表中的项目 。",
     "rows": [
       {
         "part": "Button",
@@ -522,7 +522,7 @@
     ]
   },
   "targets": {
-    "text": "A one-line item in the baseline menu can be pressed over at least 48 by 48px. Vertical items are 44px tall, and dense items are 32px tall.",
+    "text": "基线菜单中的一行项目至少可以按48乘48px. 垂直项目高44px,而密集项目高32px.",
     "least": 32,
     "figures": [
       {
@@ -585,7 +585,7 @@
     ]
   },
   "app": {
-    "text": "Give the opener a name that says what it opens. Use action names that say what each item does.",
+    "text": "给打开者一个能说明打开内容的名称。 使用动作名称来说明每个项目所做的内容 。",
     "example": "menu:\n  trigger: { text: File }\n  items:\n    - { id: open, text: Open }\n    - { id: rename, text: Rename, disabled: true }\n    - { type: divider }\n    - { id: export, text: Export, hasSubmenu: true, submenu: [{ id: pdf, text: PDF }, { id: png, text: PNG }] }\n    - { id: close, text: Close }",
     "points": [
       "Use the button as the menu's `anchor` in HTML or its `opener` in the factory.",

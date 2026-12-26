@@ -31,8 +31,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "The form: inline under the field, a dialog, or a dialog opened on date entry.",
+      "title": "变体",
+      "text": "窗体: 字段下方的内含, 对话框, 或日期条目打开的对话框 。",
       "layout": "stage",
       "row": true,
       "values": [
@@ -68,8 +68,8 @@
     },
     {
       "key": "selection",
-      "title": "Selection",
-      "text": "One date, or a start and an end.",
+      "title": "选择",
+      "text": "一日相会,或起而相会.",
       "layout": "stage",
       "row": true,
       "values": [
@@ -99,8 +99,8 @@
     },
     {
       "key": "view",
-      "title": "Initial view",
-      "text": "The calendar opens on the days, the months or the years.",
+      "title": "初始视图",
+      "text": "历法以日出相入入入入入出入入入入取入入入入.",
       "layout": "stage",
       "row": true,
       "values": [

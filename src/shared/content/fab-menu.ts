@@ -16,41 +16,41 @@ interface MenuSet {
  */
 const menuSets: Record<string, MenuSet> = {
   'new-music': {
-    name: 'New music',
-    ariaLabel: 'Create',
+    name: '新音乐',
+    ariaLabel: '创建',
     items: [
-      { id: 'playlist', text: 'New playlist', icon: symbols.musicNote },
-      { id: 'collection', text: 'New collection', icon: symbols.libraryMusic },
-      { id: 'station', text: 'New station', icon: symbols.radio },
+      { id: 'playlist', text: '新建播放列表', icon: symbols.musicNote },
+      { id: 'collection', text: '新收藏库', icon: symbols.libraryMusic },
+      { id: 'station', text: '新站点', icon: symbols.radio },
     ],
   },
   'photo-categories': {
-    name: 'Photo categories',
-    ariaLabel: 'Photo categories',
+    name: '图片类别',
+    ariaLabel: '图片类别',
     items: [
-      { id: 'pets', text: 'Pets', icon: symbols.pets },
-      { id: 'landscapes', text: 'Landscapes', icon: symbols.landscape },
-      { id: 'food', text: 'Food', icon: symbols.restaurant },
-      { id: 'people', text: 'People', icon: symbols.person },
-      { id: 'nature', text: 'Nature', icon: symbols.forest },
+      { id: 'pets', text: '宠物', icon: symbols.pets },
+      { id: 'landscapes', text: '地貌', icon: symbols.landscape },
+      { id: 'food', text: '粮食', icon: symbols.restaurant },
+      { id: 'people', text: '人员', icon: symbols.person },
+      { id: 'nature', text: '性质', icon: symbols.forest },
     ],
   },
   share: {
-    name: 'Share',
-    ariaLabel: 'Share',
+    name: '份额',
+    ariaLabel: '份额',
     items: [
-      { id: 'email', text: 'Email', icon: symbols.mail },
-      { id: 'message', text: 'Message', icon: symbols.chat },
-      { id: 'folder', text: 'Shared folder', icon: symbols.folderShared },
+      { id: 'email', text: '电子邮件', icon: symbols.mail },
+      { id: 'message', text: '消息', icon: symbols.chat },
+      { id: 'folder', text: '共享文件夹', icon: symbols.folderShared },
     ],
   },
   'add-to-the-trip': {
-    name: 'Add to the trip',
-    ariaLabel: 'Add to the trip',
+    name: '添加到行程中',
+    ariaLabel: '添加到行程中',
     items: [
-      { id: 'album', text: 'Album', icon: symbols.photoLibrary },
-      { id: 'photo', text: 'Photo', icon: symbols.image },
-      { id: 'video', text: 'Video', icon: symbols.videocam },
+      { id: 'album', text: '专辑', icon: symbols.photoLibrary },
+      { id: 'photo', text: '照片', icon: symbols.image },
+      { id: 'video', text: '视频', icon: symbols.videocam },
     ],
   },
 };
@@ -69,45 +69,45 @@ const defaultItems = (state: ComponentState): FabMenuItem[] =>
  */
 const fabMenuScenarios: readonly Scenario[] = [
   {
-    id: 'new-music', name: 'New music', source: 'https://m3.material.io/components/fab-menu/guidelines',
-    description: 'An open menu for starting a playlist, a collection, or a station.',
+    id: 'new-music', name: '新音乐', source: 'https://m3.material.io/components/fab-menu/guidelines',
+    description: '开出播放列表,集或站的开放菜单.',
     options: { menuSet: 'new-music', color: 'tertiary', open: true },
   },
   {
-    id: 'photo-categories', name: 'Photo categories', source: 'https://m3.material.io/components/fab-menu/guidelines',
-    description: 'An open menu of photo groups: Pets, Landscapes, Food, People, and Nature.',
+    id: 'photo-categories', name: '图片类别', source: 'https://m3.material.io/components/fab-menu/guidelines',
+    description: '图片组的开放菜单:宠物,地貌,食物,人和自然.',
     options: { menuSet: 'photo-categories', color: 'primary', open: true },
   },
   {
-    id: 'share', name: 'Share', source: 'https://m3.material.io/components/fab-menu/guidelines',
-    description: 'An open menu for sharing by email, a message, or a shared folder.',
+    id: 'share', name: '份额', source: 'https://m3.material.io/components/fab-menu/guidelines',
+    description: '以电子邮件、信件或共享文件夹共享的打开菜单 。',
     options: { menuSet: 'share', color: 'primary', open: true },
   },
   {
     // Size stays default: the note's button is the square one. Medium and large
     // are the measurement diagrams, and the page uses one menu size for every FAB.
     // Presentation stays the list. Item icons stay on: the page says not to remove them.
-    id: 'add-to-the-trip', name: 'Add to the trip', source: 'https://m3.material.io/components/fab-menu/guidelines',
-    description: 'A trip note offers an album, a photo, or a video. The menu uses the secondary colour, and it sits on the trailing corner.',
+    id: 'add-to-the-trip', name: '添加到行程中', source: 'https://m3.material.io/components/fab-menu/guidelines',
+    description: '出行记提供相册,相相片,或相相相相相片. 菜单使用次色相,并坐后角.',
     options: { menuSet: 'add-to-the-trip', color: 'secondary', placement: 'bottom-end', open: true },
   },
 ];
 
 const itemsControl = {
-  ...choose('menuSet', 'Items', ['default', 'new-music', 'photo-categories', 'share', 'add-to-the-trip'], 'default', 'select'),
+  ...choose('menuSet', '项目', ['default', 'new-music', 'photo-categories', 'share', 'add-to-the-trip'], 'default', 'select'),
   labels: { default: 'Default', 'new-music': 'New music', 'photo-categories': 'Photo categories', share: 'Share', 'add-to-the-trip': 'Add to the trip' },
 };
 
 export const fabMenuComponent = {
-  group: 'Actions', name: 'FAB menu', factory: 'createFabMenu', variable: 'fabMenu',
-  description: 'Offer a few related actions from one FAB. Try the expressive list, the menu the web uses, and the colour sets.',
-  summary: 'Two to six related actions, opened from a FAB.', styles: ['fab', 'menu', 'fab-menu'],
+  group: '操作', name: '浮动操作菜单', factory: 'createFabMenu', variable: 'fabMenu',
+  description: '提供一个 FAB 中的一些相关动作。 尝试表达式列表、 网络使用的菜单和颜色集 。',
+  summary: '由财务局开通的2至6起相关行动。', styles: ['fab', 'menu', 'fab-menu'],
   scenarios: fabMenuScenarios,
   controls: [
-    ...section('Appearance', [choose('presentation', 'Presentation', ['list', 'menu', 'auto'], 'list'), choose('color', 'Color', ['primary', 'secondary', 'tertiary'], 'primary'), choose('size', 'Size', ['default', 'medium', 'large'], 'default', 'select'),
-      choose('placement', 'Placement', ['none', 'bottom-end', 'bottom-start'], 'none', 'select')]),
-    ...section('Content', [itemsControl, { ...choose('items', 'Item count', ['2', '3', '4', '5', '6'], '3'), enabledWhen: 'menuSetDefault' }, toggle('itemIcons', 'Item icons', true)]),
-    ...section('Behavior', [toggle('open', 'Open')]),
+    ...section('外观', [choose('presentation', '列报', ['list', 'menu', 'auto'], 'list'), choose('color', '颜色', ['primary', 'secondary', 'tertiary'], 'primary'), choose('size', '尺寸', ['default', 'medium', 'large'], 'default', 'select'),
+      choose('placement', '安置情况', ['none', 'bottom-end', 'bottom-start'], 'none', 'select')]),
+    ...section('内容', [itemsControl, { ...choose('items', '项目计数', ['2', '3', '4', '5', '6'], '3'), enabledWhen: 'menuSetDefault' }, toggle('itemIcons', '项目图标', true)]),
+    ...section('行为', [toggle('open', '打开')]),
   ],
   config: (state: ComponentState): FabMenuConfig => {
     const set = menuSet(state);

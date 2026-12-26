@@ -137,7 +137,7 @@ export const withImage = () => (app: App) => {
     const { themeColors } = await engine();
     const colors = themeColors({ source: seed, variant: 'tonal-spot', contrast: 0 });
     return {
-      name: 'image', label: 'From image', seed,
+      name: 'image', label: '从图像', seed,
       light: (roles as string[]).map(role => colors.roles.light[role]!),
       dark: (roles as string[]).map(role => colors.roles.dark[role]!),
       origin: `seed ${seed}, Tonal Spot`, spec: { seed, variant: 'tonal-spot', contrast: 0 }, palettes: colors.palettes, handSeed: null,

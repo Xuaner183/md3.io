@@ -99,9 +99,9 @@ const attrs = (list: Attributes) => Object.entries(list).map(([name, value]) => 
 const m = (name: string, list: Attributes = {}, content = '') => `<m-${name}${attrs(list)}>${content}</m-${name}>`;
 
 const STATUS: Record<Status, { label: string; icon: string }> = {
-  match: { label: 'Matches', icon: symbols.check },
-  drift: { label: 'Drift', icon: symbols.close },
-  'no-value': { label: 'No value', icon: symbols.remove },
+  match: { label: '匹配', icon: symbols.check },
+  drift: { label: '漂流', icon: symbols.close },
+  'no-value': { label: '无值', icon: symbols.remove },
 };
 const REFS: Ref[] = ['spec', 'compose'];
 const visibleRefs = (): Ref[] => (isComposeShown() ? REFS : ['spec']);
@@ -262,9 +262,9 @@ export const implementationCards = (matrix: Matrix, rows: Row[], count: Coverage
       const share = (x: number) => !t.total ? '–' : x > 0 && 100 * x / t.total < 0.1 ? '&lt;0.1%' : `${(100 * x / t.total).toFixed(1).replace(/\.0$/, '')}%`;
       const conforming = t.match + t.acceptedDeviation;
       const groups: { label: string; rows: [string, number][] }[] = [
-        { label: 'Conform', rows: [['Match', t.match], ['Accepted deviation', t.acceptedDeviation]] },
-        { label: 'Not conforming yet', rows: [['Differs', t.differs], ['Unconfirmed', t.candidate], ['Not implemented', t.notImplemented]] },
-        { label: 'Not measured', rows: [['Not measured yet', t.notYetMeasured], ['Not measurable', t.notMeasurable]] },
+        { label: '格式', rows: [['Match', t.match], ['Accepted deviation', t.acceptedDeviation]] },
+        { label: '尚未符合', rows: [['Differs', t.differs], ['Unconfirmed', t.candidate], ['Not implemented', t.notImplemented]] },
+        { label: '未测量', rows: [['Not measured yet', t.notYetMeasured], ['Not measurable', t.notMeasurable]] },
       ];
       // The component Specs table (the owner, 2026-12-16): one outlined panel, a column head, and a folder per group
       // that opens and closes, its total and share on its summary line.
@@ -309,7 +309,7 @@ export const implementationCards = (matrix: Matrix, rows: Row[], count: Coverage
 const facts = (matrix: Matrix, rows: Row[], components: number) => {
   const fact = (term: string, value: string, note: string) => `<div><dt>${term}</dt><dd>${value}<span class="matrix-muted">${note}</span></dd></div>`;
   return `<dl class="matrix-facts">`
-    + fact('Guidelines', `<a class="text-link" href="${escape(matrix.references.spec.url)}">Material Design 3</a>`, `read ${date(matrix.references.spec.read)}`)
+    + fact('指南', `<a class="text-link" href="${escape(matrix.references.spec.url)}">Material Design 3</a>`, `read ${date(matrix.references.spec.read)}`)
     + (isComposeShown() ? fact('Compose Material', `<a class="text-link" href="${escape(matrix.references.compose.url)}">${escape(composeFullName)}</a>`, `${escape(matrix.references.compose.version)} · ${date(matrix.references.compose.date)}`) : '')
     + fact('material', escape(matrix.material), `measured ${date(matrix.measured)}`)
     + fact('Properties', String(rows.length), components > 1 ? `in ${components} components${matrix.components.some(c => c.id === 'bottom-app-bar') ? ', the bottom app bar under Toolbar' : ''}` : 'in this component')
@@ -320,13 +320,13 @@ const LEGEND = `<div class="matrix-legend"><p>In each strip, one mark per proper
 
 const STRIP_STATUSES = [
   { status: 'match', mark: 'match', label: 'Matches M3' },
-  { status: 'declared', mark: 'declared', label: 'Declared, not compared' },
+  { status: 'declared', mark: 'declared', label: '已宣布,未比较' },
   { status: 'differs', mark: 'drift', label: 'Differs from M3' },
-  { status: 'candidate', mark: 'candidate', label: 'Generated, not yet confirmed' },
-  { status: 'not-yet-measured', mark: 'not-yet-measured', label: 'Not yet measured' },
-  { status: 'not-measurable', mark: 'not-measurable', label: 'Not measurable' },
-  { status: 'not-applicable', mark: 'not-applicable', label: 'Not applicable' },
-  { status: 'no-value', mark: 'no-value', label: 'Not declared' },
+  { status: 'candidate', mark: 'candidate', label: '已生成, 尚未确认' },
+  { status: 'not-yet-measured', mark: 'not-yet-measured', label: '尚未测量' },
+  { status: 'not-measurable', mark: 'not-measurable', label: '无法衡量' },
+  { status: 'not-applicable', mark: 'not-applicable', label: '不适用,请说明' },
+  { status: 'no-value', mark: 'no-value', label: '未声明' },
 ] as const;
 const stripMark = (status: string) => `<i class="matrix-tick matrix-tick--${STRIP_STATUSES.find(entry => entry.status === status)?.mark ?? 'no-value'}" aria-hidden="true"></i>`;
 const M3_LEGEND = (tokens: Token[]) => {
@@ -547,7 +547,7 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
     ? implementationCards(matrix, rows, null, { count, read, tokens: allTokens, measured, provenance, summary, headline: liveTotals(), overview: true }) + methodology()
     : facts(matrix, rows, matrix.components.length) + summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage')) + LEGEND;
   const toc = allTokens.length
-    ? [{ id: 'specs-overview', title: 'Overview' }, { id: 'specs-methodology', title: 'Methodology' }, ...[['sources', 'Sources'], ['measure', 'How material is measured'], ['statuses', 'What each status means'], ['teams', 'How the conformance teams work'], ['records', 'How the results are kept honest'], ['ci', 'Continuous integration'], ['browse', 'Browse the results']].map(([id, title]) => ({ id: `specs-method-${id}`, title, level: 3 }))]
+    ? [{ id: 'specs-overview', title: '概览' }, { id: 'specs-methodology', title: '方法' }, ...[['sources', 'Sources'], ['measure', 'How material is measured'], ['statuses', 'What each status means'], ['teams', 'How the conformance teams work'], ['records', 'How the results are kept honest'], ['ci', 'Continuous integration'], ['browse', 'Browse the results']].map(([id, title]) => ({ id: `specs-method-${id}`, title, level: 3 }))]
     : undefined;
   // The Overview without the component cards (the owner, 2026-12-17): the summary and the Methodology only.
   return { html: `<div class="matrix-index">${liveBanner()}${head}${caution(matrix)}${allTokens.length ? '' : grid}</div>`, toc };
@@ -595,7 +595,7 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
     : undefined;
 
   // The tab's own "Specs" link leads the list and points at the page title (on-this-page.ts).
-  return { name: component.name, toc: [{ id: `${component.id}-title`, title: 'Tokens & specs' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
+  return { name: component.name, toc: [{ id: `${component.id}-title`, title: '键和规格' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
     // shown, its material elements drawn (server-render.ts); the script only listens. Without scripts, the noscript
     // style opens every row and hides the controls.
     html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${refs.join(' ')}">${liveBanner()}${masthead}${implementationCards(matrix, component.properties, componentCoverage(loadCoverage(matrix.material), component.id), { count: familyTotals?.denominator ?? tokenCoverage(cardTokens, 'material').total, read: m3.read, tokens: cardTokens, measured: m3.measured, provenance: m3.provenance, summary: familySummary, sharedNote }, flutter)}${caution(matrix)}${tokensHeading}<div class="matrix-panel"><section class="token-section" aria-labelledby="${escape(component.id)}-title">${tokenTable(component.name, m3.tokens, m, '', m3.roles, m3.unmapped)}</section></div></div>`, ['m-progress', 'm-select', 'm-select-option', 'm-button']) };
@@ -650,7 +650,7 @@ const controlsFor = (rows: Row[]) => {
   const countBy = (key: (row: Row) => boolean) => rows.filter(key).length;
   const refs = visibleRefs();
   return `<div class="matrix-controls" role="search">`
-    + m('text-field', { variant: 'outlined', label: 'Search properties', 'leading-icon': symbols.search, class: 'matrix-search', density: 'compact' })
+    + m('text-field', { variant: 'outlined', label: '搜索属性', 'leading-icon': symbols.search, class: 'matrix-search', density: 'compact' })
     + `<div class="matrix-chip-groups">`
     + `<div class="matrix-chip-group"><span>Status</span>${m('chips', { selection: 'multiple', 'aria-label': 'Status', class: 'matrix-chips', 'data-group': 'status' }, (['match', 'drift', 'no-value'] as const).map(st => chip('status', st, STATUS[st].label, countBy(row => refs.some(r => row.status[r] === st)))).join(''))}</div>`
     + (refs.length > 1 ? `<div class="matrix-chip-group"><span>Against</span>${m('chips', { selection: 'single', 'aria-label': 'Against', class: 'matrix-chips', 'data-group': 'ref' }, refs.map(r => chip('ref', r, REF[r], countBy(row => refValue(row, r) !== null))).join(''))}</div>` : '')
@@ -692,8 +692,8 @@ function tokenMatrixList(tokens: NonNullable<ReturnType<typeof matrixTokens>>): 
     return `<div class="matrix-chip-group"><span>${label}</span>${m('chips', { selection: 'multiple', 'aria-label': label, class: 'matrix-chips', 'data-group': id }, chips.join(''))}</div>`;
   };
   const showCompose = isComposeShown();
-  const component = m('select', { variant: 'outlined', density: 'compact', label: 'Component', value: 'all', class: 'token-set matrix-component' }, m('select-option', { value: 'all' }, 'All components') + [...tokens.owners.keys()].map(id => m('select-option', { value: id }, escape(tokens.names.get(id)!))).join(''));
-  const search = m('search', { placeholder: 'Search tokens', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'token-search matrix-search' });
+  const component = m('select', { variant: 'outlined', density: 'compact', label: '构成部分', value: 'all', class: 'token-set matrix-component' }, m('select-option', { value: 'all' }, 'All components') + [...tokens.owners.keys()].map(id => m('select-option', { value: id }, escape(tokens.names.get(id)!))).join(''));
+  const search = m('search', { placeholder: '搜索符号', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'token-search matrix-search' });
   const filters = `<div class="matrix-header matrix-controls" role="search"><div class="matrix-toolbar token-toolbar">${component}${search}</div><div class="matrix-chip-groups matrix-token-filters">`
     + group('material', 'material', [['match', 'Matches'], ['differs', 'Differs'], ['candidate', 'Not yet confirmed'], ['not-yet-measured', 'Not yet measured'], ['not-measurable', 'Not measurable'], ['not-applicable', 'Not applicable'], ['not-implemented', 'Not implemented']])
     + (showCompose ? group('compose', 'Compose Material 3', [['match', 'Matches'], ['declared', 'Not compared'], ['differs', 'Differs'], ['candidate', 'Not yet confirmed'], ['not-yet-measured', 'Not yet measured'], ['not-measurable', 'Not measurable'], ['no-value', 'Not declared'], ['not-applicable', 'Not applicable'], ['not-implemented', 'Not implemented']]) : '')
@@ -731,7 +731,7 @@ export function specsList(): { html: string; name: string } {
   const fallback = matrix.components.map(component => `<h2 class="matrix-group">${escape(component.name)}</h2><ul class="matrix-rows">${component.properties.map(row => `<li class="matrix-row">${rowLine(row)}</li>`).join('')}</ul>`).join('');
   // The count sits in the list's footer, as on the Coverage tab (the owner, 2026-11-27): no tray, no CSV copy.
   const footer = `<p class="matrix-footer" role="status"><strong data-matrix-count>${rows.length}</strong> of ${rows.length} properties</p>`;
-  return { name: 'Every property', html: `<div class="matrix matrix--list" data-refs="${refs.join(' ')}">${head}${summaryCards(rows, isComposeShown() ? coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage') : '')}${caution(matrix)}${controlsFor(rows)}${colhead}<div class="matrix-list" data-rev="${LIST_REV}" aria-label="Specs, every property"></div><p class="matrix-empty" hidden>No property matches the search and filters.</p>${footer}<div class="matrix-fallback">${fallback}</div></div>` };
+  return { name: '每一个财产', html: `<div class="matrix matrix--list" data-refs="${refs.join(' ')}">${head}${summaryCards(rows, isComposeShown() ? coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage') : '')}${caution(matrix)}${controlsFor(rows)}${colhead}<div class="matrix-list" data-rev="${LIST_REV}" aria-label="Specs, every property"></div><p class="matrix-empty" hidden>No property matches the search and filters.</p>${footer}<div class="matrix-fallback">${fallback}</div></div>` };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -769,9 +769,9 @@ export function specsSummary(version: string | null) {
 // grouped by component, with its status: measured (linked to the matrix row that measures it), unmeasured, or not
 // applicable (with the reason). vlist pages through /api/specs/coverage/, as the Matrix tab's list does.
 const TOKEN_STATUS: Record<TokenStatus, { label: string; icon: string }> = {
-  measured: { label: 'Measured', icon: symbols.check },
-  unmeasured: { label: 'Unmeasured', icon: symbols.remove },
-  'not-applicable': { label: 'Not applicable', icon: symbols.close },
+  measured: { label: '测量', icon: symbols.check },
+  unmeasured: { label: '未计量', icon: symbols.remove },
+  'not-applicable': { label: '不适用,请说明', icon: symbols.close },
 };
 const KIND: Record<string, string> = { dp: 'Size', 'typography-role': 'Type', 'colour-role': 'Colour', elevation: 'Elevation', shape: 'Shape', opacity: 'Opacity', other: 'Other' };
 const componentName = (id: string) => load().components.find(c => c.id === id)?.name ?? id.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
@@ -812,8 +812,8 @@ function componentCoveragePage(figures: ReturnType<typeof componentTokenCoverage
     : [['name', 'Name'], ['material', 'material coverage']];
   const options = sortOptions.map(([value, name]) => m('select-option', { value }, name!)).join('');
   const toolbar = `<div class="matrix-header matrix-controls" role="search"><div class="matrix-toolbar token-toolbar">`
-    + m('select', { variant: 'outlined', density: 'compact', label: 'Sort by', value: 'name', class: 'token-set coverage-sort' }, options)
-    + m('search', { placeholder: 'Search components', 'aria-label': 'Search components', 'no-expand-on-focus': true, class: 'token-search coverage-search' }) + '</div>';
+    + m('select', { variant: 'outlined', density: 'compact', label: '排序为', value: 'name', class: 'token-set coverage-sort' }, options)
+    + m('search', { placeholder: '搜索组件', 'aria-label': 'Search components', 'no-expand-on-focus': true, class: 'token-search coverage-search' }) + '</div>';
   const filterGroups = showCompose ? [['material', 'material'], ['compose', 'Compose Material 3']] : [['material', 'material']];
   const filters = `<div class="matrix-chip-groups matrix-token-filters">${filterGroups.map(([id, label]) => `<div class="matrix-chip-group"><span>${label}</span>${m('chips', { selection: 'multiple', 'aria-label': label, class: 'matrix-chips', 'data-group': id }, ['full', 'partial', 'none'].map(state => m('chip', { variant: 'filter', value: `${id}:${state}`, label: state[0]!.toUpperCase() + state.slice(1) })).join(''))}</div>`).join('')}</div></div>`;
   const cell = (figure: typeof figures[number], id: 'material' | 'compose') => {
@@ -844,7 +844,7 @@ export function specsCoverage(): { html: string } {
   const kinds = [...new Set(coverage.entries.map(e => e.kind))];
   const chip = (group: string, value: string, label: string) => m('chip', { variant: 'filter', value: `${group}:${value}`, label });
   const controls = `<div class="matrix-controls" role="search">`
-    + m('text-field', { variant: 'outlined', label: 'Search tokens', 'leading-icon': symbols.search, class: 'matrix-search', density: 'compact' })
+    + m('text-field', { variant: 'outlined', label: '搜索符号', 'leading-icon': symbols.search, class: 'matrix-search', density: 'compact' })
     + `<div class="matrix-chip-groups">`
     + `<div class="matrix-chip-group"><span>Status</span>${m('chips', { selection: 'multiple', 'aria-label': 'Status', class: 'matrix-chips', 'data-group': 'status' }, (['measured', 'unmeasured', 'not-applicable'] as const).map(st => chip('status', st, TOKEN_STATUS[st].label)).join(''))}</div>`
     + `<div class="matrix-chip-group"><span>Kind</span>${m('chips', { selection: 'multiple', 'aria-label': 'Kind', class: 'matrix-chips', 'data-group': 'kind' }, kinds.map(k => chip('kind', k, KIND[k] ?? k)).join(''))}</div>`

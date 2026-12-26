@@ -4,13 +4,13 @@ updated: 2026-12-18
 status: draft
 ---
 
-# Scroll fields
+# 滚动字段
 
-A scroll field lets people choose a value from a finite or looping list by dragging, scrolling with a wheel, navigating with the keyboard, or switching to direct text input. Try the live [Playground](/components/scroll-fields/playground/) or the [six-field factory demo](/preview/scroll-field/). See the [M3 scroll fields overview](https://m3.material.io/components/scroll-fields/overview).
+滚动字段允许人们通过拖放、用轮子滚动、用键盘导航或切换到直接文本输入从有限或循环列表中选择一个值。尝试活的 [交互演示](/components/scroll-fields/playground/) 或 时间 [六地工厂演示](/preview/scroll-field/)。参见 [M3 滚动字段概览](https://m3.material.io/components/scroll-fields/overview).
 
-## Usage
+## 用法
 
-`change` fires when a value settles: after a drag, a wheel step, an arrow key or typed text.
+`change` 当一个值结算时点火:拖动后,一个轮步,一个箭头键或打入的文本。
 
 ```example
 scroll-field:
@@ -21,11 +21,11 @@ scroll-field:
   on change: setMinutes(value)
 ```
 
-## Examples
+## 示例
 
 ### Value and unit
 
-Pair two fields side by side to choose a measurement and its unit.
+并排对接两个场,选择测量及其单位.
 
 ```example
 scroll-field:
@@ -56,7 +56,7 @@ scroll-field:
 
 ### Long list with steps
 
-Use steps instead of five-digit consecutive numbers, so scrolling stays fast.
+使用阶梯来代替相接的5位数,因此滚动保持了快.
 
 ```example
 scroll-field:
@@ -68,7 +68,7 @@ scroll-field:
 
 ### Text input
 
-Clicking the active value, or pressing `Space` or `Enter`, opens text input when `textInput` is on. Pair standalone fields with a nearby toggle button for keyboard users.
+单击活动值,或按 `Space` 或 `Enter`,打开文本输入 `textInput` 打开。对等独立字段,并附带一个键盘用户切换按钮。
 
 ```example
 scroll-field:
@@ -82,7 +82,7 @@ scroll-field:
 
 ## Server rendering
 
-`<m-scroll-field>` supports declarative Shadow DOM server rendering via `material/ssr`.
+`<m-scroll-field>` 支持声明式Shadow DOM服务器通过 `material/ssr`.
 
 ```ts
 import { renderElement } from 'material/ssr';
@@ -100,84 +100,84 @@ const html = renderElement('m-scroll-field', {
 
 ### Options (`ScrollFieldConfig`)
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `values` | `readonly (ScrollFieldValue \| ScrollFieldOption)[]` | — | Ordered list of selectable values (numbers, strings, or `{ value, label?, disabled? }`) |
-| `value` | `number \| string` | first allowed | Initial selected value |
-| `loop` | `boolean` | `false` | Wraps continuously from last item to first |
-| `size` | `'small' \| 'medium' \| 'large' \| 'auto'` | `'auto'` | Container width preset (`small` 100 dp, `medium` 120 dp, `large` 186 dp, or `auto`) |
-| `sizing` | `'hug' \| 'fill' \| 'fixed'` | `'hug'` | Hug intrinsic width, fill container, or fixed width |
-| `mode` | `'scroll' \| 'input'` | `'scroll'` | Initial interaction mode |
-| `textInput` | `boolean` | `true` | Allows clicking the active value or pressing Space/Enter to switch to text input |
-| `inputMode` | `'numeric' \| 'decimal' \| 'text'` | inferred | Virtual keyboard hint in text-input mode |
-| `label` | `string` | `undefined` | Visible label above the field |
-| `ariaLabel` | `string` | `label ?? 'Scroll field'` | Accessible name for the spinbutton and input |
-| `disabled` | `boolean` | `false` | Disables scrolling, clicking, keyboard navigation, and text input |
-| `error` | `boolean \| string` | `false` | Error highlight and optional message below the field |
-| `format` | `(value) => string` | `String(value)` | Display formatter for rows and text input |
-| `text` / `valueText` | `(value) => string` | `format(value)` | Spoken formatter for `aria-valuetext` |
-| `isAllowed` / `allowed` | `(value) => boolean` | `() => true` | Predicate disabling specific values |
-| `onInput` | `(e: ScrollFieldEvent) => void` | `undefined` | Fired live as the active row changes during scroll or typing |
-| `onChange` | `(e: ScrollFieldEvent) => void` | `undefined` | Fired when scrolling settles or text input commits |
-| `onSelect` | `(value, final: boolean) => void` | `undefined` | Fired on both live (`final: false`) and settled (`final: true`) changes |
-| `onTyped` | `() => void` | `undefined` | Fired when a complete value has been typed |
+| `values` | `readonly (ScrollFieldValue \| ScrollFieldOption)[]` | — | 已排序的可选值列表(数字、字符串或 `{ value, label?, disabled? }`) |
+| `value` | `number \| string` | 首选项 | 初始选中值 |
+| `loop` | `boolean` | `false` | 从上一个项目连续到第一个 |
+| `size` | `'small' \| 'medium' \| 'large' \| 'auto'` | `'auto'` | 集装箱宽度预设( E)`small` 100 dp, `medium` 120 dp, `large` 186 dp, or `auto`) |
+| `sizing` | `'hug' \| 'fill' \| 'fixed'` | `'hug'` | 套接内在宽度、填充容器或固定宽度 |
+| `mode` | `'scroll' \| 'input'` | `'scroll'` | 初始交互模式 |
+| `textInput` | `boolean` | `true` | 允许单击活动值或按下空格/ 输入以切换到文本输入 |
+| `inputMode` | `'numeric' \| 'decimal' \| 'text'` | 推断 | 文本输入模式中的虚拟键盘提示 |
+| `label` | `string` | `undefined` | 字段上方可见标签 |
+| `ariaLabel` | `string` | `label ?? 'Scroll field'` | 旋转按钮和输入的可访问名称 |
+| `disabled` | `boolean` | `false` | 禁用滚动、点击、键盘导航和文本输入 |
+| `error` | `boolean \| string` | `false` | 字段下方出错并显示可选消息 |
+| `format` | `(value) => string` | `String(value)` | 显示行和文本输入的要事 |
+| `text` / `valueText` | `(value) => string` | `format(value)` | 预言的内容 `aria-valuetext` |
+| `isAllowed` / `allowed` | `(value) => boolean` | `() => true` | 预设无效的特定值 |
+| `onInput` | `(e: ScrollFieldEvent) => void` | `undefined` | 滚动或打字时活动行变化时被活化 |
+| `onChange` | `(e: ScrollFieldEvent) => void` | `undefined` | 滚动和解或文本输入时被解除 |
+| `onSelect` | `(value, final: boolean) => void` | `undefined` | 两人被活火烧死(`final: false`) 并结算(`final: true`) 变化 |
+| `onTyped` | `() => void` | `undefined` | 输入完整值时已开火 |
 
 ### Web component attributes
 
-| Attribute | Type | Default | Description |
+| 属性 | 类型 | 默认值 | 说明 |
 |-----------|------|---------|-------------|
-| `label` | `string` | — | Visible label above the field |
-| `aria-label` | `string` | — | Accessible name |
-| `values` | JSON array or comma-separated string | `[]` | Selectable values |
-| `value` | `string` | — | Current selected value |
-| `loop` | `boolean` | `false` | Wrap continuously at ends |
-| `size` | `'small' \| 'medium' \| 'large' \| 'auto'` | `'auto'` | Width preset |
-| `sizing` | `'hug' \| 'fill' \| 'fixed'` | `'hug'` | Width sizing mode |
-| `mode` | `'scroll' \| 'input'` | `'scroll'` | Interaction mode |
-| `disabled` | `boolean` | `false` | Disables the field |
-| `error` | `string` | — | Error state and supporting message |
+| `label` | `string` | — | 字段上方可见标签 |
+| `aria-label` | `string` | — | 可访问名称 |
+| `values` | JSON 阵列或逗号分隔字符串 | `[]` | 可选择的数值 |
+| `value` | `string` | — | 当前选定值 |
+| `loop` | `boolean` | `false` | 连续地在结尾收尾 |
+| `size` | `'small' \| 'medium' \| 'large' \| 'auto'` | `'auto'` | 宽度预设 |
+| `sizing` | `'hug' \| 'fill' \| 'fixed'` | `'hug'` | 宽度大小模式 |
+| `mode` | `'scroll' \| 'input'` | `'scroll'` | 互动模式 |
+| `disabled` | `boolean` | `false` | 禁用字段 |
+| `error` | `string` | — | 错误状态及支持消息 |
 
-To disable direct text input, use the `textInput: false` option on `createScrollField`.
+要禁用直接文本输入,请使用 `textInput: false` 选项 `createScrollField`.
 
-### Events
+### 事件
 
-Both the factory root element and `<m-scroll-field>` dispatch bubbling `CustomEvent<ScrollFieldEvent>` events (`detail: { value, index, mode, final }`):
+工厂根元素和 `<m-scroll-field>` 发送出出泡泡 `CustomEvent<ScrollFieldEvent>` 活动(`detail: { value, index, mode, final }`):
 
-| Event | Description |
+| 事件 | 说明 |
 |-------|-------------|
-| `input` | Emitted live while scrolling or typing (`final: false`) |
-| `change` | Emitted on snap settle or text-input commit (`final: true`) |
-| `mode` | Emitted when toggling between `'scroll'` and `'input'` |
+| `input` | 滚动或打字时被活体输入( Q)`final: false`) |
+| `change` | 立即得到答复或提供文本`final: true`) |
+| `mode` | 互相交错时被识别 `'scroll'` 和 `'input'` |
 
 ### Methods (`ScrollFieldComponent`)
 
-| Method | Description |
+| 方法 | 说明 |
 |--------|-------------|
-| `getValue()` / `setValue(value, { animate?, force? })` / `update(value)` | Read or update the selected value |
-| `getIndex()` / `setIndex(index, { animate?, force? })` | Read or update the selected 0-based index |
-| `getValues()` / `setValues(values)` | Read or replace the items list |
-| `getMode()` / `setMode(mode)` / `toggleMode()` | Read or switch between `'scroll'` and `'input'` |
-| `isDisabled()` / `setDisabled(disabled)` | Read or toggle disabled state |
-| `setError(error)` | Set or clear the error state and message |
-| `isMoving()` / `stop(finish?)` | Check or stop active scroll animation |
-| `syncBounds()` / `focus()` / `destroy()` | Re-measure geometry, focus container, or tear down listeners |
-| `on(event, handler)` / `off(event, handler)` | Subscribe or unsubscribe to component events |
+| `getValue()` / `setValue(value, { animate?, force? })` / `update(value)` | 读取或更新所选值 |
+| `getIndex()` / `setIndex(index, { animate?, force? })` | 读取或更新选中的基于 0 的索引 |
+| `getValues()` / `setValues(values)` | 读取或替换项目列表 |
+| `getMode()` / `setMode(mode)` / `toggleMode()` | 读取或切换到 `'scroll'` 和 `'input'` |
+| `isDisabled()` / `setDisabled(disabled)` | 读取或切换已禁用状态 |
+| `setError(error)` | 设置或清除错误状态和消息 |
+| `isMoving()` / `stop(finish?)` | 检查或停止活动滚动动画 |
+| `syncBounds()` / `focus()` / `destroy()` | 重新测量几何、焦点容器或拆卸听众 |
+| `on(event, handler)` / `off(event, handler)` | 订阅或取消订阅组件事件 |
 
 ### CSS custom properties
 
-| Token | Default | Description |
+| 调试 | 默认值 | 说明 |
 |-------|---------|-------------|
-| `--mtrl-scroll-field-height` | `200px` | Container height |
-| `--mtrl-scroll-field-min-width` | `100px` (`small`), `120px` (`medium`), `186px` (`large`) | Minimum container width |
-| `--mtrl-scroll-field-width` | `120px` | Fixed container width (`sizing="fixed"`) |
-| `--mtrl-scroll-field-padding-inline` | `16px` (`24px` for `large`) | Horizontal container padding |
-| `--mtrl-scroll-field-item-height` | `52px` | Row content height |
-| `--mtrl-scroll-field-items-gap` | `16px` | Vertical gap between rows |
-| `--mtrl-scroll-field-active-font-size` / `-line-height` | `57px` / `64px` | Centred active value typography |
-| `--mtrl-scroll-field-inactive-font-size` / `-line-height` | `45px` / `52px` | Inactive value typography |
+| `--mtrl-scroll-field-height` | `200px` | 集装箱高度 |
+| `--mtrl-scroll-field-min-width` | `100px` (`small`), `120px` (`medium`), `186px` (`large`) | 最小容器宽度 |
+| `--mtrl-scroll-field-width` | `120px` | 固定容器宽度( 以`sizing="fixed"`) |
+| `--mtrl-scroll-field-padding-inline` | `16px` (`24px` 备忘 `large`) | 水平容器贴板 |
+| `--mtrl-scroll-field-item-height` | `52px` | 行内容高 |
+| `--mtrl-scroll-field-items-gap` | `16px` | 行之间的垂直间距 |
+| `--mtrl-scroll-field-active-font-size` / `-line-height` | `57px` / `64px` | 居中活跃值打字 |
+| `--mtrl-scroll-field-inactive-font-size` / `-line-height` | `45px` / `52px` | 非活动值打字 |
 
-## Accessibility
+## 无障碍
 
-Measured against [M3's scroll fields accessibility guidance](https://m3.material.io/components/scroll-fields/accessibility), read 2026-12-14.
+测量值 [M3 滚动字段的无障碍指导](https://m3.material.io/components/scroll-fields/accessibility), read 2026-12-14.
 
 <!-- accessibility -->

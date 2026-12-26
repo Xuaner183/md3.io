@@ -4,19 +4,14 @@ updated: 2026-12-13
 status: published
 ---
 
-# App bars
+# 应用栏
 
-An app bar shows the current screen's title, a navigation button and the screen's most
-important actions. Material includes **small** and **centre-aligned** single-row bars,
-**medium** and **large** baseline bars, and **medium flexible** and **large flexible** bars.
-The flexible variants support a subtitle, centred text and an image above the title. M3 Expressive
-recommends the flexible variants for new designs.
-[M3 Expressive update](https://m3.material.io/components/app-bars/overview#0d652c97-f778-4d07-819b-58386137aa32)
+应用程序栏显示当前屏幕的标题、导航按钮和屏幕最重要的动作。 材料包括 **小数** 和 **centre-aligned** 单行栏
+**中号** 和 **大块** 基线栏,以及 **中等弹性** 和 **大灵活** 栏中。灵活的变体支持字幕、以文字为中心以及标题上方的图像。M3 Expressive建议采用新的设计时的灵活变体。 [M3 Expressive update](https://m3.material.io/components/app-bars/overview#0d652c97-f778-4d07-819b-58386137aa32)
 
-## Usage
+## 用法
 
-The leading button is the navigation icon; the actions go at the trailing end. Icon buttons
-need `ariaLabel` to name them.
+首键是导航图标;动作在后端进行。图标按钮需要 `ariaLabel` 来命名他们。
 
 ```example
 app-bar:
@@ -27,13 +22,11 @@ app-bar:
     - { icon: moreIcon, ariaLabel: More options }
 ```
 
-## Examples
+## 示例
 
 ### A large flexible bar that compresses
 
-Past `scrollThreshold` pixels of window scroll, the bar takes its scrolled state:
-`surface-container` and one level of elevation. A medium, large or flexible bar compresses
-to 64dp, moving the title into the top row. Use `compressible: false` to keep its height.
+过去 `scrollThreshold` 窗口滚动的像素, 栏取其滚动状态 : `surface-container` 和一个高地。中型、大型或灵活的条形压缩到64dp,将标题移入上行。使用 `compressible: false` 保持高度 保持高度 维持高度
 
 ```example
 app-bar:
@@ -46,9 +39,7 @@ app-bar:
 
 ### Following another scroller
 
-`scrollTarget` follows an element's scrolling in place of the window's: the element, or a
-selector. The web component follows the element whose id `scroll-target` names.
-`scrollable: false` follows nothing: such a bar is driven with `setScrollState(scrolled)`.
+`scrollTarget` 沿着元素滚动来代替窗口的: 元素,或者选择器。 Web 组件遵循其编号的元素 `scroll-target` names. `scrollable: false` 尾随无: 这样的条是驱动的 `setScrollState(scrolled)`.
 
 ```example
 app-bar:
@@ -57,64 +48,59 @@ app-bar:
   scrollable: false
 ```
 
-The bar is `position: absolute` at the top of its container, so that container needs
-`position: relative`, and it takes no room in the flow: what follows starts under it. Give the
-content the bar's height as top padding, or put the bar in a
-[scaffold](scaffold.md)'s `top`. `setType()` switches the type and keeps what is in the leading and
-trailing containers.
+酒吧是,我说, `position: absolute` 集装箱顶端,这样集装箱就需要 `position: relative`,然后在流动中不需要空间:下面是开始于它下面。将内容的栏杆高度作为顶垫,或者将栏杆放入 [脚手架](scaffold.md)'s `top`. `setType()` 开关类型,并保留主容器和后置容器中的内容。
 
 ## API
 
 <!-- API: generated from mtrl's types and <m-app-bar>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `type` | `'small' \| 'center' \| 'medium' \| 'large' \| 'medium-flexible' \| 'large-flexible'` | `'small'` | Height and headline placement |
-| `title` | `string` | — | The headline |
-| `subtitle` | `string` | — | Supporting text on flexible bars |
-| `titleAlign` | `'start' \| 'center'` | `'start'` | Align the title and subtitle on flexible bars. Use `headline-align` on the web component. |
-| `image` | `HTMLElement` | — | Noninteractive image or logo above the expanded title on flexible bars. Use `slot="image"` on the web component. |
-| `scrollable` | `boolean` | `true` | Follow `window` scrolling and toggle the scrolled state |
-| `compressible` | `boolean` | `true` | Let a medium, large or flexible bar compress to one row once scrolled |
-| `scrollThreshold` | `number` | `4` | Pixels of scroll before the scrolled state turns on |
-| `scrollTarget` | `HTMLElement \| string` | the window | The element whose scrolling the bar follows, or a selector for it; `scroll-target` on the web component. Ignored with `scrollable: false`. From 3.17 |
-| `insetLayout` | `'standard' \| 'wide'` | `'standard'` | `wide` keeps the insets and 40dp buttons of 3.16; `inset-layout` on the web component. From 3.17 |
-| `onScroll` | `(scrolled: boolean) => void` | — | Called each time the scrolled state flips |
-| `tag` | `string` | `'header'` | The element to build the bar from |
-| `class` | `string` | — | Extra classes on the element |
-| `prefix` | `string` | `'mtrl'` | Class-name prefix |
-| `componentName` | `string` | `'top-app-bar'` | Name used in class generation |
+| `type` | `'small' \| 'center' \| 'medium' \| 'large' \| 'medium-flexible' \| 'large-flexible'` | `'small'` | 高度和头条位置 |
+| `title` | `string` | — | 标题 |
+| `subtitle` | `string` | — | 支持关于灵活栏的文本 |
+| `titleAlign` | `'start' \| 'center'` | `'start'` | 将标题和字幕对齐于柔性栏上。使用 `headline-align` 。在网页组件上。 |
+| `image` | `HTMLElement` | — | 弹性栏上扩展标题之上的非交互图像或标志。使用 `slot="image"` 。在网页组件上。 |
+| `scrollable` | `boolean` | `true` | 跟随 `window` 滚动并切换滚动状态 |
+| `compressible` | `boolean` | `true` | 让一个中型、大型或灵活的条被压缩到一行 |
+| `scrollThreshold` | `number` | `4` | 在滚动状态打开前滚动的像素 |
+| `scrollTarget` | `HTMLElement \| string` | 窗口 | 滚动条所遵循的元素,或其选择的元素; `scroll-target` 中。忽略了 `scrollable: false`. From 3.17 |
+| `insetLayout` | `'standard' \| 'wide'` | `'standard'` | `wide` 保留3.16的内置和40dp按钮; `inset-layout` 网络组件。 |
+| `onScroll` | `(scrolled: boolean) => void` | — | 每次滚动状态翻转时都调用 |
+| `tag` | `string` | `'header'` | 用于构建条的元素 |
+| `class` | `string` | — | 元素的额外类 |
+| `prefix` | `string` | `'mtrl'` | 类名前缀 |
+| `componentName` | `string` | `'top-app-bar'` | 类生成中使用的名称 |
 
-### Methods
+### 方法
 
-| Method | Returns | Description |
+| 方法 | 返回值 | 说明 |
 |--------|---------|-------------|
-| `setTitle(title)` / `getTitle()` | `TopAppBar` / `string` | The headline |
-| `setSubtitle(subtitle)` | `TopAppBar` | Updates the flexible bar’s subtitle |
-| `setTitleAlign(alignment)` | `TopAppBar` | Aligns the flexible bar’s title and subtitle |
-| `addLeadingElement(element)` | `TopAppBar` | Appends to the leading container |
-| `addTrailingElement(element)` | `TopAppBar` | Appends to the trailing container |
-| `setType(type)` | `TopAppBar` | Switches type, keeping the containers and their contents |
-| `setScrollState(scrolled)` | `TopAppBar` | Turns the scrolled state on or off |
-| `getHeadlineElement()` | `HTMLElement` | The `<h1>` holding the headline |
-| `getLeadingContainer()` / `getTrailingContainer()` | `HTMLElement` | The containers |
-| `destroy()` | `void` | Removes the bar and its window scroll listener |
+| `setTitle(title)` / `getTitle()` | `TopAppBar` / `string` | 标题 |
+| `setSubtitle(subtitle)` | `TopAppBar` | 更新软条字幕 |
+| `setTitleAlign(alignment)` | `TopAppBar` | 调整灵活栏的标题和字幕 |
+| `addLeadingElement(element)` | `TopAppBar` | 附加到主容器 |
+| `addTrailingElement(element)` | `TopAppBar` | 跟踪容器的附录 |
+| `setType(type)` | `TopAppBar` | 开关类型,保留容器及其内装物 |
+| `setScrollState(scrolled)` | `TopAppBar` | 打开或关闭滚动状态 |
+| `getHeadlineElement()` | `HTMLElement` | 此 `<h1>` 持有标题 |
+| `getLeadingContainer()` / `getTrailingContainer()` | `HTMLElement` | 集装箱 |
+| `destroy()` | `void` | 删除栏和窗口滚动式听器 |
 
-### Events
+### 事件
 
-The bar emits no events: `onScroll` reports the scrolled state, once per change.
+酒吧里没有事件: `onScroll` 报告滚动状态,每变化一次。
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
-The small type has no modifier class. The colors are the theme's: `surface` behind
-`on-surface`, and `surface-container` once scrolled.
+小类型没有修改类,颜色是主题: `surface` 后面 `on-surface`,以及 `surface-container` 曾经被卷走过
 
 ```css
 .mtrl-top-app-bar { }
@@ -125,13 +111,13 @@ The small type has no modifier class. The colors are the theme's: `surface` behi
 .mtrl-top-app-bar__row { }   /* medium and large only */
 ```
 
-## Measurements
+## 尺寸规格
 
-| Attribute | Value |
+| 属性 | 值 |
 |-----------|-------|
-| Height | 64dp small, centre-aligned and compressed. Baseline medium is 112dp and large is 152dp. Medium flexible starts at 112dp, or 136dp with a subtitle. Large flexible starts at 120dp, or 152dp with a subtitle. |
-| Headline | Title Large (small, centre-aligned, compressed), Headline Small (medium), Headline Medium (large and medium flexible), Display Small (large flexible) |
-| Edge | 4dp before a 48dp edge button |
-| Space after the leading button | 24dp |
-| Space between actions | 8dp |
-| Scrolled | Elevation level 2 |
+| 高度 | 64dp小,中相和压缩. 基线介质为112dp大相间152dp. 中等柔性起于112dp,或136dp有字幕. 大型柔性起于120dp,或152dp有字幕取自. |
+| 标题 | 标题大(小、中、相通、压缩)、标题小(中)、标题中(大和中灵活)、显示小(大灵活) |
+| 边缘 | 4dp 键之前的48dp 边键 |
+| 按钮后空格 | 24dp |
+| 动作之间的间隔 | 8dp |
+| 滚动 | Elevation level 2 |

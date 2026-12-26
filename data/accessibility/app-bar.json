@@ -9,7 +9,7 @@
     },
     "config": {
       "type": "small",
-      "title": "Headline",
+      "title": "标题",
       "scrollable": false
     }
   },
@@ -36,7 +36,7 @@
     }
   },
   "keyboard": {
-    "text": "Tab reaches the leading navigation button and each trailing action button in DOM order, and Enter or Space activates the focused button. Try it here.",
+    "text": "标签按 DOM 顺序到达主导航按钮和每个后缀动作按钮, Enter 或 Space 激活了焦点按钮。请在这里尝试 。",
     "rows": [
       {
         "on": "Page",
@@ -113,7 +113,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the leading button first and then each trailing action button from start to end; the headline is not in the Tab order. The ring is 3px, 2px away from the button. A pointer shows no ring.",
+    "text": "Tab 到达前键,然后从头到尾每个后键都到达; 标题不是 Tab 顺序。 环是 3px, 2px 离按钮很远 。 指针显示没有环 。",
     "ring": {
       "part": "back",
       "width": "3px",
@@ -165,7 +165,7 @@
     ]
   },
   "targets": {
-    "text": "Each leading and trailing icon button can be pressed over at least 48 by 48px: at the default `standard` inset the buttons are 48 by 48px, and at `insetLayout: 'wide'` they draw at 40 by 40px with 8px between trailing buttons and a 48 by 48px target.",
+    "text": "每个前导和后导图标按钮至少可以按48乘48px:默认情况下 `standard` 设置按钮为 48 乘 48px, 并且 `insetLayout: 'wide'` 它们以40乘40px和8px在后缀按钮之间和48乘48px目标之间画出.",
     "least": 48,
     "figures": [
       {

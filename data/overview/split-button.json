@@ -10,22 +10,22 @@
       "elements": [
         {
           "id": "cart",
-          "text": "Add to cart",
+          "text": "加入购物车",
           "icon": "shoppingCart",
           "size": "m",
           "trailingLabel": "More cart options",
           "items": [
             {
               "id": "now",
-              "text": "Buy now"
+              "text": "买吧"
             },
             {
               "id": "monthly",
-              "text": "Send every month"
+              "text": "每月寄来"
             },
             {
               "id": "list",
-              "text": "Add to list"
+              "text": "添加到列表中"
             }
           ]
         }
@@ -42,18 +42,18 @@
       "elements": [
         {
           "id": "send",
-          "text": "Send",
+          "text": "发送",
           "icon": "send",
           "variant": "filled",
           "trailingLabel": "More send options",
           "items": [
             {
               "id": "schedule",
-              "text": "Schedule send"
+              "text": "调度"
             },
             {
               "id": "draft",
-              "text": "Save as draft"
+              "text": "另存为草稿"
             }
           ]
         }
@@ -63,8 +63,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "Shared by both halves.",
+      "title": "变体",
+      "text": "由两个半人共享。",
       "layout": "stage",
       "set": true,
       "values": [
@@ -72,20 +72,20 @@
           "label": "filled",
           "content": {
             "template": "element",
-            "text": "Save",
+            "text": "保存",
             "trailingLabel": "More save options",
             "items": [
               {
                 "id": "copy",
-                "text": "Save a copy"
+                "text": "保存副本"
               },
               {
                 "id": "export",
-                "text": "Export as PDF"
+                "text": "导出为 PDF"
               },
               {
                 "id": "template",
-                "text": "Save as template"
+                "text": "另存为模板"
               }
             ],
             "variant": "filled"
@@ -95,20 +95,20 @@
           "label": "tonal",
           "content": {
             "template": "element",
-            "text": "Save",
+            "text": "保存",
             "trailingLabel": "More save options",
             "items": [
               {
                 "id": "copy",
-                "text": "Save a copy"
+                "text": "保存副本"
               },
               {
                 "id": "export",
-                "text": "Export as PDF"
+                "text": "导出为 PDF"
               },
               {
                 "id": "template",
-                "text": "Save as template"
+                "text": "另存为模板"
               }
             ],
             "variant": "tonal"
@@ -118,20 +118,20 @@
           "label": "outlined",
           "content": {
             "template": "element",
-            "text": "Save",
+            "text": "保存",
             "trailingLabel": "More save options",
             "items": [
               {
                 "id": "copy",
-                "text": "Save a copy"
+                "text": "保存副本"
               },
               {
                 "id": "export",
-                "text": "Export as PDF"
+                "text": "导出为 PDF"
               },
               {
                 "id": "template",
-                "text": "Save as template"
+                "text": "另存为模板"
               }
             ],
             "variant": "outlined"
@@ -141,20 +141,20 @@
           "label": "elevated",
           "content": {
             "template": "element",
-            "text": "Save",
+            "text": "保存",
             "trailingLabel": "More save options",
             "items": [
               {
                 "id": "copy",
-                "text": "Save a copy"
+                "text": "保存副本"
               },
               {
                 "id": "export",
-                "text": "Export as PDF"
+                "text": "导出为 PDF"
               },
               {
                 "id": "template",
-                "text": "Save as template"
+                "text": "另存为模板"
               }
             ],
             "variant": "elevated"
@@ -164,8 +164,8 @@
     },
     {
       "key": "size",
-      "title": "Size",
-      "text": "From xs to xl, for both halves.",
+      "title": "尺寸",
+      "text": "从xs到xl,两个半个都用.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -174,20 +174,20 @@
           "name": "XS",
           "content": {
             "template": "element",
-            "text": "Save",
+            "text": "保存",
             "trailingLabel": "More save options",
             "items": [
               {
                 "id": "copy",
-                "text": "Save a copy"
+                "text": "保存副本"
               },
               {
                 "id": "export",
-                "text": "Export as PDF"
+                "text": "导出为 PDF"
               },
               {
                 "id": "template",
-                "text": "Save as template"
+                "text": "另存为模板"
               }
             ],
             "size": "xs"
@@ -198,20 +198,20 @@
           "name": "S",
           "content": {
             "template": "element",
-            "text": "Save",
+            "text": "保存",
             "trailingLabel": "More save options",
             "items": [
               {
                 "id": "copy",
-                "text": "Save a copy"
+                "text": "保存副本"
               },
               {
                 "id": "export",
-                "text": "Export as PDF"
+                "text": "导出为 PDF"
               },
               {
                 "id": "template",
-                "text": "Save as template"
+                "text": "另存为模板"
               }
             ],
             "size": "s"
@@ -222,20 +222,20 @@
           "name": "M",
           "content": {
             "template": "element",
-            "text": "Save",
+            "text": "保存",
             "trailingLabel": "More save options",
             "items": [
               {
                 "id": "copy",
-                "text": "Save a copy"
+                "text": "保存副本"
               },
               {
                 "id": "export",
-                "text": "Export as PDF"
+                "text": "导出为 PDF"
               },
               {
                 "id": "template",
-                "text": "Save as template"
+                "text": "另存为模板"
               }
             ],
             "size": "m"
@@ -246,20 +246,20 @@
           "name": "L",
           "content": {
             "template": "element",
-            "text": "Save",
+            "text": "保存",
             "trailingLabel": "More save options",
             "items": [
               {
                 "id": "copy",
-                "text": "Save a copy"
+                "text": "保存副本"
               },
               {
                 "id": "export",
-                "text": "Export as PDF"
+                "text": "导出为 PDF"
               },
               {
                 "id": "template",
-                "text": "Save as template"
+                "text": "另存为模板"
               }
             ],
             "size": "l"
@@ -270,20 +270,20 @@
           "name": "XL",
           "content": {
             "template": "element",
-            "text": "Save",
+            "text": "保存",
             "trailingLabel": "More save options",
             "items": [
               {
                 "id": "copy",
-                "text": "Save a copy"
+                "text": "保存副本"
               },
               {
                 "id": "export",
-                "text": "Export as PDF"
+                "text": "导出为 PDF"
               },
               {
                 "id": "template",
-                "text": "Save as template"
+                "text": "另存为模板"
               }
             ],
             "size": "xl"
@@ -294,8 +294,8 @@
     },
     {
       "key": "chevron",
-      "title": "Chevron alignment",
-      "text": "Where the chevron sits in its half while the menu is closed. Center is how 3.16 placed it.",
+      "title": "雪佛龙对齐",
+      "text": "切夫龙在菜单关闭时坐到一半的地方,中心是3.16如何放置的.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -304,20 +304,20 @@
           "name": "Optical",
           "content": {
             "template": "element",
-            "text": "Save",
+            "text": "保存",
             "trailingLabel": "More save options",
             "items": [
               {
                 "id": "copy",
-                "text": "Save a copy"
+                "text": "保存副本"
               },
               {
                 "id": "export",
-                "text": "Export as PDF"
+                "text": "导出为 PDF"
               },
               {
                 "id": "template",
-                "text": "Save as template"
+                "text": "另存为模板"
               }
             ],
             "size": "l",
@@ -329,20 +329,20 @@
           "name": "Center",
           "content": {
             "template": "element",
-            "text": "Save",
+            "text": "保存",
             "trailingLabel": "More save options",
             "items": [
               {
                 "id": "copy",
-                "text": "Save a copy"
+                "text": "保存副本"
               },
               {
                 "id": "export",
-                "text": "Export as PDF"
+                "text": "导出为 PDF"
               },
               {
                 "id": "template",
-                "text": "Save as template"
+                "text": "另存为模板"
               }
             ],
             "size": "l",

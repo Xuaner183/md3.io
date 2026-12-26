@@ -39,7 +39,7 @@ export function createLoadingIndicatorScene(state: ComponentState, message: (tex
 
     const actions = document.createElement('div');
     actions.className = 'indicator-scene__actions';
-    const cancel = createButton({ text: 'Cancel', variant: 'text' });
+    const cancel = createButton({ text: '取消', variant: 'text' });
     owned.push(cancel);
     cancel.on('click', () => message('Setup cancelled'));
     actions.append(cancel.element);
@@ -66,9 +66,9 @@ export function createLoadingIndicatorScene(state: ComponentState, message: (tex
   }
 
   // loading-the-page: a small app bar, the 24px indicator on the title row.
-  const bar = createAppBar({ type: 'small', title: 'Trail guide' });
+  const bar = createAppBar({ type: 'small', title: '轨道指南' });
   owned.push(bar);
-  const menu = createIconButton({ icon: symbols.menu, ariaLabel: 'Open navigation', variant: 'standard' });
+  const menu = createIconButton({ icon: symbols.menu, ariaLabel: '开放导航', variant: 'standard' });
   owned.push(menu);
   menu.on('click', () => message('Navigation clicked'));
   bar.addLeadingElement(menu.element);

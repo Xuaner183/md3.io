@@ -133,18 +133,18 @@ const dateValue = (date: Date) => `${date.getFullYear()}-${String(date.getMonth(
 
 const snackbarScenes = {
   'email-archived-undo': {
-    title: 'Inbox', action: 'Archive email', inbox: true,
+    title: '收件箱', action: 'Archive email', inbox: true,
   },
   'saved-to-album': {
-    title: 'Vacation album', detail: 'Lakeside trail', action: 'Save photo',
+    title: '假期相册', detail: 'Lakeside trail', action: 'Save photo',
     before: 'Photo library', after: 'Saved to Vacation', photo: landscape(1),
   },
   'all-changes-saved': {
-    title: 'Project notes', detail: 'Review the layout on Friday.', action: 'Save changes',
+    title: '项目说明', detail: 'Review the layout on Friday.', action: 'Save changes',
     before: 'Unsaved changes', after: 'Draft up to date', draft: true,
   },
   'photo-added': {
-    title: 'Natural Light album', detail: 'Morning in the hills', action: 'Add photo',
+    title: '自然光相册', detail: 'Morning in the hills', action: 'Add photo',
     before: 'Photo library', after: 'Added to Natural Light', photo: landscape(0),
   },
 } as const;
@@ -200,7 +200,7 @@ function create(state: ComponentState) {
       const config = components.badge.config(state);
       if (scene === 'mail' || scene === 'chat' || scene === 'notifications') return createBadgeScene(scene, config, message);
       const host = document.createElement('div');
-      const target = createIconButton({ icon: componentIcons.inbox, ariaLabel: 'Inbox', variant: 'tonal' });
+      const target = createIconButton({ icon: componentIcons.inbox, ariaLabel: '收件箱', variant: 'tonal' });
       host.append(target.element);
       const control = createBadge({ ...config, target: target.element });
       target.on('click', () => message('Inbox clicked'));
@@ -419,15 +419,15 @@ function create(state: ComponentState) {
       if (scene === 'settings') {
         const network = list('Network', [
           { title: 'Wi-Fi', trailing: 'Home network', icon: symbols.wifi },
-          { title: 'Bluetooth', trailing: 'On', icon: symbols.bluetooth },
+          { title: '蓝牙', trailing: 'On', icon: symbols.bluetooth },
         ]);
-        const preferences = list('Preferences', [{ title: 'Notifications', trailing: 'On', icon: symbols.notifications }]);
+        const preferences = list('Preferences', [{ title: '通知', trailing: 'On', icon: symbols.notifications }]);
         layout.append(network, container, preferences);
       } else if (scene === 'inbox') {
         layout.append(
-          list('First message', [{ title: 'Ada Vale', detail: 'Notes for Saturday', avatar: 'A' }]),
+          list('First message', [{ title: '阿达谷', detail: 'Notes for Saturday', avatar: 'A' }]),
           container,
-          list('Second message', [{ title: 'Sam Holt', detail: 'Photos from the lake', avatar: 'S' }]),
+          list('Second message', [{ title: '萨姆·霍尔特', detail: 'Photos from the lake', avatar: 'S' }]),
         );
       } else {
         const details = document.createElement('p');
@@ -435,7 +435,7 @@ function create(state: ComponentState) {
         details.style.cssText = 'margin:0;padding:16px';
         details.textContent = 'Saturday, 10:00–12:00 · Riverside Library';
         layout.append(details, container);
-        action = createButton({ text: 'Set reminder', variant: 'tonal' });
+        action = createButton({ text: '设置提醒', variant: 'tonal' });
         action.on('click', () => {
           action?.setText('Reminder set').disable();
           message('Reminder set');
@@ -461,7 +461,7 @@ function create(state: ComponentState) {
     }
     case 'dialog': {
       const control = createDialog(components.dialog.config(state));
-      const trigger = createButton({ text: 'Open dialog', variant: 'tonal' });
+      const trigger = createButton({ text: '打开对话框', variant: 'tonal' });
       trigger.on('click', () => control.open());
       control.on('open', () => { sync({ open: true }); message('Dialog opened'); });
       control.on('close', () => { sync({ open: false }); message('Dialog closed'); });
@@ -469,14 +469,14 @@ function create(state: ComponentState) {
     }
     case 'bottom-sheet': {
       const control = createBottomSheet(localPreviewPhotos(components['bottom-sheet'].config(state)));
-      const trigger = createButton({ text: 'Open bottom sheet', variant: 'tonal' });
+      const trigger = createButton({ text: '打开底页', variant: 'tonal' });
       trigger.on('click', () => control.expand());
       control.on('stateChange', event => { sync({ initialState: event.state }); message(`Bottom sheet ${event.state}`); });
       return { element: trigger.element, destroy: () => { control.destroy(); trigger.destroy(); } };
     }
     case 'side-sheet': {
       const control = createSideSheet(localPreviewPhotos(components['side-sheet'].config(state)));
-      const trigger = createButton({ text: 'Open side sheet', variant: 'tonal' });
+      const trigger = createButton({ text: '打开副工作表', variant: 'tonal' });
       trigger.on('click', () => control.open());
       control.on('open', () => { sync({ open: true }); message('Side sheet opened'); });
       control.on('close', () => { sync({ open: false }); message('Side sheet closed'); });
@@ -508,7 +508,7 @@ function create(state: ComponentState) {
       host.append(control.element);
       // A rail with its own toggle is the stage: the opener is only there while nothing else expands it.
       const showsTrigger = state.layout === 'modal' || state.hideWhenCollapsed || !state.showToggle;
-      const trigger = showsTrigger ? createButton({ text: 'Open navigation', variant: 'tonal' }) : null;
+      const trigger = showsTrigger ? createButton({ text: '开放导航', variant: 'tonal' }) : null;
       if (trigger) {
         trigger.element.classList.add('navigation-trigger');
         trigger.on('click', () => control.expand());
@@ -536,7 +536,7 @@ function create(state: ComponentState) {
       host.append(control.element);
       // An open standard drawer is the stage: the opener is there while it is modal or closed.
       const showsTrigger = state.variant === 'modal' || !state.open;
-      const trigger = showsTrigger ? createButton({ text: 'Open navigation drawer', variant: 'tonal' }) : null;
+      const trigger = showsTrigger ? createButton({ text: '打开导航抽屉', variant: 'tonal' }) : null;
       if (trigger) {
         trigger.element.classList.add('navigation-trigger');
         trigger.element.hidden = control.isOpen();
@@ -552,17 +552,17 @@ function create(state: ComponentState) {
       const control = createTabs(components.tabs.config(state));
       control.element.setAttribute('aria-label', tabsAriaLabel(state));
       const scenes: Record<string, { title: string; subtitle: string; views: Record<string, [string, string?][]> }> = {
-        'trip-planner': { title: 'Your Lisbon weekend', subtitle: '12–15 June · Plan your next stop', views: {
+        'trip-planner': { title: '你的里斯本周末 时间轴:', subtitle: '12–15 June · Plan your next stop', views: {
           flights: [['Morning flight', 'London → Lisbon · 08:40–11:25'], ['Afternoon flight', 'London → Lisbon · 14:10–16:55']],
           trips: [['Lisbon weekend', '3 nights · Stay near the old town'], ['Sintra day trip', 'Palaces and gardens · Saturday']],
           explore: [['Ride Tram 28', 'Discover the streets of Alfama'], ['Visit the waterfront', 'An evening walk along the Tagus']],
         } },
-        'media-gallery': { title: 'Your saved library', subtitle: 'Something for the journey', views: {
+        'media-gallery': { title: '您的保存库', subtitle: 'Something for the journey', views: {
           video: [['A walk along the coast', '8 min · Saved video'], ['A guide to Lisbon', '12 min · Saved video']],
           photos: [['Day at the lake', '24 photos · Summer memories'], ['Mountain morning', '16 photos · Weekend away']],
           audio: [['Weekend playlist', '18 tracks · 1 hr 12 min'], ['Field recordings', '6 tracks · Sounds of the coast']],
         } },
-        'recipe-sections': { title: 'Lemon pasta', subtitle: 'Serves 2 · Ready in 20 minutes', views: {
+        'recipe-sections': { title: '柠檬面', subtitle: 'Serves 2 · Ready in 20 minutes', views: {
           overview: [['A bright weeknight dinner', 'Pasta, lemon and olive oil'], ['Before you start', 'Bring a large pan of water to the boil']],
           ingredients: [['200 g spaghetti'], ['1 lemon'], ['2 tbsp olive oil']],
           instructions: [['1. Cook the pasta', 'Keep a cup of the cooking water'], ['2. Toss and serve', 'Mix with lemon, olive oil and a splash of water']],
@@ -644,11 +644,11 @@ function create(state: ComponentState) {
       const control = createRadios(components.radios.config(state));
       control.element.setAttribute('aria-label', radioAriaLabel(state));
       const scenes: Record<string, { title: string; subtitle: string; action: string; confirmation: string }> = {
-        'express-delivery': { title: 'Delivery for your order', subtitle: 'A new pair of walking shoes', action: 'Confirm delivery', confirmation: 'Delivery confirmed' },
-        'catalog-sort': { title: 'Sort hiking gear', subtitle: '24 items in your search results', action: 'Apply sort', confirmation: 'Results sorted' },
-        'phone-ringtone': { title: 'Incoming calls', subtitle: 'Choose the ringtone for this phone', action: 'Save ringtone', confirmation: 'Ringtone saved' },
-        'app-language': { title: 'App language', subtitle: 'Choose the language used in this app', action: 'Apply language', confirmation: 'Language applied' },
-        notifications: { title: 'Notifications', subtitle: 'Updates from your travel planner', action: 'Save preference', confirmation: 'Preference saved' },
+        'express-delivery': { title: '送货给你', subtitle: 'A new pair of walking shoes', action: 'Confirm delivery', confirmation: 'Delivery confirmed' },
+        'catalog-sort': { title: '摆平徒步旅行的装备', subtitle: '24 items in your search results', action: 'Apply sort', confirmation: 'Results sorted' },
+        'phone-ringtone': { title: '来电', subtitle: 'Choose the ringtone for this phone', action: 'Save ringtone', confirmation: 'Ringtone saved' },
+        'app-language': { title: 'App 语言', subtitle: 'Choose the language used in this app', action: 'Apply language', confirmation: 'Language applied' },
+        notifications: { title: '通知', subtitle: 'Updates from your travel planner', action: 'Save preference', confirmation: 'Preference saved' },
       };
       const scene = scenes[String(state.optionSet)];
       if (!scene) {
@@ -755,7 +755,7 @@ function create(state: ComponentState) {
       } else {
         const results = context('Choose categories to narrow your results.');
         body.append(results);
-        apply = createButton({ text: 'Apply filters', variant: 'tonal' });
+        apply = createButton({ text: '应用过滤器', variant: 'tonal' });
         apply.element.slot = 'actions';
         card.append(apply.element);
         apply.on('click', () => {
@@ -781,8 +781,8 @@ function create(state: ComponentState) {
       const control = createSelect({ ...config, ...(named ? { layer: 'top' as const } : {}) });
       if (!String(state.label).trim()) control.textField.input.setAttribute('aria-label', 'Select an option');
       const scenes: Record<string, { title: string; subtitle: string; action: string; confirmation: string }> = {
-        state: { title: 'Delivery address', subtitle: 'Alex Morgan · 18 Pine Street', action: 'Save address', confirmation: 'Address saved' },
-        diet: { title: 'Meal for your flight', subtitle: 'Lisbon · Lunch included', action: 'Save meal preference', confirmation: 'Meal preference saved' },
+        state: { title: '发送地址', subtitle: 'Alex Morgan · 18 Pine Street', action: 'Save address', confirmation: 'Address saved' },
+        diet: { title: '吃你的飞机', subtitle: 'Lisbon · Lunch included', action: 'Save meal preference', confirmation: 'Meal preference saved' },
       };
       const scene = scenes[String(state.selectSet)];
       if (!scene) {
@@ -951,7 +951,7 @@ function create(state: ComponentState) {
           detail.textContent = value ? `${value} · ${prices[value]}` : 'Choose a cup size';
           if (value) order?.enable(); else order?.disable();
         };
-        order = createButton({ text: 'Add to order', variant: 'tonal' });
+        order = createButton({ text: '添加到顺序', variant: 'tonal' });
         order.element.slot = 'actions';
         order.element.dataset.actionContext = '';
         order.on('click', () => {
@@ -1070,7 +1070,7 @@ function create(state: ComponentState) {
             const rate = Number(label.replace(/[x×]$/, ''));
             if (Number.isFinite(rate) && rate > 0) { speed = rate; update(); }
           };
-          action = createButton({ text: 'Play preview', icon: symbols.playArrow, variant: 'tonal' });
+          action = createButton({ text: '播放预览', icon: symbols.playArrow, variant: 'tonal' });
           action.element.dataset.actionContext = '';
           action.on('click', () => {
             playing = !playing;
@@ -1094,7 +1094,7 @@ function create(state: ComponentState) {
             image.alt = name;
             detail.textContent = presenter ? `Speaker note: introduce the ${name.toLowerCase()}.` : `${presenting ? 'Presenting slide' : 'Slide'} ${index + 1} of ${slides.length} · ${name}`;
           };
-          action = createButton({ text: 'Next slide', variant: 'tonal' });
+          action = createButton({ text: '下一个幻灯片', variant: 'tonal' });
           action.element.dataset.actionContext = '';
           action.on('click', () => { index = (index + 1) % slides.length; showSlide(); });
           button.on('click', () => { presenting = true; showSlide(); });

@@ -5,15 +5,13 @@ status: published
 lead: Cascade layers, tokens as utilities and dark mode beside Tailwind CSS 4.
 ---
 
-# Tailwind CSS
+# 尾风 CSS
 
-How to use `material` beside Tailwind CSS 4: one line orders the cascade layers, and a theme block turns the Material
-tokens into utilities. The examples were run with Tailwind CSS 4.3.5 and Vite 8.4.
+如何使用 `material` 尾风 CSS 4 : 一条线命令级联层, 主题块将物质符号转换为公用设备。 例子有尾风 CSS 4.3.5 和 Vite 8.4 。
 
 ## Order the layers
 
-Tailwind's utilities are in the layer `utilities` and its reset, Preflight, in `base`. material's per-component
-stylesheets are in `mtrl`. Put `mtrl` between the two, before any other CSS of the page:
+尾风的公用设施在层层 `utilities` 及其重置,飞行前,在 `base`。材料的每个组件样式表都在 `mtrl`设置 `mtrl` 在两边之间,在页中任何其他CSS之前:
 
 ```css
 /* app.css */
@@ -21,7 +19,7 @@ stylesheets are in `mtrl`. Put `mtrl` between the two, before any other CSS of t
 @import "tailwindcss";
 ```
 
-Import this file first, then the components' stylesheets:
+首先导入此文件,然后导入组件样式表 :
 
 ```javascript fragment
 import './app.css';
@@ -30,30 +28,27 @@ import 'material/styles/typography';
 import 'material/styles/button';
 ```
 
-The order does two things:
+命令有两件事:
 
-- **Preflight stays under the components.** If `mtrl` comes first, Preflight resets the factories: a filled button loses
-  its background and its corners.
-- **Utilities win over the components.** `createButton({ text: 'Save', class: 'rounded-none' })` has square corners.
+- **飞行前留在组件下方** If `mtrl` 先是飞前重新装入工厂 装满的按钮会丢失
+  其背景和角点。
+- **公用事业胜过部件。** `createButton({ text: 'Save', class: 'rounded-none' })` 有个方角
 
-Use the [per-component stylesheets](stylesheets.md). `material/styles`, the sheet with every component, is in no layer:
-its rules win over the utilities.
+使用该 [每个组件样式表](stylesheets.md). `material/styles`,每个组件的平面,是无层的:它的规则胜过公用事业。
 
 ## Web Components and frameworks
 
-A web component, and a React, Vue, Svelte or Solid component, draws in its shadow root, where neither Preflight nor the
-utilities reach. A utility on the element styles its host, so it can place it:
+网络组件,以及React,Vue,Svelte或Solid组件,从它的阴影根中画出,飞行前和公用设施都无法到达。关于元素的效用会给主机样式,这样它就可以将其放置:
 
 ```html
 <m-button class="mt-4">Save</m-button>
 ```
 
-To change how the component looks, set its custom properties or its tokens ([Custom properties](custom-properties.md)).
+要改变组件的外观, 设置其自定义属性或符号( Q) :[自定义属性](custom-properties.md)).
 
 ## Tokens as utilities
 
-`@theme inline` makes a utility of a token and keeps the token's `var()` in it, so the utility follows the theme, dark
-mode and contrast. List the roles you use:
+`@theme inline` 使一个符号有用,并保留该符号 `var()` ,所以工具遵循主题、暗模式和对比。列出您使用的角色 :
 
 ```css
 @theme inline {
@@ -80,13 +75,11 @@ mode and contrast. List the roles you use:
 </div>
 ```
 
-`bg-primary/50` works too. The type tokens need `material/styles/typography`. The names are yours: `rounded-corner-xl`
-leaves Tailwind's own `rounded-xl` as it is.
+`bg-primary/50` 也行。 类型符号需要 `material/styles/typography`。这些名字是: `rounded-corner-xl` 尾风是自己人 `rounded-xl` 照样
 
 ## Dark mode
 
-Tailwind's `dark:` follows the system. material's themes follow `data-theme-mode`, and the baseline follows the system
-when no theme is set ([Dark mode](custom-properties.md#dark-mode)). This variant follows both:
+尾风 `dark:` 遵循系统。 `data-theme-mode`,基线则在未设定主题时遵循系统([暗模式](custom-properties.md#dark-mode))这一变体同时如下:
 
 ```css
 @custom-variant dark {
@@ -97,10 +90,8 @@ when no theme is set ([Dark mode](custom-properties.md#dark-mode)). This variant
 }
 ```
 
-The color utilities above need no `dark:`: their roles change with the mode.
+上面的彩色公用设施不需要 `dark:`:他们的角色随模式而变化.
 
 ## Sass
 
-Tailwind CSS 4 [is not designed to be used with CSS preprocessors](https://tailwindcss.com/docs/compatibility). Compile
-material's Sass ([configuration](custom-properties.md#sass-configuration)) to a stylesheet of its own, and import it beside
-`app.css`.
+Tailwind CSS 4 [设计时不使用 CSS 预处理器](https://tailwindcss.com/docs/compatibility)汇编材料的短片(第1行)[配置](custom-properties.md#sass-configuration))到自己的样式表,并导出旁边的样式表 `app.css`.

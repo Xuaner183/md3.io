@@ -5,7 +5,7 @@
     "name": "tooltip's keyboard",
     "content": {
       "template": "element",
-      "text": "Add to favorites",
+      "text": "添加到最爱",
       "variant": "plain",
       "showDelay": 0,
       "hideDelay": 0,
@@ -43,7 +43,7 @@
     }
   },
   "keyboard": {
-    "text": "Focus the button to show its tooltip, then try Escape. This example shows without a delay.",
+    "text": "将按钮聚焦到显示其工具提示,然后尝试 Escape。此示例显示时不会延迟 。",
     "rows": [
       {
         "on": "Target button",
@@ -76,7 +76,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The tooltip’s words are the button’s description. Its wrapper has aria-hidden, so the popup’s tooltip role is not in the tree.",
+    "text": "浏览器告诉上面的例子的辅助技术。 屏幕阅读器如何说这是它自己的选择。 工具提示的词是按钮的描述。它的包装有aria- 隐藏,所以弹出提示的作用不在树上 。",
     "rows": [
       {
         "part": "Target button",
@@ -116,7 +116,7 @@
     ]
   },
   "app": {
-    "text": "Give the target its own label. The tooltip supplies a description.",
+    "text": "给目标自己贴上标签,工具提示会给出描述。",
     "example": "tooltip:\n  text: Add to favorites\n  target: { icon: heartOutlineIcon, ariaLabel: Favorite }",
     "points": [
       "The tooltip has no control of its own. Keep actions on its target or in a menu.",
@@ -124,7 +124,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the trigger once. Its ring is 3px, 2px away from the button.",
+    "text": "Tab 到达触发器一次,它的环是 3px, 2px 离按钮很远 。",
     "ring": {
       "part": "target",
       "width": "3px",
@@ -139,7 +139,7 @@
     ]
   },
   "targets": {
-    "text": "The trigger can be pressed over 48 by 48px. The tooltip itself has no control.",
+    "text": "触发器可以被48px按下48以上,工具提示本身没有控制.",
     "least": 48,
     "figures": [
       {

@@ -79,8 +79,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "Full width at the bottom, or a pill above the content.",
+      "title": "变体",
+      "text": "下方为全宽,或药丸上方为上.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -142,8 +142,8 @@
     },
     {
       "key": "color",
-      "title": "Color",
-      "text": "The surface container colour, or the primary container.",
+      "title": "颜色",
+      "text": "表面容器颜色,或主容器.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -205,8 +205,8 @@
     },
     {
       "key": "orientation",
-      "title": "Orientation",
-      "text": "A floating toolbar's layout: a docked one is always horizontal.",
+      "title": "方向",
+      "text": "浮动工具栏的布局:一个被接通的总是水平的.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -268,8 +268,8 @@
     },
     {
       "key": "arrangement",
-      "title": "Arrangement",
-      "text": "A docked toolbar's items spread over its width, or centred, 32dp apart.",
+      "title": "安排",
+      "text": "一个停靠工具栏的项目,其宽度或中心相隔32dp.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -335,7 +335,7 @@
     {
       "key": "fab",
       "title": "FAB",
-      "text": "A FAB beside a floating toolbar, at either end.",
+      "text": "在一个浮起的工具栏旁边的FAB, 要么在两端。",
       "layout": "stage",
       "set": true,
       "stack": true,

@@ -39,7 +39,7 @@ export async function createSiteSearch(dialog: HTMLDialogElement, place: HTMLEle
   };
 
   const search = createSearch({
-    placeholder: 'Search components and docs', fullWidth: true, collapseOnBlur: false, suggestions: start,
+    placeholder: '搜索组件和文件', fullWidth: true, collapseOnBlur: false, suggestions: start,
     onInput: ({ value }) => {
       clearTimeout(timer);
       const query = value.trim();

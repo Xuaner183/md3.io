@@ -4,24 +4,21 @@ updated: 2026-09-30
 status: published
 ---
 
-# Divider
+# 分隔线
 
-A divider is a thin line that groups content in lists and containers: between sections of a
-list, or between a card's body and its actions. Use one where spacing alone doesn't show the
-grouping. See the [M3 divider guidelines](https://m3.material.io/components/divider/overview).
+分隔符是将列表和容器中的内容分组的细线:在列表的章节之间,或者在卡片的正文及其动作之间。如果间隔单列不显示分组,请使用该分线。请参见 [M3 divider guidelines](https://m3.material.io/components/divider/overview).
 
-## Usage
+## 用法
 
 ```example
 divider:
 ```
 
-## Examples
+## 示例
 
 ### Inset
 
-`inset` starts the line 16px in, and `middle-inset` insets both ends by 16px. `insetStart` and
-`insetEnd` change the insets, here to line up with a list's text after a 40dp avatar.
+`inset` 启动行 16px 输入,并 `middle-inset` 由16px两端相接. `insetStart` 和 `insetEnd` 更改内置的设置,这里要用列表的文本排出一个 40dp 的外观 。
 
 ```example
 divider:
@@ -31,7 +28,7 @@ divider:
 
 ### Vertical
 
-A vertical divider stretches with its flex or grid row, which needs a height of its own.
+垂直分出器会用它的弹性或网格行来伸展,这需要自己的高度.
 
 ```example
 divider:
@@ -43,8 +40,7 @@ divider:
 
 ### Thickness and color
 
-An action changes the line: its thickness in pixels, and any CSS color. `setColor('')` goes
-back to the theme's color.
+动作会改变行:它的厚度为像素, 以及任何 CSS 颜色 。 `setColor('')` 回到主题的颜色。
 
 ```example
 divider:
@@ -59,41 +55,39 @@ divider:
 <!-- API: generated from mtrl's types and <m-divider>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | The direction of the line |
-| `variant` | `'full-width' \| 'inset' \| 'middle-inset'` | `'full-width'` | Which ends are inset |
-| `insetStart` | `number` | `16` | The start inset in pixels, for the inset variants: the inline start when horizontal (right in a right-to-left page), the top when vertical |
-| `insetEnd` | `number` | `0` for `inset`, `16` for `middle-inset` | The end inset in pixels, for the inset variants: the inline end when horizontal, the bottom when vertical |
-| `thickness` | `number` | `1` | The line's thickness in pixels |
-| `color` | `string` | `undefined` | Any CSS color; the theme's `outline-variant` without one |
-| `class` | `string \| string[]` | `undefined` | Additional CSS classes |
-| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 线路方向 |
+| `variant` | `'full-width' \| 'inset' \| 'middle-inset'` | `'full-width'` | 最终是设定的 |
+| `insetStart` | `number` | `16` | 起始位以像素为单位,对于被设置的变体: 水平时( 右到左页) 开始内线, 垂直时上方 |
+| `insetEnd` | `number` | `0` 备忘 `inset`, `16` 备忘 `middle-inset` | 端位以像素为单位,对于被套入的变体: 水平时为内线结束, 垂直时为底端 |
+| `thickness` | `number` | `1` | 线条的厚度,像素 |
+| `color` | `string` | `undefined` | 任意 CSS 颜色; 主题 `outline-variant` 没有 |
+| `class` | `string \| string[]` | `undefined` | 补充CSS类 |
+| `prefix` | `string` | `'mtrl'` | CSS 类名称的前缀 |
 
-### Methods
+### 方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `getOrientation()` / `setOrientation(orientation)` | `orientation: 'horizontal' \| 'vertical'` | `string` / `DividerComponent` | The orientation |
-| `getVariant()` / `setVariant(variant)` | `variant: 'full-width' \| 'inset' \| 'middle-inset'` | `string` / `DividerComponent` | The variant |
-| `setInset(insetStart?, insetEnd?)` | `insetStart?: number, insetEnd?: number` | `DividerComponent` | The insets; an omitted one is kept. They apply while the variant is an inset one |
-| `setThickness(thickness)` | `thickness: number` | `DividerComponent` | The thickness in pixels |
-| `setColor(color)` | `color: string` | `DividerComponent` | A CSS color; `''` goes back to the theme's |
-| `destroy()` | none | `void` | Removes the divider |
+| `getOrientation()` / `setOrientation(orientation)` | `orientation: 'horizontal' \| 'vertical'` | `string` / `DividerComponent` | 方向 |
+| `getVariant()` / `setVariant(variant)` | `variant: 'full-width' \| 'inset' \| 'middle-inset'` | `string` / `DividerComponent` | 变体 |
+| `setInset(insetStart?, insetEnd?)` | `insetStart?: number, insetEnd?: number` | `DividerComponent` | 套件; 保留了省略的套件。 变体是套件时适用套件 |
+| `setThickness(thickness)` | `thickness: number` | `DividerComponent` | 以像素为单位的厚度 |
+| `setColor(color)` | `color: string` | `DividerComponent` | 中央安全系统颜色; `''` 回到主题 |
+| `destroy()` | 无 | `void` | 删除分隔符 |
 
-The web component's attributes are `orientation`, `variant`, `inset-start`, `inset-end`,
-`thickness` and `color`.
+网络组件的属性是 `orientation`, `variant`, `inset-start`, `inset-end`, `thickness` 和 `color`.
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
-The thickness, the length and the insets are inline styles the divider writes; the color is its
-`background-color`.
+厚度、长度和内置是分隔符所写的内含样式;颜色是它的 `background-color`.
 
 ```css
 .mtrl-divider { }
@@ -101,10 +95,10 @@ The thickness, the length and the insets are inline styles the divider writes; t
 .mtrl-divider--full-width, .mtrl-divider--inset, .mtrl-divider--middle-inset { }
 ```
 
-## Measurements
+## 尺寸规格
 
-| Attribute | Value |
+| 属性 | 值 |
 |-----------|-------|
-| Thickness | 1dp |
-| Color | `outline-variant` |
-| Inset | 16dp |
+| 高处 | 1dp |
+| 颜色 | `outline-variant` |
+| 设置 | 16dp |

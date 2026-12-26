@@ -11,35 +11,35 @@ import { type ComponentState, type Scenario, bool, choose, disabled, pick, range
  */
 const sliderScenarios: readonly Scenario[] = [
   {
-    id: 'baseline-volume', name: 'Baseline volume', source: 'https://m3.material.io/components/sliders/specs',
+    id: 'baseline-volume', name: '基线量', source: 'https://m3.material.io/components/sliders/specs',
     // The discrete preview specified in https://github.com/floor/material/pull/1725.
-    description: 'Adjusting volume in steps of ten with the Baseline variant.',
-    options: { variant: 'baseline', label: 'Volume', value: '40', step: '10', ticks: true, showValue: true },
+    description: '以基线变量调整10级的体积。',
+    options: { variant: 'baseline', label: '音量', value: '40', step: '10', ticks: true, showValue: true },
   },
   {
-    id: 'call-volume', name: 'Call volume', source: 'https://m3.material.io/components/sliders/guidelines',
-    description: 'Adjusting incoming call loudness with an inset track speaker icon that mutes at zero.',
-    options: { scene: 'call-volume', label: 'Call volume', value: '40', size: 'M', insetIcon: true },
+    id: 'call-volume', name: '调用音量', source: 'https://m3.material.io/components/sliders/guidelines',
+    description: '调整收到的呼叫的响度, 并设置一个零时变音的不设声道扬声器图标 。',
+    options: { scene: 'call-volume', label: '调用音量', value: '40', size: 'M', insetIcon: true },
   },
   {
-    id: 'font-size', name: 'Font size', source: 'https://m3.material.io/components/sliders/guidelines',
-    description: 'Selecting readable body font size along discrete typographic scale increments.',
-    options: { scene: 'font-size', label: 'Font size', value: '30', ticks: true, step: '10' },
+    id: 'font-size', name: '字体大小', source: 'https://m3.material.io/components/sliders/guidelines',
+    description: '选择可读体型大小,按照相离的打字比例递增.',
+    options: { scene: 'font-size', label: '字体大小', value: '30', ticks: true, step: '10' },
   },
   {
-    id: 'price-budget', name: 'Price budget', source: 'https://m3.material.io/components/sliders/guidelines',
-    description: 'Defining minimum and maximum spending limits in a search filter.',
-    options: { scene: 'price-budget', label: 'Price range', configuration: 'range', value: '20', secondValue: '80' },
+    id: 'price-budget', name: '价格预算', source: 'https://m3.material.io/components/sliders/guidelines',
+    description: '在搜索过滤器中定义最小和最大支出限额。',
+    options: { scene: 'price-budget', label: '价格范围', configuration: 'range', value: '20', secondValue: '80' },
   },
   {
-    id: 'living-room-climate', name: 'Living room climate', source: 'https://m3.material.io/components/sliders/guidelines',
-    description: 'Setting target thermostat temperature in a dedicated smart home climate screen.',
-    options: { scene: 'living-room-climate', label: 'Living Room', size: 'XL', value: '72', step: '1', showValue: true },
+    id: 'living-room-climate', name: '客厅气候', source: 'https://m3.material.io/components/sliders/guidelines',
+    description: '在专门的智能家庭气候屏幕上设定目标温标。',
+    options: { scene: 'living-room-climate', label: '生活室( 生活室)', size: 'XL', value: '72', step: '1', showValue: true },
   },
 ];
 
 const sceneControl = {
-  ...choose('scene', 'Scene', ['none', 'call-volume', 'font-size', 'price-budget', 'living-room-climate'], 'none', 'select'),
+  ...choose('scene', '场景', ['none', 'call-volume', 'font-size', 'price-budget', 'living-room-climate'], 'none', 'select'),
   labels: {
     none: 'Slider only',
     'call-volume': 'Call volume',
@@ -50,22 +50,22 @@ const sceneControl = {
 };
 
 export const sliderComponent = {
-  group: 'Selection & input', name: 'Sliders', factory: 'createSlider', variable: 'slider',
-  description: 'Choose a value or a range. Explore track sizes, steps, colors, and value indicators.',
-  summary: 'Values and ranges along a track.', styles: ['slider'],
+  group: 'Selection & input', name: '滑动条', factory: 'createSlider', variable: 'slider',
+  description: '选择一个值或一个范围。探索轨道大小、步骤、颜色和值指标。',
+  summary: '沿轨道值和范围。', styles: ['slider'],
   previewStyles: ['card', 'button', 'icon-button', 'divider'],
   scenarios: sliderScenarios,
   controls: [
-    ...section('Appearance', [
-      { ...choose('variant', 'Variant', ['expressive', 'baseline'], 'expressive'), labels: { expressive: 'Expressive', baseline: 'Baseline' } },
-      { ...choose('size', 'Size', ['XS', 'S', 'M', 'L', 'XL'], 'XS'), enabledWhen: 'sliderExpressive' },
-      choose('orientation', 'Orientation', ['horizontal', 'vertical'], 'horizontal'),
-      choose('color', 'Color', ['primary', 'secondary', 'tertiary', 'error'], 'primary', 'select'),
-      toggle('ticks', 'Tick marks'),
-      toggle('showValue', 'Value indicator', true),
+    ...section('外观', [
+      { ...choose('variant', '变体', ['expressive', 'baseline'], 'expressive'), labels: { expressive: 'Expressive', baseline: 'Baseline' } },
+      { ...choose('size', '尺寸', ['XS', 'S', 'M', 'L', 'XL'], 'XS'), enabledWhen: 'sliderExpressive' },
+      choose('orientation', '方向', ['horizontal', 'vertical'], 'horizontal'),
+      choose('color', '颜色', ['primary', 'secondary', 'tertiary', 'error'], 'primary', 'select'),
+      toggle('ticks', '滴记'),
+      toggle('showValue', '数值指标', true),
     ]),
-    ...section('Content', [sceneControl, text('label', 'Label', 'Volume'), { ...range('value', 'Value', '40'), stepFrom: 'step' }, { ...range('secondValue', 'Range end', '80'), enabledWhen: 'range', stepFrom: 'step' }, toggle('insetIcon', 'Inset icon', false, 'insetIconAllowed')]),
-    ...section('Behavior', [choose('configuration', 'Configuration', ['standard', 'centered', 'range'], 'standard'), choose('step', 'Step', ['1', '5', '10'], '10'), disabled]),
+    ...section('内容', [sceneControl, text('label', '标签', 'Volume'), { ...range('value', '值', '40'), stepFrom: 'step' }, { ...range('secondValue', '范围结束', '80'), enabledWhen: 'range', stepFrom: 'step' }, toggle('insetIcon', '设置图标', false, 'insetIconAllowed')]),
+    ...section('行为', [choose('configuration', '配置', ['standard', 'centered', 'range'], 'standard'), choose('step', '步骤', ['1', '5', '10'], '10'), disabled]),
   ],
   config: (state: ComponentState): SliderConfig => {
     const label = string(state, 'label');

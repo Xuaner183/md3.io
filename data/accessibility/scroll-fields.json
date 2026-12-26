@@ -28,7 +28,7 @@
     }
   },
   "keyboard": {
-    "text": "The scroll field is a single Tab stop. Focus it, then step through values with the arrow keys, Page Up/Page Down, Home/End, or press Enter or Space to switch to direct text input. Reference: [M3 scroll fields accessibility](https://m3.material.io/components/scroll-fields/accessibility) (read 2026-12-14).",
+    "text": "滚动字段是单个 Tab 站。 聚焦它,然后用箭头键、 Page Up/ Page Down、 Home/ End、 或按 Enter 或 Space 键来切换到直接的文本输入。 引用 : [M3 滚动字段的无障碍](https://m3.material.io/components/scroll-fields/accessibility) (read 2026-12-14).",
     "rows": [
       {
         "on": "Scroll field",
@@ -198,7 +198,7 @@
     ]
   },
   "targets": {
-    "text": "M3 specifies at least 48 × 48 dp for the field and each tappable inactive value. The container measures well above 48 × 48 px; since material 3.20 it hugs its value and crops the neighbouring values at its edges.",
+    "text": "M3 指定了至少 48 × 48 dp 的字段和每个可调值的活性值。容器测量值远高于 48 × 48 px;因为材料 3. 20 将值和相邻值粘接在它的边缘。",
     "least": 48,
     "figures": [
       {
@@ -220,7 +220,7 @@
     ]
   },
   "app": {
-    "text": "Always supply a descriptive `label` (or `aria-label` when the label is omitted visually) and pair standalone scroll fields with a nearby keyboard-toggle icon button so touch and mouse users can also switch to direct text input.",
+    "text": "总是提供描述 `label` (或 ) 或 减 减 `aria-label` 当标签被视觉省略时),并用相邻的键盘-切换图标按钮对独立滚动字段进行对接,这样一来触摸和鼠标用户也可以切换到直接的文本输入.",
     "points": [
       "Provide both swipe/scroll and text input (M3 [scroll fields accessibility](https://m3.material.io/components/scroll-fields/accessibility), read 2026-12-14).",
       "Keep consecutive numeric lists compact or use stepped intervals rather than 5+ digit ranges.",

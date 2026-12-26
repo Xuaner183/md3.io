@@ -27,7 +27,7 @@ export interface CodeCopyComponent {
 }
 
 export function createCodeCopy(config: CodeCopyConfig): CodeCopyComponent {
-  const button = createIconButton({ icon: symbols.contentCopy, ariaLabel: 'Copy code', variant: 'standard', ...(config.size ? { size: config.size } : {}), class: ['code-block__copy', config.class].filter(Boolean).join(' ') });
+  const button = createIconButton({ icon: symbols.contentCopy, ariaLabel: '复制代码', variant: 'standard', ...(config.size ? { size: config.size } : {}), class: ['code-block__copy', config.class].filter(Boolean).join(' ') });
   const element = button.element;
   let reset: ReturnType<typeof setTimeout> | undefined;
   const settle = () => {

@@ -22,8 +22,7 @@ Measurements table names the M3 token it comes from. A number without a source
 cannot be checked, and this library has already shipped a wrong one that way.
 -->
 
-One paragraph: what the component is and when to reach for it. Say what it is
-for, not what it looks like.
+一段:成分是什么,何时达到,说它的目的,不是外表.
 
 ## Import
 
@@ -33,7 +32,7 @@ import { createComponent } from 'material'
 
 ## Basic Usage
 
-The shortest thing that works, with real option names.
+最短的可行, 与真正的选项名称。
 
 ```javascript
 const component = createComponent({
@@ -43,42 +42,40 @@ const component = createComponent({
 
 ## Configuration
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `option` | `type` | `default` | What it does |
+| `option` | `type` | `default` | 做什么? |
 
 ## Component API
 
-Group the methods under `###` headings when there are more than about six.
+将方法分组如下: `###` 标题,如果有超过六个。
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `method(arg)` | `arg: type` | `Component` | What it does |
+| `method(arg)` | `arg: type` | `Component` | 做什么? |
 
-## Events
+## 事件
 
-| Event | Payload | Description |
+| 事件 | 有效载荷 | 说明 |
 |-------|---------|-------------|
-| `change` | `{ value }` | When it fires |
+| `change` | `{ value }` | 当它起火时 |
 
-## Examples
+## 示例
 
-Two or three that answer a real question.
+二三能答出个正正正正正.
 
-## Accessibility
+## 无障碍
 
-What roles and ARIA attributes the component sets, what the keyboard does, and
-anything the consumer still has to provide.
+什么样的角色和ARIA赋予了组件集,键盘的作用,以及消费者仍然需要提供的任何东西.
 
-## Styling
+## 样式设置
 
-The CSS custom properties and BEM classes a consumer may reasonably target.
+消费者可合理地针对CSS定制属性和BEM类。
 
-## Measurements
+## 尺寸规格
 
-Spec-derived values, each with the token it comes from, so the next person can
-check it rather than trust it.
+斯克衍生出值,每个值都带有它从来的信使,所以下个人物可以检查而不是相信.
 
-| Attribute | Value | Token |
+| 属性 | 值 | 调试 |
 |-----------|-------|-------|
-| Container corner | 16dp | `ContainerShape` (CornerLarge) |
+| 集装箱角 | 16dp | `ContainerShape` (CornerLarge) (韩语). |

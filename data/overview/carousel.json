@@ -22,7 +22,7 @@
         588
       ],
       "count": 7,
-      "title": "Your lists",
+      "title": "名单",
       "rows": [
         [
           "Starred places",
@@ -91,7 +91,7 @@
     {
       "key": "multi-browse",
       "title": "Multi-browse",
-      "text": "The default: at least one large, one medium and one small item, and more large ones as the container grows.",
+      "text": "默认:在容器生长时,至少有一件大件,一件中件和一件小件,而多件大件.",
       "layout": "stage",
       "set": true,
       "single": true,
@@ -126,8 +126,8 @@
     },
     {
       "key": "uncontained",
-      "title": "Uncontained",
-      "text": "Items keep one size and run off the trailing edge, and the list scrolls freely, without settling on an item.",
+      "title": "无内装",
+      "text": "物品保持一码并跑出后端边缘,列表会自由滚动,而不在物品上安放.",
       "layout": "stage",
       "set": true,
       "single": true,
@@ -154,8 +154,8 @@
     },
     {
       "key": "hero",
-      "title": "Hero",
-      "text": "One large item, with a glimpse of the next.",
+      "title": "英雄们",
+      "text": "一件大东西, 并一瞥下一件。",
       "layout": "stage",
       "set": true,
       "single": true,
@@ -182,8 +182,8 @@
     },
     {
       "key": "hero-center",
-      "title": "Centred hero",
-      "text": "One large item, centred between two small ones.",
+      "title": "居中英雄( 以主牌为主)",
+      "text": "一个大项,以两个小项为中心。",
       "layout": "stage",
       "set": true,
       "single": true,
@@ -211,7 +211,7 @@
     {
       "key": "full-screen",
       "title": "Full-screen",
-      "text": "One item at a time, edge to edge, scrolling vertically: a phone's whole screen.",
+      "text": "一次一个物品,边缘到边缘,垂直滚动:一个电话的全屏幕.",
       "layout": "stage",
       "set": true,
       "single": true,

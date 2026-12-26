@@ -4,14 +4,11 @@ updated: 2026-09-30
 status: published
 ---
 
-# Radio button
+# 单选按钮
 
-Radio buttons let people select one option from a set, when every option should be visible at
-once. Keep to five options or fewer, stacked vertically, with one selected by default; for
-more, use a [select](select.md). See the
-[M3 radio button guidelines](https://m3.material.io/components/radio-button/overview).
+无线电按钮让人们从一个集合中选择一个选项,当每个选项一次可见时。 保留到五个选项或更少的选项, 垂直堆叠, 默认选择一个选项; 更多选项使用一个选项 [选择](select.md)。参见 [M3 无线电按钮准则](https://m3.material.io/components/radio-button/overview).
 
-## Usage
+## 用法
 
 ```example
 radios:
@@ -24,12 +21,11 @@ radios:
   on change: setSize(value)
 ```
 
-## Examples
+## 示例
 
 ### In a row, one option disabled
 
-`direction: 'horizontal'` lays the options out in a row. An option's own `disabled` leaves the
-rest of the group usable.
+`direction: 'horizontal'` 将选项排出一行。 选项是自己的 `disabled` 剩下的组别都可用
 
 ```example
 radios:
@@ -42,10 +38,9 @@ radios:
     - { value: pickup, label: Pick up }
 ```
 
-### Setting the value
+### 设置值
 
-An action selects an option by its value. An unknown value clears the selection and emits
-`change`, with `value` `''` and `option` `null`.
+动作按其值选择一个选项。未知的值清除选择并释放 `change`,与 `value` `''` 和 `option` `null`.
 
 ```example
 radios:
@@ -59,63 +54,62 @@ radios:
     set value: s
 ```
 
-An option's `labelBefore` puts its label before the radio, in the reading direction.
+选择 `labelBefore` 把它的标签放在无线电前, 朝读取方向。
 
 ## API
 
 <!-- API: generated from mtrl's types and <m-radios>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `name` | `string` | required | The inputs' shared name, which makes them one group for the keyboard and forms; an empty name is replaced by a generated one |
-| `options` | `RadioOptionConfig[]` | `[]` | The options, in order |
-| `value` | `string` | `undefined` | The selected value |
-| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | How the options are laid out |
-| `disabled` | `boolean` | `false` | Whether the whole group starts disabled |
-| `ripple` | `boolean` | `true` | Whether each radio has its state layer |
-| `class` | `string` | `undefined` | Additional CSS classes |
-| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
+| `name` | `string` | 所需数额 | 输入的共享名, 这使得它们成为键盘和窗体的一个组;一个空名被生成的名称所取代 |
+| `options` | `RadioOptionConfig[]` | `[]` | 选择,顺序 |
+| `value` | `string` | `undefined` | 所选值 |
+| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | 如何提出备选方案 |
+| `disabled` | `boolean` | `false` | 整个组是否开始禁用 |
+| `ripple` | `boolean` | `true` | 每个电台是否有状态层 |
+| `class` | `string` | `undefined` | 补充CSS类 |
+| `prefix` | `string` | `'mtrl'` | CSS 类名称的前缀 |
 
 #### Option
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `value` | `string` | required | The option's value |
-| `label` | `string` | required | Its label; a click on it selects the option |
-| `disabled` | `boolean` | `false` | Whether the option starts disabled |
-| `labelBefore` | `boolean` | `false` | Places the label before the radio, in the reading direction |
+| `value` | `string` | 所需数额 | 选项的值 |
+| `label` | `string` | 所需数额 | 它的标签; 单击它选择选项 |
+| `disabled` | `boolean` | `false` | 是否禁用此选项 |
+| `labelBefore` | `boolean` | `false` | 将标签置于收音机前, 朝读取方向 |
 
-### Methods
+### 方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `getValue()` | none | `string \| null` | The selected value, or `null` when nothing is selected |
-| `setValue(value)` | `value: string \| null` | `RadiosComponent` | Selects an option; `null`, or an unknown value, clears the selection and emits `change` |
-| `getSelected()` | none | `RadioOptionConfig \| null` | The selected option |
-| `addOption(option)` | `option: RadioOptionConfig` | `RadiosComponent` | Adds an option |
-| `removeOption(value)` | `value: string` | `RadiosComponent` | Removes an option |
-| `enable()` / `disable()` | none | `RadiosComponent` | The whole group |
-| `enableOption(value)` / `disableOption(value)` | `value: string` | `RadiosComponent` | One option |
-| `on(event, handler)` / `off(event, handler)` | `event: 'change', handler: Function` | `RadiosComponent` | Adds or removes a listener |
-| `destroy()` | none | `void` | Removes the group |
+| `getValue()` | 无 | `string \| null` | 所选值,或 `null` 当没有选择时 |
+| `setValue(value)` | `value: string \| null` | `RadiosComponent` | 选择一个选项; `null`,或未知值,清除选择并发出 `change` |
+| `getSelected()` | 无 | `RadioOptionConfig \| null` | 选中的选项 |
+| `addOption(option)` | `option: RadioOptionConfig` | `RadiosComponent` | 添加一个选项 |
+| `removeOption(value)` | `value: string` | `RadiosComponent` | 删除一个选项 |
+| `enable()` / `disable()` | 无 | `RadiosComponent` | 整个集团 |
+| `enableOption(value)` / `disableOption(value)` | `value: string` | `RadiosComponent` | 一个选择 |
+| `on(event, handler)` / `off(event, handler)` | `event: 'change', handler: Function` | `RadiosComponent` | 添加或删除一个听众 |
+| `destroy()` | 无 | `void` | 删除组合 |
 
-### Events
+### 事件
 
-| Event | Description | Data |
+| 事件 | 说明 | 数据 |
 |-------|-------------|------|
-| `change` | The user selected an option, or an unknown value cleared the selection | `{ value, option, originalEvent }` |
+| `change` | 用户选择了选项, 或未知值清除了选中 | `{ value, option, originalEvent }` |
 
-`originalEvent` is the DOM event of a user's selection, `undefined` otherwise. The web
-component's `change` carries `{ value }`.
+`originalEvent` 是一个用户选择的 DOM 事件, `undefined` 。网络组件的 `change` 携带 `{ value }`.
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
 ```css
 .mtrl-radios { }                   /* the group */
@@ -129,17 +123,17 @@ component's `change` carries `{ value }`.
 .mtrl-radios__text { }
 ```
 
-## Measurements
+## 尺寸规格
 
-From the m3.material.io radio button specs, then Compose's `RadioButtonTokens`.
+从m3.material.io 无线电按钮的规格,然后是作曲的 `RadioButtonTokens`.
 
-| Attribute | Value |
+| 属性 | 值 |
 |-----------|-------|
-| Icon | 20dp, a 2dp ring |
-| Unselected | `on-surface-variant` ring (`on-surface` on hover, focus and press) |
-| Selected | `primary` ring and a 10dp `primary` dot |
-| Disabled | `on-surface` 38% |
-| State layer | 40dp circle: `on-surface` when unselected, `primary` when selected; a press takes the color of the state it leads to |
-| Item | 48dp tall |
-| Label | Body Medium, `on-surface`, 8dp from the control |
-| Motion | The dot springs in on the fast spatial spring |
+| 图标 | 20dp, a 2dp ring |
+| 未选中 | `on-surface-variant` 环( 环)`on-surface` ) 盘旋、集中和新闻) |
+| 已选中 | `primary` 戒指和10分点 `primary` 点 |
+| 已禁用 | `on-surface` 38% |
+| 状态层 | 40dp circle: `on-surface` 当他们未被选取的时候, `primary` ; 媒体会选择它导致的状态的颜色 |
+| 项目 | 48dp tall |
+| 标签 | 体 中 体 `on-surface`,8dp从控件 |
+| 动议 | 快速空间泉上的点泉 |

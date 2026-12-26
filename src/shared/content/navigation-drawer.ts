@@ -22,10 +22,10 @@ interface DrawerSet {
 
 /** The default drawer's destinations: the photos app of the page's accessibility figures. */
 const defaultDestinations = [
-  { id: 'photos', label: 'Photos', icon: symbols.image },
-  { id: 'albums', label: 'Albums', icon: symbols.album },
-  { id: 'recents', label: 'Recents', icon: symbols.schedule },
-  { id: 'trash', label: 'Trash', icon: symbols.delete },
+  { id: 'photos', label: '照片', icon: symbols.image },
+  { id: 'albums', label: '相册', icon: symbols.album },
+  { id: 'recents', label: '最近的情况', icon: symbols.schedule },
+  { id: 'trash', label: '废件箱', icon: symbols.delete },
 ] as const;
 
 /**
@@ -37,7 +37,7 @@ const defaultDestinations = [
  */
 const drawerSets: Record<string, DrawerSet> = {
   mailbox: {
-    name: 'Mailbox',
+    name: '邮箱',
     active: 'inbox',
     items: [
       { type: 'section', sectionLabel: 'Your mailbox' },
@@ -48,30 +48,30 @@ const drawerSets: Record<string, DrawerSet> = {
     ],
   },
   'mailbox-folders': {
-    name: 'Mailbox folders',
+    name: '邮箱文件夹',
     active: 'inbox',
     items: [
-      { id: 'inbox', label: 'Inbox', icon: symbols.inbox, badge: '24' },
-      { id: 'outbox', label: 'Outbox', icon: symbols.send, badge: '100+' },
-      { id: 'favorites', label: 'Favorites', icon: symbols.heart },
-      { id: 'trash', label: 'Trash', icon: symbols.delete },
+      { id: 'inbox', label: '收件箱', icon: symbols.inbox, badge: '24' },
+      { id: 'outbox', label: '发件箱', icon: symbols.send, badge: '100+' },
+      { id: 'favorites', label: '喜欢', icon: symbols.heart },
+      { id: 'trash', label: '废件箱', icon: symbols.delete },
       { type: 'divider' },
       { type: 'section', sectionLabel: 'Personal Folders' },
-      { id: 'friends', label: 'Friends', icon: symbols.folder },
-      { id: 'volunteering', label: 'Volunteering', icon: symbols.folder },
-      { id: 'work', label: 'Work', icon: symbols.folder },
+      { id: 'friends', label: '朋友们', icon: symbols.folder },
+      { id: 'volunteering', label: '志愿工作', icon: symbols.folder },
+      { id: 'work', label: '工作', icon: symbols.folder },
     ],
   },
   // badge-m3-5. Photos is `image`, Fonts is `font_download` (A in a square),
   // Documents is `article` (a square of text lines), Delete is `delete`.
   files: {
-    name: 'Files',
+    name: '文件',
     active: 'photos',
     items: [
-      { id: 'photos', label: 'Photos', icon: symbols.image, badge: '999+' },
-      { id: 'fonts', label: 'Fonts', icon: symbols.fontDownload },
-      { id: 'documents', label: 'Documents', icon: symbols.article },
-      { id: 'delete', label: 'Delete', icon: symbols.delete },
+      { id: 'photos', label: '照片', icon: symbols.image, badge: '999+' },
+      { id: 'fonts', label: '字体', icon: symbols.fontDownload },
+      { id: 'documents', label: '文档', icon: symbols.article },
+      { id: 'delete', label: '删除', icon: symbols.delete },
     ],
   },
 };
@@ -112,12 +112,12 @@ const selectable = [
 ] as const;
 
 const destinationControl: Control = {
-  ...choose('destinations', 'Destinations', ['default', 'mailbox', 'mailbox-folders', 'files'], 'default', 'select'),
+  ...choose('destinations', '目标', ['default', 'mailbox', 'mailbox-folders', 'files'], 'default', 'select'),
   labels: { default: 'Default', mailbox: 'Mailbox', 'mailbox-folders': 'Mailbox folders', files: 'Files' },
 };
 
 const activeControl: Control = {
-  ...choose('active', 'Selected', [...new Set(selectable.map(([id]) => id))], 'photos', 'select'),
+  ...choose('active', '已选中', [...new Set(selectable.map(([id]) => id))], 'photos', 'select'),
   labels: Object.fromEntries(selectable),
 };
 
@@ -128,34 +128,34 @@ const activeControl: Control = {
  */
 const drawerScenarios: readonly Scenario[] = [
   {
-    id: 'mailbox', name: 'Mailbox', source: 'https://m3.material.io/components/navigation-drawer/guidelines',
+    id: 'mailbox', name: '邮箱', source: 'https://m3.material.io/components/navigation-drawer/guidelines',
     description: 'A mail app\'s drawer: Inbox with eight unread, Favorites, and Sent under a "Your mailbox" label.',
-    options: { destinations: 'mailbox', variant: 'standard', headline: 'Mail', active: 'inbox', icons: true, badges: true, sections: true, open: true },
+    options: { destinations: 'mailbox', variant: 'standard', headline: '邮件', active: 'inbox', icons: true, badges: true, sections: true, open: true },
   },
   {
-    id: 'mailbox-folders', name: 'Mailbox folders', source: 'https://m3.material.io/components/navigation-drawer/guidelines',
-    description: 'A mail drawer: Inbox and Outbox with counts, Favorites and Trash, then personal folders.',
-    options: { destinations: 'mailbox-folders', variant: 'standard', headline: 'Mail', active: 'inbox', icons: true, badges: true, sections: true, open: true },
+    id: 'mailbox-folders', name: '邮箱文件夹', source: 'https://m3.material.io/components/navigation-drawer/guidelines',
+    description: '一个邮件抽屉:有计数的收件箱和出件箱,Favorites和Trash,然后是个人文件夹.',
+    options: { destinations: 'mailbox-folders', variant: 'standard', headline: '邮件', active: 'inbox', icons: true, badges: true, sections: true, open: true },
   },
   {
-    id: 'files', name: 'Files', source: 'https://m3.material.io/components/badges/guidelines',
-    description: 'A files drawer with Photos selected and a count of what it holds, then Fonts, Documents, and Delete.',
-    options: { destinations: 'files', variant: 'standard', headline: 'Files', active: 'photos', icons: true, badges: true, sections: false, open: true },
+    id: 'files', name: '文件', source: 'https://m3.material.io/components/badges/guidelines',
+    description: '带有所选照片的文件抽屉,并点出它持有的,然后是字体、文档和删除。',
+    options: { destinations: 'files', variant: 'standard', headline: '文件', active: 'photos', icons: true, badges: true, sections: false, open: true },
   },
 ];
 
 export const navigationDrawerComponent = {
-  group: 'Navigation', name: 'Navigation drawer', factory: 'createNavigationDrawer', variable: 'drawer',
-  description: 'Explore a navigation drawer with destinations, section labels, and badges.',
-  summary: 'Grouped destinations in a side panel.', styles: ['drawer', 'button', 'progress'],
+  group: '导航', name: '导航抽屉', factory: 'createNavigationDrawer', variable: 'drawer',
+  description: '探索带有目的地,区块标签和徽章的导航抽屉.',
+  summary: '分组的目的地在一个侧面板。', styles: ['drawer', 'button', 'progress'],
   scenarios: drawerScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['standard', 'modal'], 'standard'), toggle('dense', 'Dense')]),
-    ...section('Layout', [choose('position', 'Position', ['start', 'end'], 'start'), { ...range('width', 'Width', '280'), min: 220, max: 360, step: 20 }]),
+    ...section('外观', [choose('variant', '变体', ['standard', 'modal'], 'standard'), toggle('dense', '深色')]),
+    ...section('版式', [choose('position', '职位', ['start', 'end'], 'start'), { ...range('width', '宽度', '280'), min: 220, max: 360, step: 20 }]),
     // The photos default has no badge and no section, so those toggles do nothing there.
     // They stay, greyed, until Destinations is a named set (the panel's enabledWhen).
-    ...section('Content', [destinationControl, text('headline', 'Headline', 'Photos'), activeControl, toggle('icons', 'Icons', true), toggle('badges', 'Badges', true, 'namedDestinations'), toggle('sections', 'Section labels', true, 'namedDestinations')]),
-    ...section('Behavior', [toggle('open', 'Open', true), toggle('dismissible', 'Dismissible', true)]),
+    ...section('内容', [destinationControl, text('headline', '标题', 'Photos'), activeControl, toggle('icons', '图标', true), toggle('badges', '徽标', true, 'namedDestinations'), toggle('sections', '区域标签', true, 'namedDestinations')]),
+    ...section('行为', [toggle('open', '打开', true), toggle('dismissible', '开除', true)]),
   ],
   config: (state: ComponentState): NavigationDrawerConfig => ({ variant: string(state, 'variant'), position: string(state, 'position'), width: Number(state.width), dense: bool(state, 'dense'), headline: string(state, 'headline'), open: bool(state, 'open'), dismissible: bool(state, 'dismissible'),
     items: drawerItems(state) }),

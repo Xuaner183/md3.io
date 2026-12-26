@@ -4,19 +4,13 @@ updated: 2026-12-03
 status: published
 ---
 
-# Time pickers
+# 时间选择器
 
-A time picker asks for a time of day, on scroll fields, on a clock dial or by typing it: a
-meeting, an alarm, a delivery window. It opens in a modal dialog, or sits in the page with
-`inline`. It renders no field of its own; the app opens it from its own button or field, and
-shows the time where it likes. See the
-[M3 time picker guidelines](https://m3.material.io/components/time-pickers/overview).
+时间选择器要求一天的时间,在滚动字段,在时钟拨号上,或者通过打入它来:一个会话,一个警报,一个传送窗口。它在一个模式对话框中打开,或者坐在页面中。 `inline`。它使任何领域都无法自取其用;应用程序从自己的按钮或字段打开,并显示它喜欢的时间。见 [M3取时器准则](https://m3.material.io/components/time-pickers/overview).
 
-## Usage
+## 用法
 
-The value is a 24-hour time, `HH:MM`, whatever the dial shows. While the picker is open, the
-dial, the fields and AM/PM edit a draft: **OK** commits it, and **Cancel**, `Escape` or the
-scrim discard it.
+值是24小时 `HH:MM`,无论拨号显示什么。当取号器打开时,拨号、字段和AM/PM编辑一个草稿: **OK** 承诺,并且 **取消**, `Escape` 或者被刺痛者抛弃了
 
 ```example
 timepicker:
@@ -25,14 +19,11 @@ timepicker:
   action pick: open
 ```
 
-## Examples
+## 示例
 
 ### Scroll and inline
 
-`type: 'scroll'` shows scroll fields that snap to a value, the M3 Expressive picker.
-`inline: true` puts the picker in the page instead of a dialog: there is no Cancel and OK, and
-each choice commits, with `input` then `change`. An inline picker has no dial: `'dial'` shows
-the scroll fields, and its toggle switches between them and keyboard entry.
+`type: 'scroll'` 显示滚动字段,该字段将按到一个数值,即M3 表达式拾取器。 `inline: true` 将取出器放入页面而不是对话框:没有取消和确定,每个选项都会承诺,使用 `input` 那样吧 `change`。内接器没有拨号: `'dial'` 显示滚动字段,以及其切换开关与键盘条目。
 
 ```example
 timepicker:
@@ -43,7 +34,7 @@ timepicker:
 
 ### Seconds
 
-`showSeconds` adds seconds to the dial, the fields and the value, `HH:MM:SS`.
+`showSeconds` 给拨号、字段和值加几秒 `HH:MM:SS`.
 
 ```example
 timepicker:
@@ -55,10 +46,7 @@ timepicker:
 
 ### Limits and steps
 
-`minTime` and `maxTime` bound the time; `minuteStep` and `secondStep` put it on a grid. On the
-dial, what cannot be reached is disabled, and so is AM or PM when none of that half of the day
-is allowed. A pick outside the limits moves to the nearest time inside, and a typed time is
-held to them when it is committed; `setValue()` is not.
+`minTime` 和 `maxTime` 将时间捆绑起来; `minuteStep` 和 `secondStep` 将它放入一个网格。在拨号上,无法到达的就被禁用,当每天一半时间都不允许时,AM或PM也是如此。超过限制的取号移动到内部最近的时间,在被打中时,会给他们打出一个打字的时间; `setValue()` 才不是呢 说不定是
 
 ```example
 timepicker:
@@ -70,104 +58,82 @@ timepicker:
   action pick: open
 ```
 
-`format: '24h'` shows a dial with two rings, 00–11 outside and 12–23 inside, and no AM/PM; the
-value is 24-hour either way. `type: 'input'` starts on keyboard entry; the toggle in the
-picker switches back to the dial or the scroll fields. `orientation: 'horizontal'` puts the dial beside the time.
-The factory takes these as the `TIME_FORMAT`, `TIME_PICKER_TYPE` and
-`TIME_PICKER_ORIENTATION` enums from `material/components/timepicker`; the web component takes
-the strings. With `name`, the time is submitted with the form the picker's element is in.
+`format: '24h'` 显示一个带有两个环的拨号, 00–11 外接和 12–23 内接, 且没有AM/PM; 其数值为24小时。 `type: 'input'` 键盘条目; 切换器中的切换器返回到拨号或滚动字段。 `orientation: 'horizontal'` 时间旁边拨号,工厂把这些当作 `TIME_FORMAT`, `TIME_PICKER_TYPE` 和 `TIME_PICKER_ORIENTATION` 词组来自 `material/components/timepicker`; 网络组件取弦。 `name`,该时间与采取者的元素所在的表格一起提交。
 
 ## API
 
 <!-- API: generated from mtrl's types and <m-timepicker>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `value` | `string` | the current time | Initial time, 24-hour `HH:MM` or `HH:MM:SS` |
-| `type` | `TIME_PICKER_TYPE` (`'dial' \| 'input' \| 'scroll'`) | `'dial'` | Clock dial, keyboard entry or scroll fields. People switch to keyboard entry and back with the toggle |
-| `inline` | `boolean` | `false` | In the page instead of a dialog: no Cancel and OK, and each choice commits. An inline `'dial'` shows the scroll fields. `inline` on the web component. From 3.17 |
-| `format` | `TIME_FORMAT` (`'12h' \| '24h'`) | `'12h'` | How the time is shown. The value is 24-hour either way |
-| `orientation` | `TIME_PICKER_ORIENTATION` (`'vertical' \| 'horizontal'`) | `'vertical'` | The dialog's layout; horizontal puts the dial beside the time |
-| `title` | `string` | — | The dialog's heading, and its accessible name |
-| `showSeconds` | `boolean` | `false` | Adds seconds to the time and the value |
-| `minTime` / `maxTime` | `string` | — | The earliest and latest selectable times, 24-hour `HH:MM` or `HH:MM:SS` |
-| `minuteStep` / `secondStep` | `number` | `1` | The minute and second steps |
-| `dialSpring` | `'fast-spatial' \| 'default-spatial'` | `'fast-spatial'` | The spring the dial moves with; `default-spatial` as in 3.16. `dial-spring` on the web component. From 3.17 |
-| `name` | `string` | — | Submits the value with a form the picker's element is in |
-| `open` | `boolean` | `false` | Whether the dialog opens as soon as it is created |
-| `disabled` | `boolean` | `false` | A disabled picker does not open |
-| `cancelText` / `confirmText` | `string` | `'Cancel'` / `'OK'` | The action buttons |
-| `clockIcon` / `keyboardIcon` / `scrollIcon` | `string` | built-in | SVG for the mode toggle |
-| `container` | `string \| HTMLElement` | the component's element | Where the dialog is appended. By default it stays in `picker.element`; `open()` puts that element in the page if you never did |
-| `class` | `string` | — | Extra classes on the component's element |
-| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
-| `onChange` | `({ value }) => void` | — | Called beside `change` |
-| `onInput` | `({ value, draftValue }) => void` | — | Called beside `input` |
-| `onConfirm` | `({ value }) => void` | — | Called beside `confirm` |
-| `onCancel` / `onOpen` / `onClose` | `() => void` | — | Called beside the events |
+| `value` | `string` | 当前时间 | Initial time, 24-hour `HH:MM` 或 `HH:MM:SS` |
+| `type` | `TIME_PICKER_TYPE` (`'dial' \| 'input' \| 'scroll'`) | `'dial'` | 时钟拨号、键盘输入或滚动字段。人们切换到键盘输入,然后用切换器返回 |
+| `inline` | `boolean` | `false` | 在页面中, 而不是对话框中:不取消和确定,每个选项都会承诺。 内置 `'dial'` 显示滚动字段。 `inline` 网络组件。 |
+| `format` | `TIME_FORMAT` (`'12h' \| '24h'`) | `'12h'` | 时间如何显示。 数值是24小时的, 无论是哪种方式 |
+| `orientation` | `TIME_PICKER_ORIENTATION` (`'vertical' \| 'horizontal'`) | `'vertical'` | 对话框的布局; 水平将拨号放在时间旁边 |
+| `title` | `string` | — | 对话框的行走方向及其可访问的名称 |
+| `showSeconds` | `boolean` | `false` | 将秒数加到时间和值 |
+| `minTime` / `maxTime` | `string` | — | 24小时最早期和最新的可选时间 `HH:MM` 或 `HH:MM:SS` |
+| `minuteStep` / `secondStep` | `number` | `1` | 分钟和第二步 |
+| `dialSpring` | `'fast-spatial' \| 'default-spatial'` | `'fast-spatial'` | 弹簧会动起拨号; `default-spatial` as in 3.16. `dial-spring` 网络组件。 |
+| `name` | `string` | — | 以拾取器元素所在的窗体提交值 |
+| `open` | `boolean` | `false` | 对话框创建后是否立即打开 |
+| `disabled` | `boolean` | `false` | 禁用拾取器不打开 |
+| `cancelText` / `confirmText` | `string` | `'Cancel'` / `'OK'` | 动作按钮 |
+| `clockIcon` / `keyboardIcon` / `scrollIcon` | `string` | built-in | 模式切换的 SVG |
+| `container` | `string \| HTMLElement` | 组件的元素 | 对话框被附加的地方。 默认情况下,它会留在 `picker.element`; `open()` 如果你从来没有这样做,就把这个元素放入页面 |
+| `class` | `string` | — | 组件元素的额外类 |
+| `prefix` | `string` | `'mtrl'` | CSS 类名称的前缀 |
+| `onChange` | `({ value }) => void` | — | 呼叫旁边 `change` |
+| `onInput` | `({ value, draftValue }) => void` | — | 呼叫旁边 `input` |
+| `onConfirm` | `({ value }) => void` | — | 呼叫旁边 `confirm` |
+| `onCancel` / `onOpen` / `onClose` | `() => void` | — | 被叫来,除了事件之外 |
 
-### Methods
+### 方法
 
-| Member | Returns | Description |
+| 成员 | 返回值 | 说明 |
 |--------|---------|-------------|
-| `element` | `HTMLElement` | The component's element; holds the form value when `name` is set |
-| `dialogElement` | `HTMLElement` | The native `<dialog>`, or the inline picker's surface. `modalElement` is the same element |
-| `isOpen()` | `boolean` | Whether the dialog is open; always `true` inline |
-| `open()` / `close()` / `toggle()` | `TimePickerComponent` | Shows or hides the dialog |
-| `getValue()` | `string` | The committed time, 24-hour `HH:MM` (or `HH:MM:SS`) |
-| `setValue(time)` | `TimePickerComponent` | Sets the time from a 24-hour string; an invalid one is logged and ignored. Not held to `minTime` and `maxTime` |
-| `getTimeObject()` | `TimeValue` | The committed time as `{ hours, minutes, seconds, period }`, `hours` 0–23 |
-| `enable()` / `disable()` / `isDisabled()` | `TimePickerComponent` / `boolean` | Disabled state; `disable()` cancels an open picker |
-| `setType(type)` / `getType()` | `TimePickerComponent` / `TIME_PICKER_TYPE` | Dial, keyboard entry or scroll fields |
+| `element` | `HTMLElement` | 组件的元素;当 `name` 设定 |
+| `dialogElement` | `HTMLElement` | 本地人 `<dialog>`,或者内接取器的表面。 `modalElement` 同一元素 |
+| `isOpen()` | `boolean` | 对话框是否打开; 总是 `true` 内入 |
+| `open()` / `close()` / `toggle()` | `TimePickerComponent` | 显示或隐藏对话框 |
+| `getValue()` | `string` | 24小时的奉献时间 `HH:MM` (或 ) 或 减 减 `HH:MM:SS`) |
+| `setValue(time)` | `TimePickerComponent` | 设定从24小时字符串中的时间; 无效的字符串会被记录和忽略。不保存到 `minTime` 和 `maxTime` |
+| `getTimeObject()` | `TimeValue` | 承诺时间为: `{ hours, minutes, seconds, period }`, `hours` 0–23 |
+| `enable()` / `disable()` / `isDisabled()` | `TimePickerComponent` / `boolean` | 残疾状态; `disable()` 取消打开的拾取器 |
+| `setType(type)` / `getType()` | `TimePickerComponent` / `TIME_PICKER_TYPE` | 拨号、键盘条目或滚动字段 |
 | `setFormat(format)` / `getFormat()` | `TimePickerComponent` / `TIME_FORMAT` | 12- or 24-hour display |
-| `setOrientation(o)` / `getOrientation()` | `TimePickerComponent` / `TIME_PICKER_ORIENTATION` | The layout |
-| `setTitle(title)` / `getTitle()` | `TimePickerComponent` / `string` | The heading |
-| `on(event, handler)` / `off(event, handler)` | `TimePickerComponent` | Events |
-| `destroy()` | `void` | Closes the picker and removes it |
+| `setOrientation(o)` / `getOrientation()` | `TimePickerComponent` / `TIME_PICKER_ORIENTATION` | 版式 |
+| `setTitle(title)` / `getTitle()` | `TimePickerComponent` / `string` | 标题 |
+| `on(event, handler)` / `off(event, handler)` | `TimePickerComponent` | 活动 |
+| `destroy()` | `void` | 关闭拾取器并移除 |
 
-### Events
+### 事件
 
-| Event | Payload | Description |
+| 事件 | 有效载荷 | 说明 |
 |-------|---------|-------------|
-| `input` | `{ value, draftValue }` | The draft changed while the picker is open: a pick on the dial (once, when a drag is released), a keystroke in a field, AM/PM. `value` is the committed time, `draftValue` the one shown |
-| `change` | `{ value }` | The committed time changed: OK with a different draft, or `setValue` with a different time |
-| `confirm` | `{ value }` | OK was pressed, after `change`, while the picker is still open |
-| `cancel` | none | Cancel, `Escape` or a click on the scrim discarded the draft, while the picker is still open |
-| `open` / `close` | none | The dialog opened or closed |
+| `input` | `{ value, draftValue }` | 抽取器打开时草稿更改:拨取(一拖放出后),一键打出场外的AM/PM. `value` 确是执着的; `draftValue` 显示的 |
+| `change` | `{ value }` | 承诺时间改变: 使用不同的草稿确定,或者 `setValue` 不同时间 |
+| `confirm` | `{ value }` | OK被按了,在之后 `change`,而拾取器仍然开放 |
+| `cancel` | 无 | 取消, 取消( C) `Escape` 或点击 scrim 丢弃草稿,而拾取器仍然打开 |
+| `open` / `close` | 无 | 对话框打开或关闭 |
 
-Changing the display format emits neither `input` nor `change`, and `setValue()` with the time
-the picker already has emits nothing. The web component's `input` and `change` carry
-the same `{ value }`; its value is `''` until a time is set or confirmed, and the first OK dispatches
-`change` even on the time the dial started on.
+更改显示格式时也不会发出 `input` 也无 `change`,以及 `setValue()` 选择器已经发出什么信息。网络组件是 `input` 和 `change` 携带相同的 `{ value }`;其价值为 `''` 直到时间设定或确认, 并且第一个确定发送 `change` 甚至在拨号时
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
-The dial is drawn in CSS from the theme's colors. On dial picks, initial dial setup and
-`setValue()`, its hand, handle and the number under the handle spring together on
-`--mtrl-time-picker-angle` and `--mtrl-time-picker-radius` along the shortest arc. Mid-flight
-selections retarget from the currently rendered `--mtrl-time-picker-angle`. Typing in the hour,
-minute or second field updates the dial immediately with `transition: none`. Pointer movement
-within 4px during a click keeps the spring; larger movement enters
-`.mtrl-time-picker__dial-face--dragging`. Auto-advance from hour to minute waits for the dial's
-computed `transitionDuration`.
+拨号从主题的颜色中抽出。在拨号时,先拨号设置和 `setValue()`手,手,手柄和手柄下的数字 一起弹簧 `--mtrl-time-picker-angle` 和 `--mtrl-time-picker-radius` 中途选择从目前提供的目标中重新瞄准 `--mtrl-time-picker-angle`。在小时、分钟或第二字段打入时速,立即更新拨号。 `transition: none`。点击时,指向4px内部的运动会保持弹簧;较大的运动会进入 `.mtrl-time-picker__dial-face--dragging`. 自动提前数小时到分钟等待拨号的计算 `transitionDuration`.
 
-Switching hour, minute or second faces adds `.mtrl-time-picker__dial-face--swap`. The outgoing
-`.mtrl-time-picker__dial-numbers` is cloned as an inert
-`.mtrl-time-picker__dial-numbers--leaving` layer. Both rings scale with `spring-fast-spatial`
-and fade with `spring-fast-effects`: advancing to minutes or seconds scales outgoing digits
-`1 → 1.2` and incoming digits `0.8 → 1`, using `--mtrl-time-picker-digits-out` and
-`--mtrl-time-picker-digits-in`. Returning to hours (`[aria-label="Hour"]`) reverses the direction:
-outgoing `1 → 0.8`, incoming `1.2 → 1`.
+切换时间、分钟或第二次面孔 `.mtrl-time-picker__dial-face--swap`. The outgoing `.mtrl-time-picker__dial-numbers` 被复制为惰性 `.mtrl-time-picker__dial-numbers--leaving` 相相相相 `spring-fast-spatial` 并逐渐消逝 `spring-fast-effects`: 推进到分数或分数 `1 → 1.2` 和来数 `0.8 → 1`,使用 `--mtrl-time-picker-digits-out` 和 `--mtrl-time-picker-digits-in`返回小时数( 倒数`[aria-label="Hour"]`) 倒转方向: 出 `1 → 0.8`输入 `1.2 → 1`.
 
-Under `prefers-reduced-motion: reduce`, the dialog appear animation, hand spring and digit-ring
-swap are disabled, and no `--leaving` clone is created.
+下 `prefers-reduced-motion: reduce`,对话框显示动画,手取弹簧和数字环互换被禁用,没有 `--leaving` 克隆被创建.
 
 ```css
 .mtrl-time-picker { }                              /* the component's element */
@@ -200,21 +166,21 @@ swap are disabled, and no `--leaving` clone is created.
 }
 ```
 
-## Measurements
+## 尺寸规格
 
-From the M3 time picker specs and their tokens:
+从M3时间取取器的规格和它们的代号:
 
-| Attribute | Value |
+| 属性 | 值 |
 |-----------|-------|
-| Dialog | `surface-container-high`, 28dp corners, elevation 3, a 0.32 scrim |
-| Title | Label Medium, `on-surface-variant` |
-| Dial | 256dp, `surface-container-highest`; numbers Body Large, `on-surface` (Body Medium on the 24-hour inner ring) |
-| Dial rings | Numbers 101dp from the centre; the 24-hour inner ring 69dp |
-| Hand | A 2dp `primary` track, an 8dp centre dot, a 48dp `primary` handle; the number under it `on-primary` |
-| Hour and minute boxes (dial) | 96 × 80dp (114dp wide in the 24-hour vertical layout), Display Large, 8dp corners; `surface-container-highest` and `on-surface`, selected `primary-container` and `on-primary-container` |
-| Separator | 24dp wide, Display Large, `on-surface` |
-| Fields (keyboard entry) | 96 × 72dp, Display Medium; focused, `primary-container` inside a 2dp `primary` outline; labels Body Small, `on-surface-variant` |
-| AM/PM | 52 × 80dp beside the time (52 × 72 in keyboard entry, 216 × 38 in the horizontal layout), 12dp away; a 1dp `outline` with a divider; selected `tertiary-container` and `on-tertiary-container`, unselected transparent and `on-surface-variant` |
-| Disabled | Dial numbers and AM/PM at 38% |
-| Focus | A 3dp `secondary` ring |
-| Motion | Hand springs along the shortest arc on dial picks, initial setup and `setValue()`, retargeting from the rendered angle; field edits update immediately. Face changes scale and fade digit rings directionally. The dialog fades in; reduced motion disables all three |
+| 对话框 | `surface-container-high`, 28dp corners, elevation 3, a 0.32 scrim |
+| 标题 | 标签中, `on-surface-variant` |
+| 拨号 | 256dp, `surface-container-highest`数字 体型大, `on-surface` (Body Media在24小时内环上) |
+| 拨号环 | 中心号码101dp; 24小时内环69dp |
+| 手 手 手 | A 2dp `primary` 音轨, 8dp 中心点, 48dp `primary` 控件; 其下的数字 `on-primary` |
+| 小时和分钟盒(拨号) | 96×80dp(24小时垂直布局中宽114dp),显示大,8dp角; 3. `surface-container-highest` 和 `on-surface`选中 `primary-container` 和 `on-primary-container` |
+| 分隔符 | 24dp wide, Display Large, `on-surface` |
+| 字段( 键盘条目) | 96 × 72dp, Display Medium; focused, `primary-container` inside a 2dp `primary` 大纲;标签为小体, `on-surface-variant` |
+| AM/PM | 52×80dp相隔时间(键盘条目52×72,横向布局216×38),12dp去;一一dp `outline` 带有分隔符; 已选中 `tertiary-container` 和 `on-tertiary-container`未选择的透明和 `on-surface-variant` |
+| 已禁用 | 电话号码和AM/PM为38% |
+| 焦点 | A 3dp `secondary` 环 |
+| 动议 | 手弹簧沿最短的弧在拨号接头,初始设置和 `setValue()`,从已渲染的角度重新瞄准; 字段立即编辑更新。 面部改变缩放并向方向淡出数字环。 对话框会逐渐淡出; 减少运动会禁用所有三个 |

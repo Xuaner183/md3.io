@@ -8,15 +8,11 @@ description: Material Design 3 Expressive components for Vue 3.3 or later: props
 
 # Vue
 
-`material/vue` has a Vue 3 component for every `material` web component, for Vue 3.3 or later and Nuxt.
-Each one renders its `<m-*>` element, so it looks and behaves exactly as the element does. This
-page covers only what is particular to Vue; [Installation](installation.md) has the
-install and the base stylesheet, and each component page has its options and events.
+`material/vue` 每张有 Vue 3 组件 `material` 网络组件,用于 Vue 3.3 或以后的和 Nuxt。每个组件都使用 `<m-*>` 元素,所以它看起来和行为都与元素一样。此页面只涵盖 Vue 的特定内容 ; [安装](installation.md) 拥有安装和基底样式表,每个组件页面都有其选项和事件。
 
 ## Components
 
-The components are named after the element with an `M` in front: `MButton`, `MSwitch`,
-`MTabs`, `MTextField`. Import them where you use them:
+组件以元素命名,并带有 `M` 前面的 : `MButton`, `MSwitch`, `MTabs`, `MTextField`。在使用时导入它们:
 
 ```vue
 <script setup lang="ts">
@@ -29,20 +25,13 @@ import { MButton, MSwitch } from 'material/vue';
 </template>
 ```
 
-There is no plugin to install. For global registration, pass them to `app.component()` as you
-would any component. A component registers its element the first time it mounts, and importing
-`material/vue` loads the elements' styles, so the base stylesheet is the only CSS you add.
+没有要安装的插件。对于全局注册,请将它们传递给 `app.component()` 以您想要的任何组件。组件在首次挂起时注册其元素,并导入 `material/vue` 加载元素样式,所以基准样式表是您添加的唯一 CSS 。
 
-`<m-switch>` written directly in a template is the web component itself, which Vue first tries
-to resolve as a Vue component and warns about. If you mix bare elements in, tell the compiler
-they are custom elements with `compilerOptions.isCustomElement: (tag) => tag.startsWith('m-')`
-(in `@vitejs/plugin-vue`'s `template` options, or `vue.compilerOptions` in `nuxt.config`). The
-`M` components don't need it.
+`<m-switch>` 直接用模板写成的就是网页组件本身, Vue 将首先试图作为 Vue 组件解决, 并警告您。如果您将赤裸的元素混入其中,请告诉编译器,它们都是自定义元素 。 `compilerOptions.isCustomElement: (tag) => tag.startsWith('m-')` (单位:千美元) `@vitejs/plugin-vue`'s `template` 选项,或 `vue.compilerOptions` 在 `nuxt.config`). The `M` 组件不需要它。
 
 ## Props
 
-A component's props are its element's attributes, written as any Vue prop: kebab-case or
-camelCase, bound with `:` for numbers, booleans and expressions.
+组件道具是其元素的属性,写作任何 Vue 道具: kebab- case 或 cameasCase , 绑有 `:` 数字、布尔和表达式。
 
 ```vue
 <script setup lang="ts">
@@ -55,19 +44,13 @@ import { MSlider, MTextField } from 'material/vue';
 </template>
 ```
 
-They are rendered as attributes, so server markup carries them. `false` removes a boolean
-attribute. Anything else you pass, such as `class`, `id` or `data-*`, lands on the element as
-Vue's fallthrough attributes do.
+它们是作为属性而提供的,所以服务器标记会携带它们. `false` 删除布尔属性。您通过的任何其它属性,例如 `class`, `id` 或 `data-*`,在元素上着陆,就像Vue的倒下属性所做的。
 
-The live state (`checked`, `value`, `selected`) is a prop too, written to the element as a
-property. Its attribute is the element's default, as `checked` is on a native checkbox, and
-takes the `default` prefix: `default-checked`, `default-value`.
+活国( B)`checked`, `value`, `selected`)也是道具,写成元素属性。它的属性是元素的默认值,因为 `checked` 在一个本地的复选框上,然后选择 `default` 前缀 : `default-checked`, `default-value`.
 
-## Events
+## 事件
 
-Each element event is a Vue event of the same name: `@change`, `@input`, `@open`, `@close`,
-`@select`. The payload is the element's `CustomEvent`, with the data in `detail`; every
-component page lists its events and their fields.
+每个元素事件都是同名的Vue事件: `@change`, `@input`, `@open`, `@close`, `@select`。有效载荷是元素的 `CustomEvent`,数据输入 `detail`;每个组件页面都列出其事件及其字段.
 
 ```vue
 <script setup lang="ts">
@@ -87,23 +70,20 @@ function search(query: string) {
 </template>
 ```
 
-The events are typed, so `event.detail` is checked in your editor. Native events such as
-`@click` or `@focus` are not the component's own: they fall through to the element, and the
-handler receives the browser's event.
+事件是打字的,所以... ... `event.detail` 编辑器中检查。原始事件,例如 `@click` 或 `@focus` 并非组件本身:它们掉入到元素中,处理器接收浏览器的事件。
 
 ## v-model
 
-`v-model` binds the element's model: the property that holds its value.
+`v-model` 绑定元素的模型:持有其价值的财产。
 
-| Components | `v-model` binds |
+| 组件 | `v-model` 绑定 |
 |------------|-----------------|
 | `MSwitch`, `MCheckbox` | `checked` |
-| `MIconButton` (a toggle) | `selected` |
+| `MIconButton` (一个切入) | `selected` |
 | `MCarousel` | `index` |
 | `MTextField`, `MSlider`, `MSelect`, `MRadios`, `MTabs`, `MChips`, `MList`, `MSearch`, `MDatepicker`, `MTimepicker`, `MNavigationRail`, `MDrawer`, `MButtonGroup` | `value` |
 
-Under it are `modelValue` and `update:modelValue`. Every live property also has its own
-`v-model:<name>`, such as `v-model:indeterminate` on a checkbox.
+硂 `modelValue` 和 `update:modelValue`每一个活的财产都有自己的 `v-model:<name>`,例如, `v-model:indeterminate` 在一个复选框上。
 
 ```vue
 <script setup lang="ts">
@@ -124,13 +104,9 @@ const tab = ref('songs');
 </template>
 ```
 
-The binding updates after each of the element's events, so a text field's `v-model` follows
-every keystroke. A prop without a listener doesn't hold the element: as with a native input,
-`:checked="false"` alone lets the user turn the switch on. Bind with `v-model`, or pair the prop
-with its event.
+元素每次事件后绑定更新,所以文本字段 `v-model` 跟着每个键盘。没有收听器的道具不能持有元素: 和本地输入一样, `:checked="false"` 单是让用户打开开关。绑定在 `v-model`,或者将道具与它的事件配对。
 
-A dialog, a sheet or a menu opens from its `open` attribute. Bind it, and put your state back in
-step when the user closes it:
+对话框、工作表或菜单从它打开 `open` 属性。绑定它,当用户关闭时,将状态回到正则 :
 
 ```vue
 <script setup lang="ts">
@@ -154,11 +130,7 @@ const open = ref(false);
 
 ## Slots and children
 
-The default slot becomes the element's children: a button's label, a dialog's or a card's
-content. A component's named regions, such as a dialog's `headline` and `actions`, a card's
-`header-action` or an app bar's `leading` and `trailing`, are Vue named slots: fill them with
-`<template #actions>`, as the dialog above does. A region that also has a text prop, such as
-`headline` or `subhead`, takes either: the prop for plain text, the slot for markup.
+默认的槽成为元素的子: 按钮的标签, 对话框或卡片的内容。 组件的指定区域,如对话框 `headline` 和 `actions`一张卡片 `header-action` 或应用栏 `leading` 和 `trailing`,是 Vue 命名的空档: 填入 `<template #actions>`区域中也有文字道具,例如: `headline` 或 `subhead`,其中任一:纯文本的道具,加分的插槽。
 
 ```vue
 <script setup lang="ts">
@@ -176,11 +148,7 @@ import { MButton, MCard } from 'material/vue';
 </template>
 ```
 
-Lists of items are declared with child components: `MTab`, `MRadio`, `MChip`, `MListItem`,
-`MMenuItem`, `MSelectOption`, `MSearchSuggestion`, `MNavigationRailItem`, `MDrawerItem`,
-`MButtonGroupItem` and `MCarouselItem`. They render nothing themselves; their parent reads them.
-Keep them direct children of their parent, with no element in between. `v-for` and `v-if` are
-fine: the parent reads them again when they change.
+申报有儿童成分的物品清单: `MTab`, `MRadio`, `MChip`, `MListItem`, `MMenuItem`, `MSelectOption`, `MSearchSuggestion`, `MNavigationRailItem`, `MDrawerItem`, `MButtonGroupItem` 和 `MCarouselItem`父母不做任何事情,父母不读,让他们直接成为父母的子女,在两者之间没有任何因素。 `v-for` 和 `v-if` 不错: 父母在改变时会再次阅读它们。
 
 ```vue
 <script setup lang="ts">
@@ -200,8 +168,7 @@ const size = ref('m');
 
 ## Template refs
 
-A template ref gives the component instance, whose `element` is the `<m-*>` element, with its
-properties and methods. It is `null` until the component mounts. `Exposed` types it:
+模板参考给组件实例,其 `element` 是那个 `<m-*>` 元素,带有其属性和方法。 `null` 直到组件挂起。 `Exposed` 键入:
 
 ```vue
 <script setup lang="ts">
@@ -220,20 +187,12 @@ const field = ref<InstanceType<typeof MTextField> & Exposed<TextFieldElement>>()
 
 ## Nuxt and server rendering
 
-The components render on the server. Nuxt's HTML has each element's tag, its attributes and
-its slotted children, and a bound value as its attribute: `v-model` on a switch that is on
-renders `<m-switch checked>`. Every module imports safely without a DOM, and the element
-registers in `onMounted`, so it upgrades as the page hydrates. You don't need `<ClientOnly>` for
-them; keep it for your own browser-only code. A ref's `element` is `null` on the server, so
-reach it in `onMounted` or in an event handler.
+组件在服务器上渲染. Nuxt的 HTML 具有每个元素的标记,属性和被位子,并有约束值作为其属性: `v-model` 打开的开关 `<m-switch checked>`。每个模块在没有DOM的情况下安全地导入,元素注册在 `onMounted`,因此升级为页面水合物。 `<ClientOnly>` 用于它们; 保存在您自己的浏览器专用代码中。 参考文件 `element` 为 `null` 打开服务器,请联系 `onMounted` 或在一个事件处理者。
 
-Until an element upgrades, it has no shadow root and so none of its styles. The pre-upgrade
-stylesheet gives each element its final size and look meanwhile, so the page doesn't shift when
-the script arrives. Load it globally, in `app.vue` or in `nuxt.config`'s `css`:
+直到元素升级,它没有阴影根,所以没有样式。 升级前的样式表给出每个元素最终大小,同时查看,所以当脚本到达时页面不会移动 。 在全球装入 。 `app.vue` 或 在内 `nuxt.config`'s `css`:
 
 ```typescript
 import 'material/elements/preupgrade.css';
 ```
 
-[Server rendering](server-rendering.md) explains what the server sends and how the upgrade
-happens, for every framework.
+[服务端渲染](server-rendering.md) 解释服务器发送什么 以及升级是如何发生的,每个框架。

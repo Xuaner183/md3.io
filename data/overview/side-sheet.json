@@ -16,7 +16,7 @@
       "template": "shop-side-sheet"
     },
     "config": {
-      "title": "Filters",
+      "title": "过滤器",
       "width": 220,
       "position": "end",
       "open": true
@@ -39,7 +39,7 @@
       "modal": true
     },
     "config": {
-      "title": "Filters",
+      "title": "过滤器",
       "width": 220,
       "variant": "modal",
       "position": "end",
@@ -55,8 +55,8 @@
   "groups": [
     {
       "key": "variant",
-      "title": "Variant",
-      "text": "Standard, beside the page, which stays in use; or modal, over a scrim, until it is closed.",
+      "title": "变体",
+      "text": "标准,在页面旁,该页面仍在使用;或模式,在一端上方,直到关闭。",
       "layout": "screen",
       "row": true,
       "tools": {
@@ -70,7 +70,7 @@
             "template": "shop-side-sheet"
           },
           "config": {
-            "title": "Filters",
+            "title": "过滤器",
             "width": 220,
             "position": "end",
             "open": true
@@ -84,7 +84,7 @@
             "modal": true
           },
           "config": {
-            "title": "Filters",
+            "title": "过滤器",
             "width": 220,
             "variant": "modal",
             "position": "end",
@@ -101,8 +101,8 @@
     },
     {
       "key": "position",
-      "title": "Position",
-      "text": "The edge it docks to, in the reading direction: the end, or the start.",
+      "title": "职位",
+      "text": "它的边缘,在读取方向: 结束,或开始.",
       "layout": "screen",
       "row": true,
       "tools": {
@@ -116,7 +116,7 @@
             "template": "shop-side-sheet"
           },
           "config": {
-            "title": "Filters",
+            "title": "过滤器",
             "width": 220,
             "position": "end",
             "open": true
@@ -129,7 +129,7 @@
             "template": "shop-side-sheet"
           },
           "config": {
-            "title": "Filters",
+            "title": "过滤器",
             "width": 220,
             "position": "start",
             "open": true
@@ -139,8 +139,8 @@
     },
     {
       "key": "close",
-      "title": "Close button",
-      "text": "A close button in its header, or none where the sheet stays open.",
+      "title": "关闭按钮",
+      "text": "其头部的关闭按钮,否则没有打开工作表的地方 。",
       "layout": "screen",
       "row": true,
       "tools": {
@@ -154,7 +154,7 @@
             "template": "shop-side-sheet"
           },
           "config": {
-            "title": "Filters",
+            "title": "过滤器",
             "width": 220,
             "position": "end",
             "open": true
@@ -167,7 +167,7 @@
             "template": "shop-side-sheet"
           },
           "config": {
-            "title": "Filters",
+            "title": "过滤器",
             "width": 220,
             "position": "end",
             "closeButton": false,

@@ -4,9 +4,9 @@ updated: 2026-11-21
 status: published
 ---
 
-# Skeleton
+# 骨架屏
 
-A skeleton reserves the shape of incoming content during loading. It has no keyboard stop.
+骨架保留了装入时内容的形状。它没有键盘站 。
 
 ## Create a placeholder
 
@@ -19,12 +19,12 @@ const placeholder = createSkeleton({ variant: 'text', lines: 3, motion: 'wave' }
 document.body.append(placeholder.element);
 ```
 
-Use `text` for lines, `circle` for an avatar, or `rect` for a block. Choose `pulse` or `wave` for the motion. Match the content's footprint with the size scale or the `blockSize` and `inlineSize` options.
+使用 `text` 用于行, `circle` 用于一个外形,或 `rect` 选择 `pulse` 或 `wave` 。将内容的脚印与大小或大小匹配 `blockSize` 和 `inlineSize` options.
 
 ## Loading state
 
-Replace the placeholder when content is ready. For a group of placeholders, set the containing region's busy state and pass `busy: false` to each skeleton. On a standalone skeleton, the default busy state marks its own root.
+内容准备好时替换占位符。对于一组占位符,设置包含区域繁忙状态并经过 `busy: false` 。在独立的骨架上,默认繁忙状态会标出自己的根。
 
 ## Frameworks
 
-Import `defineSkeleton` and the matching shadow stylesheet from `material-addons/elements` and `material-addons/elements/css/skeleton`. The component is `<m-skeleton>`, and the adapters export `Skeleton` or `MSkeleton` in Vue.
+导入 `defineSkeleton` 和匹配的阴影样式表 `material-addons/elements` 和 `material-addons/elements/css/skeleton`。该部分是 `<m-skeleton>`,适配器导出 `Skeleton` 或 `MSkeleton` 维埃语

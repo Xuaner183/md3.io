@@ -11,48 +11,48 @@ import { type ComponentState, type Scenario, choose, disabled, icon, section, sh
  */
 const buttonScenarios: readonly Scenario[] = [
   {
-    id: 'save', name: 'Save', source: 'https://m3.material.io/components/buttons/guidelines',
-    description: 'A filled button for an important, final action, like Save.',
-    options: { variant: 'filled', text: 'Save', icon: 'none' },
+    id: 'save', name: '保存', source: 'https://m3.material.io/components/buttons/guidelines',
+    description: '填充按钮适用于保存等重要的最终操作。',
+    options: { variant: 'filled', text: '保存', icon: 'none' },
   },
   {
-    id: 'download', name: 'Download', source: 'https://m3.material.io/components/buttons/guidelines',
-    description: 'A filled button with a leading icon before the label.',
-    options: { variant: 'filled', text: 'Download', icon: 'download' },
+    id: 'download', name: '下载', source: 'https://m3.material.io/components/buttons/guidelines',
+    description: '在填充按钮的文字前添加图标。',
+    options: { variant: 'filled', text: '下载', icon: 'download' },
   },
   {
-    id: 'secondary', name: 'Secondary', source: 'https://m3.material.io/components/buttons/guidelines',
-    description: 'An outlined button for an alternative, secondary action.',
-    options: { variant: 'outlined', text: 'Next movie', icon: 'none' },
+    id: 'secondary', name: '次要操作', source: 'https://m3.material.io/components/buttons/guidelines',
+    description: '用描边按钮提供次要操作。',
+    options: { variant: 'outlined', text: '下一部电影', icon: 'none' },
   },
   {
-    id: 'cancel', name: 'Cancel', source: 'https://m3.material.io/components/buttons/guidelines',
-    description: 'A text button for the lowest-priority action.',
-    options: { variant: 'text', text: 'Cancel', icon: 'none' },
+    id: 'cancel', name: '取消', source: 'https://m3.material.io/components/buttons/guidelines',
+    description: '文本按钮适用于优先级最低的操作。',
+    options: { variant: 'text', text: '取消', icon: 'none' },
   },
   {
-    id: 'favorite', name: 'Favorite', source: 'https://m3.material.io/components/buttons/guidelines',
-    description: 'A toggle button for a binary selection, shown selected. The element has no toggle attribute, so its snippet cannot select it.',
-    options: { variant: 'filled', text: 'Favorite', icon: 'heart', toggle: true, selected: true },
+    id: 'favorite', name: '收藏', source: 'https://m3.material.io/components/buttons/guidelines',
+    description: '切换按钮用于在两种状态间切换，此处显示选中状态。自定义元素不支持切换属性，因此元素示例无法预设选中状态。',
+    options: { variant: 'filled', text: '收藏', icon: 'heart', toggle: true, selected: true },
   },
   {
-    id: 'large', name: 'Large', source: 'https://m3.material.io/components/buttons/overview',
-    description: 'A leading icon and a label at the large size.',
-    options: { variant: 'filled', size: 'l', text: 'Download', icon: 'download' },
+    id: 'large', name: '大号按钮', source: 'https://m3.material.io/components/buttons/overview',
+    description: '带前置图标和文字的大号按钮。',
+    options: { variant: 'filled', size: 'l', text: '下载', icon: 'download' },
   },
 ];
 export const buttonComponent = {
-  group: 'Actions', name: 'Buttons', factory: 'createButton', variable: 'button',
-  description: 'One action, many expressions. Find the right fit for yours.',
-  summary: 'Five variants. Five sizes. Your next action.',
+  group: '操作', name: '按钮', factory: 'createButton', variable: 'button',
+  description: '根据操作的重要程度选择合适的按钮样式。',
+  summary: '提供五种样式和五种尺寸。',
   styles: ['progress', 'button'],
   // The named scenarios place the live button on a card or a list row.
   previewStyles: ['card', 'list'],
   scenarios: buttonScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', variants, 'filled', 'select'), size, square]),
-    ...section('Content', [icon(Object.keys(buttonIcons), 'none'), text('text', 'Text', 'Button')]),
-    ...section('Behavior', [toggle('toggle', 'Toggle button', false, 'toggleAllowed'), toggle('selected', 'Selected', false, 'toggle'), disabled]),
+    ...section('外观', [choose('variant', '变体', variants, 'filled', 'select'), size, square]),
+    ...section('内容', [icon(Object.keys(buttonIcons), 'none'), text('text', '文本', 'Button')]),
+    ...section('行为', [toggle('toggle', '切换按钮', false, 'toggleAllowed'), toggle('selected', '已选中', false, 'toggle'), disabled]),
   ],
   config: (state: ComponentState) => buttonConfig(normalizeState({ ...state, shape: shape(state) })),
 };

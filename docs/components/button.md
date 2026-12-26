@@ -4,14 +4,11 @@ updated: 2026-11-19
 status: published
 ---
 
-# Buttons
+# 按钮
 
-A button lets people take an action with one tap: save, send, add to cart. M3 has five,
-from most to least emphasis: **filled** for the one main action, **tonal**, **elevated**,
-**outlined**, and **text** for the least. See the
-[M3 buttons guidelines](https://m3.material.io/components/buttons/overview).
+点击按钮即可执行保存、发送或加入购物车等操作。M3 提供五种按钮，按强调程度从高到低依次为**填充**、**色调**、**浮起**、**描边**和**文本**按钮。主要操作通常使用填充按钮。参阅 [M3 按钮指南](https://m3.material.io/components/buttons/overview)。
 
-## Usage
+## 用法
 
 ```example
 button:
@@ -19,12 +16,11 @@ button:
   on click: save()
 ```
 
-## Examples
+## 示例
 
-### Emphasis, size and shape
+### 强调程度、尺寸与形状
 
-`variant` sets the emphasis, `size` runs from `xs` to `xl`, and `shape` is `round` (a pill)
-or `square` (corners that grow with the size).
+用 `variant` 设置强调程度，`size` 支持从 `xs` 到 `xl` 的尺寸。将 `shape` 设为 `round` 可显示胶囊形按钮，设为 `square` 则使用与尺寸相匹配的圆角矩形。
 
 ```example
 button:
@@ -34,9 +30,9 @@ button:
   shape: square
 ```
 
-### An icon
+### 添加图标
 
-An icon goes with the label or alone. Alone, the button needs `ariaLabel` to name it.
+图标可与文字搭配，也可单独使用。仅显示图标时，请用 `ariaLabel` 指明操作名称。
 
 ```example
 button:
@@ -45,9 +41,9 @@ button:
   icon: addIcon
 ```
 
-### Disabled while it works
+### 操作期间禁用按钮
 
-An action changes the button: here its label and `disabled`.
+点击后更改按钮文字，并将 `disabled` 设为真。
 
 ```example
 button:
@@ -58,145 +54,135 @@ button:
     set disabled: true
 ```
 
-The factory can also show progress in the icon slot (`progress`, `setProgress()`,
-`setLoading()`); the web component does not take it yet. A button created with `loading: true`
-is busy from the start — the loading state shows immediately, including on server-rendered
-buttons, and `setLoading(true)` disables it synchronously, before the progress chunk arrives.
-The lazily created progress instance is exposed as `progress`, so the public progress API
-controls the displayed indicator. An optional lean stylesheet,
-`material/styles/button-filled-small-round`, covers buttons configured `variant: 'filled'`,
-`size: 's'` and `shape: 'round'`; other variants, sizes or shapes, including changes through
-setters, need `material/styles/button`.
+工厂函数支持在图标位置显示进度（`progress`、`setProgress()`、`setLoading()`），Web 组件暂不支持。设置 `loading: true` 后，按钮一开始就会显示加载状态，服务端渲染时也一样。`setLoading(true)` 会立即禁用按钮，无需等待进度模块加载完成。通过 `progress` 可访问按需创建的进度实例，并用公开 API 控制指示器。精简样式表 `material/styles/button-filled-small-round` 仅适用于 `variant: 'filled'`、`size: 's'` 且 `shape: 'round'` 的按钮。其他配置或运行时修改样式时，请使用 `material/styles/button`。
 
 ## API
 
 <!-- API: generated from mtrl's types and <m-button>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
-### Options
+### 选项
 
-| Option | Type | Default | Description |
+| 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `variant` | `string` | `'filled'` | Visual style of the button (filled, outlined, text, elevated, tonal) |
-| `size` | `string` | `'s'` | Size of the button (xs, s, m, l, xl) |
-| `shape` | `string` | `'round'` | Shape of the button (round, square) |
-| `disabled` | `boolean` | `false` | Whether the button is initially disabled |
-| `text` | `string` | `undefined` | Text content displayed inside the button |
-| `icon` | `string` | `undefined` | HTML content (typically SVG) for the button icon |
-| `iconSize` | `string` | `undefined` | Accepted but not applied. The value is appended to a CSS class (`mtrl-icon--<value>`) rather than used as a length, and the stylesheet defines no such modifier, so it has no effect. Size the icon from your own CSS, or size the SVG itself |
-| `class` | `string` | `undefined` | Additional CSS classes to add to the button |
-| `value` | `string` | `undefined` | Button value attribute |
-| `type` | `string` | `'button'` | Button type attribute (button, submit, reset) |
-| `ripple` | `boolean` | `true` | Whether a press shows the ripple, which is the pressed state layer (0.10) as in Compose; without it, a static 0.10 layer shows the press |
-| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
-| `rippleConfig` | `{ duration? }` | `undefined` | How long, in ms, a released wave lingers before it is removed: the wave is the 0.10 pressed state layer, drawn by the stylesheet |
-| `ariaLabel` | `string` | `undefined` | ARIA label for accessibility (important for icon-only buttons) |
-| `progress` | `boolean\|object` | `undefined` | Progress indicator configuration |
-| `showProgress` | `boolean` | `false` | Whether to show progress initially |
-| `loading` | `boolean` | `false` | Creates the button busy: the loading state shows from the start, including server-rendered buttons |
+| `variant` | `string` | `'filled'` | 按钮样式（填充、描边、文本、浮起、色调） |
+| `size` | `string` | `'s'` | 按钮大小( xs, s,m, l, xl) |
+| `shape` | `string` | `'round'` | 按钮形状（胶囊形、圆角矩形） |
+| `disabled` | `boolean` | `false` | 按钮是否最初被禁用 |
+| `text` | `string` | `undefined` | 按钮内显示的文本内容 |
+| `icon` | `string` | `undefined` | 按钮图标的 HTML 内容( 典型的 SVG) |
+| `iconSize` | `string` | `undefined` | 接受此选项，但不会生效。该值会附加到 CSS 类名中（`mtrl-icon--<value>`)而不是用作长度,样式表没有定义这样的修改符,所以没有效果。从您自己的 CSS 中大小图标,或者缩放 SVG 本身 |
+| `class` | `string` | `undefined` | 添加到按钮中的 CSS 类 |
+| `value` | `string` | `undefined` | 按键值属性 |
+| `type` | `string` | `'button'` | 按键类型属性( 按钮、 提交、 重置) |
+| `ripple` | `boolean` | `true` | 是否一个平面显示波纹, 即按下状态层( 0. 10)如在 Compose;没有它, 静态的 0.10 层显示平面 |
+| `prefix` | `string` | `'mtrl'` | CSS 类名称的前缀 |
+| `rippleConfig` | `{ duration? }` | `undefined` | 何时,以ms计,一个被放出波段的停留时间被移除:波是0.10按住的状态层,由样式表绘制 |
+| `ariaLabel` | `string` | `undefined` | ARIA 标签,用于访问(对图标按钮很重要) |
+| `progress` | `boolean\|object` | `undefined` | 进度指标配置 |
+| `showProgress` | `boolean` | `false` | 是否初始显示进度 |
+| `loading` | `boolean` | `false` | 创建按钮繁忙: 装入状态从开始显示, 包括服务器上发送的按钮 |
 
-### Methods
+### 方法
 
-#### Value Methods
+#### 值相关方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `getValue()` | none | `string` | Gets the button's current value attribute |
-| `setValue(value)` | `value: string` | `ButtonComponent` | Sets the button's value attribute |
+| `getValue()` | 无 | `string` | 获取按钮当前值属性 |
+| `setValue(value)` | `value: string` | `ButtonComponent` | 设置按钮的值属性 |
 
-#### State Methods
+#### 状态方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `enable()` | none | `ButtonComponent` | Enables the button, making it interactive |
-| `disable()` | none | `ButtonComponent` | Disables the button, making it non-interactive |
-| `setActive(active)` | `active: boolean` | `ButtonComponent` | Sets the active state of the button (e.g., when a related menu is open) |
+| `enable()` | 无 | `ButtonComponent` | 启用按钮, 使其具有交互性 |
+| `disable()` | 无 | `ButtonComponent` | 禁用按钮,使其不互动 |
+| `setActive(active)` | `active: boolean` | `ButtonComponent` | 设置按钮的活性状态(例如,当一个相关的菜单打开时) |
 
-#### Variant Methods
+#### 变体方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `setVariant(variant)` | `variant: string` | `ButtonComponent` | Changes the button's visual style variant |
-| `getVariant()` | none | `string` | Gets the button's current variant |
+| `setVariant(variant)` | `variant: string` | `ButtonComponent` | 更改按钮的视觉样式变体 |
+| `getVariant()` | 无 | `string` | 获取按钮当前变体 |
 
-#### Size Methods
+#### 尺寸方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `setSize(size)` | `size: string` | `ButtonComponent` | Sets the button's size (xs, s, m, l, xl) |
-| `getSize()` | none | `string` | Gets the button's current size |
+| `setSize(size)` | `size: string` | `ButtonComponent` | 设置按钮大小( xs, s,m, l, xl) |
+| `getSize()` | 无 | `string` | 获取当前按钮大小 |
 
-#### Shape Methods
+#### 形状方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `setShape(shape)` | `shape: string` | `ButtonComponent` | Sets the button's shape (round, square) |
-| `getShape()` | none | `string` | Gets the button's current shape |
+| `setShape(shape)` | `shape: string` | `ButtonComponent` | 设置按钮的形状( 圆形, 平方形) |
+| `getShape()` | 无 | `string` | 获取当前按钮的形状 |
 
-#### Content Methods
+#### 内容方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `setText(content)` | `content: string` | `ButtonComponent` | Sets the button's text content |
-| `getText()` | none | `string` | Gets the button's current text content |
-| `setIcon(icon)` | `icon: string` | `ButtonComponent` | Sets the button's icon HTML content (empty string removes icon) |
-| `getIcon()` | none | `string` | Gets the button's current icon HTML content |
-| `hasIcon()` | none | `boolean` | Checks if the button has an icon |
-| `setAriaLabel(label)` | `label: string` | `ButtonComponent` | Sets the button's aria-label attribute for accessibility |
+| `setText(content)` | `content: string` | `ButtonComponent` | 设置按钮的文本内容 |
+| `getText()` | 无 | `string` | 获取当前文本内容 |
+| `setIcon(icon)` | `icon: string` | `ButtonComponent` | 设置按钮的图标 HTML 内容( 空字符串去除图标) |
+| `getIcon()` | 无 | `string` | 获取按钮当前图标 HTML 内容 |
+| `hasIcon()` | 无 | `boolean` | 检查按钮是否有图标 |
+| `setAriaLabel(label)` | `label: string` | `ButtonComponent` | 设置按钮的 aria- 标签属性以获取 |
 
-#### Progress Methods (when progress is configured)
+#### 进度方法（需配置进度指示器）
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `showProgress()` | none | `Promise<ButtonComponent>` | Shows the progress indicator |
-| `showProgressSync()` | none | `ButtonComponent` | Shows the progress indicator synchronously |
-| `hideProgress()` | none | `Promise<ButtonComponent>` | Hides the progress indicator |
-| `hideProgressSync()` | none | `ButtonComponent` | Hides the progress indicator synchronously |
-| `setProgress(value)` | `value: number` | `Promise<ButtonComponent>` | Sets progress value (0-100) |
-| `setProgressSync(value)` | `value: number` | `ButtonComponent` | Sets progress value synchronously |
-| `setIndeterminate(indeterminate)` | `indeterminate: boolean` | `Promise<ButtonComponent>` | Sets indeterminate mode |
-| `setIndeterminateSync(indeterminate)` | `indeterminate: boolean` | `ButtonComponent` | Sets indeterminate mode synchronously |
-| `setLoading(loading, text?)` | `loading: boolean, text?: string` | `Promise<ButtonComponent>` | Shows progress and **disables** the button; restores the previous text on `false` unless new text is given |
-| `setLoadingSync(loading, text?)` | `loading: boolean, text?: string` | `ButtonComponent` | The same, without awaiting the lazy progress import |
+| `showProgress()` | 无 | `Promise<ButtonComponent>` | 显示进度指标 |
+| `showProgressSync()` | 无 | `ButtonComponent` | 同步显示进度指示器 |
+| `hideProgress()` | 无 | `Promise<ButtonComponent>` | 隐藏进度指示器 |
+| `hideProgressSync()` | 无 | `ButtonComponent` | 同步隐藏进度指示器 |
+| `setProgress(value)` | `value: number` | `Promise<ButtonComponent>` | 设置进度值 (0- 100) |
+| `setProgressSync(value)` | `value: number` | `ButtonComponent` | 同步设置进度值 |
+| `setIndeterminate(indeterminate)` | `indeterminate: boolean` | `Promise<ButtonComponent>` | 设置不确定模式 |
+| `setIndeterminateSync(indeterminate)` | `indeterminate: boolean` | `ButtonComponent` | 同步设置不确定模式 |
+| `setLoading(loading, text?)` | `loading: boolean, text?: string` | `Promise<ButtonComponent>` | 显示进度和 **禁用( D)** 按钮; 恢复上一个文本 `false` 除非给出了新文本 |
+| `setLoadingSync(loading, text?)` | `loading: boolean, text?: string` | `ButtonComponent` | 同样的,不等待懒惰的进取 |
 
-#### Event Methods
+#### 事件方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `on(event, handler)` | `event: string, handler: Function` | `ButtonComponent` | Adds an event listener |
-| `off(event, handler)` | `event: string, handler: Function` | `ButtonComponent` | Removes an event listener |
+| `on(event, handler)` | `event: string, handler: Function` | `ButtonComponent` | 添加事件听众 |
+| `off(event, handler)` | `event: string, handler: Function` | `ButtonComponent` | 删除事件收听器 |
 
-#### Style Methods
+#### 样式方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `addClass(...classes)` | `...classes: string[]` | `ButtonComponent` | Adds CSS classes to the button element |
+| `addClass(...classes)` | `...classes: string[]` | `ButtonComponent` | 将 CSS 类添加到按钮元素 |
 
-#### Lifecycle Methods
+#### 生命周期方法
 
-| Method | Parameters | Returns | Description |
+| 方法 | 参数 | 返回值 | 说明 |
 |--------|------------|---------|-------------|
-| `destroy()` | none | `void` | Destroys the button component and cleans up resources |
+| `destroy()` | 无 | `void` | 销毁按钮组件并清理资源 |
 
-### Events
+### 事件
 
-| Event | Description | Data |
+| 事件 | 说明 | 数据 |
 |-------|-------------|------|
-| `click` | Fires when the button is clicked | `{ event, element, originalEvent }` |
-| `focus` | Fires when the button receives focus | `{ event, element, originalEvent }` |
-| `blur` | Fires when the button loses focus | `{ event, element, originalEvent }` |
+| `click` | 单击按钮时起火 | `{ event, element, originalEvent }` |
+| `focus` | 按钮收到焦点时起火 | `{ event, element, originalEvent }` |
+| `blur` | 按钮失去焦点时起火 | `{ event, element, originalEvent }` |
 
-`event` and `originalEvent` are the same DOM event; `element` is the button element. Handlers
-are not called while the button is disabled.
+`event` 和 `originalEvent` 同一 DOM 事件; `element` 是按钮元素。在按钮被禁用时,不调用处理器。
 
-## Accessibility
+## 无障碍
 
 <!-- accessibility -->
 
-## Styling
+## 样式设置
 
-The custom property reaches the factory's button and the web component alike; the classes are
-the factory's, inside the web component's shadow root.
+CSS 自定义属性对工厂函数创建的按钮和 Web 组件均生效。以下类名适用于工厂函数创建的按钮，在 Web 组件中则位于影子 DOM 内部。
 
 ```css
 .mtrl-button { }
@@ -212,12 +198,12 @@ the factory's, inside the web component's shadow root.
 }
 ```
 
-## Measurements
+## 尺寸规格
 
-| Size | Height |
+| 尺寸 | 高度 |
 |------|--------|
 | `xs` | 32dp |
-| `s` (default) | 40dp |
+| `s` (默认) | 40dp |
 | `m` | 56dp |
 | `l` | 96dp |
 | `xl` | 136dp |

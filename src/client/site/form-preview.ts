@@ -6,8 +6,8 @@ import type { FormDemo } from '../../shared/content/form';
 export function createFormPreview({ label, name, email, submit }: FormDemo, report: (message: string) => void = () => {}) {
   const form = createForm({
     layout: [
-      [createTextField, 'name', { label: 'Name', required: true }],
-      [createTextField, 'email', { label: 'Email', type: 'email', required: true }],
+      [createTextField, 'name', { label: '名称', required: true }],
+      [createTextField, 'email', { label: '电子邮件', type: 'email', required: true }],
       [createButton, 'submit', { text: submit }],
     ],
     data: { name, email },

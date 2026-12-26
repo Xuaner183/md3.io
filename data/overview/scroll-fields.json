@@ -9,7 +9,7 @@
       "template": "in-card",
       "units": "temperature",
       "card": {
-        "headline": "Living room",
+        "headline": "客厅",
         "subhead": "Heating until 22:00",
         "actions": [
           [
@@ -109,9 +109,9 @@
   "groups": [
     {
       "key": "usage",
-      "title": "Usage",
+      "title": "使用量",
       "layout": "stage",
-      "text": "Scroll fields are best for choosing from a list of numbers: a time, a distance, a weight or a temperature. Pair a value with its unit, use them beside other controls, and label each field when fields side by side set different values. To choose a time, use a time picker instead.",
+      "text": "滚动字段最适合从数字列表中选择:时间、距离、重量或温度。与其单位对等一个值,在其它控件之外使用,并在字段并列设置不同值时给每个字段贴上标签。要选择时间,请使用取时器。",
       "values": [
         {
           "label": "numbers",
@@ -541,10 +541,10 @@
     },
     {
       "key": "anatomy",
-      "title": "Anatomy",
+      "title": "解剖学",
       "layout": "stage",
       "row": true,
-      "text": "In scroll mode, a field has a container, inactive values and the active value. Chosen for text input, it shows the selected container with a highlight, the selected active value and a cursor.",
+      "text": "在滚动模式中,一个字段有一个容器,非活动值和活性值。选择文本输入时,它会显示选定的容器,并带有亮点、选定的活性值和光标。",
       "values": [
         {
           "label": "scroll",
@@ -698,10 +698,10 @@
     },
     {
       "key": "behavior",
-      "title": "Behavior",
+      "title": "行为",
       "layout": "stage",
       "row": true,
-      "text": "Swipe the field, or tap the inactive value above or below, to move to it. The value in the middle snaps into place, darker and larger. Errors show below the field.",
+      "text": "刷新字段, 或将上下不活动值抽取到上下, 移动到它。 中间的值会更暗更大, 错误会显示到字段下面 。",
       "values": [
         {
           "label": "loop",
@@ -758,10 +758,10 @@
     },
     {
       "key": "sizing",
-      "title": "Sizing",
+      "title": "大小",
       "layout": "stage",
       "set": true,
-      "text": "Use up to four digits, in one of three sizes: small for one or two digits, medium for three, large for four. Avoid long lists of consecutive numbers with five or more digits: add intervals between the values, or use a text field.",
+      "text": "使用最多四个数字,在三相大小之一:小为一到两个数字, 中为三,大为四。 避免列出长长的连续数字列表, 并有五个或更多位数:在数值之间添加间隔, 或使用文本字段 。",
       "values": [
         {
           "label": "small",
@@ -941,10 +941,10 @@
     },
     {
       "key": "placement",
-      "title": "Placement",
+      "title": "安置情况",
       "layout": "stage",
       "single": true,
-      "text": "Place scroll fields inline with the content whenever possible, so people see what surrounds them: values set together, like a camera's ISO, shutter speed and aperture. When they can't be inline, use a non-modal dialog; a modal dialog only rarely.",
+      "text": "尽可能将滚动字段与内容相接, 让人们看到它们周围的事物: 数值设置在一起,如相机的 ISO, 百叶窗速度和孔径。当它们不能内接时, 使用非模式对话框; 模式对话框很少。",
       "values": [
         {
           "label": "inline",
@@ -952,7 +952,7 @@
           "content": {
             "template": "in-card",
             "card": {
-              "headline": "Manual exposure",
+              "headline": "人工接触",
               "subhead": "Camera",
               "actions": [
                 [
@@ -1006,10 +1006,10 @@
     },
     {
       "key": "adaptive",
-      "title": "Adaptive design",
+      "title": "适应性设计",
       "layout": "stage",
       "single": true,
-      "text": "In larger windows, a field can fill its container, or take a fixed size. Keep the inactive values cropped, so it shows there is more to scroll, and the corners at least 16dp round.",
+      "text": "在更大的窗口中,一个字段可以填充容器,或者取出固定大小。保持不活动值被裁剪,从而显示可以滚动的更多,角至少是16dp圆.",
       "values": [
         {
           "label": "fill",
@@ -1017,7 +1017,7 @@
           "content": {
             "template": "in-card",
             "card": {
-              "headline": "Prints",
+              "headline": "印刷品",
               "subhead": "10 × 15 cm, glossy",
               "actions": [
                 [
@@ -1061,10 +1061,10 @@
     },
     {
       "key": "keyboard",
-      "title": "Keyboard input",
+      "title": "键盘输入",
       "layout": "stage",
       "single": true,
-      "text": "Give every scroll field a way to type its value: a button near the field switches it to text input. Time pickers have it built in.",
+      "text": "给每个滚动字段打入其值的方法: 字段附近的按钮切换到文本输入。 时间拾取器已经构建它 。",
       "values": [
         {
           "label": "toggle",

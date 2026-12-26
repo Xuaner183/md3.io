@@ -26,10 +26,10 @@ const text = (tag: string, className: string, content: string): HTMLElement => {
   return node;
 };
 export const LAB_STATUSES = [
-  { role: 'error', label: 'Error', message: 'Something needs your attention.', chip: 'Review' },
-  { role: 'success', label: 'Success', message: 'Your changes are saved.', chip: 'Saved' },
-  { role: 'warning', label: 'Warning', message: 'You’re close to your limit.', chip: 'Check limit' },
-  { role: 'info', label: 'Info', message: 'A little help along the way.', chip: 'Learn more' },
+  { role: 'error', label: '错误', message: 'Something needs your attention.', chip: 'Review' },
+  { role: 'success', label: '成功 成绩', message: 'Your changes are saved.', chip: 'Saved' },
+  { role: 'warning', label: '3⁄4 ̄ ̧漯B', message: 'You’re close to your limit.', chip: 'Check limit' },
+  { role: 'info', label: '信息( I)', message: 'A little help along the way.', chip: 'Learn more' },
 ] as const;
 
 export function buildLabPreview(root: HTMLElement, tell: (message: string) => void): () => void {
@@ -55,11 +55,11 @@ export function buildLabPreview(root: HTMLElement, tell: (message: string) => vo
     button.on('click', () => action(index === 0 ? 'Collection saved.' : 'Ready to share.'));
     return button.element;
   });
-  const fab = keep(createFab({ icon: symbols.add, ariaLabel: 'Add a project', placement: 'none' }));
+  const fab = keep(createFab({ icon: symbols.add, ariaLabel: '添加一个工程', placement: 'none' }));
   fab.on('click', () => action('A new idea starts here.'));
-  const chips = keep(createChips({ label: 'Collection type', multiSelect: false, selectionRequired: true, chips: [
-    { label: 'Personal', value: 'personal', type: 'filter', selected: true },
-    { label: 'Shared', value: 'shared', type: 'filter' },
+  const chips = keep(createChips({ label: '收藏类型', multiSelect: false, selectionRequired: true, chips: [
+    { label: '个人', value: 'personal', type: 'filter', selected: true },
+    { label: '共享', value: 'shared', type: 'filter' },
   ] }));
   const showcase = keep(createCard({ variant: 'elevated', content: { children: [
     art,
@@ -72,15 +72,15 @@ export function buildLabPreview(root: HTMLElement, tell: (message: string) => vo
   ] } }));
   root.querySelector('#lab-showcase')!.append(showcase.element);
 
-  const name = keep(createTextField({ label: 'Project name', variant: 'outlined', value: 'Something good', density: 'compact' }));
-  const note = keep(createTextField({ label: 'A little description', variant: 'filled', value: 'Room for a new idea', density: 'compact' }));
-  const notifications = keep(createCheckbox({ label: 'Email updates', checked: true }));
-  const unavailable = keep(createCheckbox({ label: 'Coming soon', checked: true, disabled: true }));
+  const name = keep(createTextField({ label: '项目名称', variant: 'outlined', value: 'Something good', density: 'compact' }));
+  const note = keep(createTextField({ label: '略说一下', variant: 'filled', value: 'Room for a new idea', density: 'compact' }));
+  const notifications = keep(createCheckbox({ label: '电子邮件更新', checked: true }));
+  const unavailable = keep(createCheckbox({ label: '马上就来', checked: true, disabled: true }));
   const autosave = keep(createSwitch({ label: 'Auto-save', checked: true, icon: symbols.check }));
   const visibility = keep(createRadios({ name: 'lab-preview-visibility', direction: 'horizontal', value: 'private', options: [
-    { label: 'Private', value: 'private' }, { label: 'Public', value: 'public' },
+    { label: '私人', value: 'private' }, { label: '公开', value: 'public' },
   ] }));
-  const capacity = keep(createSlider({ label: 'Creative energy', ariaLabel: 'Creative energy', value: 65, min: 0, max: 100, step: 1, size: 'S' }));
+  const capacity = keep(createSlider({ label: '创造性能源', ariaLabel: '创造性能源', value: 65, min: 0, max: 100, step: 1, size: 'S' }));
   const form = keep(createCard({ variant: 'filled', content: { children: [
     text('h3', 'lab-form-title', 'The little details'),
     block('lab-form-fields', name.element, note.element),

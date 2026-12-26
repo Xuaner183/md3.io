@@ -8,7 +8,7 @@
     "content": {
       "template": "in-card",
       "card": {
-        "headline": "Finding a table",
+        "headline": "寻找表格",
         "subhead": "Ristorante Lumen, four people",
         "actions": [
           [
@@ -36,8 +36,8 @@
   "groups": [
     {
       "key": "contained",
-      "title": "Contained",
-      "text": "Bare, or on a primary-container circle for contrast over content.",
+      "title": "包含",
+      "text": "赤出,或于一主容器圆上取出与内容相相去相去相去.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -64,8 +64,8 @@
     },
     {
       "key": "value",
-      "title": "Type",
-      "text": "It loops while the wait is open-ended, or shows a value from 0 to 1.",
+      "title": "类型",
+      "text": "它在等待打开时循环,或者显示从0到1的值.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -92,8 +92,8 @@
     },
     {
       "key": "size",
-      "title": "Size",
-      "text": "Its width and height, from 24 to 240 pixels: 48 by default.",
+      "title": "尺寸",
+      "text": "其宽度和高度从24到240像素:48相默认.",
       "layout": "stage",
       "set": true,
       "values": [

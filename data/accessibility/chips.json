@@ -100,7 +100,7 @@
     }
   },
   "keyboard": {
-    "text": "The set is reached once by Tab. Inside it, use the arrows to reach each chip’s actions, including its remove button. Try all four kinds here.",
+    "text": "设定由 Tab 到达一次。 里面用箭头来达到每个芯片的动作, 包括取出按钮。请尝试所有四种类型 。",
     "rows": [
       {
         "on": "Chip actions",
@@ -485,7 +485,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the set once in both reading directions. On a one-action chip, the ring is 3px, 2px away from the chip. Each input action has its own 3px ring, 2px away from that action.",
+    "text": "Tab 两次在读取方向中到达设定。在一动芯片上, 环是 3px, 2px 离芯片很远。每个输入动作都有自己的 3px 环, 2px从动作中远离 3px",
     "ring": {
       "part": "filter",
       "on": ".mtrl-chip",
@@ -510,7 +510,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "text": "浏览器告诉上面的例子的辅助技术。屏幕阅读器如何说这是它自己的选择。",
     "rows": [
       {
         "part": "Set",
@@ -570,7 +570,7 @@
     ]
   },
   "targets": {
-    "text": "In a single row, one-action chips can be pressed over at least 48 by 48px. An input chip’s remove button is 30px wide, and its short action about 57px. When rows wrap, targets can be only about 40px high.",
+    "text": "在一行中,一个动作芯片至少可以被48px按下48个。一个输入芯片的去除按钮是30px宽的,它的短动作约为57px。当行包时,目标只能是40px高的左右。",
     "least": 30,
     "figures": [
       {
@@ -665,7 +665,7 @@
     ]
   },
   "app": {
-    "text": "Give the set a visible label. Let `multiSelect` say whether more than one choice can stay selected.",
+    "text": "给集一个可见的标签。 let `multiSelect` 说明是否不止一个选择可以保留。",
     "example": "chips:\n  label: Categories\n  multiSelect: true\n  chips:\n    - { type: filter, label: JavaScript, value: js }\n    - { type: filter, label: TypeScript, value: ts }",
     "points": [
       "Give an input chip’s remove button a clear `removeLabel`.",

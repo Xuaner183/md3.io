@@ -4,14 +4,14 @@
     <script>document.currentScript.parentElement.open = matchMedia('(min-width: 840px)').matches;</script>
     <%~ include('component-list', it) %>
   </details>
-  <section class="page-wrap component-catalog" aria-label="<%= it.isAddons ? 'Add-on previews' : 'Component previews' %>">
+  <section class="page-wrap component-catalog" aria-label="<%= it.isAddons ? '扩展组件预览' : '组件预览' %>">
     <header class="page-hero">
       <div class="page-hero__text">
-        <h1><%= it.isAddons ? 'Add-ons' : 'Components' %></h1>
+        <h1><%= it.isAddons ? '扩展组件' : '组件' %></h1>
         <% if (it.isAddons) { %>
-        <p>Components beyond Material 3, built on the same design tokens: plain JavaScript, web components, React, Vue, Svelte and Solid. Try one live, adjust the details, and copy what works.</p>
+        <p>扩展组件沿用 Material 3 的设计令牌，提供更多功能。支持原生 JavaScript、Web 组件以及 React、Vue、Svelte 和 Solid。在线调整配置，满意后即可复制代码。</p>
         <% } else { %>
-        <p>Every Material 3 component, built for the web: plain JavaScript, web components, React, Vue, Svelte and Solid. Try one live, adjust the details, and copy what works.</p>
+        <p>浏览适用于 Web 的 Material 3 组件。支持原生 JavaScript、Web 组件以及 React、Vue、Svelte 和 Solid。在线调整配置，满意后即可复制代码。</p>
         <% } %>
       </div>
       <div class="mtrl-pattern" aria-hidden="true"<%~ it.headerArt %>></div>
